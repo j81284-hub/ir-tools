@@ -1,0 +1,25 @@
+{
+ "name": "HCC 分期（個管師版）",
+ "short_name": "HCC 分期",
+ "description": "HCC 分期：BCLC 國際版與台灣癌登版、AJCC 第 8 版、Child-Pugh、ALBI",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#0f5f73",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/hccs-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/hccs-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
