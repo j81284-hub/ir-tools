@@ -75,10 +75,70 @@ button,input,select{font:inherit;color:inherit}
 
 <main>
 
+<style>
+.ov>summary{padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative;font-weight:700;font-size:1.0625rem}
+.ov>summary::-webkit-details-marker{display:none}
+.ov>summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.ov[open]>summary::after{content:"－"}
+.ov>summary span{font-weight:400;font-size:.875rem;color:var(--muted)}
+.ovb{padding:0 12px 12px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:12px;padding-left:14px;border-left:2px solid var(--line)}
+.tree li{position:relative;padding-top:6px}
+.tree ul>li::before{content:"";position:absolute;left:-14px;top:25px;width:14px;border-top:2px solid var(--line)}
+.tree ul>li:last-child::after{content:"";position:absolute;left:-17px;top:27px;bottom:0;width:4px;background:var(--surface)}
+.tn{display:block;width:100%;text-align:left;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);line-height:1.4;position:relative}
+button.tn{cursor:pointer}
+.tn b{font-weight:600}
+.tn small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.45}
+.tn .pill{float:right;margin:1px 0 2px 8px}
+.tn.r{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+.tn.g{background:var(--accent-soft);border-color:transparent}
+.tn.g b{color:var(--accent)}
+.tn.ok{border-color:var(--low);background:var(--low-soft)}
+.tn.on{border-color:var(--accent);border-width:2px;padding:6px 9px}
+.tn.na{border-color:var(--warn)}
+.tn.cur{box-shadow:0 0 0 3px var(--accent-soft)}
+.tn.done b{color:var(--muted)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:.8125rem;color:var(--muted)}
+</style>
+<details class="card ov" open>
+  <summary>給付大綱 <span>Overview</span></summary>
+  <div class="ovb">
+    <div id="treeOut"></div>
+    <p class="lg"><span><span class="pill p-ok">符合</span> 可以申請</span><span><span class="pill p-on">使用中</span></span><span><span class="pill p-warn">需確認</span></span><span>點任何一項看條件</span></p>
+  </div>
+</details>
+
+<style>
+.cpt{overflow:hidden}
+.cpt table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.4;table-layout:fixed}
+.cpt th,.cpt td{padding:7px 6px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.cpt thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.cpt tbody th{text-align:left;padding-left:12px;font-weight:600;width:34%}
+.cpt tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.cpt td.hit{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.cpt p{margin:0;padding:9px 12px;border-top:1px solid var(--line);font-size:.9375rem}
+.cpt p b{font-size:1.0625rem}
+</style>
 <section class="sec" aria-labelledby="h1">
   <h2 id="h1">1　病人現況</h2>
-  <label class="field" id="l-cp">Child-Pugh class</label>
+  <p class="hint">Bilirubin、albumin、INR 三項都填了，會自動算 Child-Pugh 並列出計分表；沒有檢驗值也可以直接選分級。</p>
+  <div class="row">
+    <label class="field">Total bilirubin (mg/dL)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="bili"></label>
+    <label class="field">Albumin (g/dL)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="alb"></label>
+    <label class="field">INR<input type="number" inputmode="decimal" min="0" step="0.1" data-k="inr"></label>
+  </div>
+  <div class="row">
+    <label class="field">腹水 (ascites)
+      <select data-k="asc"><option value="1">無，或只有影像上少量</option><option value="2">輕度，藥物可控制</option><option value="3">中重度，或難治</option></select></label>
+    <label class="field">肝腦病變 (hepatic encephalopathy)
+      <select data-k="he"><option value="1">無</option><option value="2">Grade 1–2</option><option value="3">Grade 3–4</option></select></label>
+  </div>
+  <div id="cpTbl"></div>
+  <label class="field" id="l-cp">Child-Pugh class <span class="hint" id="cpHint"></span></label>
   <div class="seg" role="radiogroup" aria-labelledby="l-cp" data-k="cp"><button type="button" role="radio" data-v="A">A</button><button type="button" role="radio" data-v="B">B</button><button type="button" role="radio" data-v="C">C</button></div>
+  <p class="hint" id="albiOut"></p>
   <label class="field" id="l-ps">體能 ECOG PS</label>
   <div class="seg" role="radiogroup" aria-labelledby="l-ps" data-k="ps"><button type="button" role="radio" data-v="01">0–1</button><button type="button" role="radio" data-v="2">2 以上</button></div>
   <label class="field" id="l-bclc">BCLC stage <span class="hint">載藥微球要用到，可不選</span></label>
@@ -87,11 +147,6 @@ button,input,select{font:inherit;color:inherit}
     <label class="field">最大腫瘤直徑 (cm)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="size"></label>
     <label class="field">腫瘤顆數<input type="number" inputmode="numeric" min="0" step="1" data-k="n"></label>
   </div>
-  <div class="row">
-    <label class="field">Total bilirubin (mg/dL)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="bili"></label>
-    <label class="field">Albumin (g/dL)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="alb"></label>
-  </div>
-  <p class="hint" id="albiOut">填 bilirubin 與 albumin 會算 ALBI grade，載藥微球要用到。</p>
   <label class="field" id="l-mvi">大血管侵犯 Macrovascular invasion</label>
   <div class="seg mvi" role="radiogroup" aria-labelledby="l-mvi" data-k="mvi"><button type="button" role="radio" data-v="none">沒有</button><button type="button" role="radio" data-v="pv">主門靜脈或<br>第一、二分支</button><button type="button" role="radio" data-v="other">其他位置</button></div>
   <div class="card">
@@ -138,21 +193,11 @@ button,input,select{font:inherit;color:inherit}
 .next small{display:block;color:var(--muted);font-size:.8125rem}
 .next b{display:block;font-size:1.0625rem;line-height:1.4}
 .next p{margin:4px 0 0;font-size:.9375rem;line-height:1.55}
-.path{overflow:hidden}
-.path h3{font-size:.8125rem;font-weight:500;color:var(--muted);padding:8px 12px 4px}
-.prow{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:start;width:100%;padding:9px 12px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer}
-.prow .pill{justify-self:start;margin-top:2px}
-.prow b{display:block;font-weight:600;line-height:1.4}
-.prow small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.45}
-.prow.cur{background:var(--accent-soft)}
-.prow.sub{padding-left:28px}
-.prow.end{cursor:default}
 </style>
 <section class="sec" aria-labelledby="h3">
-  <h2 id="h3">3　全身性治療路徑 <span class="hint">Treatment sequence</span></h2>
+  <h2 id="h3">3　全身性治療的位置 <span class="hint">Where the patient is</span></h2>
   <div class="card next"><small>目前位置</small><b id="posOut">—</b><p id="nextOut"></p></div>
-  <div class="card path" id="pathOut"></div>
-  <p class="hint">點任何一列可以跳到那一項的條件。第一線五種只給付一種，選哪一種決定了後面還有沒有健保給付的藥。</p>
+  <p class="hint">第一線五種只給付一種，選哪一種決定了後面還有沒有健保給付的藥。整條路徑見最上面的給付大綱。</p>
 </section>
 
 <style>
@@ -219,12 +264,29 @@ function albi(s){
   const grade= score<=-2.60?1:score<=-1.39?2:3;
   return {score, grade};
 }
+/* Child-Pugh：bilirubin、albumin、INR 三項都填了就自動計算；沒填齊用手動選的分級 */
+const CP_ROWS = [
+  ['bili','Bilirubin','mg/dL',['<2','2–3','>3']],
+  ['alb','Albumin','g/dL',['>3.5','2.8–3.5','<2.8']],
+  ['inr','INR','',['<1.7','1.7–2.3','>2.3']],
+  ['asc','腹水','ascites',['無','輕度','中重度']],
+  ['he','肝腦病變','encephalopathy',['無','Grade 1–2','Grade 3–4']]
+];
+function childPugh(s){
+  const b=num(s.bili), a=num(s.alb), i=num(s.inr);
+  const pts={bili:b===null?null:(b<2?1:b<=3?2:3), alb:a===null?null:(a>3.5?1:a>=2.8?2:3), inr:i===null?null:(i<1.7?1:i<=2.3?2:3), asc:Number(s.asc||1), he:Number(s.he||1)};
+  const miss=[]; if(b===null) miss.push('bilirubin'); if(a===null) miss.push('albumin'); if(i===null) miss.push('INR');
+  if(miss.length) return {score:null, cls:(s.cp||'A'), manual:true, pts, miss};
+  const score=pts.bili+pts.alb+pts.inr+pts.asc+pts.he;
+  return {score, cls: score<=6?'A':score<=9?'B':'C', manual:false, pts, miss};
+}
 function verdict(checks){
   const c=checks.filter(x=>x.st!=='hdr'&&!x.opt);
   return c.some(x=>x.st==='bad')?'bad':c.some(x=>x.st==='na')?'na':'ok';
 }
 
 function items(s){
+  s=Object.assign({}, s, {cp: childPugh(s).cls});
   const out=[], cpA=s.cp==='A', al=albi(s), size=num(s.size), n0=num(s.n), n=n0===null?null:Math.floor(n0);
   const r1=x=>Math.round(x*10)/10, used=s.fl!=='none', failed=used&&s.flst==='fail';
   const BASE='對象：轉移性或無法手術切除，而且不適合局部治療或局部治療失敗的晚期肝細胞癌成人病人';
@@ -312,7 +374,7 @@ function items(s){
 
   /* ===== 局部治療 ===== */
   { const g={id:'abl', grp:'local', name:'消融探針：RFA、微波', code:'特材 E210', checks:[], rules:[], docs:['病人相關資料（申報時檢附）'], notes:[]};
-    if(size===null||n===null||n<1){ g.st='na'; g.head='請填最大腫瘤直徑與顆數'; g.checks.push(C('na','需要最大腫瘤直徑與腫瘤顆數')); }
+    if(size===null||n===null||n<1){ g.st='na'; g.todo=true; g.head='請填最大腫瘤直徑與顆數'; g.checks.push(C('na','需要最大腫瘤直徑與腫瘤顆數')); }
     else {
       if(size<2){ g.code='特材 E210-2'; g.checks.push(C('ok','最大腫瘤 '+size+' cm：小於 2 公分這一級')); g.checks.push(C(n<=3?'ok':'bad','腫瘤數目 3 個以內（目前 '+n+' 個）'));
         g.rules.push('給付 RF 單針：水冷式直針與勒鈖 (LeVeen) 針狀電極，同次治療擇一'); g.rules.push('這一級沒有列微波消融探針'); g.rules.push('支付點數 18,800 點'); }
@@ -344,7 +406,7 @@ function items(s){
     g.rules.push('限診療項目 33075B 血管栓塞術'); g.rules.push('每次限用一瓶'); g.rules.push('與可吸收性栓塞微粒球擇一使用');
     g.rules.push('執行醫師：放射診斷科專科醫師，並通過台灣介入放射線學會的肝腫瘤載藥微球栓塞術訓練與認證'); g.rules.push('支付點數 49,590 點');
     g.notes.push('條文只寫 BCLC stage B，沒有說明用國際版還是台灣癌登版；兩版不同時（例如單顆 >5 cm）請自行確認。');
-    g.st=verdict(g.checks);
+    g.st=verdict(g.checks); g.todo = g.st==='na';
     const fail=g.checks.filter(c=>c.st==='bad');
     g.head = g.st==='ok' ? '四項條件都達到，還可用 '+(3-du)+' 次' : g.st==='bad' ? fail[0].tx.replace(/（.*$/,'')+' 未達'+(fail.length>1?'，另有 '+(fail.length-1)+' 項':'') : '還有條件沒填';
     out.push(g);
@@ -373,6 +435,7 @@ function items(s){
 
 /* ---------- 全身性治療路徑：目前位置與下一步 ---------- */
 function pathway(s, list){
+  s=Object.assign({}, s, {cp: childPugh(s).cls});
   const by=Object.fromEntries(list.map(g=>[g.id,g])), used=s.fl!=='none', failed=used&&s.flst==='fail';
   let pos, next;
   if(!used){
@@ -392,12 +455,12 @@ function pathway(s, list){
   return {pos, next};
 }
 
-if(typeof module!=='undefined') module.exports={items,pathway,albi,FL,SL,NST,FIRST};
+if(typeof module!=='undefined') module.exports={items,pathway,albi,childPugh,CP_ROWS,FL,SL,NST,FIRST};
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const BLANK={cp:'A',ps:'01',bclc:'',size:'',n:'',bili:'',alb:'',ehs:false,mvi:'none',afp:false,tace:'no',fl:'none',flst:'on',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:false,view:'all'};
-const DEMO={cp:'A',ps:'01',bclc:'C',size:'6',n:'3',bili:'1.0',alb:'3.8',ehs:true,mvi:'none',afp:true,tace:'no',fl:'sora',flst:'fail',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:true,view:'all'};
+const BLANK={cp:'A',ps:'01',bclc:'',size:'',n:'',bili:'',alb:'',inr:'',asc:'1',he:'1',ehs:false,mvi:'none',afp:false,tace:'no',fl:'none',flst:'on',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:false,view:'all'};
+const DEMO={cp:'A',ps:'01',bclc:'C',size:'6',n:'3',bili:'1.0',alb:'3.8',inr:'1.1',asc:'1',he:'1',ehs:true,mvi:'none',afp:true,tace:'no',fl:'sora',flst:'fail',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:true,view:'all'};
 const state=Object.assign({},BLANK);
 const ORDER={on:0,ok:1,na:2,bad:3,info:4};
 const GRP={sys:'全身性治療 Systemic therapy',local:'局部治療與特材 Locoregional',other:'其他'};
@@ -406,28 +469,47 @@ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
 const open=new Set();
 
-function calc(){ const list=items(state); return {list, by:Object.fromEntries(list.map(g=>[g.id,g])), p:pathway(state,list), al:albi(state)}; }
+function calc(){ const list=items(state); return {list, by:Object.fromEntries(list.map(g=>[g.id,g])), p:pathway(state,list), al:albi(state), cp:childPugh(state)}; }
 
 function render(){
   const r=calc(), used=state.fl!=='none', soraFail=state.fl==='sora'&&state.flst==='fail';
-  document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(state[g.dataset.k]===b.dataset.v))));
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ const k=g.dataset.k, auto=k==='cp'&&!r.cp.manual;
+    g.querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-checked', String((auto?r.cp.cls:state[k])===b.dataset.v)); b.disabled=auto; }); });
+  /* Child-Pugh 計分表：有填任何一項檢驗就出現 */
+  const cp=r.cp, any=['bili','alb','inr'].some(k=>state[k]!=='');
+  $('cpHint').textContent = cp.manual ? (any ? '還缺 '+cp.miss.join('、')+'，目前用手動選的分級' : '手動選擇') : '已由檢驗值自動計算';
+  $('cpTbl').innerHTML = !any ? '' : '<div class="card cpt"><table><thead><tr><th style="text-align:left;padding-left:12px">Child-Pugh</th><th>1 分</th><th>2 分</th><th>3 分</th></tr></thead><tbody>'
+    +CP_ROWS.map(([k,nm,unit,c])=>{ const v=(k==='asc'||k==='he')?'':state[k]; return '<tr><th>'+nm+(v!==''?' '+esc(v):'')+'<small>'+unit+'</small></th>'+c.map((t,i)=>'<td'+(cp.pts[k]===i+1?' class="hit"':'')+'>'+esc(t)+'</td>').join('')+'</tr>'; }).join('')
+    +'</tbody></table><p>'+(cp.manual ? '還缺 '+cp.miss.join('、')+'，填齊後自動計算總分' : '總分 <b>'+cp.score+'</b> 分 → <b>Child-Pugh '+cp.cls+'</b>　<span class="hint">A 5–6、B 7–9、C 10–15</span>')+'</p></div>';
   $('flstBox').hidden=!used; $('slBox').hidden=!soraFail;
-  $('albiOut').textContent = r.al ? 'ALBI grade '+r.al.grade+'（分數 '+r.al.score.toFixed(2)+'）' : '填 bilirubin 與 albumin 會算 ALBI grade，載藥微球要用到。';
+  $('albiOut').textContent = r.al ? 'ALBI grade '+r.al.grade+'（分數 '+r.al.score.toFixed(2)+'），載藥微球要用到' : '填 bilirubin 與 albumin 會算 ALBI grade，載藥微球要用到。';
   const nOk=r.list.filter(g=>g.st==='ok').length;
   $('vN').textContent=nOk+' 項'; $('vPos').textContent=r.p.pos;
   $('posOut').textContent=r.p.pos; $('nextOut').textContent=r.p.next;
-  /* 路徑 */
-  const row=(id,label,sub,cls)=>{ const g=r.by[id], done=state.fl===id&&state.flst==='fail', pl=done?['p-na','已失敗']:NST[g.st], here=g.st==='on'||(done&&!['rego','ramu'].some(d=>r.by[d].st==='on'||r.by[d].st==='na'&&state.sl===d));
-    return '<button type="button" class="prow '+(cls||'')+(here?' cur':'')+'" data-go="'+id+'"><span class="pill '+pl[0]+'">'+pl[1]+'</span><span><b>'+label+'</b><small>'+sub+'</small></span></button>'; };
-  $('pathOut').innerHTML='<h3>第一線：五種只給付一種，不得互換</h3>'
-    +row('sora','sorafenib','失敗後 → 第二線，下面兩種擇一')
-    +row('rego','↳ regorafenib','sorafenib 失敗後','sub')
-    +row('ramu','↳ ramucirumab','sorafenib 失敗後，而且 AFP ≥400 ng/mL','sub')
-    +row('lenva','lenvatinib','失敗後 → 沒有健保給付的後線')
-    +row('atezo','atezolizumab ＋ bevacizumab','失敗後 → 沒有健保給付的後線')
-    +row('durva','durvalumab ＋ tremelimumab','失敗後 → 沒有健保給付的後線')
-    +row('nivo','nivolumab ＋ ipilimumab','115 年 12 月起給付；失敗後 → 沒有健保給付的後線')
-    +'<div class="prow end"><span class="pill p-na">說明</span><span><b>第三線</b><small>條文沒有列；cabozantinib 沒有肝細胞癌的給付</small></span></div>';
+  /* 給付大綱（樹狀圖）：節點隨填入的資料標示狀態，點了跳到該項條件 */
+  const second=['rego','ramu'], secondLive=second.some(d=>r.by[d].st==='on'||(r.by[d].st==='na'&&state.sl===d));
+  const leaf=(id,label,sub,kids)=>{ const g=r.by[id], done=state.fl===id&&state.flst==='fail';
+    const pl = done?['p-na','已失敗'] : g.st==='ok'||g.st==='on' ? NST[g.st] : g.st==='na'&&!g.todo ? NST.na : null;
+    const here = g.st==='on' || (g.st==='na'&&!g.todo&&(state.fl===id||state.sl===id)) || (done&&!secondLive);
+    return '<li><button type="button" class="tn'+(done?' done':pl?' '+g.st:'')+(here?' cur':'')+'" data-go="'+id+'">'+(pl?'<span class="pill '+pl[0]+'">'+pl[1]+'</span>':'')+'<b>'+label+'</b><small>'+sub+'</small></button>'+(kids?'<ul>'+kids+'</ul>':'')+'</li>'; };
+  const grp=(label,sub,kids)=>'<li><div class="tn g"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><ul>'+kids+'</ul></li>';
+  $('treeOut').innerHTML='<ul class="tree"><li><div class="tn r">HCC 健保給付</div><ul>'
+    +grp('局部治療 Locoregional','特材給付',
+       leaf('abl','消融探針：RFA、微波','依最大腫瘤分三級：&lt;2 cm、2–&lt;4 cm（都要 3 顆以內），≥4 cm 限單顆並須事前審查')
+      +leaf('gel','TACE：可吸收性栓塞微粒球','每次一瓶，與載藥微球擇一')
+      +leaf('deb','TACE：載藥微球 DEB','BCLC B、ALBI grade ≥2、最大直徑＋顆數 ≥11；終身 3 次')
+      +leaf('haic','HAIC 導管','合併門靜脈阻塞，而且沒有肝外轉移'))
+    +grp('全身性治療 Systemic','門檻：Child-Pugh A，加上肝外轉移、大血管侵犯、TACE 失敗其中一項。第一線五選一，不得互換，都要事前審查',
+       leaf('sora','sorafenib','失敗後還有第二線，下面二者擇一',
+           leaf('rego','regorafenib','sorafenib 失敗後')
+          +leaf('ramu','ramucirumab','sorafenib 失敗後，而且 AFP ≥400 ng/mL'))
+      +leaf('lenva','lenvatinib','失敗後沒有健保給付的後線')
+      +leaf('atezo','atezolizumab ＋ bevacizumab','ECOG ≤1；失敗後沒有健保給付的後線')
+      +leaf('durva','durvalumab ＋ tremelimumab','ECOG ≤1；失敗後沒有健保給付的後線')
+      +leaf('nivo','nivolumab ＋ ipilimumab','115 年 12 月起給付；ECOG ≤1；失敗後沒有健保給付的後線'))
+    +grp('其他','',
+       leaf('hbv','B 型肝炎口服抗病毒藥','根除性治療後、測得到 HBV DNA，可長期使用'))
+    +'</ul></li></ul>';
   /* 各項 */
   document.querySelectorAll('#out details').forEach(d=>{ d.open?open.add(d.id):open.delete(d.id); });
   let h='';
@@ -448,7 +530,7 @@ function render(){
 function summaryText(){
   const r=calc(), L=r.list.filter(g=>g.st==='ok'||g.st==='on');
   const T=['HCC 健保給付檢核（藥品依 115 年 12 月 23 日版、特材依 115 年 1 月版）'];
-  T.push('病人：Child-Pugh '+state.cp+'，ECOG '+(state.ps==='01'?'0–1':'2 以上')+(state.bclc?'，BCLC '+state.bclc:'')+(state.size!==''?'，最大腫瘤 '+state.size+' cm':'')+(state.n!==''?'，'+state.n+' 顆':'')+(r.al?'，ALBI grade '+r.al.grade:'')
+  T.push('病人：Child-Pugh '+r.cp.cls+(r.cp.score?'（'+r.cp.score+' 分）':'')+'，ECOG '+(state.ps==='01'?'0–1':'2 以上')+(state.bclc?'，BCLC '+state.bclc:'')+(state.size!==''?'，最大腫瘤 '+state.size+' cm':'')+(state.n!==''?'，'+state.n+' 顆':'')+(r.al?'，ALBI grade '+r.al.grade:'')
     +(state.ehs?'，肝外轉移':'')+(state.mvi==='pv'?'，大血管侵犯（主門靜脈或第一、二分支）':state.mvi==='other'?'，大血管侵犯（其他位置）':'')+(state.afp?'，AFP ≥400 ng/mL':'')+(state.tace==='yes'?'，TACE 失敗（12 個月內 ≥3 次局部治療）':''));
   T.push('全身性治療：'+r.p.pos+'。'+r.p.next);
   if(!L.length) T.push('目前沒有可以申請或使用中的項目。');

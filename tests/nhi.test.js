@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert');
 const M = require('./load.js')('nhi/index.html');
 
 test('nhi：邏輯斷言與輸入組合掃描', () => {
-  const B={cp:'A',ps:'01',bclc:'',size:'',n:'',bili:'',alb:'',ehs:false,mvi:'none',afp:false,tace:'no',fl:'none',flst:'on',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:false};
+  const B={cp:'A',ps:'01',bclc:'',size:'',n:'',bili:'',alb:'',inr:'',asc:'1',he:'1',ehs:false,mvi:'none',afp:false,tace:'no',fl:'none',flst:'on',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:false};
   const R=o=>{const s=Object.assign({},B,o),l=M.items(s);return {l,by:Object.fromEntries(l.map(g=>[g.id,g])),p:M.pathway(s,l)}};
   let n=0; const eq=(a,b,m)=>{assert.strictEqual(a,b,m);n++};
   // first line
@@ -27,6 +27,17 @@ test('nhi：邏輯斷言與輸入組合掃描', () => {
   r=R({ehs:true,fl:'lenva',cp:'B'}); eq(r.by.lenva.st,'na'); r=R({ehs:true,fl:'sora',flst:'fail',sl:'ramu'}); eq(r.by.ramu.st,'on'); eq(r.by.ramu.checks.find(c=>/AFP/.test(c.tx)).st,'na'); r=R({ehs:true,fl:'sora',flst:'fail',sl:'rego',cp:'B'}); eq(r.by.rego.st,'na');
   r=R({ehs:true,fl:'durva'}); assert(/連續兩次 SD/.test(r.by.durva.head)); assert(!/SD/.test(R({ehs:true,fl:'atezo'}).by.atezo.head)); assert(!/SD/.test(R({ehs:true,fl:'nivo'}).by.nivo.head)); n+=3;
   assert(R({ehs:true}).by.atezo.rules.some(x=>/CR、PR、SD 可續用/.test(x))); assert(R({ehs:true}).by.durva.rules.some(x=>/連續兩次都是 SD 不得續用/.test(x))); n+=2;
+  // Child-Pugh from labs
+  let c=M.childPugh({bili:'1.0',alb:'3.8',inr:'1.1',asc:'1',he:'1'}); eq(c.score,5); eq(c.cls,'A'); eq(c.manual,false);
+  c=M.childPugh({bili:'2.5',alb:'3.0',inr:'1.8',asc:'2',he:'1'}); eq(c.score,9); eq(c.cls,'B');
+  c=M.childPugh({bili:'3.5',alb:'2.5',inr:'2.5',asc:'3',he:'2'}); eq(c.score,14); eq(c.cls,'C');
+  c=M.childPugh({bili:'2',alb:'3.5',inr:'1.7',asc:'1',he:'1'}); eq(c.score,8); eq(c.pts.bili,2); eq(c.pts.alb,2); eq(c.pts.inr,2);
+  c=M.childPugh({bili:'3',alb:'2.8',inr:'2.3',asc:'1',he:'1'}); eq(c.pts.bili,2); eq(c.pts.alb,2); eq(c.pts.inr,2);
+  c=M.childPugh({bili:'1.9',alb:'3.6',inr:'1.6',asc:'1',he:'1'}); eq(c.score,5);
+  c=M.childPugh({bili:'1.0',alb:'3.8',inr:'',cp:'B'}); eq(c.manual,true); eq(c.cls,'B'); eq(c.miss.join(','),'INR');
+  r=R({ehs:true,cp:'A',bili:'3.5',alb:'2.5',inr:'2.5'}); eq(r.by.sora.st,'bad'); assert(/Child-Pugh A：目前 C/.test(r.by.sora.head)); n++;
+  r=R({ehs:true,cp:'C',bili:'1.0',alb:'3.8',inr:'1.1'}); eq(r.by.sora.st,'ok');
+  r=R({ehs:true,cp:'B',bili:'1.0',alb:'3.8'}); eq(r.by.sora.st,'bad');
   // ablation
   eq(R({size:'1.5',n:'3'}).by.abl.st,'ok'); eq(R({size:'1.5',n:'4'}).by.abl.st,'bad'); eq(R({size:'1.9',n:'1'}).by.abl.code,'特材 E210-2');
   eq(R({size:'2',n:'1'}).by.abl.code,'特材 E210-3'); eq(R({size:'3.9',n:'3'}).by.abl.st,'ok'); eq(R({size:'4',n:'1'}).by.abl.code,'特材 E210-4'); eq(R({size:'4',n:'2'}).by.abl.st,'bad'); eq(R({}).by.abl.st,'na');
