@@ -38,3 +38,31 @@ test('HCC 英文報告摘要：一句、只用 ASCII', () => {
     assert.equal((t.match(/\.(\s|$)/g) || []).length, 1, t);
   }
 });
+
+test('hcc/index.html：健保給付規定', () => {
+  const M = load('hcc/index.html');
+  const N = o => { const s = Object.assign({}, base, o), t = M.tumor(s), cp = M.childPugh(s), a = M.bclcIntl(s, t, cp), b = M.bclcTw(s, t, cp); return Object.fromEntries(M.nhi(s, t, cp, M.albi(s), a, b).map(g => [g.id, g])); };
+  let g = N({});
+  assert.equal(Object.keys(g).join(','), 'abl,gel,deb,haic,tki,io,second,hbv');
+  assert.equal(g.abl.code, '特材 E210-4'); assert.equal(g.abl.st, 'ok'); assert.match(g.abl.head, /事前審查/);
+  assert.equal(N({s1:'1.8'}).abl.code, '特材 E210-2'); assert.equal(N({s1:'2'}).abl.code, '特材 E210-3'); assert.equal(N({s1:'3.9'}).abl.code, '特材 E210-3'); assert.equal(N({s1:'4'}).abl.code, '特材 E210-4');
+  assert.equal(N({n:'4', s1:'1.5'}).abl.st, 'bad'); assert.equal(N({n:'3', s1:'3', s2:'2', s3:'1'}).abl.st, 'ok'); assert.equal(N({n:'2', s1:'5', s2:'2'}).abl.st, 'bad');
+  assert.equal(g.gel.st, 'ok');
+  /* DEB：BCLC B、ALBI ≥2、最大直徑＋顆數 ≥11 */
+  assert.equal(g.deb.st, 'bad');
+  g = N({n:'5', s1:'7', s2:'3', s3:'2', bili:'1.5', alb:'3.2'}); assert.equal(g.deb.st, 'ok');
+  g = N({n:'5', s1:'5.9', s2:'3', s3:'2', bili:'1.5', alb:'3.2'}); assert.equal(g.deb.st, 'bad');
+  g = N({n:'5', s1:'7', s2:'3', s3:'2', bili:'', alb:''}); assert.equal(g.deb.st, 'na');
+  g = N({n:'5', s1:'7', s2:'3', s3:'2', bili:'0.6', alb:'4.5'}); assert.equal(g.deb.st, 'bad');
+  /* HAIC */
+  assert.equal(N({}).haic.st, 'bad'); assert.equal(N({vi:'major'}).haic.st, 'na'); assert.equal(N({vi:'major', m1:true}).haic.st, 'bad');
+  /* 第一線全身性治療 */
+  g = N({}); assert.equal(g.tki.st, 'na'); assert.match(g.tki.head, /TACE 失敗/); assert.equal(g.io.st, 'na');
+  g = N({m1:true}); assert.equal(g.tki.st, 'ok'); assert.equal(g.io.st, 'ok');
+  g = N({n1:true, s1:'2'}); assert.equal(g.tki.st, 'ok');
+  g = N({vi:'major'}); assert.equal(g.tki.st, 'na'); assert.match(g.tki.head, /請確認大血管侵犯/);
+  g = N({m1:true, bili:'2.5', alb:'3.0', inr:'1.8'}); assert.equal(g.tki.st, 'bad'); assert.match(g.tki.head, /Child-Pugh B/); assert.equal(g.io.st, 'bad');
+  g = N({m1:true, ps:'2'}); assert.equal(g.tki.st, 'ok'); assert.equal(g.io.st, 'bad'); assert.match(g.io.head, /ECOG 2/);
+  for (const x of Object.values(N({m1:true}))) { assert.ok(x.head && x.code && x.rules.length, x.id); assert.ok(!JSON.stringify(x).includes('undefined'), x.id); assert.ok(['ok','bad','na','info'].includes(x.st), x.id); }
+  assert.equal(M.nhi(base, null, {cls:'A'}, null, null, null).length, 0);
+});
