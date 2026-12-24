@@ -1,7 +1,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const TOOLS = ['coag', 'hcc', 'hcc-stage', 'ovary'];
+const TOOLS = ['coag', 'hcc', 'hcc-stage', 'nhi', 'ovary', 'pancreas'];
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 test('每個工具都有頁面、manifest、圖示，首頁有連結', () => {

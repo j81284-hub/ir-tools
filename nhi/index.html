@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCC 健保給付查詢</title>
+<meta name="description" content="肝細胞癌（HCC）健保給付查詢：藥品與特材的給付條件、第一線到後線的給付路徑、送審檢核表（115 年 1 月版）。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/nhi-180.png">
+<link rel="icon" href="../icons/nhi-192.png">
+<meta name="theme-color" content="#2848a8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；頂端固定顯示可申請項數與全身性治療的位置，下面依序是病人現況、治療經過、治療路徑、各項給付條件、送審檢核表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0;flex:1 1 120px}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sec>.field{flex:none}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.seg button:disabled{opacity:.55;cursor:default}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+.back{display:inline-block;margin-bottom:6px;font-size:.875rem;color:var(--accent);text-decoration:none}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>HCC 健保給付查詢</h1>
+  <p>藥品與特材的給付條件、第一線到後線的路徑，115 年 1 月版</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.0625rem;font-weight:700;line-height:1.35}
+.tile.n b{font-size:1.25rem;color:var(--low)}
+.p-on{background:var(--accent-soft);color:var(--accent)}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile n"><small>可以申請</small><b id="vN">—</b></div>
+  <div class="tile"><small>全身性治療 Systemic therapy</small><b id="vPos">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h1">
+  <h2 id="h1">1　病人現況</h2>
+  <label class="field" id="l-cp">Child-Pugh class</label>
+  <div class="seg" role="radiogroup" aria-labelledby="l-cp" data-k="cp"><button type="button" role="radio" data-v="A">A</button><button type="button" role="radio" data-v="B">B</button><button type="button" role="radio" data-v="C">C</button></div>
+  <label class="field" id="l-ps">體能 ECOG PS</label>
+  <div class="seg" role="radiogroup" aria-labelledby="l-ps" data-k="ps"><button type="button" role="radio" data-v="01">0–1</button><button type="button" role="radio" data-v="2">2 以上</button></div>
+  <label class="field" id="l-bclc">BCLC stage <span class="hint">載藥微球要用到，可不選</span></label>
+  <div class="seg" role="radiogroup" aria-labelledby="l-bclc" data-k="bclc"><button type="button" role="radio" data-v="0">0</button><button type="button" role="radio" data-v="A">A</button><button type="button" role="radio" data-v="B">B</button><button type="button" role="radio" data-v="C">C</button><button type="button" role="radio" data-v="D">D</button></div>
+  <div class="row">
+    <label class="field">最大腫瘤直徑 (cm)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="size"></label>
+    <label class="field">腫瘤顆數<input type="number" inputmode="numeric" min="0" step="1" data-k="n"></label>
+  </div>
+  <div class="row">
+    <label class="field">Total bilirubin (mg/dL)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="bili"></label>
+    <label class="field">Albumin (g/dL)<input type="number" inputmode="decimal" min="0" step="0.1" data-k="alb"></label>
+  </div>
+  <p class="hint" id="albiOut">填 bilirubin 與 albumin 會算 ALBI grade，載藥微球要用到。</p>
+  <label class="field" id="l-mvi">大血管侵犯 Macrovascular invasion</label>
+  <div class="seg mvi" role="radiogroup" aria-labelledby="l-mvi" data-k="mvi"><button type="button" role="radio" data-v="none">沒有</button><button type="button" role="radio" data-v="pv">主門靜脈或<br>第一、二分支</button><button type="button" role="radio" data-v="other">其他位置</button></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="ehs"><span>肝外轉移 Extrahepatic spread：遠端轉移或肝外淋巴結侵犯</span></label>
+    <label class="check"><input type="checkbox" data-k="afp"><span>AFP ≥400 ng/mL</span></label>
+  </div>
+</section>
+
+<style>
+.seg.mvi button{font-size:.875rem;line-height:1.3}
+.check+.check{border-top:1px solid var(--line)}
+.field select{appearance:auto}
+</style>
+<section class="sec" aria-labelledby="h2">
+  <h2 id="h2">2　治療經過</h2>
+  <label class="field" id="l-tace">TACE 失敗：12 個月內有 3 次以上局部治療的紀錄</label>
+  <div class="seg" role="radiogroup" aria-labelledby="l-tace" data-k="tace"><button type="button" role="radio" data-v="no">沒有</button><button type="button" role="radio" data-v="yes">有</button></div>
+  <label class="field">第一線全身性治療 First-line
+    <select data-k="fl"><option value="none">還沒有用過</option><option value="sora">sorafenib</option><option value="lenva">lenvatinib</option><option value="atezo">atezolizumab ＋ bevacizumab</option><option value="durva">durvalumab ＋ tremelimumab</option></select></label>
+  <div id="flstBox" class="sec" hidden>
+    <label class="field" id="l-flst">第一線目前的狀況</label>
+    <div class="seg" role="radiogroup" aria-labelledby="l-flst" data-k="flst"><button type="button" role="radio" data-v="on">使用中</button><button type="button" role="radio" data-v="fail">治療失敗</button></div>
+  </div>
+  <div id="slBox" class="sec" hidden>
+    <label class="field">Sorafenib 之後用過的藥 Second-line
+      <select data-k="sl"><option value="none">還沒有用過</option><option value="rego">regorafenib</option><option value="ramu">ramucirumab</option><option value="io">nivolumab（109 年 4 月前核准）</option></select></label>
+  </div>
+  <label class="field" id="l-deb">載藥微球 DEB 已經用過幾次</label>
+  <div class="seg" role="radiogroup" aria-labelledby="l-deb" data-k="deb"><button type="button" role="radio" data-v="0">0</button><button type="button" role="radio" data-v="1">1</button><button type="button" role="radio" data-v="2">2</button><button type="button" role="radio" data-v="3">3 以上</button></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="tx"><span>接受過器官移植</span></label>
+    <label class="check"><input type="checkbox" data-k="imm"><span>正在使用免疫抑制藥物</span></label>
+    <label class="check"><input type="checkbox" data-k="ugib"><span>有上消化道出血的疑慮，而且還沒有完全治療</span></label>
+    <label class="check"><input type="checkbox" data-k="cur"><span>接受過根除性治療：切除、移植、RFA、酒精注射、微波、冷凍治療</span></label>
+    <label class="check"><input type="checkbox" data-k="hbv"><span>測得到血清 HBV DNA</span></label>
+  </div>
+  <div class="actions"><button type="button" class="btn" id="demoBtn">填入範例</button><button type="button" class="btn" id="clearBtn">清空</button></div>
+</section>
+
+<style>
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.next{padding:10px 12px;border-left:4px solid var(--accent)}
+.next small{display:block;color:var(--muted);font-size:.8125rem}
+.next b{display:block;font-size:1.0625rem;line-height:1.4}
+.next p{margin:4px 0 0;font-size:.9375rem;line-height:1.55}
+.path{overflow:hidden}
+.path h3{font-size:.8125rem;font-weight:500;color:var(--muted);padding:8px 12px 4px}
+.prow{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:start;width:100%;padding:9px 12px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.prow .pill{justify-self:start;margin-top:2px}
+.prow b{display:block;font-weight:600;line-height:1.4}
+.prow small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.45}
+.prow.cur{background:var(--accent-soft)}
+.prow.sub{padding-left:28px}
+.prow.end{cursor:default}
+</style>
+<section class="sec" aria-labelledby="h3">
+  <h2 id="h3">3　全身性治療路徑 <span class="hint">Treatment sequence</span></h2>
+  <div class="card next"><small>目前位置</small><b id="posOut">—</b><p id="nextOut"></p></div>
+  <div class="card path" id="pathOut"></div>
+  <p class="hint">點任何一列可以跳到那一項的條件。第一線四種只給付一種，選哪一種決定了後面還有沒有健保給付的藥。</p>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.45}
+.gl .ghead .pill{margin-right:8px;vertical-align:1px}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line);min-width:0}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul{margin:0;padding-left:1.1em}
+.nhic{list-style:none;margin:0;padding:0}
+.nhic li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;line-height:1.5}
+.nhic li.opt{padding-left:18px;font-size:.875rem;color:var(--muted)}
+.nhic .pill{margin-top:2px;flex:none}
+.grp{font-size:.9375rem;font-weight:600;color:var(--muted);margin-top:6px}
+</style>
+<section class="sec" aria-labelledby="h4">
+  <h2 id="h4">4　各項給付條件</h2>
+  <label class="field" id="l-view">顯示</label>
+  <div class="seg" role="radiogroup" aria-labelledby="l-view" data-k="view"><button type="button" role="radio" data-v="all">全部</button><button type="button" role="radio" data-v="ok">只看可以申請與使用中</button></div>
+  <div id="out" class="sec" style="gap:8px"></div>
+</section>
+
+<section class="sec" aria-labelledby="h5">
+  <h2 id="h5">5　送審檢核表</h2>
+  <p class="hint">把可以申請與使用中的項目整理成文字：條件、規定、送審要附的資料。</p>
+  <div class="actions"><button type="button" class="btn" id="copyBtn">複製檢核表</button><span class="hint" id="copyMsg" role="status"></span></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  規定出處與限制
+  <ul>
+    <li>Sorafenib（9.34）、lenvatinib（9.63）、免疫檢查點抑制劑（9.69）、B 型肝炎抗病毒藥（10.7.3）與特材規定，依健保署 115 年 1 月版藥品給付規定與特殊材料給付規定整理。</li>
+    <li>Regorafenib（9.51）依健保署藥品給付規定查詢的 113 年 6 月 1 日版；ramucirumab（9.92）是 110 年 5 月 1 日生效的條文，取自公開轉載。兩者都不在 115 年 1 月的修正規定檔裡，申請前請再查一次。</li>
+    <li>「治療失敗」怎麼認定、門靜脈阻塞的範圍、多顆腫瘤的消融級別，條文沒有寫死，由審查認定。</li>
+    <li>載藥微球的 BCLC stage B 條文沒有註明版本。</li>
+    <li>給付規定常修訂，申請前以健保署最新公告為準。這個工具只做條件比對，不代表核准結果。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM）：HCC 健保給付比對 ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+const FL = {sora:'sorafenib', lenva:'lenvatinib', atezo:'atezolizumab ＋ bevacizumab', durva:'durvalumab ＋ tremelimumab'};
+const SL = {rego:'regorafenib', ramu:'ramucirumab', io:'免疫檢查點抑制劑單用'};
+const NST = {ok:['p-ok','符合'], on:['p-on','使用中'], na:['p-warn','需確認'], bad:['p-bad','不符合'], info:['p-na','說明']};
+const C = (st,tx,opt) => ({st,tx,opt:!!opt});
+
+function albi(s){
+  const b=num(s.bili), a=num(s.alb); if(b===null||a===null||b<=0) return null;
+  const score=Math.log10(b*17.1)*0.66 + a*10*-0.085;
+  const grade= score<=-2.60?1:score<=-1.39?2:3;
+  return {score, grade};
+}
+function verdict(checks){
+  const c=checks.filter(x=>x.st!=='hdr'&&!x.opt);
+  return c.some(x=>x.st==='bad')?'bad':c.some(x=>x.st==='na')?'na':'ok';
+}
+
+function items(s){
+  const out=[], cpA=s.cp==='A', al=albi(s), size=num(s.size), n0=num(s.n), n=n0===null?null:Math.floor(n0);
+  const r1=x=>Math.round(x*10)/10, used=s.fl!=='none', failed=used&&s.flst==='fail';
+  const BASE='對象：轉移性或無法手術切除，而且不適合局部治療或局部治療失敗的晚期肝細胞癌成人病人';
+
+  /* ===== 全身性治療：第一線四選一 ===== */
+  const crit = s.ehs || s.mvi==='pv' || s.tace==='yes';
+  const common = () => [
+    C(cpA?'ok':'bad','Child-Pugh A（目前 '+s.cp+'）'),
+    C(crit?'ok':'bad','下面三項至少符合一項'),
+    C(s.ehs?'ok':'bad','肝外轉移：遠端轉移或肝外淋巴結侵犯',true),
+    C(s.mvi==='pv'?'ok':'bad','大血管侵犯：主門靜脈，或左／右靜脈第一或第二分支'+(s.mvi==='other'?'（已填的位置不在條文範圍內）':''),true),
+    C(s.tace==='yes'?'ok':'bad','TACE 失敗：12 個月內 ≥3 次局部治療的紀錄',true)
+  ];
+  const ONE='Sorafenib、lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab 四者只給付一種，不得互換';
+  ['sora','lenva','atezo','durva'].forEach(d=>{
+    const io = d==='atezo'||d==='durva';
+    const g={id:d, grp:'sys', name:'第一線：'+FL[d], code: d==='sora'?'藥品 9.34':d==='lenva'?'藥品 9.63':d==='atezo'?'藥品 9.69、9.37':'藥品 9.69', checks:common(), rules:[], docs:[], notes:[]};
+    if(io){
+      g.checks.push(C(s.ps==='01'?'ok':'bad','體能 ECOG ≤1'));
+      g.checks.push(C(!s.tx?'ok':'bad','沒有接受過器官移植'));
+      g.checks.push(C(!s.imm?'ok':'bad','沒有正在使用免疫抑制藥物'));
+      g.checks.push(C(!s.ugib?'ok':'bad','沒有未完全治療的上消化道出血疑慮（要有半年內的內視鏡報告）'));
+      g.rules.push(BASE+'，而且未曾接受全身性治療');
+      g.rules.push('須事前審查（單筆電子申請），每次申請以 12 週為限');
+      g.rules.push('每 12 週至少評估一次，以 mRECIST 判定：CR、PR 可續用；PD 停藥；SD 可再用 12 週，連續兩次都是 SD 不得續用');
+      g.rules.push('給付期限：自初次處方日起 2 年');
+      g.rules.push('心腎功能：NYHA class I 或 II；creatinine <1.5 mg/dL 且 eGFR >60 mL/min/1.73m²。GOT、GPT、bilirubin 的限制，晚期肝細胞癌可免除');
+      g.rules.push(ONE);
+      g.rules.push('治療失敗後，不得申請 regorafenib 或 ramucirumab');
+      g.docs=['病理或細胞檢查報告','ECOG ≤1 與心、肺、肝、腎功能的評估資料','12 週內的影像檢查與報告（不含 PET）','先前接受過的治療、完整用藥資料與治療結果；肝細胞癌另附 TACE 治療紀錄','免疫檢查點抑制劑的治療計畫 (treatment protocol)','有上消化道出血疑慮者：半年內的內視鏡評估報告','續用時：12 週內的 ECOG 與心肺肝腎功能評估、mRECIST 療效評定與影像'];
+    } else {
+      g.rules.push(BASE);
+      g.rules.push('須事前審查；初次申請以 3 個月為限，之後每 3 個月評估一次，送審附影像，沒有惡化才能續用');
+      if(d==='sora'){ g.rules.push('每日至多處方 4 粒'); g.rules.push('治療失敗後可以申請 regorafenib；AFP ≥400 ng/mL 時也可以申請 ramucirumab，二者擇一'); }
+      else g.rules.push('治療失敗後，不得申請 regorafenib 或 ramucirumab');
+      g.rules.push(ONE);
+      g.docs=['影像資料','以 TACE 失敗申請時：12 個月內 ≥3 次局部治療的紀錄'];
+    }
+    if(!used){
+      g.st=verdict(g.checks);
+      const bad=g.checks.filter(x=>x.st==='bad'&&!x.opt);
+      g.head = g.st==='ok' ? '可以申請，須事前審查' : bad[0].tx.replace(/（.*$/,'').replace('下面三項至少符合一項','肝外轉移、大血管侵犯、TACE 失敗三項都沒有')+(bad.length>1?'，另有 '+(bad.length-1)+' 項不符':'')+(bad[0].tx.indexOf('Child-Pugh')===0?'：目前 '+s.cp:'');
+      if(g.st!=='ok' && bad[0].tx.indexOf('下面三項')!==0 && bad[0].tx.indexOf('Child-Pugh')!==0) g.head='不符：'+g.head;
+    } else if(s.fl===d && !failed){
+      if(cpA){ g.st='on'; g.head = io ? '每 12 週評估一次；連續兩次 SD 或 PD 就不能續用' : '每 3 個月評估一次，沒有惡化才能續用'; }
+      else { g.st='na'; g.head='使用中，但目前 Child-Pugh '+s.cp+'：續用能不能核准請確認'; }
+    } else {
+      g.st='bad'; g.head = s.fl===d ? '已判定治療失敗，不能再申請' : '已經用過 '+FL[s.fl]+'，四者只給付一種';
+    }
+    out.push(g);
+  });
+
+  /* ===== 第二線 ===== */
+  const soraFail = s.fl==='sora' && failed;
+  const why2 = !used ? '要先用過 sorafenib 而且治療失敗' : s.fl==='sora' ? 'sorafenib 還沒有判定治療失敗' : FL[s.fl]+' 之後不得申請';
+  [['rego','藥品 9.51'],['ramu','藥品 9.92']].forEach(([d,code])=>{
+    const other = d==='rego'?'ramucirumab':'regorafenib';
+    const g={id:d, grp:'sys', name:'第二線：'+SL[d], code, checks:[], rules:[], docs:['影像資料'], notes:['條文只寫送審要附影像資料；sorafenib 的用藥與失敗紀錄'+(d==='ramu'?'、AFP 報告':'')+'沒有明列，但審查要靠它們確認條件。']};
+    g.checks.push(C(soraFail?'ok':'bad','曾接受 sorafenib 治療而且失敗'));
+    g.checks.push(C(cpA?'ok':'bad','Child-Pugh A（目前 '+s.cp+'）'));
+    const inUse = s.sl===d && soraFail;
+    if(d==='ramu') g.checks.push(inUse&&!s.afp ? C('na','AFP ≥400 ng/mL：初次申請時的條件，目前未達') : C(s.afp?'ok':'bad','AFP ≥400 ng/mL'));
+    const clash = s.sl!=='none' && s.sl!==d;
+    g.checks.push(C(clash?'bad':'ok','沒有用過 '+other+' 或 nivolumab（三者只能擇一，不得互換）'));
+    g.rules.push(BASE+(d==='ramu'?'；限單一療法':''));
+    g.rules.push('須事前審查；初次申請以 12 週為限，之後每 8 週評估一次，送審附影像，沒有惡化才能續用');
+    if(d==='rego') g.rules.push('每日至多處方 4 粒');
+    if(inUse && cpA){ g.st='on'; g.head='初次核准 12 週，之後每 8 週評估一次，沒有惡化才能續用'; }
+    else if(inUse){ g.st='na'; g.head='使用中，但目前 Child-Pugh '+s.cp+'：續用能不能核准請確認'; }
+    else { g.st=verdict(g.checks);
+      g.head = g.st==='ok' ? '可以申請，須事前審查' : !soraFail ? why2 : !cpA ? 'Child-Pugh A 才給付：目前 '+s.cp : clash ? '已經用過 '+SL[s.sl]+'，不得互換' : 'AFP 未達 400 ng/mL'; }
+    g.notes.push(d==='rego' ? '條文取自健保署藥品給付規定查詢 9.51（113 年 6 月 1 日版），不在這次提供的 115 年 1 月修正規定裡。' : '條文是 110 年 5 月 1 日生效的 9.92，不在這次提供的 115 年 1 月修正規定裡，取自公開轉載，請以健保署查詢結果為準。');
+    out.push(g);
+  });
+  { const g={id:'later', grp:'sys', name:'其他後線藥物', code:'藥品 9.69、9.74', st:'info', head:'目前沒有開放新病人申請的項目', checks:[], rules:[], docs:[], notes:[]};
+    g.rules.push('免疫檢查點抑制劑單獨用於晚期肝細胞癌（9.69 第 1 點第 8 款）：只限 109 年 4 月 1 日前已經核准、符合續用條件的病人');
+    g.rules.push('Lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab 治療失敗後：不得申請 regorafenib 或 ramucirumab');
+    g.rules.push('Cabozantinib（9.74）：115 年 1 月版只列腎細胞癌與甲狀腺癌，沒有肝細胞癌');
+    g.rules.push('Regorafenib 或 ramucirumab 之後：條文沒有列第三線藥物');
+    out.push(g);
+  }
+
+  /* ===== 局部治療 ===== */
+  { const g={id:'abl', grp:'local', name:'消融探針：RFA、微波', code:'特材 E210', checks:[], rules:[], docs:['病人相關資料（申報時檢附）'], notes:[]};
+    if(size===null||n===null||n<1){ g.st='na'; g.head='請填最大腫瘤直徑與顆數'; g.checks.push(C('na','需要最大腫瘤直徑與腫瘤顆數')); }
+    else {
+      if(size<2){ g.code='特材 E210-2'; g.checks.push(C('ok','最大腫瘤 '+size+' cm：小於 2 公分這一級')); g.checks.push(C(n<=3?'ok':'bad','腫瘤數目 3 個以內（目前 '+n+' 個）'));
+        g.rules.push('給付 RF 單針：水冷式直針與勒鈖 (LeVeen) 針狀電極，同次治療擇一'); g.rules.push('這一級沒有列微波消融探針'); g.rules.push('支付點數 18,800 點'); }
+      else if(size<4){ g.code='特材 E210-3'; g.checks.push(C('ok','最大腫瘤 '+size+' cm：2 公分（含）以上、小於 4 公分這一級')); g.checks.push(C(n<=3?'ok':'bad','腫瘤數目 3 個以內（目前 '+n+' 個）'));
+        g.rules.push('給付水冷式直針二針組、集束針組 (cluster) 或微波消融探針，同次治療擇一'); g.rules.push('支付點數 30,080 點'); }
+      else { g.code='特材 E210-4'; g.checks.push(C('ok','最大腫瘤 '+size+' cm：4 公分（含）以上這一級')); g.checks.push(C(n===1?'ok':'bad','單一腫瘤（目前 '+n+' 個）'));
+        g.rules.push('須事前審查'); g.rules.push('給付水冷式直針三針組或微波消融探針，同次治療限申報一組'); g.rules.push('支付點數 45,120 點'); }
+      g.rules.push('腫瘤位置、肝功能等由專科醫師依個案認定');
+      if(n>1) g.notes.push('多顆腫瘤大小不同時，這裡以最大的一顆判定級別；規定沒有寫明這種情形怎麼申報。');
+      g.st=verdict(g.checks);
+      g.head = g.st==='ok' ? g.code.replace('特材 ','')+(size>=4?'：須事前審查，三針組或微波探針':size<2?'：RF 單針':'：二針組、集束針或微波探針') : '顆數超過 '+g.code.replace('特材 ','')+' 的條件';
+    }
+    out.push(g);
+  }
+  { const g={id:'gel', grp:'local', name:'TACE：可吸收性栓塞微粒球', code:'特材 I203-22', st:'ok', head:'做 TACE 時可用，每次一瓶', checks:[], rules:[], docs:[], notes:[]};
+    g.checks.push(C('ok','肝細胞癌，做 TACE（診療項目 33144B 血管阻塞術-Lipiodol）'));
+    g.rules.push('每次限用一瓶'); g.rules.push('與載藥微球擇一使用'); g.rules.push('肝腫瘤破裂出血、生命徵象不穩定而做血管阻塞術（33075B）時也可使用'); g.rules.push('支付點數 2,718 點');
+    g.notes.push('另一類「栓塞微粒球」（I203-14）的給付規定排除肝癌，不能用在 HCC。');
+    g.notes.push('肝癌腫瘤栓塞可以申報特殊規格的血管攝影導管（A226-1）。');
+    out.push(g);
+  }
+  { const g={id:'deb', grp:'local', name:'TACE：載藥微球 DEB', code:'特材 I203-33', checks:[], rules:[], docs:['CT、MRI 或血管攝影報告'], notes:[]};
+    g.checks.push(C(s.bclc==='B'?'ok':s.bclc===''?'na':'bad','BCLC stage B'+(s.bclc===''?'（請選 BCLC 期別）':'（目前 '+s.bclc+'）')));
+    g.checks.push(C(al?(al.grade>=2?'ok':'bad'):'na','ALBI grade 2 以上'+(al?'（目前 grade '+al.grade+'，分數 '+al.score.toFixed(2)+'）':'（請填 bilirubin 與 albumin）')));
+    const v = size!==null&&n!==null ? r1(size+n) : null;
+    g.checks.push(C(v===null?'na':v>=11?'ok':'bad','最大腫瘤直徑（公分）＋腫瘤顆數 ≥11'+(v===null?'（請填直徑與顆數）':'（目前 '+v+'）')));
+    const du=Number(s.deb||0);
+    g.checks.push(C(du<3?'ok':'bad','終身給付 3 次以內（已用 '+du+' 次）'));
+    g.rules.push('限診療項目 33075B 血管栓塞術'); g.rules.push('每次限用一瓶'); g.rules.push('與可吸收性栓塞微粒球擇一使用');
+    g.rules.push('執行醫師：放射診斷科專科醫師，並通過台灣介入放射線學會的肝腫瘤載藥微球栓塞術訓練與認證'); g.rules.push('支付點數 49,590 點');
+    g.notes.push('條文只寫 BCLC stage B，沒有說明用國際版還是台灣癌登版；兩版不同時（例如單顆 >5 cm）請自行確認。');
+    g.st=verdict(g.checks);
+    const fail=g.checks.filter(c=>c.st==='bad');
+    g.head = g.st==='ok' ? '四項條件都達到，還可用 '+(3-du)+' 次' : g.st==='bad' ? fail[0].tx.replace(/（.*$/,'')+' 未達'+(fail.length>1?'，另有 '+(fail.length-1)+' 項':'') : '還有條件沒填';
+    out.push(g);
+  }
+  { const g={id:'haic', grp:'local', name:'肝動脈化療導管 HAIC', code:'特材 A216-9', checks:[], rules:[], docs:[], notes:[]};
+    g.checks.push(C(s.ehs?'bad':'ok','沒有肝膽以外的轉移'));
+    g.checks.push(C(s.mvi==='pv'?'ok':s.mvi==='other'?'na':'bad','肝癌合併門靜脈阻塞'+(s.mvi==='other'?'（已填的大血管侵犯不在主幹或第一、二分支，是否算門靜脈阻塞請確認）':'')));
+    g.rules.push('限肝癌（含肝內膽管癌）接受動脈化學藥物治療時使用');
+    g.st=verdict(g.checks);
+    g.head = g.st==='ok' ? '有門靜脈侵犯，沒有肝外轉移' : g.st==='na' ? '門靜脈阻塞的認定請確認' : s.ehs ? '有肝膽以外的轉移' : '沒有門靜脈阻塞';
+    out.push(g);
+  }
+
+  /* ===== 其他 ===== */
+  { const g={id:'hbv', grp:'other', name:'B 型肝炎口服抗病毒藥', code:'藥品 10.7.3', checks:[], rules:[], docs:[], notes:[]};
+    g.checks.push(C(s.cur?'ok':'bad','接受過根除性治療'));
+    g.checks.push(C(s.hbv?'ok':'bad','測得到血清 HBV DNA'));
+    g.rules.push('可長期使用，直到肝癌復發且無法再接受根除性治療');
+    g.rules.push('根除性治療包括：手術切除、肝臟移植、RFA、局部酒精注射、微波消融、冷凍治療 (cryotherapy)');
+    g.rules.push('已符合肝硬化給付條件、可長期使用者，不受上面的限制');
+    g.st=verdict(g.checks); g.head = g.st==='ok' ? '可長期使用' : !s.cur ? '要先接受根除性治療' : '要測得到 HBV DNA';
+    out.push(g);
+  }
+  return out;
+}
+
+/* ---------- 全身性治療路徑：目前位置與下一步 ---------- */
+function pathway(s, list){
+  const by=Object.fromEntries(list.map(g=>[g.id,g])), used=s.fl!=='none', failed=used&&s.flst==='fail';
+  let pos, next;
+  if(!used){
+    pos='還沒有用過全身性治療';
+    const okFirst=['sora','lenva','atezo','durva'].filter(d=>by[d].st==='ok');
+    next = okFirst.length ? '第一線可以申請：'+okFirst.map(d=>FL[d]).join('、')+'。四種裡只有 sorafenib 失敗後還有健保給付的第二線' : '第一線的給付條件目前都不符合，原因見下面各項';
+  } else if(!failed){
+    pos=FL[s.fl]+' 使用中';
+    next = (s.fl==='sora'||s.fl==='lenva') ? '每 3 個月評估一次，送審附影像；沒有惡化才能續用' : '每 12 週評估一次（mRECIST）；自初次處方日起最多給付 2 年';
+    if(s.cp!=='A') next+='。目前 Child-Pugh '+s.cp+'，續用能不能核准請確認';
+  } else if(s.fl==='sora'){
+    if(s.sl==='rego'||s.sl==='ramu'){ pos='sorafenib 失敗後，'+SL[s.sl]+(by[s.sl].st!=='bad'?' 使用中':''); next = by[s.sl].st==='bad' ? by[s.sl].head : '每 8 週評估一次，沒有惡化才能續用；之後條文沒有列第三線藥物'+(by[s.sl].st==='na'?'。'+by[s.sl].head:''); }
+    else { pos='sorafenib 治療失敗';
+      const ok2=['rego','ramu'].filter(d=>by[d].st==='ok');
+      next = ok2.length ? '第二線可以申請：'+ok2.map(d=>SL[d]).join(' 或 ')+(ok2.length>1?'，二者擇一':'')+(by.ramu.st!=='ok'&&by.rego.st==='ok'&&!s.afp?'。Ramucirumab 要 AFP ≥400 ng/mL':'') : '第二線的給付條件目前不符合：'+by.rego.head; }
+  } else { pos=FL[s.fl]+' 治療失敗'; next='健保沒有可以申請的後線藥物：這個處方失敗後不得申請 regorafenib 或 ramucirumab'; }
+  return {pos, next};
+}
+
+if(typeof module!=='undefined') module.exports={items,pathway,albi,FL,SL,NST};
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const BLANK={cp:'A',ps:'01',bclc:'',size:'',n:'',bili:'',alb:'',ehs:false,mvi:'none',afp:false,tace:'no',fl:'none',flst:'on',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:false,view:'all'};
+const DEMO={cp:'A',ps:'01',bclc:'C',size:'6',n:'3',bili:'1.0',alb:'3.8',ehs:true,mvi:'none',afp:true,tace:'no',fl:'sora',flst:'fail',sl:'none',tx:false,imm:false,ugib:false,deb:'0',cur:false,hbv:true,view:'all'};
+const state=Object.assign({},BLANK);
+const ORDER={on:0,ok:1,na:2,bad:3,info:4};
+const GRP={sys:'全身性治療 Systemic therapy',local:'局部治療與特材 Locoregional',other:'其他'};
+const CK={ok:['p-ok','符合'],bad:['p-bad','不符'],na:['p-warn','待確認']};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const open=new Set();
+
+function calc(){ const list=items(state); return {list, by:Object.fromEntries(list.map(g=>[g.id,g])), p:pathway(state,list), al:albi(state)}; }
+
+function render(){
+  const r=calc(), used=state.fl!=='none', soraFail=state.fl==='sora'&&state.flst==='fail';
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(state[g.dataset.k]===b.dataset.v))));
+  $('flstBox').hidden=!used; $('slBox').hidden=!soraFail;
+  $('albiOut').textContent = r.al ? 'ALBI grade '+r.al.grade+'（分數 '+r.al.score.toFixed(2)+'）' : '填 bilirubin 與 albumin 會算 ALBI grade，載藥微球要用到。';
+  const nOk=r.list.filter(g=>g.st==='ok').length;
+  $('vN').textContent=nOk+' 項'; $('vPos').textContent=r.p.pos;
+  $('posOut').textContent=r.p.pos; $('nextOut').textContent=r.p.next;
+  /* 路徑 */
+  const row=(id,label,sub,cls)=>{ const g=r.by[id], done=state.fl===id&&state.flst==='fail', pl=done?['p-na','已失敗']:NST[g.st], here=g.st==='on'||(done&&!['rego','ramu'].some(d=>r.by[d].st==='on'||r.by[d].st==='na'&&state.sl===d));
+    return '<button type="button" class="prow '+(cls||'')+(here?' cur':'')+'" data-go="'+id+'"><span class="pill '+pl[0]+'">'+pl[1]+'</span><span><b>'+label+'</b><small>'+sub+'</small></span></button>'; };
+  $('pathOut').innerHTML='<h3>第一線：四種只給付一種，不得互換</h3>'
+    +row('sora','sorafenib','失敗後 → 第二線，下面兩種擇一')
+    +row('rego','↳ regorafenib','sorafenib 失敗後','sub')
+    +row('ramu','↳ ramucirumab','sorafenib 失敗後，而且 AFP ≥400 ng/mL','sub')
+    +row('lenva','lenvatinib','失敗後 → 沒有健保給付的後線')
+    +row('atezo','atezolizumab ＋ bevacizumab','失敗後 → 沒有健保給付的後線')
+    +row('durva','durvalumab ＋ tremelimumab','失敗後 → 沒有健保給付的後線')
+    +'<div class="prow end"><span class="pill p-na">說明</span><span><b>第三線</b><small>條文沒有列；cabozantinib 沒有肝細胞癌的給付</small></span></div>';
+  /* 各項 */
+  document.querySelectorAll('#out details').forEach(d=>{ d.open?open.add(d.id):open.delete(d.id); });
+  let h='';
+  ['sys','local','other'].forEach(k=>{
+    let L=r.list.filter(g=>g.grp===k).slice().sort((a,b)=>ORDER[a.st]-ORDER[b.st]);
+    if(state.view==='ok') L=L.filter(g=>g.st==='ok'||g.st==='on');
+    if(!L.length) return;
+    h+='<h3 class="grp">'+GRP[k]+'</h3>';
+    h+=L.map(g=>'<details class="card gl" id="c-'+g.id+'"'+(open.has('c-'+g.id)?' open':'')+'><summary><span class="gname">'+esc(g.name)+'　'+esc(g.code)+'</span><span class="ghead"><span class="pill '+NST[g.st][0]+'">'+NST[g.st][1]+'</span>'+esc(g.head)+'</span></summary><dl class="rules">'
+      +(g.checks.length?'<dt>條件</dt><dd><ul class="nhic">'+g.checks.map(c=>'<li'+(c.opt?' class="opt"':'')+'><span class="pill '+CK[c.st][0]+'">'+CK[c.st][1]+'</span><span>'+esc(c.tx)+'</span></li>').join('')+'</ul></dd>':'')
+      +(g.rules.length?'<dt>規定</dt><dd>'+li(g.rules)+'</dd>':'')
+      +(g.docs.length?'<dt>送審附</dt><dd>'+li(g.docs)+'</dd>':'')
+      +(g.notes.length?'<dt>備註</dt><dd>'+li(g.notes)+'</dd>':'')+'</dl></details>').join('');
+  });
+  $('out').innerHTML = h || '<p class="hint">目前沒有可以申請或使用中的項目。切到「全部」看各項差在哪個條件。</p>';
+}
+
+function summaryText(){
+  const r=calc(), L=r.list.filter(g=>g.st==='ok'||g.st==='on');
+  const T=['HCC 健保給付檢核（依 115 年 1 月版規定比對）'];
+  T.push('病人：Child-Pugh '+state.cp+'，ECOG '+(state.ps==='01'?'0–1':'2 以上')+(state.bclc?'，BCLC '+state.bclc:'')+(state.size!==''?'，最大腫瘤 '+state.size+' cm':'')+(state.n!==''?'，'+state.n+' 顆':'')+(r.al?'，ALBI grade '+r.al.grade:'')
+    +(state.ehs?'，肝外轉移':'')+(state.mvi==='pv'?'，大血管侵犯（主門靜脈或第一、二分支）':state.mvi==='other'?'，大血管侵犯（其他位置）':'')+(state.afp?'，AFP ≥400 ng/mL':'')+(state.tace==='yes'?'，TACE 失敗（12 個月內 ≥3 次局部治療）':''));
+  T.push('全身性治療：'+r.p.pos+'。'+r.p.next);
+  if(!L.length) T.push('目前沒有可以申請或使用中的項目。');
+  L.forEach(g=>{
+    T.push(''); T.push('【'+g.name+'｜'+g.code+'】'+NST[g.st][1]+'：'+g.head);
+    if(g.checks.length){ T.push('條件'); g.checks.forEach(c=>T.push((c.opt?'　　':'　')+(c.st==='ok'?'✓ ':c.st==='bad'?'✗ ':'？ ')+c.tx)); }
+    if(g.rules.length){ T.push('規定'); g.rules.forEach(x=>T.push('　・'+x)); }
+    if(g.docs.length){ T.push('送審要附'); g.docs.forEach(x=>T.push('　□ '+x)); }
+  });
+  return T.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function setK(k,v){
+  state[k]=v;
+  if(k==='fl'){ state.flst='on'; state.sl='none'; }
+  if(k==='flst'&&v!=='fail') state.sl='none';
+  $('copyMsg').textContent=''; syncInputs(); render();
+}
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  setK(k, el.type==='checkbox' ? el.checked : el.value);
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g) setK(g.dataset.k, b.dataset.v);
+  else if(b.dataset.go){ if(state.view!=='all'){ state.view='all'; render(); } const d=$('c-'+b.dataset.go); if(d){ d.open=true; d.scrollIntoView({block:'center'}); } }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK); open.clear(); document.querySelectorAll('#out details').forEach(d=>d.open=false); syncInputs(); render(); }
+  else if(b.id==='demoBtn'){ Object.assign(state, DEMO); syncInputs(); render(); }
+  else if(b.id==='copyBtn'){
+    const msg=$('copyMsg'), txt=summaryText();
+    try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent='已複製';},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+    catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+  }
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

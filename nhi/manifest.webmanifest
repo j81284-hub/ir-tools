@@ -1,0 +1,25 @@
+{
+ "name": "HCC 健保給付查詢",
+ "short_name": "HCC 健保",
+ "description": "肝細胞癌健保給付條件、第一線到後線的給付路徑、送審檢核表",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#2848a8",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/nhi-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/nhi-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

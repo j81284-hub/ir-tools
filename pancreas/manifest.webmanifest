@@ -1,0 +1,25 @@
+{
+ "name": "胰臟癌分期與治療",
+ "short_name": "胰臟癌分期",
+ "description": "胰臟癌 AJCC 第 8 版分期、IAP 2017 可切除性分類、各指引治療建議、RECIST 1.1 與 CA 19-9",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#9a4a12",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/pancreas-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/pancreas-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
