@@ -1,0 +1,25 @@
+{
+ "name": "LI-RADS 判讀",
+ "short_name": "LI-RADS",
+ "description": "CT/MRI LI-RADS v2018 診斷分類與治療後反應 TRA v2024",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#8a1c3c",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/lirads-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/lirads-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

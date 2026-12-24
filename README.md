@@ -6,6 +6,7 @@
 - `coag/`：術前凝血與停藥查詢
 - `hcc/`：HCC 分期與療效
 - `hcc-stage/`：HCC 分期（個管師版，只有分期）
+- `lirads/`：LI-RADS 判讀（CT/MRI v2018 診斷、TRA v2024）
 - `nhi/`：HCC 健保給付查詢（藥品與特材給付條件、後線路徑、送審檢核表）
 - `ovary/`：卵巢癌分期與治療
 - `pancreas/`：胰臟癌分期與治療

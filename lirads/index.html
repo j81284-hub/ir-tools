@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LI-RADS 判讀</title>
+<meta name="description" content="LI-RADS 判讀：CT/MRI 診斷演算法 v2018（含 LR-M、LR-TIV、ancillary features 與 tie-breaking rules）與治療後反應 TRA v2024。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/lirads-180.png">
+<link rel="icon" href="../icons/lirads-192.png">
+<meta name="theme-color" content="#8a1c3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；頂端固定「診斷／治療後」切換與目前類別，下面依模式顯示輸入、結果與規則提醒 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check .pill{font-size:.6875rem;padding:0 7px;margin-left:4px;vertical-align:1px}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check,.fold>.grp{border-top:1px solid var(--line)}
+.fold .grp{padding:8px 12px 0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>LI-RADS 判讀</h1>
+  <p>CT/MRI 診斷 v2018、治療後反應 TRA v2024（非放射與放射）</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.out{display:flex;align-items:baseline;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-width:0}
+.out b{font-size:1.375rem;font-weight:700;white-space:nowrap}
+.out span{font-size:.8125rem;color:var(--muted);line-height:1.35}
+.out.t-ok{background:var(--low-soft);border-color:var(--low)}.out.t-ok b,.out.t-ok span{color:var(--low)}
+.out.t-warn{background:var(--warn-soft);border-color:var(--warn)}.out.t-warn b,.out.t-warn span{color:var(--warn)}
+.out.t-bad{background:var(--high-soft);border-color:var(--high)}.out.t-bad b,.out.t-bad span{color:var(--high)}
+</style>
+<div class="sum"><div>
+  <div class="seg" role="radiogroup" aria-label="演算法" data-k="mode">
+    <button type="button" role="radio" data-v="dx">診斷<small>CT/MRI v2018</small></button>
+    <button type="button" role="radio" data-v="tra">治療後<small>TRA v2024</small></button>
+  </div>
+  <div class="out" id="outBar" aria-live="polite"><b id="outCat">—</b><span id="outName"></span></div>
+</div></div>
+
+<main>
+
+<!-- ================= 診斷 v2018 ================= -->
+<section class="sec" data-mode="dx" aria-labelledby="h-s1">
+  <h2 id="h-s1">1　先看特殊類別 <span class="hint">Step 1</span></h2>
+  <p class="hint" id="demoNote">目前填的是範例（15 mm、nonrim APHE、有 washout），可直接改，或按下方的「全部清空」。</p>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="nc"><span>影像品質不佳或缺少必要相位，無法分類 <small>image degradation or omission → LR-NC</small></span></label>
+    <label class="check" style="border-top:1px solid var(--line)"><input type="checkbox" data-k="tiv"><span>靜脈內有明確顯影的軟組織 <small>definite enhancing soft tissue in vein → LR-TIV</small></span></label>
+  </div>
+  <label class="field" id="tivField" hidden>Tumor in vein 旁邊的腫塊
+    <select data-k="tivCtx">
+      <option value="other">沒有相連的腫塊，或腫塊不屬於下面兩種</option>
+      <option value="lr5">與 LR-5 腫塊相連</option>
+      <option value="targetoid">與 targetoid 腫塊相連</option>
+    </select>
+  </label>
+  <div class="field">良性判定
+    <div class="seg" role="radiogroup" aria-label="良性判定" data-k="benign">
+      <button type="button" role="radio" data-v="0">都不是</button>
+      <button type="button" role="radio" data-v="1">確定良性<small>LR-1</small></button>
+      <button type="button" role="radio" data-v="2">可能良性<small>LR-2</small></button>
+    </div>
+  </div>
+  <details class="card fold" id="lrmFold">
+    <summary>LR-M 特徵 <span id="lrmCount"></span></summary>
+    <div class="grp">Targetoid 腫塊（有任一項即 LR-M；rim APHE 在下一節的 APHE 選）</div>
+    <div id="lrmT"></div>
+    <div class="grp">非 targetoid 腫塊（沒有 tumor in vein、也不符合 LR-5 時才歸 LR-M）</div>
+    <div id="lrmN"></div>
+  </details>
+</section>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;text-align:center;font-size:.8125rem;line-height:1.35}
+.tbl th,.tbl td{padding:7px 4px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tbl tr>*:first-child{border-left:0;text-align:left;padding-left:10px;font-weight:500;color:var(--muted)}
+.tbl thead tr:first-child th{border-top:0}
+.tbl thead th{font-weight:500;color:var(--muted)}
+.tbl td{font-weight:600}
+.tbl td.on{background:var(--accent);color:var(--surface)}
+.tbl .colon{background:var(--accent-soft)}
+</style>
+<section class="sec" data-mode="dx" aria-labelledby="h-s2">
+  <h2 id="h-s2">2　主要特徵 <span class="hint">Major features</span></h2>
+  <div class="row">
+    <label class="field">大小（mm，最長徑）<input data-k="size" type="number" inputmode="decimal" min="0" step="1" placeholder="15"></label>
+  </div>
+  <div class="field">動脈期顯影 (arterial phase hyperenhancement, APHE)
+    <div class="seg" role="radiogroup" aria-label="APHE" data-k="aphe">
+      <button type="button" role="radio" data-v="none">無</button>
+      <button type="button" role="radio" data-v="nonrim">Nonrim<small>非邊緣型</small></button>
+      <button type="button" role="radio" data-v="rim">Rim<small>邊緣型 → LR-M</small></button>
+    </div>
+  </div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="wo"><span>Nonperipheral “washout” <small>非周邊型廓清；用 gadoxetate 時只看門脈期 (portal venous phase)</small></span></label>
+    <label class="check" style="border-top:1px solid var(--line)"><input type="checkbox" data-k="cap"><span>Enhancing “capsule” <small>門脈期、延遲期或過渡期看到平滑、均勻、清楚的顯影環</small></span></label>
+    <label class="check" style="border-top:1px solid var(--line)"><input type="checkbox" data-k="tg"><span>Threshold growth <small>6 個月內長大 ≥50%，要與之前的 CT 或 MRI 比</small></span></label>
+  </div>
+  <div class="card tbl" id="dxTable"></div>
+  <p class="hint">不確定某個特徵有沒有，就當作沒有。</p>
+</section>
+
+<section class="sec" data-mode="dx" aria-labelledby="h-s3">
+  <h2 id="h-s3">3　輔助特徵 <span class="hint">Ancillary features，選用</span></h2>
+  <p class="hint">只有偏惡性的：升一級，最高到 LR-4。只有偏良性的：降一級。兩邊都有：不調整。</p>
+  <details class="card fold"><summary>偏惡性，不限 HCC <span id="cMal"></span></summary><div id="afMal"></div></details>
+  <details class="card fold"><summary>偏向 HCC <span id="cHcc"></span></summary><div id="afHcc"></div></details>
+  <details class="card fold"><summary>偏良性 <span id="cBen"></span></summary><div id="afBen"></div></details>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" data-mode="dx" aria-labelledby="h-s4">
+  <h2 id="h-s4">4　結果 <span class="hint">Category</span></h2>
+  <div id="dxOut"></div>
+  <div class="actions">
+    <button type="button" class="btn" data-act="copy">複製摘要</button>
+    <button type="button" class="btn" data-act="clear">全部清空</button>
+    <span class="hint" data-msg role="status"></span>
+  </div>
+</section>
+
+<section class="sec" data-mode="dx" aria-labelledby="h-s5">
+  <h2 id="h-s5">5　判讀規則提醒</h2>
+  <details class="card fold"><summary>適用對象</summary>
+    <ul>
+      <li>適用：肝硬化 (cirrhosis)、慢性 B 型肝炎 (chronic hepatitis B)、目前或曾經有 HCC 的成人，包含肝移植候選人與受贈者。</li>
+      <li>不適用：沒有上述危險因子、未滿 18 歲、先天性肝纖維化 (congenital hepatic fibrosis) 造成的肝硬化、血管性疾病造成的肝硬化（如 Budd-Chiari、慢性門靜脈阻塞、心因性鬱血、瀰漫性 nodular regenerative hyperplasia）。</li>
+      <li>病理已證實的惡性腫瘤，或病理證實的非肝細胞來源良性病灶（如血管瘤），不給 LI-RADS 類別。</li>
+      <li>影像要是多相位 CT，或用 extracellular agent、hepatobiliary agent 的多相位 MRI。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>LR-1 與 LR-2 的例子</summary>
+    <ul>
+      <li>確定是下列病灶給 LR-1，只是「可能是」給 LR-2：囊腫 (cyst)、血管瘤 (hemangioma)、灌流變化（如 arterioportal shunt）、局部脂肪沉積或保留 (fat deposition / sparing)、hypertrophic pseudomass、confluent fibrosis 或 focal scar、自行消失。</li>
+      <li>LR-2 還包含沒有惡性特徵的特殊結節 (distinctive nodule)：&lt;20 mm 的實質結節，和背景結節不同，但沒有主要特徵、沒有 LR-M 特徵、沒有偏惡性的輔助特徵。例如 T1 高訊號、T2 低訊號、含鐵 (siderotic)、HBP 高訊號。</li>
+      <li>像 FNH 或 adenoma 的結節通常給 LR-3，謹慎時可給 LR-2，不要給 LR-1。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>拿不定時 (tiebreaking)</summary>
+    <ul>
+      <li>不確定是不是 tumor in vein，就不要給 LR-TIV。</li>
+      <li>在兩個類別之間拿不定，選把握度較低的那個。例如 LR-4 與 LR-5 之間選 LR-4，LR-5 與 LR-M 之間選 LR-M。</li>
+      <li>最後再問一次：這個類別合理嗎？不合理就重新評估。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>量大小與 threshold growth</summary>
+    <ul>
+      <li>量外緣到外緣的最長徑，有 capsule 要包含進去。挑邊界最清楚的相位量，邊界在別的相位更清楚時，不要在動脈期或 DWI 上量。</li>
+      <li>Threshold growth 只用在明確的腫塊，前一次要是品質足夠的 CT 或 MRI（超音波與 CEUS 不算），盡量在同一相位、序列與切面上比。</li>
+      <li>其他明確的長大都算 subthreshold growth，屬於偏惡性的輔助特徵。</li>
+      <li>沒有 APHE 也可以判定 “washout”。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ================= 治療後 TRA v2024 ================= -->
+<section class="sec" data-mode="tra" aria-labelledby="h-t1">
+  <h2 id="h-t1">1　治療方式 <span class="hint">Core</span></h2>
+  <div class="seg" role="radiogroup" aria-label="治療方式" data-k="core">
+    <button type="button" role="radio" data-v="nonrad">非放射<small>Nonradiation</small></button>
+    <button type="button" role="radio" data-v="rad">放射<small>Radiation</small></button>
+  </div>
+  <p class="hint" id="coreHint"></p>
+</section>
+
+<section class="sec" data-mode="tra" aria-labelledby="h-t2">
+  <h2 id="h-t2">2　治療過的病灶 <span class="hint">Treated lesion</span></h2>
+  <label class="card check"><input type="checkbox" data-k="tne"><span>影像品質不佳或缺少必要相位，無法評估 <small>→ LR-TR Nonevaluable</small></span></label>
+  <div class="field" id="enhNField">病灶內、病灶邊緣或手術切緣的腫塊狀顯影 (masslike enhancement)
+    <div class="seg" role="radiogroup" aria-label="腫塊狀顯影" data-k="enhN">
+      <button type="button" role="radio" data-v="no">沒有</button>
+      <button type="button" role="radio" data-v="unsure">不確定<small>有無或形態</small></button>
+      <button type="button" role="radio" data-v="yes">有<small>任何程度、任何相位</small></button>
+    </div>
+  </div>
+  <div class="field" id="enhRField">病灶內或病灶邊緣的腫塊狀顯影 (masslike enhancement)
+    <div class="seg" role="radiogroup" aria-label="腫塊狀顯影" data-k="enhR">
+      <button type="button" role="radio" data-v="no">沒有</button>
+      <button type="button" role="radio" data-v="stable">有<small>穩定或變小</small></button>
+      <button type="button" role="radio" data-v="new">有<small>新出現或變大</small></button>
+    </div>
+  </div>
+  <div id="trAfBox" class="sec" style="gap:8px">
+    <p class="hint" id="trAfHint"></p>
+    <div class="card">
+      <label class="check"><input type="checkbox" data-k="trDwi"><span id="trDwiLbl"></span></label>
+      <label class="check" style="border-top:1px solid var(--line)"><input type="checkbox" data-k="trT2"><span id="trT2Lbl"></span></label>
+    </div>
+  </div>
+  <label class="field" id="trSizeField">顯影區域最長徑（mm，選填）<input data-k="trSize" type="number" inputmode="decimal" min="0" step="1"></label>
+</section>
+
+<section class="sec" data-mode="tra" aria-labelledby="h-t3">
+  <h2 id="h-t3">3　結果 <span class="hint">LR-TR category</span></h2>
+  <div id="traOut"></div>
+  <div class="actions">
+    <button type="button" class="btn" data-act="copy">複製摘要</button>
+    <button type="button" class="btn" data-act="clear">全部清空</button>
+    <span class="hint" data-msg role="status"></span>
+  </div>
+</section>
+
+<section class="sec" data-mode="tra" aria-labelledby="h-t4">
+  <h2 id="h-t4">4　判讀規則提醒</h2>
+  <details class="card fold"><summary>適用範圍</summary>
+    <ul>
+      <li>用在高危險病人、病理證實或影像推定為 HCC（LR-4、LR-5、LR-M）的病灶，接受局部治療之後，以多相位 CT 或 MRI 追蹤。</li>
+      <li>非放射：RFA、MWA、cryoablation、酒精注射 (percutaneous ethanol ablation)、TAE、cTACE、DEB-TACE。手術後只用在切緣的復發。</li>
+      <li>放射：TARE（Y-90）與 SBRT。</li>
+      <li>不適用：沒打顯影劑或只有單一相位的檢查、治療範圍外的新病灶或未治療病灶（改用診斷 v2018）、離切緣較遠的術後病灶、只接受全身性治療 (systemic therapy) 的病人。全身性治療合併局部治療時要小心使用。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>什麼算腫塊狀顯影</summary>
+    <ul>
+      <li>有體積、佔空間的顯影區域，任何程度、任何相位都算。例如結節狀顯影、不規則的周邊顯影、厚的環狀顯影。</li>
+      <li>不算的情況：病灶完全消失、病灶內沒有顯影、病灶周圍平滑的環狀顯影 (smooth perilesional enhancement)、沒有腫塊狀顯影的肝實質灌流變化 (perfusional change)。</li>
+      <li>治療後壞死區常在 T1 呈高訊號，要用 subtraction 影像，或看 CT 平掃，才能確認沒有顯影。</li>
+      <li>影像上的存活 (viability) 不等於病理上的存活。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>拿不定時 (tiebreaking)</summary>
+    <ul>
+      <li>非放射：在兩個類別之間拿不定，給 LR-TR Equivocal。</li>
+      <li>放射：在 Nonviable 與 Nonprogressing、或 Viable 與 Nonprogressing 之間拿不定，給 LR-TR Nonprogressing。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>放射治療後的特別之處</summary>
+    <ul>
+      <li>TARE 或 SBRT 之後，腫瘤持續顯影是預期中的變化，腫瘤細胞可能在之後才慢慢壞死。所以只要顯影穩定或變小，就給 Nonprogressing，繼續追蹤，不直接當成存活腫瘤。</li>
+      <li>放射這一套沒有 Equivocal。</li>
+      <li>一般在 TARE 後 1–3 個月、SBRT 後 3 個月做第一次評估，之後每 3 個月追蹤。</li>
+      <li>要判斷變大或變小，最好拿治療當下或定位時的影像當基準。</li>
+    </ul>
+  </details>
+  <details class="card fold"><summary>怎麼量</summary>
+    <ul>
+      <li>量病灶內或邊緣腫塊狀顯影區域的單一最長徑，不要跨過中間沒有顯影的區域。任何相位、任何標準切面都可以，量最大的那一塊。</li>
+      <li>Viable、Equivocal、Nonprogressing 都要報這個數字。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul>
+    <li>診斷：ACR CT/MRI LI-RADS v2018 Core；Chernyak V, et al. Radiology 2018;289:816–830。CT/MRI 診斷演算法目前仍是 v2018。</li>
+    <li>治療後：ACR LI-RADS CT/MRI Nonradiation TRA v2024 Core 與 Radiation TRA v2024 Core；Aslam A, et al. CT/MRI LI-RADS 2024 Update: Treatment Response Assessment. Radiology 2024;313:e232408。</li>
+    <li>HCC 與惡性機率是 v2018 Core 引用的彙整數字，來自 v2014 與 v2017 的研究，可能因選樣偏差而高估。</li>
+    <li>輔助特徵要不要用、要不要升降級，由判讀醫師決定；本工具只照規則計算。</li>
+    <li>這裡沒有超音波監測 (US Surveillance v2024) 與 CEUS 的演算法。</li>
+    <li>本工具用來輔助判讀，報告類別與後續處置仍以判讀醫師與多專科團隊討論為準。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 判讀邏輯（純函式，可單獨測試） ---------- */
+/* 每一項：[狀態鍵, 中文, 英文, 可評估的檢查]　mod：'MRI' 只有 MRI；'CT±' CT 不一定看得出來 */
+const LRM_T = [
+  ['mPw','周邊型廓清','peripheral “washout”',''],
+  ['mDce','延遲期中央顯影','delayed central enhancement',''],
+  ['mTdwi','DWI 上呈 targetoid 的擴散受限','targetoid restriction','MRI'],
+  ['mThbp','過渡期或肝膽期呈 targetoid','targetoid TP or HBP appearance','MRI']
+];
+const LRM_N = [
+  ['mInf','浸潤性外觀','infiltrative appearance',''],
+  ['mMdr','明顯的擴散受限','marked diffusion restriction','MRI'],
+  ['mNec','壞死或嚴重缺血','necrosis or severe ischemia',''],
+  ['mOth','其他提示非 HCC 惡性腫瘤的特徵（報告中要寫明）','other feature suggesting non-HCC malignancy','']
+];
+const AF_MAL = [
+  ['aUs','超音波看得到對應的獨立結節','US visibility as discrete nodule',''],
+  ['aSub','長大但未達門檻','subthreshold growth',''],
+  ['aDwi','擴散受限','restricted diffusion','MRI'],
+  ['aT2','輕到中度 T2 高訊號','mild–moderate T2 hyperintensity','MRI'],
+  ['aCor','冠狀顯影','corona enhancement',''],
+  ['aFs','實質腫塊內脂肪比周圍肝臟少','fat sparing in solid mass','CT±'],
+  ['aIs','實質腫塊內鐵比周圍肝臟少','iron sparing in solid mass','MRI'],
+  ['aTp','過渡期低訊號','transitional phase hypointensity','MRI'],
+  ['aHbp','肝膽期低訊號','hepatobiliary phase hypointensity','MRI']
+];
+const AF_HCC = [
+  ['hCap','不顯影的包膜','nonenhancing “capsule”',''],
+  ['hNin','結節中有結節','nodule-in-nodule',''],
+  ['hMos','馬賽克結構','mosaic architecture',''],
+  ['hBld','腫塊內有血液產物','blood products in mass','CT±'],
+  ['hFat','腫塊內脂肪比周圍肝臟多','fat in mass, more than adjacent liver','CT±']
+];
+const AF_BEN = [
+  ['bStb','大小穩定 ≥2 年','size stability ≥2 years',''],
+  ['bRed','變小','size reduction',''],
+  ['bPool','顯影跟著血池走','parallels blood pool',''],
+  ['bVes','血管沒有被推擠或扭曲','undistorted vessels',''],
+  ['bIron','腫塊內鐵比肝臟多','iron in mass, more than liver','CT±'],
+  ['bT2','明顯的 T2 高訊號','marked T2 hyperintensity','MRI'],
+  ['bHbp','肝膽期等訊號','hepatobiliary phase isointensity','MRI']
+];
+
+const DX_NAME = {
+  NC:['無法分類','not categorizable'], TIV:['靜脈內腫瘤','tumor in vein'],
+  1:['確定良性','definitely benign'], 2:['可能良性','probably benign'], 3:['惡性機率中等','intermediate probability of malignancy'],
+  4:['可能是 HCC','probably HCC'], 5:['確定是 HCC','definitely HCC'], M:['可能或確定惡性，但不一定是 HCC','probably or definitely malignant, not HCC specific']
+};
+const DX_MGMT = {
+  NC:['3 個月內重做，或改用另一種診斷性影像'],
+  1:['回到例行監測，6 個月後追蹤'],
+  2:['回到例行監測，6 個月後追蹤','可考慮在 6 個月內重做診斷性影像'],
+  3:['3–6 個月內重做，或改用另一種診斷性影像','也可提多專科討論 (MDD) 決定檢查方式，可能包含切片'],
+  4:['多專科討論 (MDD) 決定後續檢查，可能包含切片'],
+  5:['影像已可診斷 HCC，不需切片','多專科討論 (MDD) 決定治療'],
+  M:['多專科討論 (MDD) 決定後續檢查，通常要切片'],
+  TIV:['多專科討論 (MDD) 決定後續檢查，可能包含切片']
+};
+/* [HCC %, 惡性 %]；v2018 Core 引用的彙整數字（v2014、v2017） */
+const DX_PROB = {1:[0,0], 2:[16,18], 3:[37,39], 4:[74,81], 5:[95,98], M:[37,94]};
+const TIV_PHRASE = {lr5:'LR-TIV, definitely due to HCC', targetoid:'LR-TIV, may be due to non-HCC malignancy', other:'LR-TIV, probably due to HCC'};
+/* 診斷表：列＝額外主要特徵數（0、1、≥2）；欄＝無 APHE <20、無 APHE ≥20、nonrim <10、nonrim 10–19、nonrim ≥20。null＝看是哪一項 */
+const DX_TABLE = [[3,3,3,3,4],[3,4,4,null,5],[4,4,4,5,5]];
+
+const num = v => { const x=parseFloat(v); return isFinite(x)&&x>0 ? x : null; };
+const dxLabel = c => typeof c==='number' ? 'LR-'+c : 'LR-'+c;
+
+function tableCat(size, aphe, f){
+  const n=(f.wo?1:0)+(f.cap?1:0)+(f.tg?1:0), row=Math.min(n,2);
+  const col = aphe==='none' ? (size<20?0:1) : (size<10?2:size<20?3:4);
+  let cat = DX_TABLE[row][col];
+  if(cat===null) cat = (f.wo||f.tg) ? 5 : 4;
+  return {cat,row,col,n};
+}
+
+function dx(s){
+  const size=num(s.size);
+  const mal=AF_MAL.concat(AF_HCC).filter(a=>s[a[0]]), ben=AF_BEN.filter(a=>s[a[0]]);
+  const R={cat:null, base:null, why:[], notes:[], adj:null, cell:null, mal, ben, size, need:false, phrase:null};
+  const majors=[]; if(s.wo) majors.push('nonperipheral “washout”'); if(s.cap) majors.push('enhancing “capsule”'); if(s.tg) majors.push('threshold growth');
+  R.majors=majors;
+  if(s.nc){ R.cat='NC'; R.why.push('影像品質不佳或缺少必要相位'); return R; }
+  if(s.tiv){
+    R.cat='TIV'; R.phrase=TIV_PHRASE[s.tivCtx]||TIV_PHRASE.other;
+    R.why.push('靜脈內有明確顯影的軟組織，不論有沒有肝實質腫塊');
+    R.notes.push('報告寫法：'+R.phrase);
+    return R;
+  }
+  let base=null;
+  if(s.benign==='1'){ base=1; R.why.push('判讀為確定良性'); }
+  else if(s.benign==='2'){ base=2; R.why.push('判讀為可能良性'); }
+  else {
+    const targ=LRM_T.filter(a=>s[a[0]]).map(a=>a[2]); if(s.aphe==='rim') targ.unshift('rim APHE');
+    const nont=LRM_N.filter(a=>s[a[0]]).map(a=>a[2]);
+    const tb = size && s.aphe!=='rim' ? tableCat(size, s.aphe, s) : null;
+    if(tb) R.cell=tb;
+    if(targ.length){ R.cat='M'; R.cell=null; R.why.push('Targetoid 腫塊：'+targ.join('、')); return R; }
+    if(nont.length){
+      if(tb && tb.cat===5){ base=5; R.notes.push('有非 targetoid 的 LR-M 特徵（'+nont.join('、')+'），但已符合 LR-5 條件，依 v2018 歸 LR-5。'); }
+      else { R.cat='M'; R.why.push('非 targetoid 腫塊：'+nont.join('、')); if(!tb) R.notes.push('還沒填大小，無法確認是否已符合 LR-5；符合 LR-5 時應歸 LR-5。'); else R.why.push('不符合 LR-5 條件，也沒有 tumor in vein'); return R; }
+    }
+    if(base===null){
+      if(!tb){ R.need=true; return R; }
+      base=tb.cat;
+    }
+    if(tb) R.why.push((s.aphe==='none'?(size<20?'<20':'≥20'):(size<10?'<10':size<20?'10–19':'≥20'))+' mm（'+size+' mm）、'+(s.aphe==='none'?'沒有 APHE':'nonrim APHE')+'、'+(majors.length?'額外主要特徵 '+majors.length+' 項：'+majors.join('、'):'沒有額外主要特徵'));
+    if(tb && tb.row===1 && tb.col===3) R.why.push(tb.cat===5?'10–19 mm 只有一項時，washout 或 threshold growth 可到 LR-5':'10–19 mm 只有 enhancing “capsule” 一項，停在 LR-4');
+  }
+  R.base=base;
+  let fin=base;
+  if(mal.length && ben.length){ R.adj='conflict'; }
+  else if(mal.length){ if(base<4){ fin=base+1; R.adj='up'; } else R.adj='upNA'; }
+  else if(ben.length){ if(base>1){ fin=base-1; R.adj='down'; } else R.adj='downNA'; }
+  R.cat=fin;
+  return R;
+}
+
+const ADJ_TEXT = {
+  up:'有偏惡性的輔助特徵，沒有偏良性的：升一級',
+  upNA:'有偏惡性的輔助特徵，但輔助特徵最高只能升到 LR-4，類別不變',
+  down:'有偏良性的輔助特徵，沒有偏惡性的：降一級',
+  downNA:'有偏良性的輔助特徵，已是 LR-1，類別不變',
+  conflict:'偏惡性與偏良性的輔助特徵都有：不調整'
+};
+
+/* ---- 治療後反應 TRA v2024 ---- */
+const TR_NAME = {Nonevaluable:'無法評估', Nonviable:'沒有存活腫瘤的影像證據', Equivocal:'不確定', Nonprogressing:'顯影穩定或變小', Viable:'有存活腫瘤'};
+const TR_MGMT = {
+  Nonevaluable:['3 個月內重做影像','技術問題可以修正時用同一種檢查；換檢查比較有利時改用另一種'],
+  Nonviable:['約 3 個月後繼續追蹤，多數情況用同一種檢查','少見或複雜的個案提多專科討論 (MDD)'],
+  Equivocal:['約 3 個月後繼續追蹤，多數情況用同一種檢查','少見或複雜的個案提多專科討論 (MDD)'],
+  Nonprogressing:['約 3 個月後繼續追蹤，確認顯影持續穩定或變小','要不要再治療，經多專科討論 (MDD) 決定'],
+  Viable:['多專科討論 (MDD) 決定處置，通常包含再治療']
+};
+function tra(s){
+  const rad = s.core==='rad', af=[];
+  if(s.trDwi) af.push('diffusion restriction'); if(s.trT2) af.push('mild–moderate T2 hyperintensity');
+  const R={core:rad?'Radiation':'Nonradiation', cat:null, why:[], upgraded:false, af:[], size:num(s.trSize)};
+  if(s.tne){ R.cat='Nonevaluable'; R.why.push('影像品質不佳或缺少必要相位，無法判斷有沒有腫塊狀顯影'); R.size=null; return R; }
+  if(!rad){
+    if(s.enhN==='no'){ R.cat='Nonviable'; R.why.push('沒有腫塊狀顯影'); R.size=null; }
+    else if(s.enhN==='yes'){ R.cat='Viable'; R.why.push('有腫塊狀顯影（任何程度、任何相位）'); }
+    else {
+      R.cat='Equivocal'; R.why.push('不確定有沒有腫塊狀顯影，或形態不確定');
+      if(af.length){ R.cat='Viable'; R.upgraded=true; R.af=af; R.why.push('在不確定的顯影區域有 '+af.join('、')+'：選用輔助特徵，升為 Viable'); }
+    }
+  } else {
+    if(s.enhR==='no'){ R.cat='Nonviable'; R.why.push('沒有腫塊狀顯影'); R.size=null; }
+    else if(s.enhR==='new'){ R.cat='Viable'; R.why.push('腫塊狀顯影是新出現的，或比之前變大'); }
+    else {
+      R.cat='Nonprogressing'; R.why.push('有腫塊狀顯影，但穩定或變小');
+      if(af.length){ R.cat='Viable'; R.upgraded=true; R.af=af; R.why.push('在同一區域有新出現或增加的 '+af.join('、')+'：選用輔助特徵，升為 Viable'); }
+    }
+  }
+  return R;
+}
+
+if(typeof module!=='undefined') module.exports={tableCat,dx,tra,LRM_T,LRM_N,AF_MAL,AF_HCC,AF_BEN,DX_MGMT,TR_MGMT,DX_PROB};
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const ALL_CHECKS = [].concat(LRM_T,LRM_N,AF_MAL,AF_HCC,AF_BEN).map(a=>a[0]);
+const BLANK = {mode:'dx', nc:false, tiv:false, tivCtx:'other', benign:'0', size:'', aphe:'none', wo:false, cap:false, tg:false,
+  core:'nonrad', tne:false, enhN:'no', enhR:'no', trDwi:false, trT2:false, trSize:''};
+ALL_CHECKS.forEach(k=>{ BLANK[k]=false; });
+const DEMO = Object.assign({}, BLANK, {size:'15', aphe:'nonrim', wo:true});
+const state = Object.assign({demo:true}, DEMO);
+const TONE = {1:'ok',2:'ok',3:'warn',4:'bad',5:'bad',M:'bad',TIV:'bad',NC:'',Nonviable:'ok',Equivocal:'warn',Nonprogressing:'warn',Viable:'bad',Nonevaluable:''};
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const tag = m => m ? ' <span class="pill p-na">'+(m==='CT±'?'CT 不一定':'只限 MRI')+'</span>' : '';
+const checks = list => list.map((a,i)=>'<label class="check"'+(i?' style="border-top:1px solid var(--line)"':'')+'><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+tag(a[3])+'<small>'+a[2]+'</small></span></label>').join('');
+
+function build(){
+  $('lrmT').innerHTML=checks(LRM_T); $('lrmN').innerHTML=checks(LRM_N);
+  $('afMal').innerHTML=checks(AF_MAL); $('afHcc').innerHTML=checks(AF_HCC); $('afBen').innerHTML=checks(AF_BEN);
+}
+const count = list => { const n=list.filter(a=>state[a[0]]).length; return n ? '已勾 '+n+' 項' : '共 '+list.length+' 項'; };
+
+function tableHtml(cell){
+  const hd=['&lt;20','≥20','&lt;10','10–19','≥20'], rows=['沒有','一項','兩項以上'];
+  const txt=(r,c)=>{ const v=DX_TABLE[r][c]; return v===null ? 'LR-4／5' : 'LR-'+v; };
+  let h='<table><thead><tr><th rowspan="2">額外主要特徵</th><th colspan="2">無 APHE</th><th colspan="3">Nonrim APHE</th></tr><tr>'
+    +hd.map((t,c)=>'<th'+(cell&&cell.col===c?' class="colon"':'')+(c===0?' style="border-left:1px solid var(--line)"':'')+'>'+t+'</th>').join('')+'</tr></thead><tbody>';
+  rows.forEach((t,r)=>{ h+='<tr><th>'+t+'</th>'+hd.map((_,c)=>'<td'+(cell&&cell.row===r&&cell.col===c?' class="on"':'')+'>'+(cell&&cell.row===r&&cell.col===c?'LR-'+cell.cat:txt(r,c))+'</td>').join('')+'</tr>'; });
+  return h+'</tbody></table>';
+}
+
+function render(){
+  const dxMode = state.mode==='dx';
+  document.querySelectorAll('[data-mode]').forEach(el=>{ el.hidden = el.dataset.mode!==state.mode; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+  $('demoNote').hidden = !state.demo;
+  let cat='—', name='', tone='';
+  if(dxMode){
+    const r=dx(state);
+    $('tivField').hidden = !state.tiv;
+    $('lrmCount').textContent=count(LRM_T.concat(LRM_N)); $('cMal').textContent=count(AF_MAL); $('cHcc').textContent=count(AF_HCC); $('cBen').textContent=count(AF_BEN);
+    $('dxTable').innerHTML = tableHtml(r.cat==='NC'||r.cat==='TIV'||state.benign!=='0' ? null : r.cell);
+    let h='';
+    if(r.need){ h='<p class="hint">請填大小，並選動脈期顯影的型態。</p>'; name='請先填大小'; }
+    else {
+      const nm=DX_NAME[r.cat]; cat='LR-'+r.cat; name=nm[0]+' ('+nm[1]+')'; tone=TONE[r.cat];
+      const p=DX_PROB[r.cat];
+      const numeric = typeof r.cat==='number';
+      h='<article class="card res"><header><h3>CT/MRI LI-RADS v2018<span>'+name+'</span></h3><span class="big">'+cat+'</span></header><dl class="rules">'
+        +'<dt>依據</dt><dd>'+li(r.why)+'</dd>'
+        +(numeric && r.adj ? '<dt>輔助特徵</dt><dd>'+ADJ_TEXT[r.adj]+(r.adj==='up'||r.adj==='down'?'（LR-'+r.base+' → LR-'+r.cat+'）':'')+'</dd>' : '')
+        +(!numeric && (r.mal.length||r.ben.length) ? '<dt>輔助特徵</dt><dd>'+cat+' 不用輔助特徵升降級</dd>' : '')
+        +'<dt>建議</dt><dd>'+li(DX_MGMT[r.cat])+'</dd>'
+        +(p ? '<dt>機率</dt><dd>HCC 約 '+p[0]+'%，惡性腫瘤約 '+p[1]+'%</dd>' : '')
+        +(r.notes.length ? '<dt>提醒</dt><dd>'+li(r.notes)+'</dd>' : '')
+        +'</dl></article>';
+    }
+    $('dxOut').innerHTML=h;
+  } else {
+    const rad = state.core==='rad', r=tra(state);
+    $('coreHint').textContent = rad ? 'TARE（Y-90 放射栓塞）、SBRT。' : 'RFA、MWA、cryoablation、酒精注射、TAE、cTACE、DEB-TACE；手術後只看切緣。';
+    $('enhNField').hidden = rad || state.tne; $('enhRField').hidden = !rad || state.tne;
+    const mid = !state.tne && (rad ? state.enhR==='stable' : state.enhN==='unsure');
+    $('trAfBox').hidden = !mid;
+    $('trAfHint').textContent = rad ? 'MRI 輔助特徵（選用）：出現在顯影穩定或變小的同一區域，而且是新出現或增加的，可以把 Nonprogressing 升為 Viable。' : 'MRI 輔助特徵（選用）：出現在顯影不確定的同一區域，可以把 Equivocal 升為 Viable。';
+    $('trDwiLbl').innerHTML = (rad?'新出現或增加的擴散受限':'擴散受限，任何程度')+'<small>'+(rad?'new or increased ':'')+'diffusion restriction</small>';
+    $('trT2Lbl').innerHTML = (rad?'新出現或增加的輕到中度 T2 高訊號':'輕到中度 T2 高訊號')+'<small>'+(rad?'new or increased ':'')+'mild–moderate T2 hyperintensity</small>';
+    $('trSizeField').hidden = r.cat==='Nonviable' || r.cat==='Nonevaluable';
+    cat='LR-TR '+r.cat; name=TR_NAME[r.cat]; tone=TONE[r.cat];
+    $('traOut').innerHTML='<article class="card res"><header><h3>CT/MRI '+r.core+' TRA v2024<span>'+name+'</span></h3><span class="big">'+r.cat+'</span></header><dl class="rules">'
+      +'<dt>依據</dt><dd>'+li(r.why)+'</dd>'
+      +(r.size ? '<dt>大小</dt><dd>顯影區域最長徑 '+r.size+' mm</dd>' : '')
+      +'<dt>建議</dt><dd>'+li(TR_MGMT[r.cat])+'</dd>'
+      +(r.upgraded ? '<dt>提醒</dt><dd>完全壞死的病灶也可能殘留擴散受限或 T2 高訊號，水腫、出血、發炎也會造成，升級前要小心排除。</dd>' : '')
+      +'</dl></article>';
+  }
+  $('outCat').textContent=cat; $('outName').textContent=name;
+  $('outBar').className='out'+(tone?' t-'+tone:'');
+}
+
+function summaryText(){
+  if(state.mode==='dx'){
+    const r=dx(state); if(r.need) return '';
+    const L=['CT/MRI LI-RADS v2018：LR-'+r.cat+'（'+DX_NAME[r.cat][1]+'）'];
+    if(r.phrase) L[0]=r.phrase+'（CT/MRI LI-RADS v2018）';
+    if(r.cat!=='NC' && r.cat!=='TIV' && state.benign==='0' && r.size) L.push('Observation '+r.size+' mm，'+(state.aphe==='none'?'no APHE':state.aphe+' APHE')+(r.majors.length?'，'+r.majors.join('、'):'，no additional major features'));
+    L.push('依據：'+r.why.join('；'));
+    if(typeof r.cat==='number' && r.adj) L.push('Ancillary features：'+r.mal.concat(r.ben).map(a=>a[2]).join('、')+'。'+ADJ_TEXT[r.adj]+(r.adj==='up'||r.adj==='down'?'（LR-'+r.base+' → LR-'+r.cat+'）':''));
+    L.push('建議：'+DX_MGMT[r.cat].join('；'));
+    return L.join('\n');
+  }
+  const r=tra(state);
+  const L=['LI-RADS CT/MRI '+r.core+' TRA v2024：LR-TR '+r.cat, '依據：'+r.why.join('；')];
+  if(r.size) L.push('Masslike enhancement 最長徑 '+r.size+' mm');
+  L.push('建議：'+TR_MGMT[r.cat].join('；'));
+  return L.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+const say = t => document.querySelectorAll('[data-msg]').forEach(m=>{ m.textContent=t; });
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; say(''); render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; if(g.dataset.k!=='mode') state.demo=false; say(''); render(); }
+  else if(b.dataset.act==='clear'){ Object.assign(state, BLANK, {demo:false, mode:state.mode, core:state.core}); syncInputs(); render(); say('已清空'); }
+  else if(b.dataset.act==='copy'){
+    const txt=summaryText();
+    if(!txt){ say('請先填大小'); return; }
+    try{ navigator.clipboard.writeText(txt).then(()=>say('已複製'),()=>say('無法複製，請手動選取文字')); }
+    catch(err){ say('無法複製，請手動選取文字'); }
+  }
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>
