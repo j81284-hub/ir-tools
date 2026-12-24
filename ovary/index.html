@@ -276,7 +276,6 @@ button,input,select{font:inherit;color:inherit}
     <li>分期：Prat J; FIGO Committee on Gynecologic Oncology. Int J Gynaecol Obstet 2014;124:1–5；FIGO Cancer Report 2025（Renz M, Friedlander M, Berek JS. Int J Gynecol Obstet 2025;171 Suppl 1:6–35）。TNM 對照為 AJCC 第 8 版。</li>
     <li>ESGO 不易切除條件：Querleu D, et al. ESGO Guidelines for Ovarian Cancer Surgery. Int J Gynecol Cancer 2017;27:1534–1542。目前沒有公認的可切除性評分，這份清單是專家共識，實際由婦癌團隊判斷。</li>
     <li>治療建議出處列在每一項裡。ESMO 2023、ASCO 2025／2026、FIGO 2025、JSGO 2020 依全文整理；ESGO-ESMO-ESP 共識取自 ESGO 的 pocket guideline。</li>
-    <li>NCCN 全文需登入，授權條款也不允許 AI 工具使用，這裡只列公開文獻轉述的第一線維持治療原則。</li>
     <li>沒有找到台灣婦癌醫學會公開的卵巢癌指引；健保給付條件也沒有納入。</li>
     <li>療效：Eisenhauer EA, et al. Eur J Cancer 2009;45:228–247（RECIST 1.1）；Rustin GJ, et al. Int J Gynecol Cancer 2011;21:419–423（GCIG CA-125）。</li>
     <li>只涵蓋上皮性癌，不含 borderline tumor、生殖細胞瘤 (germ cell tumor)、性索間質瘤 (sex cord-stromal tumor)。</li>
@@ -538,7 +537,7 @@ function guidelines(s, st){
       g.head=(H==='lgsc'||!nact?'Primary debulking surgery':'NACT 後 interval debulking')+' ＋ carboplatin–paclitaxel 6 個療程';
       g.notes.push('CT 預測能否理想減積的敏感度與特異度都不高，分期仍以手術所見為準。');
       g.notes.push('臨床上沒有腫大的淋巴結，減積手術時不要做淋巴結廓清 (LION trial)。');
-      g.notes.push('腹腔內化療只在有經驗的中心、殘餘病灶 <1 cm 的病人考慮。Interval debulking 時加 HIPEC：NCCN 認為可以考慮，ESGO 沒有共識。');
+      g.notes.push('腹腔內化療只在有經驗的中心、殘餘病灶 <1 cm 的病人考慮。Interval debulking 時加 HIPEC：ESGO 沒有共識。');
       g.notes.push('第一線治療後做維持性化療沒有證據支持。體弱者單用 carboplatin 在 EWOC-1 的結果比合併處方差。');
     }
     out.push(g);
@@ -569,26 +568,6 @@ function guidelines(s, st){
       g.notes.push('臨床上沒有淋巴結轉移時，不建議做淋巴結廓清；有轉移且可完全切除時建議廓清 (CQ03)。');
       g.notes.push('診斷性腹腔鏡可用來預估能否完全切除、分期或取得組織 (CQ08)。');
       g.notes.push('這一版出版時日本只核准 olaparib，沒有涵蓋 niraparib 與 HRD 檢測。');
-    }
-    out.push(g);
-  }
-
-  /* NCCN：只列公開文獻轉述的原則 */
-  { const g={id:'nccn', name:'NCCN', year:'2026', list:[], notes:[], src:'NCCN Guidelines Insights: Ovarian Cancer. J Natl Compr Canc Netw 2024;22:512；2026 年版的更動依公開報導整理'};
-    if(st.early){
-      g.basis=basisE; g.head='全文未取得，這裡不列早期的建議';
-      g.list.push('NCCN 全文需登入，授權條款也不允許 AI 工具使用，早期疾病的細節請直接查原文');
-    } else {
-      g.basis=basisA;
-      g.list.push('第一線維持治療依三件事決定：BRCA1/2 狀態、HRD 狀態、初始治療有沒有用 bevacizumab；而且要對含鉑化療達到完全或部分反應');
-      let m;
-      if(bio==='brca'){ m='BRCA 突變：PARP 抑制劑維持，用過 bevacizumab 者可併用'; }
-      else if(bio==='hrd'){ m='BRCA 無突變、HRD 陽性：PARP 抑制劑維持，可併 bevacizumab；沒用過 bevacizumab 者單用 olaparib 是 2026 年新增的 category 2B 選項'; }
-      else if(bio==='hrp'){ m='BRCA 無突變、HRD 陰性：觀察，或接續 bevacizumab'; }
-      else { m='先完成 BRCA 與 HRD 檢測；BRCA 無突變且 HRD 陰性者是觀察或接續 bevacizumab'; }
-      g.list.push(m);
-      g.head = bio==='brca'||bio==='hrd' ? '第一線維持：PARP 抑制劑 ± bevacizumab' : bio==='hrp' ? '第一線維持：觀察或 bevacizumab' : '第一線維持：依 BRCA 與 HRD 決定';
-      g.notes.push('手術與化療的細節沒有列在這裡，請查原文。');
     }
     out.push(g);
   }

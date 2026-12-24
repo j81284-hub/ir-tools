@@ -42,7 +42,7 @@ test('各指引：所有組合都有內容，沒有 undefined', () => {
   for (const stg of stages) for (const histo of ['hgsc','lgsc','ecl','ech','ccc','muce','muci','cs']) for (const bio of ['unk','brca','hrd','hrp'])
     for (const fl of [{}, {fert:true}, {poor:true}, {eMes:true}]) {
       const s = S(Object.assign({histo, bio}, stg, fl)), gl = M.guidelines(s, M.staging(s));
-      assert.equal(gl.length, 6);
+      assert.equal(gl.length, 5);
       for (const g of gl) {
         assert.ok(g.head && g.basis && g.list.length && g.src, g.id);
         assert.ok(!JSON.stringify(g).includes('undefined'), g.id + ' ' + JSON.stringify(s));
@@ -56,9 +56,9 @@ test('各指引：關鍵分支', () => {
   const G = o => { const s = S(o); return Object.fromEntries(M.guidelines(s, M.staging(s)).map(g => [g.id, g])); };
   let g = G({perit:'gt2', bio:'brca'});
   assert.match(g.eu.head, /^PCS/); assert.match(g.eu.head, /PARP/);
-  assert.match(g.asco.head, /PARP 抑制劑維持/); assert.match(g.nccn.head, /PARP/); assert.match(g.jsgo.head, /olaparib/);
+  assert.match(g.asco.head, /PARP 抑制劑維持/); assert.match(g.jsgo.head, /olaparib/);
   g = G({perit:'gt2', bio:'hrp'});
-  assert.match(g.asco.head, /不建議 PARP/); assert.match(g.nccn.head, /觀察或 bevacizumab/); assert.doesNotMatch(g.jsgo.head, /olaparib/);
+  assert.match(g.asco.head, /不建議 PARP/); assert.doesNotMatch(g.jsgo.head, /olaparib/);
   g = G({perit:'gt2', eMes:true});
   assert.match(g.eu.head, /^NACT/); assert.match(g.asco.head, /^NACT/); assert.match(g.figo.head, /^NACT/); assert.match(g.jsgo.head, /^NAC/);
   assert.ok(g.asco.list.some(x => x.includes('core biopsy')));
@@ -182,4 +182,10 @@ test('英文摘要：只用 ASCII，並帶出期別', () => {
     assert.ok(t.includes('FIGO 2014 stage ' + M.staging(S(o)).figo), t);
   }
   assert.match(E({perit:'gt2', eMes:true}), /may preclude complete cytoreduction/);
+});
+
+test('各指引：五份，不含 NCCN', () => {
+  const s = S({perit:'gt2', bio:'brca'});
+  const ids = M.guidelines(s, M.staging(s)).map(g => g.id);
+  assert.equal(ids.join(','), 'esmo,eu,asco,figo,jsgo');
 });
