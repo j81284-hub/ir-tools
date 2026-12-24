@@ -181,18 +181,11 @@ button,input,select{font:inherit;color:inherit}
 </section>
 
 <style>
-.nhic{list-style:none;margin:0;padding:0}
-.nhic li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;line-height:1.5}
-.nhic li.hdr{color:var(--muted);font-size:.875rem;padding-top:8px}
-.nhic .pill{margin-top:2px;flex:none}
-.gl .ghead .pill{margin-right:8px;vertical-align:1px}
+.nhilink{display:block;padding:12px;color:inherit;text-decoration:none}
+.nhilink b{display:block;color:var(--accent)}
+.nhilink span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
 </style>
-<section class="sec" aria-labelledby="h-nhi">
-  <h2 id="h-nhi">5　健保給付規定 <span class="hint">NHI，115 年 1 月版</span></h2>
-  <p class="hint">依上面填的資料比對健保的給付條件。「需確認」表示有條件本工具無法判斷。點開看條件、規定與支付點數。</p>
-  <div id="nhiOut" class="sec" style="gap:8px"></div>
-  <p class="hint">給付規定常修訂，申請前請以健保署最新公告為準。</p>
-</section>
+<a class="card nhilink" href="../nhi/"><b>健保給付條件 NHI reimbursement ›</b><span>藥品與特材的給付條件、第一線到後線的路徑、送審檢核表，移到獨立的工具「HCC 健保給付查詢」。</span></a>
 
 <style>
 .tw table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
@@ -202,7 +195,7 @@ button,input,select{font:inherit;color:inherit}
 .tw mark{background:var(--warn-soft);color:var(--warn);padding:0 3px;border-radius:3px;font-weight:600}
 </style>
 <section class="sec tw" aria-labelledby="h-tw">
-  <h2 id="h-tw">6　台灣版 BCLC 差在哪</h2>
+  <h2 id="h-tw">5　台灣版 BCLC 差在哪</h2>
   <p class="hint">台灣癌症登記用的是「BCLC 期別摘錄規則 2019 台灣編修版」，108 年起新診斷個案適用。和國際版 2026 有三個地方不同（黃底）。</p>
   <div class="card" style="overflow-x:auto">
     <table>
@@ -220,7 +213,7 @@ button,input,select{font:inherit;color:inherit}
 </section>
 
 <section class="sec" aria-labelledby="h-mr">
-  <h2 id="h-mr">7　mRECIST 療效 <span class="hint">Response</span></h2>
+  <h2 id="h-mr">6　mRECIST 療效 <span class="hint">Response</span></h2>
   <p class="hint">量的是動脈期有顯影的存活腫瘤 (viable tumor) 最長徑，目標病灶 (target lesion) 加總。預設為範例數值。</p>
   <div class="row">
     <label class="field">治療前總和（mm）<input id="mb" data-k="mb" type="number" inputmode="decimal" min="0" step="1" placeholder="60"></label>
@@ -264,7 +257,6 @@ button,input,select{font:inherit;color:inherit}
     <li>AJCC：Cancer Staging Manual 第 8 版，肝臟章節。肝臟目前還沒有 Version 9。</li>
     <li>ALBI：Johnson PJ, et al. J Clin Oncol 2015;33:550–558。mALBI 以 −2.27 把 grade 2 分成 2a、2b。</li>
     <li>mRECIST：Lencioni R, Llovet JM. Semin Liver Dis 2010;30:52–60；Llovet JM, Lencioni R. J Hepatol 2020;72:288–306。</li>
-    <li>健保給付規定：全民健康保險藥物給付項目及支付標準附件六「藥品給付規定」與附件七「特殊材料給付規定」，115 年 1 月公告版；支付點數取自附件三。這次提供的附件六沒有 regorafenib、ramucirumab 的條文。本工具只比對能從輸入資料判斷的條件，TACE 失敗紀錄、事前審查文件等要自行確認。</li>
     <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
   </ul>
 </footer>
@@ -623,145 +615,6 @@ function guidelines(s, t, cp, a){
 }
 
 const OVERALL_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
-/* ---------- 健保給付規定（115 年 1 月公告版；藥品給付規定附件六、特殊材料給付規定附件七） ---------- */
-function nhi(s, t, cp, al, a, b){
-  if(!t) return [];
-  const out=[], ps=Number(s.ps||0), cpA=cp.cls==='A', r1=x=>Math.round(x*10)/10;
-  const C=(st,tx)=>({st,tx});
-  const fin=g=>{ const c=g.checks.filter(x=>x.st!=='hdr'&&!x.opt); g.st = c.some(x=>x.st==='bad')?'bad':c.some(x=>x.st==='na')?'na':'ok'; return g; };
-
-  /* 消融探針 */
-  { const g={id:'abl', name:'消融探針：RFA、微波', checks:[], rules:[], notes:[]};
-    if(t.max<2){
-      g.code='特材 E210-2';
-      g.checks.push(C('ok','最大腫瘤 '+t.max+' cm，屬於「小於 2 公分」這一級'));
-      g.checks.push(C(t.n<=3?'ok':'bad','腫瘤數目 3 個以內（目前 '+t.n+' 個）'));
-      g.rules.push('給付 RF 單針：水冷式直針與勒鈖 (LeVeen) 針狀電極，同次治療擇一');
-      g.rules.push('這一級沒有列微波消融探針');
-      g.rules.push('支付點數 18,800 點');
-    } else if(t.max<4){
-      g.code='特材 E210-3';
-      g.checks.push(C('ok','最大腫瘤 '+t.max+' cm，屬於「2 公分（含）以上、小於 4 公分」這一級'));
-      g.checks.push(C(t.n<=3?'ok':'bad','腫瘤數目 3 個以內（目前 '+t.n+' 個）'));
-      g.rules.push('給付水冷式直針二針組、集束針組 (cluster) 或微波消融探針，同次治療擇一');
-      g.rules.push('支付點數 30,080 點');
-    } else {
-      g.code='特材 E210-4';
-      g.checks.push(C('ok','最大腫瘤 '+t.max+' cm，屬於「4 公分（含）以上」這一級'));
-      g.checks.push(C(t.n===1?'ok':'bad','單一腫瘤（目前 '+t.n+' 個）'));
-      g.rules.push('須事前審查');
-      g.rules.push('給付水冷式直針三針組或微波消融探針，同次治療限申報一組');
-      g.rules.push('支付點數 45,120 點');
-    }
-    g.rules.push('申報時檢附病人相關資料；腫瘤位置、肝功能等由專科醫師依個案認定');
-    if(t.n>1) g.notes.push('多顆腫瘤大小不同時，這裡以最大的一顆判定級別；規定沒有寫明這種情形怎麼申報。');
-    fin(g);
-    g.head = g.st==='ok' ? g.code.replace('特材 ','')+(t.max>=4?'，須事前審查':t.max<2?'，RF 單針':'，二針組、集束針或微波探針') : '顆數超過 '+g.code.replace('特材 ','')+' 的條件';
-    out.push(g);
-  }
-
-  /* TACE：可吸收性栓塞微粒球 */
-  { const g={id:'gel', name:'TACE：可吸收性栓塞微粒球', code:'特材 I203-22', checks:[], rules:[], notes:[]};
-    g.checks.push(C('ok','肝細胞癌，做 TACE（診療項目 33144B 血管阻塞術-Lipiodol）'));
-    g.rules.push('每次限用一瓶');
-    g.rules.push('與載藥微球擇一使用');
-    g.rules.push('肝腫瘤破裂出血、生命徵象不穩定而做血管阻塞術（33075B）時也可使用');
-    g.rules.push('支付點數 2,718 點');
-    g.notes.push('另一類「栓塞微粒球」（I203-14）的給付規定排除肝癌，不能用在 HCC。');
-    g.notes.push('肝癌腫瘤栓塞可以申報特殊規格的血管攝影導管（A226-1）。');
-    fin(g); g.head='做 TACE 時可用，每次一瓶';
-    out.push(g);
-  }
-
-  /* TACE：載藥微球 */
-  { const g={id:'deb', name:'TACE：載藥微球 DEB', code:'特材 I203-33', checks:[], rules:[], notes:[]};
-    const ia=a&&a.stage==='B', ib=b&&b.stage==='B';
-    g.checks.push(C(ia&&ib?'ok':(!ia&&!ib)?'bad':'na','BCLC stage B（國際版 '+(a?a.stage:'—')+'、台灣癌登版 '+(b?b.stage:'—')+(ia!==ib?'；規定沒有寫明用哪一版':'')+'）'));
-    g.checks.push(C(al?(al.grade>=2?'ok':'bad'):'na','ALBI grade 2 以上'+(al?'（目前 grade '+al.m+'）':'（請填 bilirubin 與 albumin）')));
-    const v=r1(t.max+t.n);
-    g.checks.push(C(v>=11?'ok':'bad','最大腫瘤直徑（公分）＋腫瘤顆數 ≥11（目前 '+v+'）'));
-    g.rules.push('限診療項目 33075B 血管栓塞術');
-    g.rules.push('檢附 CT、MRI 或血管攝影報告');
-    g.rules.push('每人終身最多給付 3 次，每次限用一瓶');
-    g.rules.push('與可吸收性栓塞微粒球擇一使用');
-    g.rules.push('執行醫師：放射診斷科專科醫師，並通過台灣介入放射線學會的肝腫瘤載藥微球栓塞術訓練與認證');
-    g.rules.push('支付點數 49,590 點');
-    fin(g);
-    const fail=g.checks.filter(c=>c.st==='bad').length;
-    g.head = g.st==='ok' ? '三項條件都達到' : g.st==='bad' ? '三項條件有 '+fail+' 項未達' : '有條件無法判斷';
-    out.push(g);
-  }
-
-  /* HAIC 導管 */
-  { const g={id:'haic', name:'肝動脈化療導管 HAIC', code:'特材 A216-9', checks:[], rules:[], notes:[]};
-    const mvi=s.vi==='macro'||s.vi==='major';
-    g.checks.push(C(s.m1?'bad':s.n1?'na':'ok','沒有肝膽以外的轉移'+(s.m1?'（已填遠端轉移）':s.n1?'（已填淋巴結轉移，是否算在內請確認）':'')));
-    g.checks.push(C(mvi?'na':'bad','肝癌合併門靜脈阻塞'+(mvi?'（已填大血管侵犯，請確認是門靜脈）':'（目前沒有填大血管侵犯）')));
-    g.rules.push('限肝癌（含肝內膽管癌）接受動脈化學藥物治療時使用');
-    fin(g);
-    g.head = g.st==='bad' ? (s.m1?'有肝膽以外的轉移':'沒有門靜脈阻塞') : '要有門靜脈阻塞，且沒有肝膽以外的轉移';
-    out.push(g);
-  }
-
-  /* 第一線全身性治療：共同條件 */
-  const ehs=s.m1||s.n1, mvi=s.vi==='macro'||s.vi==='major';
-  const sysChecks=()=>[
-    C(cpA?'ok':'bad','Child-Pugh A（目前 '+cp.cls+'）'),
-    C('hdr','下面三項符合一項即可：'),
-    Object.assign(C(ehs?'ok':'bad','肝外轉移：遠端轉移或肝外淋巴結侵犯'),{opt:true}),
-    Object.assign(C(mvi?'na':'bad','大血管侵犯：主門靜脈，或左／右靜脈第一或第二分支'+(mvi?'（已填大血管侵犯，請確認位置）':'')),{opt:true}),
-    Object.assign(C('na','TACE 失敗：12 個月內 ≥3 次局部治療的紀錄（本工具無法判斷）'),{opt:true})
-  ];
-  const sysSt=extraBad=> (!cpA||extraBad) ? 'bad' : ehs ? 'ok' : 'na';
-  const sysHead=(st,extra)=> st==='bad' ? (!cpA?'Child-Pugh '+cp.cls:extra)
-    : st==='ok' ? 'Child-Pugh A 且有肝外轉移' : mvi ? '請確認大血管侵犯的位置' : '要有 TACE 失敗紀錄才符合';
-  const BASE='對象：轉移性或無法手術切除，且不適合局部治療或局部治療失敗的晚期肝細胞癌成人病人';
-  const ONE='Sorafenib、lenvatinib、atezolizumab ＋ bevacizumab、tremelimumab ＋ durvalumab 四者只給付一種，不得互換';
-
-  { const g={id:'tki', name:'第一線：sorafenib、lenvatinib', code:'藥品 9.34、9.63', checks:sysChecks(), rules:[], notes:[]};
-    g.rules.push(BASE);
-    g.rules.push('須事前審查；初次申請以 3 個月為限，之後每 3 個月評估一次，送審附影像，沒有惡化才能續用');
-    g.rules.push('Sorafenib 每日至多 4 粒');
-    g.rules.push(ONE);
-    g.rules.push('Lenvatinib 治療失敗後，不得申請 regorafenib 或 ramucirumab');
-    g.st=sysSt(false); g.head=sysHead(g.st,'');
-    out.push(g);
-  }
-  { const g={id:'io', name:'第一線：atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab', code:'藥品 9.69、9.37', checks:sysChecks(), rules:[], notes:[]};
-    g.checks.push(C(ps<=1?'ok':'bad','體能 ECOG ≤1（目前 '+ps+'）'));
-    g.rules.push(BASE+'，而且未曾接受全身性治療');
-    g.rules.push('排除：曾接受器官移植；正在使用免疫抑制藥物；有上消化道出血疑慮而未完全治療（要有半年內的內視鏡報告）');
-    g.rules.push('心腎功能：NYHA class I 或 II；creatinine <1.5 mg/dL 且 eGFR >60 mL/min/1.73m²。GOT、GPT、bilirubin 的限制，晚期肝細胞癌可免除');
-    g.rules.push('須事前審查（單筆電子申請），每次申請以 12 週為限');
-    g.rules.push('每 12 週至少評估一次，HCC 用 mRECIST：CR、PR 可續用；PD 停藥；SD 可再用 12 週，連續兩次都是 SD 不得續用');
-    g.rules.push('給付期限：自初次處方日起 2 年');
-    g.rules.push(ONE);
-    g.rules.push('治療失敗後，不得申請 regorafenib 或 ramucirumab');
-    g.st=sysSt(ps>1); g.head=sysHead(g.st,'ECOG '+ps);
-    out.push(g);
-  }
-
-  /* 第二線 */
-  { const g={id:'second', name:'第二線以後', code:'藥品 9.69、9.74', checks:[], rules:[], notes:[], st:'info'};
-    g.head='新病人目前能申請的項目有限，見說明';
-    g.rules.push('免疫檢查點抑制劑單獨用於晚期肝細胞癌（9.69 第 1 點第 8 款），只限 109 年 4 月 1 日前已經核准、符合續用條件的病人');
-    g.rules.push('Lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab 治療失敗後，不得申請 regorafenib 或 ramucirumab');
-    g.rules.push('Cabozantinib（9.74）在這一版只列腎細胞癌與甲狀腺癌');
-    g.notes.push('這次提供的附件六沒有收錄 regorafenib、ramucirumab 自己的條文，適應症請另外查。');
-    out.push(g);
-  }
-
-  /* B 肝抗病毒藥 */
-  { const g={id:'hbv', name:'B 型肝炎口服抗病毒藥', code:'藥品 10.7.3', checks:[], rules:[], notes:[], st:'info'};
-    g.head='根除性治療後可長期使用';
-    g.rules.push('確診肝癌並接受根除性治療，而且可以測到血清 HBV DNA：可長期使用，直到肝癌復發且無法再接受根除性治療');
-    g.rules.push('根除性治療包括：手術切除、肝臟移植、RFA、局部酒精注射、微波消融、冷凍治療 (cryotherapy)');
-    g.rules.push('已符合肝硬化給付條件、可長期使用者，不受上面的限制');
-    out.push(g);
-  }
-  return out;
-}
-
 function mrecist(s){
   const base=num(s.mb), cur=num(s.mc), nadIn=num(s.mn);
   if(base===null||cur===null||base<=0) return null;
@@ -777,7 +630,7 @@ function mrecist(s){
   else overall = target;
   return {target, overall, vsBase:(cur-base)/base*100, vsNadir: ref>0 ? (cur-ref)/ref*100 : null, ref};
 }
-if(typeof module!=='undefined') module.exports={nhi,enSummary,tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
+if(typeof module!=='undefined') module.exports={enSummary,tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
 </script>
 
 <script>
@@ -786,7 +639,6 @@ const $ = id => document.getElementById(id);
 const DEMO = {n:'1',s1:'6',s2:'',s3:'',vi:'none',n1:false,m1:false,adj:false,ps:'0',bili:'0.9',alb:'3.8',inr:'1.1',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,mb:'60',mn:'',mc:'35',nt:'none',newles:false};
 const BLANK = {n:'',s1:'',s2:'',s3:'',vi:'none',n1:false,m1:false,adj:false,ps:'0',bili:'',alb:'',inr:'',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,mb:'',mn:'',mc:'',nt:'none',newles:false};
 const state = Object.assign({demo:true}, DEMO);
-const NST = {ok:['p-ok','符合'], bad:['p-bad','不符合'], na:['p-warn','需確認'], info:['p-na','說明']};
 const ST = {ok:['p-ok','符合'], bad:['p-bad','不符合'], na:['p-na','資料不足'], skip:['p-na','不適用']};
 const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
 const sizesText = t => t.n===1 ? '單顆 '+t.max+' cm' : t.n+' 顆，最大 '+t.max+' cm';
@@ -794,7 +646,7 @@ const sizesText = t => t.n===1 ? '單顆 '+t.max+' cm' : t.n+' 顆，最大 '+t.
 function calc(){
   const t=tumor(state), cp=childPugh(state);
   const a=bclcIntl(state,t,cp), b=bclcTw(state,t,cp);
-  return {t, cp, al:albi(state), a, b, diff:diffReason(state,t,cp,a,b), j:ajcc(state,t), bd:burden(state,t), gl:guidelines(state,t,cp,a), nh:nhi(state,t,cp,albi(state),a,b), mr:mrecist(state)};
+  return {t, cp, al:albi(state), a, b, diff:diffReason(state,t,cp,a,b), j:ajcc(state,t), bd:burden(state,t), gl:guidelines(state,t,cp,a), mr:mrecist(state)};
 }
 const enText = r => enSummary(state, r.t, r.cp, r.al, r.a, r.b, r.j, r.bd);
 const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
@@ -838,13 +690,6 @@ function render(){
     '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+g.head+'</span></summary>'
     +'<dl class="rules"><dt>歸類</dt><dd>'+g.basis+'</dd><dt>建議</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.join('</li><li>')+'</li></ol>':g.list[0])+'</dd>'
     +(g.notes.length?'<dt>備註</dt><dd>'+li(g.notes)+'</dd>':'')+'<dt>出處</dt><dd class="src">'+g.src+'</dd></dl></details>').join('');
-  /* 健保給付規定 */
-  const openN = new Set([...document.querySelectorAll('#nhiOut details[open]')].map(d=>d.dataset.g));
-  $('nhiOut').innerHTML = !r.t ? '<p class="hint">填好腫瘤資料後，這裡會比對健保的給付條件。</p>' : r.nh.map(g=>
-    '<details class="card gl" data-g="'+g.id+'"'+(openN.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.code+'</small></span><span class="ghead"><span class="pill '+NST[g.st][0]+'">'+NST[g.st][1]+'</span>'+g.head+'</span></summary><dl class="rules">'
-    +(g.checks.length?'<dt>條件</dt><dd><ul class="nhic">'+g.checks.map(c=>c.st==='hdr'?'<li class="hdr">'+c.tx+'</li>':'<li><span class="pill '+NST[c.st][0]+'">'+NST[c.st][1]+'</span><span>'+c.tx.replace(/</g,'&lt;')+'</span></li>').join('')+'</ul></dd>':'')
-    +'<dt>規定</dt><dd>'+li(g.rules.map(x=>x.replace(/</g,'&lt;')))+'</dd>'
-    +(g.notes.length?'<dt>備註</dt><dd>'+li(g.notes)+'</dd>':'')+'</dl></details>').join('');
   /* mRECIST */
   const m=r.mr;
   $('mrOut').innerHTML = !m ? '<p class="hint">填入治療前與本次的直徑總和即可判讀。</p>'
@@ -863,7 +708,6 @@ function summaryText(){
   L.push('Child-Pugh '+r.cp.cls+(r.cp.score?' '+r.cp.score+' 分':'')+(r.al?'；ALBI '+r.al.score.toFixed(2)+'（grade '+r.al.m+'）':''));
   L.push(r.bd.map(c=>c.k+' '+ST[c.st][1]).join('；'));
   L.push('各指引第一選項：'+r.gl.map(g=>g.name.split(' ')[0]+' '+g.year.split('（')[0]+'：'+g.head).join('；'));
-  L.push('健保給付（115 年 1 月）：'+r.nh.filter(g=>g.st!=='info').map(g=>g.name.split('：').pop()+' '+NST[g.st][1]).join('；'));
   if(r.mr) L.push('mRECIST：'+r.mr.overall+'（目標病灶 '+r.mr.target+'，與治療前比 '+fmtPct(r.mr.vsBase)+'）');
   return L.join('\n');
 }
