@@ -1,0 +1,25 @@
+{
+ "name": "IR 術前凝血與停藥查詢",
+ "short_name": "停藥查詢",
+ "description": "術前凝血門檻與抗凝血藥停藥查詢（SIR 2019）",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#2848a8",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/coag-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/coag-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

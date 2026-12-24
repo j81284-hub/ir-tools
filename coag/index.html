@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR 術前凝血與停藥查詢</title>
+<meta name="claude:search" content="介入放射（IR）術前凝血與停藥查詢工具，依 SIR 2019 共識指引。選擇處置的出血風險，查看 INR、血小板、fibrinogen 門檻，以及抗凝血藥與抗血小板藥的停藥與恢復時間，可輸入 CrCl 與處置日期。手機單欄版面，繁體中文附英文藥名。Periprocedural anticoagulation lookup for interventional radiology.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/coag-180.png">
+<link rel="icon" href="../icons/coag-192.png">
+<meta name="theme-color" content="#2848a8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；出血風險固定在頂端，下面依序是處置、檢驗、用藥 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0;flex:1 1 120px}
+.field input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>IR 術前凝血與停藥查詢</h1>
+  <p>依 SIR 2019 共識指引（JVIR 2019;30:1168–1184）</p>
+</header>
+
+<style>
+.riskbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.riskbar>div{max-width:600px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer}
+.seg button small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.seg button[aria-checked="true"][data-risk="low"]{background:var(--low-soft);border-color:var(--low);color:var(--low)}
+.seg button[aria-checked="true"][data-risk="high"]{background:var(--high-soft);border-color:var(--high);color:var(--high)}
+.seg button[aria-checked="true"] small{color:inherit}
+#procNow{font-size:.8125rem;color:var(--muted);margin:0;min-height:1.3em}
+</style>
+<div class="riskbar"><div>
+  <div class="seg" role="radiogroup" aria-label="處置出血風險">
+    <button type="button" role="radio" data-risk="low" id="riskLow" aria-checked="false">低出血風險<small>Low bleeding risk</small></button>
+    <button type="button" role="radio" data-risk="high" id="riskHigh" aria-checked="true">高出血風險<small>High bleeding risk</small></button>
+  </div>
+  <p id="procNow"></p>
+</div></div>
+
+<main>
+
+<style>
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.plist li+li{border-top:1px solid var(--line)}
+.plist button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border:0;background:none;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.plist button[aria-pressed="true"]{background:var(--accent-soft)}
+.plist .pill{margin-top:2px}
+details.card>summary{padding:10px 12px;cursor:pointer;font-weight:600;font-size:.9375rem}
+details.card h3{font-size:.8125rem;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+</style>
+<section class="sec" aria-labelledby="h-proc">
+  <h2 id="h-proc">1　處置分級 <span class="hint">Procedure</span></h2>
+  <label class="field">搜尋處置（中文、英文或縮寫，例如 TIPS、PCN、切片）
+    <input id="q" type="search" autocomplete="off" placeholder="輸入關鍵字">
+  </label>
+  <div id="procResults"></div>
+  <details class="card" id="procAll">
+    <summary>完整分級清單</summary>
+    <h3>低出血風險 Low bleeding risk</h3><ul class="plist" id="procLow"></ul>
+    <h3>高出血風險 High bleeding risk</h3><ul class="plist" id="procHigh"></ul>
+  </details>
+  <p class="hint">動脈鞘管 (sheath) 6–7 F 指引未明確歸類，請自行判斷。疼痛與注射類處置的分級沿用區域麻醉學會的分類。</p>
+</section>
+
+<style>
+.switch{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules dt:first-of-type,.rules dt:first-of-type+dd{border-top:0}
+.rules b{font-weight:600}
+.evals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.evals li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.5}
+.evals .pill{margin-top:2px}
+</style>
+<section class="sec" aria-labelledby="h-lab">
+  <h2 id="h-lab">2　檢驗門檻 <span class="hint">Lab thresholds</span></h2>
+  <label class="card switch"><input type="checkbox" id="cld"> 慢性肝病病人 (chronic liver disease)</label>
+  <dl class="card rules" id="labRules"></dl>
+  <div class="row">
+    <label class="field">INR<input id="inr" type="number" inputmode="decimal" step="0.1" min="0" placeholder="1.2"></label>
+    <label class="field">Platelet（×10⁹/L）<input id="plt" type="number" inputmode="numeric" step="1" min="0" placeholder="85"></label>
+    <label class="field">Fibrinogen（mg/dL）<input id="fib" type="number" inputmode="numeric" step="1" min="0" placeholder="150"></label>
+  </div>
+  <ul class="evals" id="labEval"></ul>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips h3{flex-basis:100%;font-size:.8125rem;color:var(--muted);font-weight:500;margin-top:6px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-size:.875rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.meds{display:flex;flex-direction:column;gap:10px}
+.med header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.med h3{font-size:1rem;font-weight:600}
+.med h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.med .rules dt:first-of-type,.med .rules dt:first-of-type+dd{border-top:1px solid var(--line)}
+.med ul{margin:0;padding-left:1.1em}
+.med .when{color:var(--muted)}
+.med .date{display:block;color:var(--accent);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+</style>
+<section class="sec" aria-labelledby="h-med">
+  <h2 id="h-med">3　停藥與恢復 <span class="hint">Medications</span></h2>
+  <div class="row">
+    <label class="field">CrCl（mL/min，選填）<input id="crcl" type="number" inputmode="numeric" step="1" min="0" placeholder="DOAC、fondaparinux 用"></label>
+    <label class="field">處置日期（選填）<input id="pdate" type="date"></label>
+  </div>
+  <p class="hint">點選病人正在用的藥，只顯示選到的；都不選則列出全部。</p>
+  <div class="chips" id="chips"></div>
+  <div class="meds" id="medList"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.foot a{color:var(--accent)}
+</style>
+<footer class="foot">
+  <strong>使用前請注意</strong>
+  <ul>
+    <li>內容是共識建議，不是強制規範；實際決定要看病人的血栓風險、出血風險與院內規定，必要時與開立抗凝血藥的醫師討論。</li>
+    <li>建議的前提是病人沒有其他凝血異常，也沒有併用會影響凝血的藥物；急診處置不一定適用。</li>
+    <li>處置後恢復用藥的前提是出血風險已解除（血塊穩定約需 6–8 小時）。</li>
+    <li>慢性肝病的門檻屬專家意見，證據等級低。</li>
+    <li>來源：Patel IJ, et al. SIR Consensus Guidelines for the Periprocedural Management of Thrombotic and Bleeding Risk—Part II: Recommendations. J Vasc Interv Radiol 2019;30:1168–1184. <a href="https://doi.org/10.1016/j.jvir.2019.04.017">doi:10.1016/j.jvir.2019.04.017</a></li>
+    <li>Betrixaban 台灣未上市，未收錄。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 資料與純函式（不碰 DOM） ---------- */
+const PROCS = [
+ {id:'l1',risk:'low',t:'導管更換 Catheter exchange（胃造口、膽道、腎造口、膿瘍引流，含 gastrostomy → gastrojejunostomy 轉換）',kw:'ptcd ptbd pcn drain exchange change 換管 biliary nephrostomy abscess gj'},
+ {id:'l2',risk:'low',t:'診斷性動脈攝影與動脈介入 Arteriography / arterial intervention：周邊 (peripheral)、鞘管 <6 F、栓塞治療 (embolotherapy)',kw:'angiography angio tace tae tare y90 embolization uae pae 栓塞 血管攝影 pta'},
+ {id:'l3',risk:'low',t:'診斷性靜脈攝影與部分靜脈介入 Venography / select venous intervention：骨盆與四肢',kw:'venogram venoplasty varicocele gonadal 靜脈'},
+ {id:'l4',risk:'low',t:'透析通路介入 Dialysis access intervention',kw:'fistulogram avf avg 洗腎 廔管 shuntogram pta'},
+ {id:'l5',risk:'low',t:'小面關節注射、內側支神經阻斷（胸椎、腰椎）Facet joint injection / medial branch block',kw:'facet 神經阻斷'},
+ {id:'l6',risk:'low',t:'下腔靜脈濾器置放與移除 IVC filter placement / removal',kw:'ivc filter 濾器'},
+ {id:'l7',risk:'low',t:'腰椎穿刺 Lumbar puncture',kw:'lp 腰穿'},
+ {id:'l8',risk:'low',t:'非隧道式胸管置放（肋膜積液）Non-tunneled chest tube for pleural effusion',kw:'pigtail 胸水 胸管 pleural'},
+ {id:'l9',risk:'low',t:'非隧道式靜脈導管置放與移除（含 PICC）Non-tunneled venous access',kw:'cvc cvp picc double lumen 中央靜脈'},
+ {id:'l10',risk:'low',t:'腹水抽吸 Paracentesis',kw:'ascites 腹水 tapping'},
+ {id:'l11',risk:'low',t:'周邊神經阻斷、關節與肌肉骨骼注射 Peripheral nerve block / joint and musculoskeletal injection',kw:'msk joint 關節'},
+ {id:'l12',risk:'low',t:'薦髂關節注射、薦椎外側支阻斷 Sacroiliac joint injection / sacral lateral branch block',kw:'si joint'},
+ {id:'l13',risk:'low',t:'淺層膿瘍引流或切片 Superficial abscess drainage / biopsy（可觸及病灶、淋巴結、軟組織、乳房、甲狀腺、淺層骨、骨髓抽吸）',kw:'fna thyroid breast lymph node bone marrow 切片 biopsy 甲狀腺 乳房 淋巴結 骨髓'},
+ {id:'l14',risk:'low',t:'胸水抽吸 Thoracentesis',kw:'胸水 pleural tapping'},
+ {id:'l15',risk:'low',t:'經頸靜脈肝切片 Transjugular liver biopsy',kw:'tjlb 肝切片 biopsy'},
+ {id:'l16',risk:'low',t:'激痛點注射（含梨狀肌）Trigger point injection',kw:'piriformis'},
+ {id:'l17',risk:'low',t:'隧道式引流導管置放 Tunneled drainage catheter placement',kw:'pleurx tunneled drain'},
+ {id:'l18',risk:'low',t:'隧道式靜脈導管置放與移除（含 Port）Tunneled venous catheter',kw:'port-a porta port a hickman permcath 人工血管 tunneled'},
+ {id:'h1',risk:'high',t:'消融 Ablation：實質器官、骨、軟組織、肺',kw:'rfa mwa cryoablation 微波 射頻 冷凍 燒灼'},
+ {id:'h2',risk:'high',t:'動脈介入 Arterial intervention：鞘管 >7 F、主動脈 (aortic)、骨盆 (pelvic)、腸繫膜 (mesenteric)、中樞神經 (CNS)',kw:'evar tevar neuro aneurysm coiling thrombectomy carotid stent 主動脈 腦'},
+ {id:'h3',risk:'high',t:'膽道介入 Biliary intervention（含膽囊造口 cholecystostomy）',kw:'ptcd ptbd ptgbd 膽道 膽囊 引流'},
+ {id:'h4',risk:'high',t:'導管溶栓 Catheter-directed thrombolysis（DVT、PE、門靜脈）',kw:'cdt 溶栓 thrombolysis'},
+ {id:'h5',risk:'high',t:'深部膿瘍引流 Deep abscess drainage（肺實質、腹腔、骨盆、後腹腔）',kw:'pigtail drainage 膿瘍 引流 abscess'},
+ {id:'h6',risk:'high',t:'深部非器官切片 Deep non-organ biopsy（脊椎；腹腔內、後腹腔、骨盆的軟組織）',kw:'retroperitoneal biopsy 切片 後腹腔'},
+ {id:'h7',risk:'high',t:'胃造口／胃空腸造口置放 Gastrostomy / gastrojejunostomy placement',kw:'prg g-tube gj 胃造口'},
+ {id:'h8',risk:'high',t:'複雜的下腔靜脈濾器移除 Complex IVC filter removal',kw:'ivc filter 濾器'},
+ {id:'h9',risk:'high',t:'門靜脈介入 Portal vein intervention',kw:'pve portal vein embolization stent recanalization 門靜脈 栓塞'},
+ {id:'h10',risk:'high',t:'實質器官切片 Solid organ biopsy',kw:'liver kidney lung biopsy 肝切片 腎切片 肺切片 切片'},
+ {id:'h11',risk:'high',t:'有脊髓／硬膜外血腫風險的脊椎處置 Spine procedure（kyphoplasty、vertebroplasty、硬膜外注射 epidural injection、頸椎小面關節阻斷）',kw:'骨水泥 椎體成形 epidural cervical facet'},
+ {id:'h12',risk:'high',t:'TIPS 經頸靜脈肝內門體靜脈分流 Transjugular intrahepatic portosystemic shunt',kw:'tips'},
+ {id:'h13',risk:'high',t:'泌尿道介入 Urinary tract intervention（含腎造口置放 nephrostomy、輸尿管擴張、取石）',kw:'pcn dj antegrade stent 腎造口 輸尿管'},
+ {id:'h14',risk:'high',t:'靜脈介入 Venous intervention：胸腔內 (intrathoracic) 與中樞神經 (CNS)',kw:'svc stent venous sinus 上腔靜脈'}
+];
+
+const NOHOLD = [{s:'不需停藥',t:'不需停藥'}];
+const DRUGS = [
+ {id:'ufh',cat:'ac',en:'Unfractionated heparin',alt:'肝素 UFH',by:'route',
+  high:[{c:'IV 輸注',s:'停 4–6 小時',t:'處置前停 4–6 小時，並檢查 aPTT 或 anti-Xa'},{c:'皮下注射 (BID/TID)',s:'末劑後 6 小時',t:'最後一劑後 6 小時可進行處置'}],
+  restart:'處置後 6–8 小時'},
+ {id:'enox',cat:'ac',en:'Enoxaparin',alt:'克立生 Clexane',by:'dose',
+  high:[{c:'預防劑量',s:'停 1 劑',t:'處置前停 1 劑'},{c:'治療劑量',s:'停 2 劑或 24 小時',t:'處置前停 2 劑或 24 小時'}],
+  restart:'處置後 12 小時',notes:['腎功能不佳時檢查 anti-Xa']},
+ {id:'dalt',cat:'ac',en:'Dalteparin',alt:'Fragmin',high:[{s:'停 1 劑',t:'處置前停 1 劑'}],restart:'處置後 12 小時'},
+ {id:'fonda',cat:'ac',en:'Fondaparinux',alt:'Arixtra',by:'crcl',
+  high:[{c:'CrCl ≥50',lo:50,hi:Infinity,s:'停 2–3 天',t:'停 2–3 天',days:[2,3]},{c:'CrCl <50',lo:0,hi:50,s:'停 3–5 天',t:'停 3–5 天',days:[3,5]}],
+  restart:'處置後 24 小時'},
+ {id:'arg',cat:'ac',en:'Argatroban',alt:'',high:[{s:'停 2–4 小時',t:'處置前停 2–4 小時，並檢查 aPTT'}],restart:'處置後 4–6 小時'},
+ {id:'biv',cat:'ac',en:'Bivalirudin',alt:'Angiomax',high:[{s:'停 2–4 小時',t:'處置前停 2–4 小時，並檢查 aPTT'}],restart:'處置後 4–6 小時'},
+ {id:'warf',cat:'ac',en:'Warfarin',alt:'可邁丁 Coumadin',
+  low:[{s:'INR ≤3.0',t:'不需停藥，目標 INR ≤3.0'}],lowNotes:['高血栓風險者考慮橋接 (bridging)','動脈穿刺：股動脈 (femoral) INR <1.8、橈動脈 (radial) <2.2'],
+  high:[{s:'停 5 天',t:'停 5 天，直到 INR ≤1.8',days:[5,5]}],
+  restart:'處置隔天恢復；有橋接者可當天恢復',notes:['高血栓風險者考慮橋接 (bridging)，並跨科討論','緊急處置：使用反轉劑（如 vitamin K）']},
+ {id:'apix',cat:'ac',en:'Apixaban',alt:'艾必克凝 Eliquis',by:'crcl',gap:'CrCl <30 指引未列，請個別評估',
+  high:[{c:'CrCl ≥50',lo:50,hi:Infinity,s:'停 4 劑',t:'停 4 劑'},{c:'CrCl 30–50',lo:30,hi:50,s:'停 6 劑',t:'停 6 劑'}],
+  restart:'處置後 24 小時',notes:['緊急處置：反轉劑 andexanet alfa','腎功能不佳時可考慮檢查 anti-Xa 或 apixaban 濃度']},
+ {id:'riva',cat:'ac',en:'Rivaroxaban',alt:'拜瑞妥 Xarelto',by:'crcl',gap:'CrCl <15 指引未列，請個別評估',
+  high:[{c:'CrCl ≥50',lo:50,hi:Infinity,s:'停 2 劑',t:'停 2 劑後再做處置'},{c:'CrCl 30–50',lo:30,hi:50,s:'停 2 劑',t:'停 2 劑後再做處置'},{c:'CrCl 15–30',lo:15,hi:30,s:'停 3 劑',t:'停 3 劑後再做處置'}],
+  restart:'處置後 24 小時',notes:['緊急處置：反轉劑 andexanet alfa']},
+ {id:'edox',cat:'ac',en:'Edoxaban',alt:'里先安 Lixiana',high:[{s:'停 2 劑',t:'停 2 劑'}],restart:'處置後 24 小時',notes:['緊急處置：反轉劑 andexanet alfa']},
+ {id:'dabi',cat:'ac',en:'Dabigatran',alt:'普栓達 Pradaxa',by:'crcl',gap:'CrCl <30 指引未列，請個別評估',
+  high:[{c:'CrCl ≥50',lo:50,hi:Infinity,s:'停 4 劑',t:'停 4 劑'},{c:'CrCl 30–50',lo:30,hi:50,s:'停 6–8 劑',t:'停 6–8 劑'}],
+  restart:'處置後 24 小時',notes:['緊急處置：反轉劑 idarucizumab']},
+ {id:'asa',cat:'ap',en:'Aspirin',alt:'阿斯匹靈、伯基 Bokey',high:[{s:'停 3–5 天',t:'停 3–5 天',days:[3,5]}],restart:'處置隔天恢復',
+  notes:['依病人血栓風險個別決定；血小板功能恢復需要數天']},
+ {id:'clop',cat:'ap',en:'Clopidogrel',alt:'保栓通 Plavix',high:[{s:'停 5 天',t:'停 5 天',days:[5,5]}],
+  restart:'75 mg：處置後 6 小時；loading dose (300–600 mg)：處置後 24 小時'},
+ {id:'tica',cat:'ap',en:'Ticagrelor',alt:'百無凝 Brilinta',high:[{s:'停 5 天',t:'停 5 天',days:[5,5]}],restart:'處置隔天恢復'},
+ {id:'pras',cat:'ap',en:'Prasugrel',alt:'抑凝安 Efient',high:[{s:'停 7 天',t:'停 7 天',days:[7,7]}],restart:'處置隔天恢復'},
+ {id:'aggr',cat:'ap',en:'Aspirin / dipyridamole',alt:'Aggrenox',high:[{s:'停 3–5 天',t:'停 3–5 天',days:[3,5]}],restart:'處置隔天恢復'},
+ {id:'cilo',cat:'ap',en:'Cilostazol',alt:'普達 Pletaal',high:NOHOLD,restart:'未停藥，不適用'},
+ {id:'cang',cat:'ap',en:'Cangrelor',alt:'Kengreal',both:true,
+  high:[{s:'停藥後再做',t:'延後處置到停藥之後；緊急處置則在處置前停 1 小時'}],restart:'跨科共同決定（通常用於 PCI 期間）'},
+ {id:'gpi',cat:'ap',en:'Glycoprotein IIb/IIIa inhibitors',alt:'Abciximab、eptifibatide、tirofiban',both:true,by:'drug',
+  high:[{c:'Abciximab',s:'停 24 小時',t:'處置前停 24 小時'},{c:'Eptifibatide、tirofiban',s:'停 4–8 小時',t:'處置前停 4–8 小時'}],
+  restart:'跨科共同決定（通常用於 PCI 期間）'},
+ {id:'nsaid',cat:'ns',en:'NSAIDs',alt:'非類固醇消炎止痛藥',neutral:true,
+  high:[{s:'指引無建議',t:'指引沒有給建議'}],restart:'指引未列',
+  notes:['非 aspirin 類 NSAID 的抗血小板作用弱，停藥約 5 個半衰期應已足夠','Celecoxib 資料不足']}
+];
+const BY_LABEL = {crcl:'依 CrCl',dose:'依劑量',route:'依給藥途徑',drug:'依藥物'};
+
+function num(v){ if(v===''||v==null) return null; const n=Number(v); return Number.isFinite(n)&&n>=0?n:null; }
+
+/* 回傳某藥在目前風險下的建議 */
+function medAdvice(d, risk, crclRaw){
+  const crcl = num(crclRaw);
+  const useHigh = risk==='high' || d.both;
+  if(!useHigh){
+    return {pill:(d.low||NOHOLD)[0].s, variants:d.low||NOHOLD, restart:'未停藥，不適用', notes:d.lowNotes||[], gap:null, held:false};
+  }
+  let variants = d.high, gap = null;
+  if(d.by==='crcl' && crcl!==null){
+    variants = d.high.filter(v => crcl>=v.lo && crcl<v.hi);
+    if(!variants.length){ gap = d.gap||'此腎功能範圍指引未列，請個別評估'; variants = d.high; }
+  }
+  const pill = gap ? '指引未列' : (variants.length===1 ? variants[0].s : BY_LABEL[d.by]);
+  const notes = (d.notes||[]).slice();
+  if(d.both) notes.unshift('低、高出血風險處置的建議相同');
+  return {pill, variants, restart:d.restart, notes, gap, held: d.high!==NOHOLD, neutral: !!d.neutral};
+}
+
+/* 停藥起始日：處置前 N 天都不服藥，起始日 = 處置日 − N */
+const WD = '日一二三四五六';
+function fmtDate(dt){ return (dt.getMonth()+1)+'/'+dt.getDate()+'（'+WD[dt.getDay()]+'）'; }
+function holdStart(dateStr, days){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr||''); if(!m||!days) return null;
+  const at = n => { const d=new Date(+m[1], +m[2]-1, +m[3]); d.setDate(d.getDate()-n); return d; };
+  const [a,b] = days;
+  return a===b ? '最晚 '+fmtDate(at(a))+' 起停藥' : fmtDate(at(b))+' 至 '+fmtDate(at(a))+' 之間開始停藥';
+}
+
+/* 檢驗門檻文字 */
+function labRules(risk, cld){
+  const r = [];
+  if(risk==='low'){
+    r.push(['常規檢驗','PT/INR、血小板、血紅素都<b>不需常規檢驗</b>。有出血風險因子，或使用 warfarin、heparin 輸注的病人再考慮驗 PT/INR。']);
+  } else {
+    r.push(['常規檢驗','PT/INR、血小板、血紅素<b>建議常規檢驗</b>。使用 UFH 者加驗 aPTT 或 anti-Xa。']);
+  }
+  if(cld){
+    r.push(['INR', risk==='low' ? '<b>不適用</b>（不需依 INR 校正）' : '<b>&lt;2.5</b>；INR &gt;2.5 時給 vitamin K 10 mg 緩慢靜脈注射']);
+    r.push(['Platelet', risk==='low' ? '<b>&gt;20</b> ×10⁹/L' : '<b>&gt;30</b> ×10⁹/L']);
+    r.push(['Fibrinogen','<b>&gt;100</b> mg/dL；不足時給 cryoprecipitate：體重 &lt;80 kg 1 劑，&gt;80 kg 2 劑']);
+    r.push(['提醒','血漿與血小板要審慎使用，須考慮門脈壓上升與輸血風險。']);
+  } else {
+    r.push(['INR', risk==='low' ? '校正到 <b>≤2.0–3.0</b>' : '校正到 <b>≤1.5–1.8</b>']);
+    r.push(['Platelet', risk==='low' ? '<b>&lt;20</b> ×10⁹/L 時輸血小板' : '<b>&lt;50</b> ×10⁹/L 時輸血小板']);
+    r.push(['補充', risk==='low'
+      ? '動脈穿刺：股動脈 (femoral) INR &lt;1.8、橈動脈 (radial) &lt;2.2。需做皮下隧道的處置 INR &lt;2.0。'
+      : '範圍是上限，依處置調整：主動脈介入宜 INR &lt;1.5；肝切片 &lt;1.8 可接受。肝硬化病人可加驗 fibrinogen。']);
+  }
+  return r;
+}
+
+/* 依輸入數值判讀；status: ok / warn / bad / na */
+function evalLabs(risk, cld, inrRaw, pltRaw, fibRaw){
+  const inr=num(inrRaw), plt=num(pltRaw), fib=num(fibRaw), out=[];
+  if(inr!==null){
+    if(cld){
+      if(risk==='low') out.push({k:'INR',st:'na',tx:'慢性肝病的低風險處置不看 INR'});
+      else out.push(inr>2.5 ? {k:'INR',st:'bad',tx:'高於 2.5：vitamin K 10 mg 緩慢靜脈注射'} : {k:'INR',st:'ok',tx:'符合門檻（<2.5）'});
+    } else if(risk==='low'){
+      out.push(inr<=2.0 ? {k:'INR',st:'ok',tx:'符合門檻（≤2.0）'} : inr<=3.0 ? {k:'INR',st:'warn',tx:'落在 2.0–3.0 的上限區間，依處置決定；動脈穿刺要求更低'} : {k:'INR',st:'bad',tx:'高於 3.0：建議校正到 ≤2.0–3.0'});
+    } else {
+      out.push(inr<=1.5 ? {k:'INR',st:'ok',tx:'符合門檻（≤1.5）'} : inr<=1.8 ? {k:'INR',st:'warn',tx:'落在 1.5–1.8 的上限區間，依處置決定'} : {k:'INR',st:'bad',tx:'高於 1.8：建議校正到 ≤1.5–1.8'});
+    }
+  }
+  if(plt!==null){
+    if(plt>1500) out.push({k:'Platelet',st:'na',tx:'數值過大，請以 ×10⁹/L（等於 k/µL）輸入，例如 85'});
+    else {
+      const th = cld ? (risk==='low'?20:30) : (risk==='low'?20:50);
+      out.push(plt<th ? {k:'Platelet',st:'bad',tx:'低於 '+th+'：建議輸血小板'+(cld?'（審慎使用）':'')} : {k:'Platelet',st:'ok',tx:'符合門檻（≥'+th+'）'});
+    }
+  }
+  if(fib!==null){
+    if(!cld) out.push({k:'Fibrinogen',st:'na',tx:'一般病人指引沒有訂門檻；慢性肝病才看'});
+    else out.push(fib<100 ? {k:'Fibrinogen',st:'bad',tx:'低於 100：給 cryoprecipitate（<80 kg 1 劑，>80 kg 2 劑）'} : {k:'Fibrinogen',st:'ok',tx:'符合門檻（>100）'});
+  }
+  return out;
+}
+
+function searchProcs(q){
+  const s = (q||'').trim().toLowerCase(); if(!s) return [];
+  return PROCS.filter(p => (p.t+' '+p.kw).toLowerCase().includes(s));
+}
+if(typeof module!=='undefined') module.exports={PROCS,DRUGS,medAdvice,holdStart,labRules,evalLabs,searchProcs};
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const state = {risk:'high', cld:false, proc:null, q:'', inr:'', plt:'', fib:'', crcl:'', date:'', meds:[]};
+const RISK_ZH = {low:'低出血風險', high:'高出血風險'};
+const ST = {ok:['p-ok','達標'], warn:['p-warn','邊界'], bad:['p-bad','未達標'], na:['p-na','不適用']};
+
+function procItem(p){
+  return '<li><button type="button" data-proc="'+p.id+'" aria-pressed="'+(state.proc===p.id)+'"><span class="pill '+(p.risk==='low'?'p-ok':'p-bad')+'">'+(p.risk==='low'?'低':'高')+'</span><span>'+p.t+'</span></button></li>';
+}
+function renderProcs(){
+  $('procLow').innerHTML = PROCS.filter(p=>p.risk==='low').map(procItem).join('');
+  $('procHigh').innerHTML = PROCS.filter(p=>p.risk==='high').map(procItem).join('');
+  const hits = searchProcs(state.q);
+  $('procResults').innerHTML = !state.q.trim() ? '' : hits.length
+    ? '<ul class="plist card">'+hits.map(procItem).join('')+'</ul>'
+    : '<p class="hint">找不到符合的處置，請換個關鍵字，或直接在上方選擇出血風險。</p>';
+  const cur = PROCS.find(p=>p.id===state.proc);
+  $('procNow').textContent = cur ? '已選處置：'+cur.t.split('（')[0].split('：')[0] : '可直接切換風險，或在下方搜尋處置';
+}
+function renderRisk(){
+  $('riskLow').setAttribute('aria-checked', state.risk==='low');
+  $('riskHigh').setAttribute('aria-checked', state.risk==='high');
+}
+function renderLabs(){
+  $('labRules').innerHTML = labRules(state.risk, state.cld).map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
+  $('labEval').innerHTML = evalLabs(state.risk, state.cld, state.inr, state.plt, state.fib)
+    .map(e=>'<li><span class="pill '+ST[e.st][0]+'">'+ST[e.st][1]+'</span><span><b>'+e.k+'</b>　'+e.tx+'</span></li>').join('');
+}
+function renderChips(){
+  const cats = [['ac','抗凝血藥 Anticoagulants'],['ap','抗血小板藥 Antiplatelets'],['ns','其他']];
+  $('chips').innerHTML = cats.map(c=>'<h3>'+c[1]+'</h3>'+DRUGS.filter(d=>d.cat===c[0]).map(d=>
+    '<button type="button" class="chip" data-med="'+d.id+'" aria-pressed="'+state.meds.includes(d.id)+'">'+(d.id==='gpi'?'GP IIb/IIIa':d.en)+'</button>').join('')).join('');
+}
+function shownDrugs(){ return state.meds.length ? DRUGS.filter(d=>state.meds.includes(d.id)) : DRUGS; }
+function renderMeds(){
+  $('medList').innerHTML = shownDrugs().map(d=>{
+    const a = medAdvice(d, state.risk, state.crcl);
+    const cls = a.gap ? 'p-warn' : a.neutral ? 'p-na' : a.held ? 'p-bad' : 'p-ok';
+    const multi = a.variants.length>1;
+    const hold = a.variants.map(v=>{
+      const dt = a.held && state.risk==='high' ? holdStart(state.date, v.days) : null;
+      return (multi?'<li>':'')+(v.c?'<span class="when">'+v.c+'：</span>':'')+v.t+(dt?'<span class="date">'+dt+'</span>':'')+(multi?'</li>':'');
+    }).join('');
+    return '<article class="card med"><header><h3>'+d.en+(d.alt?'<span>'+d.alt+'</span>':'')+'</h3><span class="pill '+cls+'">'+a.pill+'</span></header>'
+      +'<dl class="rules"><dt>處置前</dt><dd>'+(a.gap?'<b>'+a.gap+'</b>':'')+(multi?'<ul>'+hold+'</ul>':hold)+'</dd>'
+      +'<dt>處置後</dt><dd>'+a.restart+'</dd>'
+      +(a.notes.length?'<dt>備註</dt><dd>'+(a.notes.length>1?'<ul><li>'+a.notes.join('</li><li>')+'</li></ul>':a.notes[0])+'</dd>':'')
+      +'</dl></article>';
+  }).join('');
+}
+function render(){ renderRisk(); renderProcs(); renderLabs(); renderChips(); renderMeds(); }
+
+function summaryText(){
+  const cur = PROCS.find(p=>p.id===state.proc), L=[];
+  L.push('出血風險：'+RISK_ZH[state.risk]+(cur?'（'+cur.t.split('（')[0].split('：')[0]+'）':'')+(state.cld?'，慢性肝病':''));
+  const strip = s=>s.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+  labRules(state.risk,state.cld).filter(r=>['INR','Platelet','Fibrinogen'].includes(r[0])).forEach(r=>L.push(r[0]+'：'+strip(r[1])));
+  evalLabs(state.risk,state.cld,state.inr,state.plt,state.fib).forEach(e=>L.push('　'+e.k+' 判讀：'+e.tx));
+  if(state.meds.length) shownDrugs().forEach(d=>{
+    const a = medAdvice(d,state.risk,state.crcl);
+    const hold = a.variants.map(v=>{ const dt=a.held&&state.risk==='high'?holdStart(state.date,v.days):null; return (v.c?v.c+'：':'')+v.t+(dt?'（'+dt+'）':''); }).join('；');
+    L.push(d.en+'：'+(a.gap?a.gap+'；':'')+hold+'｜處置後：'+a.restart);
+  });
+  L.push('依據：SIR 2019 共識指引（JVIR 2019;30:1168–1184）');
+  return L.join('\n');
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.risk){ state.risk=b.dataset.risk; state.proc=null; render(); }
+  else if(b.dataset.proc){ const p=PROCS.find(x=>x.id===b.dataset.proc); state.proc=p.id; state.risk=p.risk; render(); }
+  else if(b.dataset.med){ const i=state.meds.indexOf(b.dataset.med); i<0?state.meds.push(b.dataset.med):state.meds.splice(i,1); renderChips(); renderMeds(); }
+  else if(b.id==='copyBtn'){
+    const msg=$('copyMsg');
+    try{ navigator.clipboard.writeText(summaryText()).then(()=>{msg.textContent='已複製';},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+    catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+  }
+});
+const BIND = {q:'q', inr:'inr', plt:'plt', fib:'fib', crcl:'crcl', pdate:'date'};
+Object.keys(BIND).forEach(id=>$(id).addEventListener('input', e=>{
+  state[BIND[id]] = e.target.value; $('copyMsg').textContent='';
+  if(id==='q') renderProcs(); else if(id==='crcl'||id==='pdate') renderMeds(); else renderLabs();
+}));
+$('cld').addEventListener('change', e=>{ state.cld=e.target.checked; renderLabs(); });
+
+function start(d){
+  d = d||{};
+  if(d.risk==='low'||d.risk==='high') state.risk=d.risk;
+  state.cld = d.cld===true;
+  if(PROCS.some(p=>p.id===d.proc)) state.proc=d.proc;
+  ['q','inr','plt','fib','crcl','date'].forEach(k=>{ if(typeof d[k]==='string') state[k]=d[k]; });
+  if(Array.isArray(d.meds)) state.meds=d.meds.filter(id=>DRUGS.some(x=>x.id===id));
+  Object.keys(BIND).forEach(id=>{ $(id).value = state[BIND[id]]; });
+  $('cld').checked = state.cld;
+  render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>
