@@ -56,7 +56,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="top">
   <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
   <h1>HCC 健保給付查詢</h1>
-  <p>藥品與特材的給付條件、第一線到後線的路徑，115 年 1 月版</p>
+  <p>藥品與特材的給付條件、第一線到後線的路徑。藥品依 115 年 12 月 23 日版，特材依 115 年 1 月版</p>
 </header>
 
 <style>
@@ -111,7 +111,7 @@ button,input,select{font:inherit;color:inherit}
   <label class="field" id="l-tace">TACE 失敗：12 個月內有 3 次以上局部治療的紀錄</label>
   <div class="seg" role="radiogroup" aria-labelledby="l-tace" data-k="tace"><button type="button" role="radio" data-v="no">沒有</button><button type="button" role="radio" data-v="yes">有</button></div>
   <label class="field">第一線全身性治療 First-line
-    <select data-k="fl"><option value="none">還沒有用過</option><option value="sora">sorafenib</option><option value="lenva">lenvatinib</option><option value="atezo">atezolizumab ＋ bevacizumab</option><option value="durva">durvalumab ＋ tremelimumab</option></select></label>
+    <select data-k="fl"><option value="none">還沒有用過</option><option value="sora">sorafenib</option><option value="lenva">lenvatinib</option><option value="atezo">atezolizumab ＋ bevacizumab</option><option value="durva">durvalumab ＋ tremelimumab</option><option value="nivo">nivolumab ＋ ipilimumab</option></select></label>
   <div id="flstBox" class="sec" hidden>
     <label class="field" id="l-flst">第一線目前的狀況</label>
     <div class="seg" role="radiogroup" aria-labelledby="l-flst" data-k="flst"><button type="button" role="radio" data-v="on">使用中</button><button type="button" role="radio" data-v="fail">治療失敗</button></div>
@@ -152,7 +152,7 @@ button,input,select{font:inherit;color:inherit}
   <h2 id="h3">3　全身性治療路徑 <span class="hint">Treatment sequence</span></h2>
   <div class="card next"><small>目前位置</small><b id="posOut">—</b><p id="nextOut"></p></div>
   <div class="card path" id="pathOut"></div>
-  <p class="hint">點任何一列可以跳到那一項的條件。第一線四種只給付一種，選哪一種決定了後面還有沒有健保給付的藥。</p>
+  <p class="hint">點任何一列可以跳到那一項的條件。第一線五種只給付一種，選哪一種決定了後面還有沒有健保給付的藥。</p>
 </section>
 
 <style>
@@ -193,8 +193,9 @@ button,input,select{font:inherit;color:inherit}
 <footer class="foot">
   規定出處與限制
   <ul>
-    <li>Sorafenib（9.34）、lenvatinib（9.63）、免疫檢查點抑制劑（9.69）、B 型肝炎抗病毒藥（10.7.3）與特材規定，依健保署 115 年 1 月版藥品給付規定與特殊材料給付規定整理。</li>
-    <li>Regorafenib（9.51）依健保署藥品給付規定查詢的 113 年 6 月 1 日版；ramucirumab（9.92）是 110 年 5 月 1 日生效的條文，取自公開轉載。兩者都不在 115 年 1 月的修正規定檔裡，申請前請再查一次。</li>
+    <li>藥品：sorafenib（9.34）、bevacizumab（9.37）、regorafenib（9.51）、lenvatinib（9.63）、免疫檢查點抑制劑（9.69）、cabozantinib（9.74）、ramucirumab（9.92）、B 型肝炎抗病毒藥（10.7.3），依健保署藥品給付規定全文（115 年 12 月 23 日更新版）整理。</li>
+    <li>特材：依 115 年 1 月版特殊材料給付規定整理，之後有沒有修訂沒有再核對。</li>
+    <li>免疫檢查點抑制劑的續用條件，條文列有 116 年 1 月 1 日的修訂日期，這裡照 115 年 12 月 23 日更新版的文字寫。</li>
     <li>「治療失敗」怎麼認定、門靜脈阻塞的範圍、多顆腫瘤的消融級別，條文沒有寫死，由審查認定。</li>
     <li>載藥微球的 BCLC stage B 條文沒有註明版本。</li>
     <li>給付規定常修訂，申請前以健保署最新公告為準。這個工具只做條件比對，不代表核准結果。</li>
@@ -206,7 +207,8 @@ button,input,select{font:inherit;color:inherit}
 <script id="logic">
 /* ---------- 純函式（不碰 DOM）：HCC 健保給付比對 ---------- */
 const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
-const FL = {sora:'sorafenib', lenva:'lenvatinib', atezo:'atezolizumab ＋ bevacizumab', durva:'durvalumab ＋ tremelimumab'};
+const FL = {sora:'sorafenib', lenva:'lenvatinib', atezo:'atezolizumab ＋ bevacizumab', durva:'durvalumab ＋ tremelimumab', nivo:'nivolumab ＋ ipilimumab'};
+const FIRST = ['sora','lenva','atezo','durva','nivo'];
 const SL = {rego:'regorafenib', ramu:'ramucirumab', io:'免疫檢查點抑制劑單用'};
 const NST = {ok:['p-ok','符合'], on:['p-on','使用中'], na:['p-warn','需確認'], bad:['p-bad','不符合'], info:['p-na','說明']};
 const C = (st,tx,opt) => ({st,tx,opt:!!opt});
@@ -236,9 +238,9 @@ function items(s){
     C(s.mvi==='pv'?'ok':'bad','大血管侵犯：主門靜脈，或左／右靜脈第一或第二分支'+(s.mvi==='other'?'（已填的位置不在條文範圍內）':''),true),
     C(s.tace==='yes'?'ok':'bad','TACE 失敗：12 個月內 ≥3 次局部治療的紀錄',true)
   ];
-  const ONE='Sorafenib、lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab 四者只給付一種，不得互換';
-  ['sora','lenva','atezo','durva'].forEach(d=>{
-    const io = d==='atezo'||d==='durva';
+  const ONE='Sorafenib、lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab、nivolumab ＋ ipilimumab 五者只給付一種，不得互換';
+  FIRST.forEach(d=>{
+    const io = d==='atezo'||d==='durva'||d==='nivo';
     const g={id:d, grp:'sys', name:'第一線：'+FL[d], code: d==='sora'?'藥品 9.34':d==='lenva'?'藥品 9.63':d==='atezo'?'藥品 9.69、9.37':'藥品 9.69', checks:common(), rules:[], docs:[], notes:[]};
     if(io){
       g.checks.push(C(s.ps==='01'?'ok':'bad','體能 ECOG ≤1'));
@@ -247,12 +249,16 @@ function items(s){
       g.checks.push(C(!s.ugib?'ok':'bad','沒有未完全治療的上消化道出血疑慮（要有半年內的內視鏡報告）'));
       g.rules.push(BASE+'，而且未曾接受全身性治療');
       g.rules.push('須事前審查（單筆電子申請），每次申請以 12 週為限');
-      g.rules.push('每 12 週至少評估一次，以 mRECIST 判定：CR、PR 可續用；PD 停藥；SD 可再用 12 週，連續兩次都是 SD 不得續用');
+      g.rules.push(d==='durva' ? '每 12 週至少評估一次，以 mRECIST 判定：CR、PR 可續用；SD 可再用 12 週，連續兩次都是 SD 不得續用；PD 停藥' : '每 12 週至少評估一次，以 mRECIST 判定：CR、PR、SD 可續用；PD 停藥');
+      g.rules.push('出現中、重度或危及生命的藥物不良反應要停藥');
       g.rules.push('給付期限：自初次處方日起 2 年');
       g.rules.push('心腎功能：NYHA class I 或 II；creatinine <1.5 mg/dL 且 eGFR >60 mL/min/1.73m²。GOT、GPT、bilirubin 的限制，晚期肝細胞癌可免除');
       g.rules.push(ONE);
       g.rules.push('治療失敗後，不得申請 regorafenib 或 ramucirumab');
-      g.docs=['病理或細胞檢查報告','ECOG ≤1 與心、肺、肝、腎功能的評估資料','12 週內的影像檢查與報告（不含 PET）','先前接受過的治療、完整用藥資料與治療結果；肝細胞癌另附 TACE 治療紀錄','免疫檢查點抑制劑的治療計畫 (treatment protocol)','有上消化道出血疑慮者：半年內的內視鏡評估報告','續用時：12 週內的 ECOG 與心肺肝腎功能評估、mRECIST 療效評定與影像'];
+      g.rules.push('每個適應症只給付一種免疫檢查點抑制劑，不得互換；無效或給付期滿後，不再給付這個適應症的標靶藥物');
+      g.rules.push('結束治療、停藥、續用未通過或給付期滿時，28 天內要在 VPN 系統登錄結案');
+      if(d==='nivo') g.notes.push('115 年 12 月 1 日起納入給付。');
+      g.docs=['病理或細胞檢查報告','ECOG ≤1 與心、肺、肝、腎功能的評估資料','12 週內的影像檢查與報告（不含 PET）','先前接受過的治療、完整用藥資料與治療結果；肝細胞癌另附 TACE 治療紀錄','免疫檢查點抑制劑的治療計畫 (treatment protocol)','有上消化道出血疑慮者：半年內的內視鏡評估報告','其他佐證病歷資料','續用時：12 週內的 ECOG 與心肺肝腎功能評估、mRECIST 療效評定與影像'];
     } else {
       g.rules.push(BASE);
       g.rules.push('須事前審查；初次申請以 3 個月為限，之後每 3 個月評估一次，送審附影像，沒有惡化才能續用');
@@ -267,10 +273,10 @@ function items(s){
       g.head = g.st==='ok' ? '可以申請，須事前審查' : bad[0].tx.replace(/（.*$/,'').replace('下面三項至少符合一項','肝外轉移、大血管侵犯、TACE 失敗三項都沒有')+(bad.length>1?'，另有 '+(bad.length-1)+' 項不符':'')+(bad[0].tx.indexOf('Child-Pugh')===0?'：目前 '+s.cp:'');
       if(g.st!=='ok' && bad[0].tx.indexOf('下面三項')!==0 && bad[0].tx.indexOf('Child-Pugh')!==0) g.head='不符：'+g.head;
     } else if(s.fl===d && !failed){
-      if(cpA){ g.st='on'; g.head = io ? '每 12 週評估一次；連續兩次 SD 或 PD 就不能續用' : '每 3 個月評估一次，沒有惡化才能續用'; }
+      if(cpA){ g.st='on'; g.head = d==='durva' ? '每 12 週評估一次；連續兩次 SD 或 PD 就不能續用' : io ? '每 12 週評估一次；PD 就不能續用' : '每 3 個月評估一次，沒有惡化才能續用'; }
       else { g.st='na'; g.head='使用中，但目前 Child-Pugh '+s.cp+'：續用能不能核准請確認'; }
     } else {
-      g.st='bad'; g.head = s.fl===d ? '已判定治療失敗，不能再申請' : '已經用過 '+FL[s.fl]+'，四者只給付一種';
+      g.st='bad'; g.head = s.fl===d ? '已判定治療失敗，不能再申請' : '已經用過 '+FL[s.fl]+'，五者只給付一種';
     }
     out.push(g);
   });
@@ -294,13 +300,12 @@ function items(s){
     else if(inUse){ g.st='na'; g.head='使用中，但目前 Child-Pugh '+s.cp+'：續用能不能核准請確認'; }
     else { g.st=verdict(g.checks);
       g.head = g.st==='ok' ? '可以申請，須事前審查' : !soraFail ? why2 : !cpA ? 'Child-Pugh A 才給付：目前 '+s.cp : clash ? '已經用過 '+SL[s.sl]+'，不得互換' : 'AFP 未達 400 ng/mL'; }
-    g.notes.push(d==='rego' ? '條文取自健保署藥品給付規定查詢 9.51（113 年 6 月 1 日版），不在這次提供的 115 年 1 月修正規定裡。' : '條文是 110 年 5 月 1 日生效的 9.92，不在這次提供的 115 年 1 月修正規定裡，取自公開轉載，請以健保署查詢結果為準。');
     out.push(g);
   });
   { const g={id:'later', grp:'sys', name:'其他後線藥物', code:'藥品 9.69、9.74', st:'info', head:'目前沒有開放新病人申請的項目', checks:[], rules:[], docs:[], notes:[]};
     g.rules.push('免疫檢查點抑制劑單獨用於晚期肝細胞癌（9.69 第 1 點第 8 款）：只限 109 年 4 月 1 日前已經核准、符合續用條件的病人');
-    g.rules.push('Lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab 治療失敗後：不得申請 regorafenib 或 ramucirumab');
-    g.rules.push('Cabozantinib（9.74）：115 年 1 月版只列腎細胞癌與甲狀腺癌，沒有肝細胞癌');
+    g.rules.push('Lenvatinib、atezolizumab ＋ bevacizumab、durvalumab ＋ tremelimumab、nivolumab ＋ ipilimumab 治療失敗後：不得申請 regorafenib 或 ramucirumab');
+    g.rules.push('Cabozantinib（9.74）：只列腎細胞癌與甲狀腺癌，沒有肝細胞癌');
     g.rules.push('Regorafenib 或 ramucirumab 之後：條文沒有列第三線藥物');
     out.push(g);
   }
@@ -372,8 +377,8 @@ function pathway(s, list){
   let pos, next;
   if(!used){
     pos='還沒有用過全身性治療';
-    const okFirst=['sora','lenva','atezo','durva'].filter(d=>by[d].st==='ok');
-    next = okFirst.length ? '第一線可以申請：'+okFirst.map(d=>FL[d]).join('、')+'。四種裡只有 sorafenib 失敗後還有健保給付的第二線' : '第一線的給付條件目前都不符合，原因見下面各項';
+    const okFirst=FIRST.filter(d=>by[d].st==='ok');
+    next = okFirst.length ? '第一線可以申請：'+okFirst.map(d=>FL[d]).join('、')+'。五種裡只有 sorafenib 失敗後還有健保給付的第二線' : '第一線的給付條件目前都不符合，原因見下面各項';
   } else if(!failed){
     pos=FL[s.fl]+' 使用中';
     next = (s.fl==='sora'||s.fl==='lenva') ? '每 3 個月評估一次，送審附影像；沒有惡化才能續用' : '每 12 週評估一次（mRECIST）；自初次處方日起最多給付 2 年';
@@ -387,7 +392,7 @@ function pathway(s, list){
   return {pos, next};
 }
 
-if(typeof module!=='undefined') module.exports={items,pathway,albi,FL,SL,NST};
+if(typeof module!=='undefined') module.exports={items,pathway,albi,FL,SL,NST,FIRST};
 </script>
 <script>
 const $=id=>document.getElementById(id);
@@ -414,13 +419,14 @@ function render(){
   /* 路徑 */
   const row=(id,label,sub,cls)=>{ const g=r.by[id], done=state.fl===id&&state.flst==='fail', pl=done?['p-na','已失敗']:NST[g.st], here=g.st==='on'||(done&&!['rego','ramu'].some(d=>r.by[d].st==='on'||r.by[d].st==='na'&&state.sl===d));
     return '<button type="button" class="prow '+(cls||'')+(here?' cur':'')+'" data-go="'+id+'"><span class="pill '+pl[0]+'">'+pl[1]+'</span><span><b>'+label+'</b><small>'+sub+'</small></span></button>'; };
-  $('pathOut').innerHTML='<h3>第一線：四種只給付一種，不得互換</h3>'
+  $('pathOut').innerHTML='<h3>第一線：五種只給付一種，不得互換</h3>'
     +row('sora','sorafenib','失敗後 → 第二線，下面兩種擇一')
     +row('rego','↳ regorafenib','sorafenib 失敗後','sub')
     +row('ramu','↳ ramucirumab','sorafenib 失敗後，而且 AFP ≥400 ng/mL','sub')
     +row('lenva','lenvatinib','失敗後 → 沒有健保給付的後線')
     +row('atezo','atezolizumab ＋ bevacizumab','失敗後 → 沒有健保給付的後線')
     +row('durva','durvalumab ＋ tremelimumab','失敗後 → 沒有健保給付的後線')
+    +row('nivo','nivolumab ＋ ipilimumab','115 年 12 月起給付；失敗後 → 沒有健保給付的後線')
     +'<div class="prow end"><span class="pill p-na">說明</span><span><b>第三線</b><small>條文沒有列；cabozantinib 沒有肝細胞癌的給付</small></span></div>';
   /* 各項 */
   document.querySelectorAll('#out details').forEach(d=>{ d.open?open.add(d.id):open.delete(d.id); });
@@ -441,7 +447,7 @@ function render(){
 
 function summaryText(){
   const r=calc(), L=r.list.filter(g=>g.st==='ok'||g.st==='on');
-  const T=['HCC 健保給付檢核（依 115 年 1 月版規定比對）'];
+  const T=['HCC 健保給付檢核（藥品依 115 年 12 月 23 日版、特材依 115 年 1 月版）'];
   T.push('病人：Child-Pugh '+state.cp+'，ECOG '+(state.ps==='01'?'0–1':'2 以上')+(state.bclc?'，BCLC '+state.bclc:'')+(state.size!==''?'，最大腫瘤 '+state.size+' cm':'')+(state.n!==''?'，'+state.n+' 顆':'')+(r.al?'，ALBI grade '+r.al.grade:'')
     +(state.ehs?'，肝外轉移':'')+(state.mvi==='pv'?'，大血管侵犯（主門靜脈或第一、二分支）':state.mvi==='other'?'，大血管侵犯（其他位置）':'')+(state.afp?'，AFP ≥400 ng/mL':'')+(state.tace==='yes'?'，TACE 失敗（12 個月內 ≥3 次局部治療）':''));
   T.push('全身性治療：'+r.p.pos+'。'+r.p.next);
