@@ -55,7 +55,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="top">
   <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
   <h1>HCC 分期與療效</h1>
-  <p>BCLC（國際版 2026、台灣癌登版）、AJCC 第 8 版、Child-Pugh、ALBI、mRECIST</p>
+  <p>BCLC（國際版 2026、台灣癌登版）、AJCC 第 8 版、Child-Pugh、ALBI、mRECIST、診斷標準</p>
 </header>
 
 <style>
@@ -242,6 +242,44 @@ button,input,select{font:inherit;color:inherit}
 </section>
 
 <style>
+.dxsum{padding:10px 12px;font-size:.9375rem;line-height:1.55}
+.dxl{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+.p-fu{background:var(--accent-soft);color:var(--accent)}
+</style>
+<section class="sec" aria-labelledby="h-dx">
+  <h2 id="h-dx">7　診斷標準：影像或切片 <span class="hint">Diagnosis</span></h2>
+  <p class="hint">選背景肝病、結節大小與動態影像的表現，看各指引認為影像就能診斷，還是要切片 (biopsy)。</p>
+  <label class="field">背景 (at-risk population)
+    <select data-k="dxBg"><option value="cir">肝硬化 (cirrhosis)</option><option value="hbv">慢性 B 型肝炎，沒有肝硬化</option><option value="hcv">慢性 C 型肝炎，沒有肝硬化</option><option value="prior">曾經有 HCC</option><option value="none">以上都沒有</option></select></label>
+  <label class="field">結節大小
+    <select data-k="dxSize"><option value="ge1">1 cm 以上</option><option value="lt1">小於 1 cm</option></select></label>
+  <label class="field">多相位 CT／MRI 的表現
+    <select data-k="dxImg"><option value="typ">典型：nonrim APHE 加 washout（1 cm 以上即 LR-5）</option><option value="atyp">不典型：沒有 APHE，或有 APHE 沒有 washout（LR-3、LR-4）</option><option value="m">Targetoid 或其他非 HCC 惡性的特徵（LR-M）</option><option value="tiv">靜脈內腫瘤 (tumor in vein, LR-TIV)</option></select></label>
+  <div class="card dxsum" id="dxSum"></div>
+  <div id="dxOut" class="sec" style="gap:8px"></div>
+  <details class="card">
+    <summary style="padding:10px 12px;cursor:pointer;font-weight:600;font-size:.9375rem">一定要切片，或影像條件不能用的情況</summary>
+    <ul class="dxl">
+      <li>沒有肝硬化、沒有慢性 B 肝、也沒有 HCC 病史：AASLD 與 EASL 都要求病理確診。台灣與韓國把沒有肝硬化的慢性 C 肝也算高危險群，歐美不算。</li>
+      <li>LR-M（targetoid、rim APHE 等）：要切片，因為可能是膽管癌 (cholangiocarcinoma) 或混合型肝癌 (combined HCC-CCA)。</li>
+      <li>LR-TIV：AASLD 建議切片。</li>
+      <li>影像不符合典型條件：EASL 要切片；AASLD 的 LR-4 由多專科團隊決定 3 個月內重做影像或切片。</li>
+      <li>LI-RADS 不適用的族群：未滿 18 歲、先天性肝纖維化 (congenital hepatic fibrosis) 造成的肝硬化、血管性疾病造成的肝硬化（Budd-Chiari、慢性門靜脈阻塞、心因性鬱血、Fontan 等）。</li>
+      <li>AFP 再高也不能單獨當作診斷依據（AASLD）。</li>
+    </ul>
+  </details>
+  <details class="card">
+    <summary style="padding:10px 12px;cursor:pointer;font-weight:600;font-size:.9375rem">切片的限制，以及健保要不要病理報告</summary>
+    <ul class="dxl">
+      <li>切片的敏感度約 70–93%，小於 2 cm 的腫瘤可低到約 60%；陰性不能排除 HCC，結果不確定時建議再切一次（AASLD）。</li>
+      <li>出血、針道種植 (tumor seeding) 等併發症約 3%，用同軸針 (coaxial needle) 後已明顯下降（AASLD）。</li>
+      <li>早期 HCC 與 dysplastic nodule 的區分要用粗針切片 (core needle biopsy)，細針抽吸不夠（KLCA-NCC）。</li>
+      <li>健保：免疫檢查點抑制劑（atezolizumab、durvalumab、nivolumab 的組合）初次申請要附病理或細胞檢查報告，影像已可診斷也一樣。Sorafenib、lenvatinib、regorafenib、ramucirumab 的條文只要求影像資料（藥品給付規定 115 年 12 月 23 日版）。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
 .foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 .foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 .foot a{color:var(--accent)}
@@ -257,6 +295,7 @@ button,input,select{font:inherit;color:inherit}
     <li>AJCC：Cancer Staging Manual 第 8 版，肝臟章節。肝臟目前還沒有 Version 9。</li>
     <li>ALBI：Johnson PJ, et al. J Clin Oncol 2015;33:550–558。mALBI 以 −2.27 把 grade 2 分成 2a、2b。</li>
     <li>mRECIST：Lencioni R, Llovet JM. Semin Liver Dis 2010;30:52–60；Llovet JM, Lencioni R. J Hepatol 2020;72:288–306。</li>
+    <li>診斷標準：依 AASLD 2023、EASL 2025、TLCA 2023、APASL 2017、KLCA-NCC 2022 的建議條文整理，出處列在每一項裡。日本 JSH 的全文沒有取得，沒有列入。「典型」「不典型」是簡化的分法，實際分類請用 LI-RADS。</li>
     <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
   </ul>
 </footer>
@@ -630,14 +669,74 @@ function mrecist(s){
   else overall = target;
   return {target, overall, vsBase:(cur-base)/base*100, vsNadir: ref>0 ? (cur-ref)/ref*100 : null, ref};
 }
-if(typeof module!=='undefined') module.exports={enSummary,tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
+/* ---------- 診斷標準：影像即可診斷，或需要切片（各指引） ---------- */
+/* d.dxBg：cir 肝硬化｜hbv 慢性 B 肝無肝硬化｜hcv 慢性 C 肝無肝硬化｜prior 曾有 HCC｜none 都沒有
+   d.dxSize：lt1｜ge1　　d.dxImg：typ 典型（nonrim APHE ＋ washout）｜atyp 不典型｜m LR-M｜tiv 靜脈內腫瘤
+   st：img 影像即可｜bx 需要切片｜mdt 追蹤或切片｜fu 追蹤 */
+function dxcrit(d){
+  const bg=d.dxBg, small=d.dxSize==='lt1', im=d.dxImg, out=[];
+  const liR = bg==='cir'||bg==='hbv'||bg==='prior';          /* LI-RADS 族群：AASLD、EASL */
+  const asia = bg==='cir'||bg==='hbv'||bg==='hcv';            /* 台灣、韓國的高危險群 */
+  const P=(id,name,year,st,head,pts,src)=>out.push({id,name,year,st,head,pts,src});
+
+  { let st,head; const pts=[];
+    if(!liR){ st='bx'; head='病理確診：沒有肝硬化也沒有慢性 B 肝時，影像條件的準確度不足'; }
+    else if(im==='m'){ st='bx'; head='LR-M 要切片'; pts.push('LR-M 幾乎都是惡性，但只有約三到四成是 HCC'); }
+    else if(im==='tiv'){ st='bx'; head='LR-TIV 建議切片'; pts.push('LR-TIV 是 HCC 的陽性預測值較低'); }
+    else if(small){ st='fu'; head='小於 1 cm：3–6 個月後以超音波與 AFP 追蹤'; pts.push('CT、MRI 對 <1 cm 病灶的診斷表現不佳','連續兩次以上追蹤都穩定，可回到每半年一次的監測'); }
+    else if(im==='typ'){ st='img'; head='LR-5 可直接診斷 HCC，不需要切片'; pts.push('LR-5 是 HCC 的機率 95–99%','10–19 mm：nonrim APHE 加 washout 或 threshold growth，或加兩項主要特徵；≥20 mm：nonrim APHE 加任一項主要特徵','多專科團隊仍可考慮對 LR-4、LR-5 切片，用來確認診斷或做分子分析'); }
+    else { st='mdt'; head='LR-4：多專科討論，3 個月內重做 CT／MRI 或直接切片；LR-3：3–6 個月後重做 CT／MRI'; pts.push('LR-4 是 HCC 的機率約 75%，LR-3 約 30%','診斷結果會馬上影響處置時，建議切片而不是等追蹤'); }
+    if(bg==='hbv') pts.push('沒有肝硬化的慢性 B 肝：文中驗證的是 HCC 風險中到高的病人（例如 PAGE-B ≥10）');
+    pts.push('AFP 或 liquid biopsy 不能單獨用來診斷 HCC');
+    P('aasld','AASLD 美國肝病研究學會','2023',st,head,pts,'Singal AG, et al. Hepatology 2023;78:1922–1965（採用 LI-RADS）');
+  }
+  { let st,head; const pts=[];
+    if(!liR){ st='bx'; head='要切片：非侵入性條件只適用於肝硬化、慢性 B 肝或曾有 HCC 的病人'; }
+    else if(im==='m'){ st='bx'; head='LR-M：流程圖走切片'; }
+    else if(im==='tiv'){ st='bx'; head='不符合非侵入性診斷條件時要切片'; pts.push('指引採用 LI-RADS 的 LR-TIV 類別，沒有另訂處置'); }
+    else if(small){ st='fu'; head='未達 LR-5 的大小門檻（10 mm），不能用影像診斷'; pts.push('追蹤方式這裡沒有整理，請看原文'); }
+    else if(im==='typ'){ st='img'; head='LR-5 可用影像診斷（LI-RADS CT/MR v2018 或 CEUS v2017）'; pts.push('多相位 CT 與動態 MRI 都可以，沒有優先順序','MRI 用 extracellular agent 優於 gadoxetic acid；過渡期或肝膽期的低訊號只算輔助特徵，不等於 washout','CEUS：nonrim APHE 加上晚出現（>60 秒）而且輕度的 washout'); }
+    else { st='bx'; head='不符合非侵入性診斷條件時要切片'; }
+    pts.push('切片時建議同時取非腫瘤的肝實質；不建議常規做分子分析');
+    P('easl','EASL 歐洲肝臟研究學會','2025',st,head,pts,'EASL Clinical Practice Guidelines. J Hepatol 2025;82:315–374');
+  }
+  { let st,head; const pts=[];
+    if(bg==='prior'){ st='mdt'; head='條文只列肝硬化與慢性 B、C 型肝炎，沒有另外寫曾有 HCC 的病人'; pts.push('有肝硬化或慢性 B、C 肝時，請改選那個背景'); }
+    else if(!asia){ st='bx'; head='沒有肝硬化，也沒有慢性 B、C 肝：可做切片'; }
+    else if(small){ st='fu'; head='小於 1 cm 而且無法確定惡性：每 3–6 個月追蹤超音波、AFP 及／或 PIVKA-II'; }
+    else if(im==='typ'){ st='img'; head='大於 1 cm、典型血管表現：不必切片就能診斷'; pts.push('CEUS、多相位 CT、MRI 或 EOB-MRI 都可以','指引仍鼓勵取得組織證明 (tissue proof)'); }
+    else { st='bx'; head='血管表現不典型：可做切片'; pts.push('不適合切片時，EOB-MRI 肝膽期低訊號或 CEUS Kupffer 期低灌流可作為替代的診斷依據'); if(im==='m'||im==='tiv') pts.push('指引沒有使用 LR-M、LR-TIV 的分類'); }
+    pts.push('切片結果不是 HCC：每 3–6 個月追蹤影像與 AFP、PIVKA-II，共 2 年，直到結節消失、變大或出現典型表現');
+    P('tlca','TLCA 台灣肝癌醫學會、GEST','2023',st,head,pts,'Teng W, et al. Liver Cancer 2024;13:468–486');
+  }
+  { let st,head; const pts=[];
+    if(bg==='none'){ st='mdt'; head='條文沒有寫明沒有慢性肝病的病人能不能只靠影像診斷'; pts.push('典型血管表現（動脈期顯影加門脈期 washout）在這份指引可用影像診斷，但條文沒有交代適用族群','AASLD 與 EASL 對這類病人都要求切片'); }
+    else if(im==='typ'){ st='img'; head='典型血管表現（動脈期顯影加門脈期 washout）：不論大小都可以用影像診斷'; pts.push('動態 CT、動態 MRI 或 CEUS 都可以','要先排除 high-flow 血管瘤、膽管癌與混合型肝癌'); }
+    else if(im==='atyp'){ st='mdt'; head='不典型：要再做進一步檢查'; pts.push('有動脈期顯影但沒有 washout：EOB-MRI 肝膽期低訊號可診斷 HCC；等訊號或高訊號要切片','沒有動脈期顯影而肝膽期低訊號：建議做 Sonazoid CEUS；≥1 cm 建議切片，用來區分早期 HCC 與 dysplastic nodule'); }
+    else { st='mdt'; head='指引沒有 LR-M、LR-TIV 的分類；典型血管表現以外的病灶要進一步檢查'; pts.push('要排除膽管癌與混合型肝癌'); }
+    P('apasl','APASL 亞太肝臟研究學會','2017',st,head,pts,'Omata M, et al. Hepatol Int 2017;11:317–370');
+  }
+  { let st,head; const pts=[];
+    if(bg==='none'){ st='bx'; head='不在高危險群（慢性 B 肝、慢性 C 肝、肝硬化）：以病理診斷'; }
+    else if(bg==='prior'&&im==='typ'){ st='img'; head='曾有 HCC：新出現或變大的結節有典型表現，不論大小都可診斷為復發'; pts.push('只有輔助特徵時，要加上變大才算'); }
+    else if(im==='m'||im==='tiv'){ st='bx'; head='影像不典型而難以確診時要切片'; pts.push('影像診斷條件不能用在 targetoid 表現或 T2 明顯高訊號的病灶'); }
+    else if(small){ st='fu'; head='小於 1 cm：6 個月內追蹤'; }
+    else if(im==='typ'){ st='img'; head='≥1 cm、APHE 加 washout：可診斷為 definite HCC'; pts.push('多相位 CT 或 MRI；用 hepatocyte-specific agent 時，肝膽期的低訊號也算 washout','病灶不能有 T2 明顯高訊號或 targetoid 表現','CEUS 是第二線：APHE 加上晚出現（≥60 秒）而且輕度的 washout，或 Kupffer 期 washout'); }
+    else { st='mdt'; head='靠輔助特徵歸為 probable HCC：3 個月內追蹤影像或切片；indeterminate：6 個月內追蹤影像或切片'; pts.push('沒有 APHE：要有一項偏惡性、一項偏 HCC 的輔助特徵；有 APHE 沒有 washout：一項輔助特徵即可'); }
+    pts.push('血管性疾病造成的肝硬化（Budd-Chiari、Fontan 相關肝病）常有類似 HCC 的良性增生結節，影像診斷要小心');
+    P('klca','KLCA-NCC 韓國','2022',st,head,pts,'2022 KLCA-NCC Korea Practice Guidelines. Clin Mol Hepatol 2022;28:583–705');
+  }
+  return out;
+}
+
+if(typeof module!=='undefined') module.exports={dxcrit,enSummary,tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
 </script>
 
 <script>
 /* ---------- 畫面 ---------- */
 const $ = id => document.getElementById(id);
-const DEMO = {n:'1',s1:'6',s2:'',s3:'',vi:'none',n1:false,m1:false,adj:false,ps:'0',bili:'0.9',alb:'3.8',inr:'1.1',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,mb:'60',mn:'',mc:'35',nt:'none',newles:false};
-const BLANK = {n:'',s1:'',s2:'',s3:'',vi:'none',n1:false,m1:false,adj:false,ps:'0',bili:'',alb:'',inr:'',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,mb:'',mn:'',mc:'',nt:'none',newles:false};
+const DEMO = {n:'1',s1:'6',s2:'',s3:'',vi:'none',n1:false,m1:false,adj:false,ps:'0',bili:'0.9',alb:'3.8',inr:'1.1',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,mb:'60',mn:'',mc:'35',nt:'none',newles:false,dxBg:'cir',dxSize:'ge1',dxImg:'typ'};
+const BLANK = {n:'',s1:'',s2:'',s3:'',vi:'none',n1:false,m1:false,adj:false,ps:'0',bili:'',alb:'',inr:'',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,mb:'',mn:'',mc:'',nt:'none',newles:false,dxBg:'cir',dxSize:'ge1',dxImg:'typ'};
 const state = Object.assign({demo:true}, DEMO);
 const ST = {ok:['p-ok','符合'], bad:['p-bad','不符合'], na:['p-na','資料不足'], skip:['p-na','不適用']};
 const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
@@ -651,8 +750,20 @@ function calc(){
 const enText = r => enSummary(state, r.t, r.cp, r.al, r.a, r.b, r.j, r.bd);
 const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
 
+/* 診斷標準 */
+const DXST={img:['p-ok','影像即可'],bx:['p-bad','需要切片'],mdt:['p-warn','追蹤或切片'],fu:['p-fu','追蹤']};
+function renderDx(){
+  const L=dxcrit(state), c={img:0,bx:0,mdt:0,fu:0}; L.forEach(g=>c[g.st]++);
+  const parts=[]; if(c.img) parts.push(c.img+' 份影像即可診斷'); if(c.bx) parts.push(c.bx+' 份需要切片'); if(c.mdt) parts.push(c.mdt+' 份要追蹤或切片'); if(c.fu) parts.push(c.fu+' 份建議追蹤');
+  $('dxSum').innerHTML='<b>'+L.length+' 份指引：</b>'+parts.join('、')+'。';
+  const open=new Set([...document.querySelectorAll('#dxOut details[open]')].map(d=>d.dataset.g));
+  $('dxOut').innerHTML=L.map(g=>'<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead"><span class="pill '+DXST[g.st][0]+'" style="margin-right:8px;vertical-align:1px">'+DXST[g.st][1]+'</span>'+g.head+'</span></summary>'
+    +'<dl class="rules"><dt>說明</dt><dd>'+li(g.pts)+'</dd><dt>出處</dt><dd class="src">'+g.src+'</dd></dl></details>').join('');
+}
+
 function render(){
   const r = calc();
+  renderDx();
   /* 控制項同步 */
   document.querySelectorAll('.seg[data-k]').forEach(g=>{
     const k=g.dataset.k, auto = k==='cpManual' && !r.cp.manual;

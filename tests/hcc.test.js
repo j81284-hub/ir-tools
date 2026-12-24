@@ -38,3 +38,26 @@ test('HCC 英文報告摘要：一句、只用 ASCII', () => {
     assert.equal((t.match(/\.(\s|$)/g) || []).length, 1, t);
   }
 });
+
+test('診斷標準：影像即可或需要切片', () => {
+  const M = load('hcc/index.html');
+  const S = (dxBg, dxSize, dxImg) => Object.fromEntries(M.dxcrit({dxBg, dxSize, dxImg}).map(g => [g.id, g.st]));
+  let r = S('cir', 'ge1', 'typ');
+  for (const k of ['aasld', 'easl', 'tlca', 'apasl', 'klca']) assert.equal(r[k], 'img', k + '：肝硬化、≥1 cm、典型表現應可用影像診斷');
+  r = S('none', 'ge1', 'typ');
+  for (const k of ['aasld', 'easl', 'tlca', 'klca']) assert.equal(r[k], 'bx', k + '：沒有危險因子要切片');
+  assert.notEqual(r.apasl, 'img');
+  r = S('hcv', 'ge1', 'typ');
+  assert.equal(r.aasld, 'bx'); assert.equal(r.easl, 'bx'); assert.equal(r.tlca, 'img'); assert.equal(r.klca, 'img');
+  r = S('cir', 'ge1', 'm');
+  for (const k of ['aasld', 'easl', 'tlca', 'klca']) assert.equal(r[k], 'bx', k + '：LR-M 要切片');
+  r = S('cir', 'ge1', 'tiv'); assert.equal(r.aasld, 'bx'); assert.equal(r.easl, 'bx');
+  r = S('cir', 'ge1', 'atyp'); assert.equal(r.aasld, 'mdt'); assert.equal(r.easl, 'bx'); assert.equal(r.klca, 'mdt');
+  r = S('cir', 'lt1', 'typ'); assert.equal(r.aasld, 'fu'); assert.equal(r.tlca, 'fu'); assert.equal(r.klca, 'fu'); assert.equal(r.apasl, 'img');
+  r = S('prior', 'lt1', 'typ'); assert.equal(r.klca, 'img');
+  for (const bg of ['cir', 'hbv', 'hcv', 'prior', 'none']) for (const sz of ['ge1', 'lt1']) for (const im of ['typ', 'atyp', 'm', 'tiv']) {
+    const L = M.dxcrit({dxBg: bg, dxSize: sz, dxImg: im});
+    assert.equal(L.length, 5);
+    for (const g of L) { assert.ok(['img', 'bx', 'mdt', 'fu'].includes(g.st)); assert.ok(g.head && g.src && g.pts.length >= 1, g.id); }
+  }
+});
