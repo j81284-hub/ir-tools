@@ -6,6 +6,7 @@
 - `coag/`：術前凝血與停藥查詢
 - `hcc/`：HCC 分期與療效
 - `hcc-stage/`：HCC 分期（個管師版，只有分期）
+- `ovary/`：卵巢癌分期與治療
 - `sw.js`：離線快取。**每次更新內容後，請把檔案裡的 `VERSION` 改成新的字串**，使用者才會清掉舊快取
 - `icons/`、`*.webmanifest`：主畫面圖示與安裝設定
 
@@ -17,3 +18,10 @@
 4. 等一兩分鐘，網址會是 `https://<你的帳號>.github.io/ir-tools/`
 
 其他靜態網站空間（Netlify、Cloudflare Pages、醫院或自己的網域）做法相同：整個資料夾原樣上傳即可。離線功能需要 HTTPS。
+
+## 開發與部署流程
+
+- 版本控制：所有更動都進 `main`，一個更動一個 commit。
+- 測試：`node --test`（Node 20 以上，不需安裝套件）。`tests/` 會直接取出各頁面 `<script id="logic">` 裡的純函式來驗證分期與判讀邏輯，並檢查首頁連結、manifest、圖示與 `sw.js` 的離線快取清單有沒有漏。
+- CI/CD：`.github/workflows/deploy.yml`。推到 `main` 後 GitHub Actions 先跑測試，通過才把 `main` 發佈到 `gh-pages`，GitHub Pages 從 `gh-pages` 上線；測試沒過就不會部署。
+- 新增或修改頁面時，記得把檔案加進 `sw.js` 的 `CORE`，並把 `VERSION` 往上加，使用者才會拿到新版；漏加清單時測試會擋下來。
