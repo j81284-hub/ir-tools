@@ -417,6 +417,36 @@ function burden(s, t){
   return out;
 }
 
+/* ---------- 英文報告摘要：最多三句（分期、肝功能、移植條件），只用 ASCII 字元 ---------- */
+function enSummary(s, t, cp, al, a, b, j, bd){
+  if(!t||!a||!b||!j) return '';
+  const cm=x=>(Math.round(x*10)/10)+' cm', and=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+  const spread = s.vi==='macro'||s.vi==='major'||s.n1||s.m1, pos=[], neg=[];
+  if(s.vi==='micro') pos.push('microvascular invasion');
+  else if(s.vi==='macro') pos.push('macrovascular invasion not involving a major branch');
+  else if(s.vi==='major') pos.push('invasion of a major portal or hepatic vein branch');
+  else neg.push('vascular invasion');
+  if(s.adj) pos.push('direct invasion of adjacent organs or perforation of the visceral peritoneum');
+  if(s.n1) pos.push('regional nodal metastasis');
+  if(s.m1) pos.push('distant metastasis');
+  if(!s.n1&&!s.m1) neg.push('nodal/distant metastasis'); else if(!s.n1) neg.push('nodal metastasis'); else if(!s.m1) neg.push('distant metastasis');
+  const bclc = a.stage===b.stage ? 'BCLC stage '+a.stage+' (2026 update and Taiwan Cancer Registry 2019 version)'
+    : 'BCLC stage '+a.stage+' (2026 update; stage '+b.stage+' by the Taiwan Cancer Registry 2019 version)';
+  const out=[(t.n===1 ? 'Solitary HCC, '+cm(t.max) : 'Multifocal HCC ('+t.n+' nodules, largest '+cm(t.max)+')')
+    +(pos.length?', with '+and(pos):'')+(neg.length?', without '+neg.join(' or '):'')
+    +'; '+bclc+', AJCC 8th edition '+j.T+' '+j.N+' '+j.M+' (stage '+j.stage+').'];
+  out.push('Child-Pugh class '+cp.cls+(cp.score?' ('+cp.score+' points)':'')+(al?', ALBI grade '+al.m+' (score '+al.score.toFixed(2)+')':'')+', ECOG PS '+(s.ps||'0')+'.');
+  if(spread) out.push('Beyond Milan and UCSF criteria because of macrovascular invasion or extrahepatic spread.');
+  else {
+    const nm={'Milan':'Milan','UCSF':'UCSF','Up-to-seven':'up-to-seven'}, c=bd.filter(x=>nm[x.k]);
+    const ok=c.filter(x=>x.st==='ok').map(x=>nm[x.k]), bad=c.filter(x=>x.st==='bad').map(x=>nm[x.k]);
+    if(ok.length&&bad.length) out.push('Beyond '+and(bad)+' criteria but within '+and(ok)+' criteria.');
+    else if(ok.length) out.push('Within '+and(ok)+' criteria.');
+    else if(bad.length) out.push('Beyond '+and(bad)+' criteria.');
+  }
+  return out.join(' ');
+}
+
 /* ---------- 各指引的治療建議：依各指引自己的分類節點對應 ---------- */
 function guidelines(s, t, cp, a){
   if(!t || !a) return [];
@@ -602,7 +632,7 @@ function mrecist(s){
   else overall = target;
   return {target, overall, vsBase:(cur-base)/base*100, vsNadir: ref>0 ? (cur-ref)/ref*100 : null, ref};
 }
-if(typeof module!=='undefined') module.exports={tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
+if(typeof module!=='undefined') module.exports={enSummary,tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
 </script>
 
 <script>
@@ -620,6 +650,7 @@ function calc(){
   const a=bclcIntl(state,t,cp), b=bclcTw(state,t,cp);
   return {t, cp, al:albi(state), a, b, diff:diffReason(state,t,cp,a,b), j:ajcc(state,t), bd:burden(state,t), gl:guidelines(state,t,cp,a), mr:mrecist(state)};
 }
+const enText = r => enSummary(state, r.t, r.cp, r.al, r.a, r.b, r.j, r.bd);
 const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
 
 function render(){
@@ -651,6 +682,8 @@ function render(){
     h+='<div class="grid2"><div class="card mini"><small>Child-Pugh</small><b>'+r.cp.cls+(r.cp.score?' '+r.cp.score+' 分':'')+'</b><span>'+(r.cp.manual?'手動選擇':'A 5–6、B 7–9、C 10–15')+'</span></div>'
       +'<div class="card mini"><small>ALBI</small><b>'+(r.al?'Grade '+r.al.m:'—')+'</b><span>'+(r.al?'分數 '+r.al.score.toFixed(2):'需 bilirubin 與 albumin')+'</span></div></div>';
     h+='<ul class="card crit">'+r.bd.map(c=>'<li><span class="pill '+ST[c.st][0]+'">'+ST[c.st][1]+'</span><span><b>'+c.k+'</b>　'+c.tx+'</span></li>').join('')+'</ul>';
+    h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，最多 3 句</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+      +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+enText(r)+'</p></article>';
   }
   $('results').innerHTML=h;
   /* 各指引治療建議：保留使用者展開的項目 */
@@ -693,6 +726,11 @@ document.addEventListener('click', e=>{
   const g=b.closest('.seg[data-k]');
   if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
   else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyEnBtn'){
+    const msg=$('copyMsg'), txt=enText(calc());
+    try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent='已複製英文摘要';},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+    catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+  }
   else if(b.id==='copyBtn'){
     const msg=$('copyMsg'), txt=summaryText();
     if(!txt){ msg.textContent='請先填腫瘤數目與直徑'; return; }
