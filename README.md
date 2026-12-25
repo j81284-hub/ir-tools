@@ -5,7 +5,7 @@
 - `index.html`：工具首頁與安裝說明
 - `coag/`：術前凝血與停藥查詢
 - `hcc/`：HCC 分期與療效
-- `hcc-stage/`：HCC 分期（個管師版，只有分期）
+- `hcc-stage/`：HCC 分期（個管師版，只有分期）。**2026-12-25 定版，不再修改**；`tests/hcc-stage-frozen.test.js` 會擋下任何改動
 - `lirads/`：LI-RADS 判讀（CT/MRI v2018 診斷、TRA v2024）
 - `nhi/`：HCC 健保給付查詢（藥品與特材給付條件、後線路徑、送審檢核表）
 - `ovary/`：卵巢癌分期與療效
