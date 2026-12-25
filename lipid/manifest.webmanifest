@@ -1,0 +1,25 @@
+{
+ "name": "高血脂：風險分級與健保給付",
+ "short_name": "高血脂",
+ "description": "高血脂：台灣 ASCVD 風險分級、LDL-C 目標、各指引建議與健保降血脂藥物給付檢核。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#7a4b12",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/lipid-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/lipid-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

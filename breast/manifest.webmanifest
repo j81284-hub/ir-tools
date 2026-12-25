@@ -1,0 +1,25 @@
+{
+ "name": "乳癌分期與治療",
+ "short_name": "乳癌",
+ "description": "乳癌：AJCC 第 8 版解剖分期、亞型、各指引治療建議、RECIST 1.1。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#b03a6b",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/breast-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/breast-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

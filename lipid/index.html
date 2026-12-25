@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高血脂：風險分級與健保給付</title>
+<meta name="description" content="高血脂：台灣 ASCVD 風險分級、LDL-C 目標、各指引建議與健保降血脂藥物給付檢核。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/lipid-180.png">
+<link rel="icon" href="../icons/lipid-192.png">
+<meta name="theme-color" content="#7a4b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>高血脂：風險分級與健保給付</h1>
+  <p>台灣 ASCVD 風險分級、LDL-C 目標、各指引建議；statin、ezetimibe、PCSK9、降三酸甘油酯藥物的健保檢核</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:.85fr 1.05fr 1.3fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-nhi">
+  <h2 id="h-nhi"><span class="hn"></span>健保給付 <span class="hint">NHI reimbursement</span></h2>
+  <p class="hint" id="nhiHead"></p>
+  <div id="nhiOut" class="sec"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引建議 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 高血脂：台灣 ASCVD 風險分級、LDL-C 目標、健保給付 ---------- */
+const L_VER = '藥品給付規定 115/12/23 版';
+const L_SRC = {
+  tw25:'2025 Consensus on the Clinical Pathway of Blood Cholesterol Management in Taiwan. Acta Cardiol Sin 2025. doi:10.6515/ACS.202503_41(2).20250215A',
+  dm24:'中華民國糖尿病學會、中華民國糖尿病衛教學會. Optimizing lipid control in Taiwanese diabetic patients. J Diabetes Investig 2024. doi:10.1111/jdi.14222',
+  intl:'轉述自評論文章（不是指引原文）：The 2026 ACC/AHA Dyslipidemia Guideline: A Critical and Transatlantic Perspective. Life (Basel) 2026. doi:10.3390/life16091470'
+};
+const L_LV = {
+  ex:{zh:'極高風險', s:'極高', start:55, goal:55, nh:85, nd:'處置各項可改善的心血管風險因子，與藥物治療並行'},
+  vh:{zh:'非常高風險', s:'非常高', start:70, goal:70, nh:100, nd:'處置各項可改善的心血管風險因子，與藥物治療並行'},
+  hi:{zh:'高風險', s:'高', start:100, goal:100, nh:130, nd:'生活型態改變與藥物治療並行'},
+  mo:{zh:'中風險', s:'中', start:115, goal:115, nh:145, nd:'給藥前應有 3–6 個月生活型態改變，並處置心血管風險因子'},
+  lo:{zh:'低風險', s:'低', start:130, goal:130, nh:160, nd:'給藥前應有 3–6 個月生活型態改變，並處置心血管風險因子'},
+  z:{zh:'0 項風險因子', s:'0 項', start:160, goal:160, nh:null, nd:'給藥前應有 3–6 個月生活型態改變，並處置心血管風險因子'}
+};
+function lipidRisk(s){
+  const age=num(s.age), ldl=num(s.ldl), hdl=num(s.hdl), male=s.sex==='m';
+  const cadAny = !!(s.cad||s.acs||s.mi1y||s.mi2||s.mvd||s.revasc);
+  const why=[]; let lv;
+  if(cadAny){
+    if(s.mi1y) why.push('冠狀動脈疾病，一年內曾心肌梗塞');
+    if(s.mi2) why.push('冠狀動脈疾病，心肌梗塞 ≥2 次');
+    if(s.mvd) why.push('冠狀動脈疾病，多支血管阻塞');
+    if(s.acs&&s.dm) why.push('急性冠心症合併糖尿病');
+    if(s.pad) why.push('冠狀動脈疾病合併周邊動脈疾病');
+    if(s.carotid) why.push('冠狀動脈疾病合併頸動脈狹窄');
+  }
+  if(s.pad && s.carotid && !cadAny) why.push('周邊動脈疾病合併頸動脈狹窄');
+  if(why.length) lv='ex';
+  else {
+    if(s.acs) why.push('急性冠心症病史');
+    if(s.revasc) why.push('接受過冠狀動脈再通術（PCI 或 CABG）');
+    if(s.stroke) why.push('缺血性中風或 TIA，合併動脈硬化相關疾病');
+    if(s.pad) why.push('周邊動脈疾病（再通術、肢體缺血症狀或截肢）');
+    if(s.carotid) why.push('頸動脈狹窄 ≥50%');
+    if(s.plaque) why.push('影像確認顯著斑塊（直徑狹窄 ≥50%）');
+    if(s.cad && !why.length) why.push('冠狀動脈疾病（確診）');
+    if(why.length) lv='vh';
+  }
+  const rf=[];
+  if(s.htn) rf.push('高血壓');
+  if(age!==null && ((male&&age>=45)||(!male&&age>=55))) rf.push(male?'男性 ≥45 歲':'女性 ≥55 歲');
+  if(s.fhx) rf.push('早發性冠心病家族史');
+  if(hdl!==null && hdl<(male?40:50)) rf.push('HDL-C '+(male?'<40':'<50'));
+  if(s.smoke) rf.push('抽菸');
+  if(s.mets) rf.push('代謝症候群');
+  if(!lv){
+    if(s.dm) why.push('糖尿病');
+    if(s.ckd) why.push('慢性腎臟病（透析前）');
+    if(ldl!==null && ldl>=190) why.push('LDL-C ≥190 mg/dL');
+    if(s.cac) why.push('冠狀動脈鈣化分數 ≥400');
+    if(why.length) lv='hi';
+    else { lv = rf.length>=2 ? 'mo' : rf.length===1 ? 'lo' : 'z'; why.push(rf.length ? rf.length+' 項心血管風險因子：'+rf.join('、') : '沒有列入計算的心血管風險因子'); }
+  }
+  return {lv, L:L_LV[lv], why, rf, cadAny, cadOnly: lv==='vh' && why.length===1 && why[0]==='冠狀動脈疾病（確診）'};
+}
+/* 表二（只適用表列品項） */
+function lipidT2(s){
+  const age=num(s.age), hdl=num(s.hdl), male=s.sex==='m';
+  const cadAny = !!(s.cad||s.acs||s.mi1y||s.mi2||s.mvd||s.revasc);
+  if(s.acs||s.mi1y||s.mi2||s.revasc) return {cat:'急性冠狀動脈症候群病史，或做過 PCI／CABG 的冠狀動脈粥狀硬化', start:'LDL-C ≥70', goal:'LDL-C <70', nd:'與藥物治療可並行'};
+  if(cadAny||s.stroke||s.dm) return {cat:'心血管疾病或糖尿病', start:'TC ≥160 或 LDL-C ≥100', goal:'TC <160 或 LDL-C <100', nd:'與藥物治療可並行'};
+  let n=0; if(s.htn) n++; if(age!==null&&((male&&age>=45)||(!male&&age>=55))) n++; if(s.fhx) n++; if(hdl!==null&&hdl<40) n++; if(s.smoke) n++;
+  if(n>=2) return {cat:'2 個以上危險因子', start:'TC ≥200 或 LDL-C ≥130', goal:'TC <200 或 LDL-C <130', nd:'給藥前應有 3–6 個月非藥物治療'};
+  if(n===1) return {cat:'1 個危險因子', start:'TC ≥240 或 LDL-C ≥160', goal:'TC <240 或 LDL-C <160', nd:'給藥前應有 3–6 個月非藥物治療'};
+  return {cat:'0 個危險因子', start:'LDL-C ≥190', goal:'LDL-C <190', nd:'給藥前應有 3–6 個月非藥物治療'};
+}
+function lipidNhi(s, R){
+  const ldl=num(s.ldl), tc=num(s.tc), hdl=num(s.hdl), tg=num(s.tg), L=R.L, out=[];
+  const onStatin = s.tx==='mod'||s.tx==='hi', early = R.lv==='ex'||R.lv==='vh'||R.lv==='hi';
+  const atGoal = ldl!==null && ldl<L.goal;
+  /* 表一：statin 起始與續用 */
+  let st, why;
+  if(ldl===null){ st='chk'; why='填入 LDL-C 才能比對起始值（'+L.zh+'：≥'+L.start+' mg/dL）。'; }
+  else if(s.tx==='none'){
+    if(ldl>=L.start){ if(early){ st='ok'; why='LDL-C '+ldl+' ≥ 起始值 '+L.start+'（'+L.zh+'），可與非藥物治療並行開始用藥。'; }
+      else if(s.life){ st='ok'; why='LDL-C '+ldl+' ≥ 起始值 '+L.start+'，而且已做 3–6 個月生活型態改變，可給中強度 statin。'; }
+      else { st='chk'; why='LDL-C '+ldl+' ≥ 起始值 '+L.start+'，但'+L.zh+'在給藥前應有 3–6 個月生活型態改變。'; } }
+    else { st='no'; why='LDL-C '+ldl+' 未達'+L.zh+'的起始值 '+L.start+' mg/dL。'; }
+  } else { st='ok'; why='已在治療：目標 LDL-C <'+L.goal+'，目前 '+ldl+'，'+(atGoal?'已達標，維持治療並定期追蹤。':'未達標，依處方規定調整。'); }
+  out.push({id:'t1', name:'降膽固醇藥物（statin 等）', sec:'2.6.1 表一', st, why, rules: (early ? [
+      '起始治療：依基線血脂值'+(R.lv==='hi'?'與臨床狀況':'、用藥史和臨床狀況')+'，給中至高強度 statin，或合併 ezetimibe'+(R.lv==='hi'?'；同時做生活型態改變':'')+'。',
+      '起始治療 6–8 週後驗血脂。達標就維持，每 6 個月追蹤；未達標先檢視服藥狀況，再考慮高強度或最大耐受劑量 statin，並考慮合併 non-statin（ezetimibe、PCSK9 單株抗體、siRNA、ATP citrate lyase 抑制劑）。',
+      '更動治療後 1–3 個月內追蹤是否達標；未達標就檢視服藥狀況，考慮調整藥物組合。'
+    ] : [
+      '起始治療：先做生活型態改變，並處置心血管風險因子。',
+      '3–6 個月後驗血脂。達標就維持，每 6–12 個月追蹤；未達標給中強度 statin。',
+      '中強度 statin 6–8 週後追蹤。未達標先檢視服藥狀況，可給高強度或最大耐受劑量 statin，或合併 non-statin。'
+    ]).concat(['起始值與目標：極高 ≥55／<55、非常高 ≥70／<70、高 ≥100／<100、中 ≥115／<115、低 ≥130／<130、0 項風險因子 ≥160／<160 mg/dL。','表一從 115/9/1 起適用；部分表列品項仍用表二（見下方「仍適用表二的品項」）。'])});
+  /* ezetimibe */
+  const durOk = s.dur==='w6'||s.dur==='m3';
+  if(s.tx==='intol'){ st='ok'; why='對 statin 無法耐受（如嚴重肌痛、肌炎），符合條件 1。'; }
+  else if(!onStatin){ st='no'; why='還沒用 statin。要先 statin 單一治療 6–8 週未達標，或對 statin 無法耐受。'; }
+  else if(ldl===null){ st='chk'; why='填入 LDL-C 才能判斷是否未達治療目標。'; }
+  else if(atGoal){ st='no'; why='LDL-C '+ldl+' 已達目標 <'+L.goal+'，不符合「未達治療目標」。'; }
+  else if(!durOk){ st='no'; why='statin 單一治療還沒滿 6–8 週。'; }
+  else { st='ok'; why='statin 單一治療 '+(s.dur==='m3'?'3 個月以上':'6–8 週以上')+'，LDL-C '+ldl+' 未達目標 <'+L.goal+'，可合併 ezetimibe。'+(s.dur==='w6'?'表列 4 個品項要滿 3 個月。':''); }
+  if(onStatin && s.eze!=='no' && ldl!==null){ st='ok'; why='已合併使用中。起始條件是 statin 單一治療 6–8 週未達治療目標（表列 4 個品項要 3 個月）。'; }
+  const ezSt=st;
+  out.push({id:'ez', name:'Ezetimibe', sec:'2.6.2', st, why, rules:[
+    '限原發性高膽固醇血症、同型接合子家族性高膽固醇血症、同型接合子性麥脂醇血症（植物脂醇血症）。',
+    '條件擇一：對 statin 發生無法耐受的不良反應（如 severe myalgia、myositis）；或 statin 單一治療 6–8 週未達治療目標，得與 statin 併用。',
+    '表列品項（Ezetity、Ezzicad、Ezta 10、Ezetimibe Sandoz）要 statin 單一治療 3 個月未達標才能併用。']});
+  if(!onStatin){ st='no'; why = s.tx==='intol' ? '複方含 statin；條文只有「statin 單一治療未達標」這一條路。' : '還沒用 statin 單一治療。'; }
+  else { st=ezSt; why = st==='ok' ? 'statin 單一治療已滿 6–8 週，LDL-C 未達目標，可改用複方。'+(s.dur==='w6'?'表列 7 個品項要滿 3 個月。':'') : st==='chk' ? '填入 LDL-C 才能判斷是否未達治療目標。' : atGoal ? 'LDL-C 已達目標。' : 'statin 單一治療還沒滿 6–8 週。'; }
+  out.push({id:'ezc', name:'Ezetimibe＋statin 複方', sec:'2.6.3', st, why, rules:[
+    '限原發性高膽固醇血症、同型接合子家族性高膽固醇血症 (HoFH)。',
+    'statin 單一治療 6–8 週未達治療目標才能用；表列品項（Agitin、Sacure、Ezta-SM、Zoliton、Cretrol）要滿 3 個月。',
+    '不得與 gemfibrozil 併用。']});
+  /* PCSK9 單抗、inclisiran */
+  const miss=[];
+  if(!s.mace) miss.push('要在重大心血管事件後一年內');
+  if(s.tx==='hi'){ if(s.dur!=='m3') miss.push('高強度或最大耐受 statin 要 3 個月以上'); if(s.eze!=='m3') miss.push('之後合併 ezetimibe 10 mg 要 3 個月以上'); }
+  else if(s.tx==='intol'){ if(s.eze!=='m3') miss.push('其他降血脂藥（至少含 ezetimibe 10 mg）要持續 3 個月'); }
+  else miss.push('要用到高強度或最大耐受劑量 statin（或確診不耐受）');
+  if(ldl===null) miss.push('要填 LDL-C'); else if(!(ldl>100)) miss.push('LDL-C 要仍高於 100 mg/dL（目前 '+ldl+'）');
+  st = miss.length ? 'no' : 'ok';
+  why = miss.length ? '還缺：'+miss.join('；')+'。' : '重大心血管事件後一年內，'+(s.tx==='intol'?'statin 不耐受且 ezetimibe 已 3 個月':'高強度 statin 加 ezetimibe 各滿 3 個月')+'，LDL-C '+ldl+' 仍 >100。要先送事前審查。';
+  out.push({id:'pcsk9', name:'PCSK9 血脂調節劑', sec:'2.6.4 evolocumab、alirocumab、inclisiran', st, tag: st==='ok'?'符合，要事前審查':undefined, why, rules:[
+    '限重大心血管事件後一年內、已用最大耐受劑量 statin 的成人：心肌梗塞、接受冠狀動脈或其他動脈再通術、動脈硬化相關缺血性腦中風等 ASCVD。',
+    '條件擇一：(1) 高強度 statin（rosuvastatin 20 mg 或 atorvastatin 40 mg 以上）或最大耐受劑量 3 個月以上，之後再合併 ezetimibe 10 mg 3 個月以上，LDL-C 仍 >100 mg/dL；(2) 對 statin 有禁忌或確診不耐受，其他降血脂藥（至少含 ezetimibe 10 mg）持續 3 個月，LDL-C 仍 >100 mg/dL。',
+    '事前審查，每次核准 12 個月；再申請時 LDL-C 比用藥前下降未達 30% 就不再給付。',
+    'Evolocumab、alirocumab 最高每兩週 1 支；inclisiran 第 0、3 個月各 1 支，之後每 6 個月 1 支（115/12/1 起）。不可併用其他 PCSK9 血脂調節劑。',
+    'Evolocumab 另可用於同合子家族性高膽固醇血症：最高耐受劑量 statin 加 ezetimibe 6 個月後 LDL-C 仍 >130 mg/dL，並符合基因或臨床條件；事前審查，每次 6 個月。']});
+  /* 三酸甘油酯 */
+  const cvd = R.cadAny||s.stroke||s.dm, ratio = (tc!==null&&hdl!==null&&hdl>0) ? tc/hdl : null;
+  const second = (ratio!==null&&ratio>5)||(hdl!==null&&hdl<40), secondUnknown = ratio===null&&hdl===null;
+  if(tg===null){ st='chk'; why='填入三酸甘油酯 (TG)。'; }
+  else if(tg<200){ st='no'; why='TG '+tg+' <200 mg/dL，未達起始值。'; }
+  else if(!cvd && tg>=500){ st='ok'; why='沒有心血管疾病，TG '+tg+' ≥500 mg/dL，可與非藥物治療並行，目標 <500。'; }
+  else if(secondUnknown){ st='chk'; why='TG '+tg+' ≥200；還要 TC/HDL-C >5 或 HDL-C <40，請填 TC 與 HDL-C。'; }
+  else if(!second){ st = 'no'; why='TG '+tg+' ≥200，但 TC/HDL-C 沒有 >5，HDL-C 也沒有 <40。'+(cvd&&tg>=500?'（表中 TG ≥500 那一列寫的是無心血管疾病病人。）':''); }
+  else if(cvd){ st='ok'; why='心血管疾病或糖尿病，TG '+tg+' ≥200 且 '+(ratio!==null&&ratio>5?'TC/HDL-C '+ratio.toFixed(1)+' >5':'HDL-C <40')+'，可與非藥物治療並行，目標 <200。'; }
+  else if(s.life){ st='ok'; why='TG '+tg+' ≥200 且 '+(ratio!==null&&ratio>5?'TC/HDL-C '+ratio.toFixed(1)+' >5':'HDL-C <40')+'，已做 3–6 個月非藥物治療，目標 <200。'; }
+  else { st='chk'; why='TG '+tg+' ≥200 且符合第二條件，但沒有心血管疾病時，給藥前應有 3–6 個月非藥物治療。'; }
+  out.push({id:'tg', name:'降三酸甘油酯藥物', sec:'2.6.1 降三酸甘油酯藥物給付規定表', st, why, rules:[
+    '心血管疾病或糖尿病：TG ≥200 且（TC/HDL-C >5 或 HDL-C <40），可與非藥物治療並行；目標 TG <200。',
+    '無心血管疾病：TG ≥200 且（TC/HDL-C >5 或 HDL-C <40），給藥前應有 3–6 個月非藥物治療；目標 TG <200。',
+    '無心血管疾病：TG ≥500，可與非藥物治療並行；目標 TG <500。',
+    '第一年每 3–6 個月抽血一次，第二年以後至少每 6–12 個月一次；留意肝功能異常、橫紋肌溶解症。',
+    '這張表的心血管疾病指冠狀動脈粥狀硬化（有心導管、缺氧性心電圖或負荷試驗證據）與缺血型腦血管疾病；周邊動脈疾病不在定義內。']});
+  const T=lipidT2(s);
+  out.push({id:'t2', name:'仍適用表二的品項', sec:'2.6.1 表二', st:'info', why:'如果開的是表列品項，這位病人在表二屬「'+T.cat+'」：起始值 '+T.start+'，目標 '+T.goal+'；'+T.nd+'。', rules:[
+    '表二只適用給付規定列出的品項（依健保代碼）：部分 simvastatin、lovastatin、pravastatin、fluvastatin、atorvastatin、rosuvastatin、pitavastatin 學名藥，pravastatin＋fenofibrate 複方 (Pravafen)，atorvastatin＋amlodipine 複方 (Caduet、Dualpress)。其餘品項都用表一。',
+    '表二分級：急性冠狀動脈症候群病史或 PCI／CABG ≥70；心血管疾病或糖尿病 TC ≥160 或 LDL-C ≥100；2 個以上危險因子 TC ≥200 或 LDL-C ≥130；1 個危險因子 TC ≥240 或 LDL-C ≥160；0 個危險因子 LDL-C ≥190。',
+    '表二危險因子：高血壓、男 ≥45 歲、女 ≥55 歲或停經、早發性冠心病家族史、HDL-C <40、吸菸（因吸菸才符合起步治療、未戒菸而要求用藥者應自費）。',
+    '第一年每 3–6 個月抽血一次，第二年以後至少每 6–12 個月一次。',
+    '處方前請用健保代碼對照給付規定的品項表；這裡沒有逐一列出代碼。']});
+  return out;
+}
+function lipidCalc(s){
+  const R=lipidRisk(s), L=R.L, ldl=num(s.ldl), tc=num(s.tc), hdl=num(s.hdl);
+  const nonHdl = (tc!==null&&hdl!==null&&tc>hdl) ? Math.round(tc-hdl) : null;
+  const atGoal = ldl!==null && ldl<L.goal, early = R.lv==='ex'||R.lv==='vh'||R.lv==='hi';
+  const need = ldl!==null && ldl>=L.goal ? Math.max(1, Math.ceil((ldl-L.goal)/ldl*100)) : null;
+  const nhi=lipidNhi(s,R), pc=nhi.find(x=>x.id==='pcsk9');
+  const rows=[['依據', R.why], ['LDL-C 目標','<'+L.goal+' mg/dL'+(L.nh?'；non-HDL-C <'+L.nh:'')], ['起始藥物值','LDL-C ≥'+L.start+' mg/dL；'+L.nd]];
+  rows.push(['目前', ldl===null ? '尚未填 LDL-C' : 'LDL-C '+ldl+(atGoal?'，已達標':'，未達標；至少要再降約 '+need+'%')+(nonHdl!==null?'；non-HDL-C '+nonHdl+(L.nh?(nonHdl<L.nh?'（達標）':'（未達標）'):''):'')]);
+  if(R.lv!=='ex'&&R.lv!=='vh') rows.push(['風險因子', R.rf.length ? R.rf.join('、') : '沒有']);
+  let short, long; const alerts=[];
+  if(ldl===null){ short='先填 LDL-C'; long='填入 LDL-C 後，會比對'+L.zh+'的起始值（≥'+L.start+'）與目標（<'+L.goal+'）。'; }
+  else if(s.tx==='none'){
+    if(ldl>=L.start){
+      if(early){ short='開始 statin'; long='LDL-C '+ldl+' 已達'+L.zh+'起始值。給中至高強度 statin（可合併 ezetimibe），同時處置其他風險因子；6–8 週後驗血脂。'; }
+      else if(s.life){ short='中強度 statin'; long='生活型態改變 3–6 個月後 LDL-C 仍 '+ldl+'，給中強度 statin；6–8 週後驗血脂。'; }
+      else { short='先生活型態'; long=L.zh+'先做 3–6 個月生活型態改變並處置風險因子；之後 LDL-C 仍 ≥'+L.start+' 再給中強度 statin。'; }
+    } else { short='追蹤即可'; long='LDL-C '+ldl+' 未達起始值 '+L.start+'。維持生活型態、處置其他風險因子，定期追蹤血脂。'; }
+  } else if(atGoal){ short='達標，續用'; long='LDL-C '+ldl+' 已達 <'+L.goal+'。維持治療，'+(early?'每 6 個月':'每 6–12 個月')+'追蹤血脂。'; }
+  else if(s.tx==='mod'){ short='加強 statin'; long='未達標：先確認服藥狀況，調到高強度或最大耐受劑量 statin，或合併 ezetimibe（statin 單一治療 6–8 週後健保才給付）；調整後 1–3 個月複查。'; }
+  else if(s.eze==='no'){ short='加 ezetimibe'; long=(s.tx==='intol'?'Statin 不能用，LDL-C 未達標：改用 ezetimibe':'高強度或最大耐受 statin 仍未達標：合併 ezetimibe')+'；調整後 1–3 個月複查。'; }
+  else if(s.eze==='lt3'){ short='複查血脂'; long='合併 ezetimibe 還不到 3 個月：調整後 1–3 個月內複查，仍未達標再調整藥物組合。'; }
+  else if(pc.st==='ok'){ short='申請 PCSK9'; long='高強度 statin 加 ezetimibe 後 LDL-C 仍 >100，且在重大心血管事件後一年內：可送事前審查申請 PCSK9 單株抗體或 inclisiran。'; }
+  else { short='調整組合'; long='已合併 ezetimibe 仍未達標：檢視服藥狀況、調整藥物組合。PCSK9 血脂調節劑的健保條件'+(pc.st==='no'?'目前不符（'+pc.why.replace(/^還缺：|。$/g,'')+'）':'')+'，不符合時屬自費。'; }
+  if(R.cadOnly) alerts.push('只勾了「冠狀動脈疾病」：給付規定列舉的非常高風險是急性冠心症病史、再通術、中風、周邊動脈疾病，或影像狹窄 ≥50%，請確認符合其中一項。');
+  if(s.acs&&!s.dm&&R.lv==='vh') alerts.push('急性冠心症若合併糖尿病，就是極高風險（目標 <55）。');
+  if(ldl!==null&&ldl>=190) alerts.push('LDL-C ≥190：請用台灣家族性高膽固醇血症診斷標準篩檢 FH。');
+  if(num(s.tg)!==null&&num(s.tg)>=500) alerts.push('TG ≥500 mg/dL：先處理高三酸甘油酯與胰臟炎風險；LDL-C 計算值此時不可靠。');
+  const dmHead = !s.dm ? null : (R.lv==='ex'||R.lv==='vh') ? ['糖尿病合併 ASCVD：LDL-C <55 且降 ≥50%','糖尿病，已有 ASCVD（次級預防）'] : R.rf.length>=2||s.ckd ? ['糖尿病加多項危險因子或特定共病：LDL-C <70 或降 50%', '糖尿病，'+(R.rf.length>=2?R.rf.length+' 項危險因子':'')+(R.rf.length>=2&&s.ckd?'、':'')+(s.ckd?'慢性腎臟病':'')] : ['糖尿病 40–75 歲：LDL-C <100 或降 30–40%','糖尿病，沒有 ASCVD'];
+  const gl=[{id:'tw25', name:'台灣 2025 膽固醇臨床路徑共識', year:'Acta Cardiol Sin 2025', head:L.zh+'：LDL-C <'+L.goal+(L.nh?'，non-HDL-C <'+L.nh:''), basis:R.why.join('；'), list:[
+      '風險分五級：低、中、高、非常高、極高；LDL-C 目標依序 <130、<115、<100、<70、<55 mg/dL。',
+      'Non-HDL-C 是次要目標，數值是各級 LDL-C 目標加 30 mg/dL。',
+      early ? '高風險以上除了生活型態改變，要及早開始降脂藥；次級預防要立即積極治療，可考慮早期合併 non-statin。' : '低、中風險先做 3–6 個月生活型態改變；未達標再經共同決策開始長期用藥。',
+      '開始 statin 後 6–8 週複查。未達標就調到高強度或最大耐受劑量，或加 non-statin（ezetimibe、PCSK9 單株抗體或 siRNA、ATP citrate lyase 抑制劑）；每次調整後 1–3 個月複查。',
+      '達標後：高風險以上每 6 個月、低與中風險每 6–12 個月追蹤。'],
+    notes:['開始 statin 或加量後 3 個月內查肝功能，之後有臨床需要再查。','糖尿病、慢性腎臟病、LDL-C ≥190 的成人要留意家族性高膽固醇血症 (FH)；嚴重高膽固醇血症用 FH 診斷標準找可能個案，可考慮基因檢測。','Lp(a)、apoB 可依臨床狀況檢測；冠狀動脈鈣化分數 ≥400 歸高風險。','健保表一（115/9/1）的分級、起始值與目標和這份共識相同。這張卡由擷取工具讀 PMC 全文後整理，未逐字核對。'], src:L_SRC.tw25}];
+  if(dmHead) gl.push({id:'dm24', name:'糖尿病學會／衛教學會 糖尿病血脂共識', year:'J Diabetes Investig 2024', head:dmHead[0], basis:dmHead[1], list:[
+      '初級預防，糖尿病 40–75 歲：LDL-C <100 mg/dL 或降 30–40%；non-HDL-C <130，TG <150，ApoB <90。',
+      '初級預防，≥2 項 ASCVD 危險因子與特定共病：LDL-C <70 或降 50%；non-HDL-C <100，ApoB <80。',
+      '次級預防，糖尿病合併 ASCVD：LDL-C <55 且降 50%；non-HDL-C <85，ApoB <65。',
+      '第 2 型糖尿病建議用中強度（降 30 到 <50%）或高強度（降 ≥50%）statin，一般不建議低強度。',
+      '生活型態加 statin 後 TG 仍 >200 mg/dL，可考慮 fibrate 或 omega-3 脂肪酸。'],
+    notes:['危險因子：男 ≥45 歲、女 ≥55 歲、早發 ASCVD 家族史、高血壓、吸菸、HDL-C ≤40。特定共病：白蛋白尿、eGFR ≤60、視網膜病變、神經病變、ABI <0.9。','高強度：atorvastatin 40–80 mg、rosuvastatin 20–40 mg。中強度：atorvastatin 10–20、rosuvastatin 5–10、simvastatin 20–40、pravastatin 40–80、lovastatin 40、fluvastatin XL 80、pitavastatin 1–4 mg。','第二級的表格寫「危險因子與特定共病」，內文把兩者分開敘述；這裡有 ≥2 項危險因子或慢性腎臟病就歸第二級。'], src:L_SRC.dm24});
+  const asc = R.lv==='ex'||R.lv==='vh';
+  gl.push({id:'intl', name:'ACC/AHA 2026、ESC/EAS 2025', year:'經評論文章轉述', head: asc ? 'ASCVD：very high risk <55，其餘 <70' : '初級預防：依 PREVENT 10 年風險，<100 或 <70', basis: asc ? '已有 ASCVD（次級預防）' : '沒有 ASCVD（初級預防）', list:[
+      'ACC/AHA 2026 重新採用數值目標。初級預防：10 年風險 borderline 或 intermediate，LDL-C <100、non-HDL-C <130（降 30–49%）；high risk，LDL-C <70、non-HDL-C <100（降 ≥50%）。',
+      'ACC/AHA 2026 次級預防：very high risk，LDL-C <55、non-HDL-C <85；有 ASCVD 但不到 very high risk，LDL-C <70。',
+      'ACC/AHA 2026 初級預防改用 PREVENT-ASCVD（30–79 歲）：10 年風險 <3% low、3 到 <5% borderline、5 到 <10% intermediate、≥10% high。',
+      'ACC/AHA 2026：成人一生至少驗一次 Lp(a)；≥125 nmol/L 或 ≥50 mg/dL 是 risk-enhancing factor。',
+      'ESC/EAS（2019 版目標，2025 Focused Update 未改）：low risk <116、moderate <100、high <70 且降 ≥50%、very high <55 且降 ≥50%。'],
+    notes:['歐美的風險分級定義和台灣不同，不能直接對應到上面的台灣分級。','這張卡的內容來自一篇公開取用的評論文章，不是兩份指引的原文。'], src:L_SRC.intl});
+  return {main:{title:'ASCVD 風險分級', sub:'台灣 2025 共識與健保表一相同', big:L.zh, rows}, cards:[], dir:{short, long, alerts},
+    tiles:[['風險', L.s], ['LDL-C 目標', '<'+L.goal], ['下一步', short]], gl, nhi, R};
+}
+const APP_LIPID = {
+  name:'高血脂', secA:'病人與血脂 <span class="hint">mg/dL</span>', secB:'疾病與風險因子 <span class="hint">Risk</span>', secC:'目前治療 <span class="hint">健保檢核用</span>',
+  demoNote:'範例：58 歲男性，半年前心肌梗塞做過 PCI，高強度 statin 加 ezetimibe 後 LDL-C 仍 112。改任何一欄就換成你的病人。',
+  demo:{sex:'m', age:'58', ldl:'112', tc:'190', hdl:'38', tg:'180', acs:true, mi1y:true, revasc:true, htn:true, tx:'hi', dur:'m3', eze:'m3', mace:true},
+  nhiVer:L_VER, nhiHead:'依'+L_VER+'第 2.6 節；點開看條文。處方前請以健保署最新公告為準。',
+  fields:[
+    {sec:'a', k:'sex', t:'seg', l:'性別', o:[['m','男'],['f','女']]},
+    {sec:'a', k:'age', t:'num', l:'年齡', step:'1', ph:'58', half:true, vals:['','30','45','55','70']},
+    {sec:'a', k:'ldl', t:'num', l:'LDL-C', step:'1', ph:'112', half:true, vals:['','40','54','55','69','70','99','100','101','114','115','129','130','159','160','189','190','240']},
+    {sec:'a', k:'tc', t:'num', l:'總膽固醇 TC', step:'1', ph:'190', half:true, vals:['','150','200','260']},
+    {sec:'a', k:'hdl', t:'num', l:'HDL-C', step:'1', ph:'38', half:true, vals:['','30','39','40','45','49','50','70']},
+    {sec:'a', k:'tg', t:'num', l:'三酸甘油酯 TG', step:'1', ph:'180', half:true, vals:['','120','199','200','350','499','500','900']},
+    {sec:'b', id:'ascvd', t:'chks', l:'動脈硬化心血管疾病 (ASCVD)', sm:'有就勾', items:[
+      ['cad','冠狀動脈疾病，已確診 <small>Coronary artery disease</small>'],['acs','急性冠心症病史 <small>Acute coronary syndrome</small>'],['mi1y','一年內曾心肌梗塞'],['mi2','心肌梗塞 ≥2 次'],['mvd','多支冠狀動脈阻塞 <small>Multivessel disease</small>'],
+      ['revasc','做過 PCI 或 CABG'],['stroke','缺血性中風或 TIA，合併動脈硬化相關疾病'],['pad','周邊動脈疾病 <small>PAD：做過再通術、有肢體缺血症狀或截肢</small>'],['carotid','頸動脈狹窄 ≥50%'],['plaque','影像確認其他顯著斑塊 <small>冠狀動脈攝影、CT 或周邊血管超音波，直徑狹窄 ≥50%</small>']]},
+    {sec:'b', id:'high', t:'chks', l:'高風險條件', sm:'LDL-C ≥190 會自動算', items:[['dm','糖尿病'],['ckd','慢性腎臟病，透析前 <small>UACR ≥30 mg/g 或 eGFR <60，持續 3 個月以上</small>'],['cac','冠狀動脈鈣化分數 ≥400 <small>CAC score</small>']]},
+    {sec:'b', id:'rf', t:'chks', l:'心血管風險因子', sm:'年齡與 HDL-C 會自動算', items:[['htn','高血壓'],['fhx','早發性冠心病家族史 <small>男 ≤55 歲、女 ≤65 歲</small>'],['smoke','抽菸'],['mets','代謝症候群 <small>五項符合三項，定義見參考</small>']]},
+    {sec:'c', k:'tx', t:'seg', wrap:true, l:'降膽固醇用藥', o:[['none','還沒用藥'],['mod','中強度 statin'],['hi','高強度 statin','或最大耐受劑量'],['intol','不能用 statin','禁忌或不耐受']]},
+    {sec:'c', k:'dur', t:'sel', l:'Statin 單一治療已用多久', o:[['lt6','未滿 6 週'],['w6','6–8 週以上，未滿 3 個月'],['m3','3 個月以上']], show:s=>s.tx==='mod'||s.tx==='hi'},
+    {sec:'c', k:'eze', t:'seg', l:'Ezetimibe 10 mg', o:[['no','沒用'],['lt3','未滿 3 個月'],['m3','3 個月以上']], show:s=>s.tx!=='none'},
+    {sec:'c', id:'flags', t:'chks', l:'其他', items:[['life','已做 3–6 個月生活型態改變 <small>非藥物治療</small>'],['mace','一年內發生重大心血管事件 <small>心肌梗塞、冠狀動脈或其他動脈再通術、動脈硬化相關缺血性腦中風</small>']]}
+  ],
+  calc:lipidCalc,
+  folds:[
+    ['風險分級定義','健保表一',[
+      ['極高風險','冠狀動脈疾病合併任一項：一年內心肌梗塞、心肌梗塞 ≥2 次、多支冠狀動脈阻塞、急性冠心症合併糖尿病、周邊動脈疾病或頸動脈狹窄。或周邊動脈疾病合併冠狀動脈疾病或頸動脈狹窄。'],
+      ['非常高風險','臨床確診 ASCVD：急性冠心症病史、PCI 或 CABG、缺血性中風／TIA 合併動脈硬化相關疾病或病史、周邊動脈疾病（再通術、肢體缺血症狀或截肢）。或影像確認顯著斑塊（直徑狹窄 ≥50%）：冠狀動脈攝影、冠狀動脈或周邊血管 CT、頸動脈或周邊血管超音波。'],
+      ['高風險','糖尿病；慢性腎臟病（透析前，UACR ≥30 mg/g 或 eGFR <60 持續 3 個月以上）；LDL-C ≥190；冠狀動脈鈣化分數 ≥400。'],
+      ['中、低風險','不符合上面條件時，數風險因子：2 項以上是中風險，1 項是低風險。']]],
+    ['心血管風險因子與代謝症候群','健保表一',[
+      ['風險因子','高血壓；男 ≥45 歲、女 ≥55 歲；早發性冠心病家族史（男 ≤55、女 ≤65 歲）；HDL-C 男 <40、女 <50；抽菸；代謝症候群。'],
+      ['代謝症候群','符合三項：腹部肥胖（男 ≥90 cm、女 ≥80 cm）；血壓 ≥130/85 或用降壓藥；空腹血糖 ≥100 或用降血糖藥；空腹 TG ≥150 或用降 TG 藥；HDL-C 男 <40、女 <50。'],
+      ['Non-HDL-C','總膽固醇減 HDL-C；LDL-C 達標後當次要目標，尤其是高 TG、糖尿病或肥胖的病人。']]],
+    ['Statin 強度','糖尿病血脂共識 2024',[
+      ['高強度（降 ≥50%）','Atorvastatin 40–80 mg、rosuvastatin 20–40 mg。'],
+      ['中強度（降 30 到 <50%）','Atorvastatin 10–20、rosuvastatin 5–10、simvastatin 20–40、pravastatin 40–80、lovastatin 40、fluvastatin XL 80、pitavastatin 1–4 mg。'],
+      ['健保對高強度的寫法','PCSK9 條文：rosuvastatin 20 mg 或 atorvastatin 40 mg（含）以上。']]],
+    ['追蹤與評估','健保表一',[
+      ['極高、非常高風險','初始評估做完整血脂檢查；急性病人入院 24 小時內完成。處置血壓、HbA1c、肥胖、抽菸、酒精、生活型態。'],
+      ['高風險以下','完整血脂檢查並找出可改善的風險因子。高風險且有嚴重高膽固醇血症、肌腱黃色瘤、早發心血管疾病或家族史時，依台灣 FH 診斷標準篩檢。'],
+      ['複查間隔','起始治療 6–8 週後；更動治療後 1–3 個月內；達標後高風險以上每 6 個月、中低風險每 6–12 個月。']]]
+  ],
+  foot:[
+    '健保條文依使用者提供的'+L_VER+'全文第 2.6 節整理；表一自 115/9/1 起適用，inclisiran 自 115/12/1 起給付。',
+    '台灣 2025 臨床路徑共識：經 PubMed 取得 PMC 全文，由擷取工具整理，未逐字核對；風險分級定義以健保表一的文字為準。',
+    '糖尿病血脂共識 2024：經 PubMed 取得全文。',
+    'ACC/AHA 2026 與 ESC/EAS 2025 沒有讀到原文，內容轉述自一篇公開取用的評論文章。2022 台灣血脂指引（初級預防、高風險病人 focused update）只讀到摘要，沒有收錄條文。',
+    '表二的適用品項要用健保代碼對照，這裡沒有逐一列出。急性冠心症合併糖尿病，這裡用「急性冠心症病史加糖尿病」判定。',
+    '這是查詢輔助，不取代臨床判斷與健保署公告。'
+  ]
+};
+if(typeof module!=='undefined') module.exports = Object.assign(module.exports||{}, {APP_LIPID, lipidRisk, lipidT2, lipidNhi, lipidCalc, L_LV});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_LIPID;
+</script>
+
+<script>
+/* ---------- 慢性病版畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('nhiHead').textContent=P.nhiHead;
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>依台灣指引與健保規定</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  $('results').innerHTML=h;
+  $('nhiOut').innerHTML=nhiHtml(r.nhi, open);
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')];
+  r.cards.forEach(c=>{ if(c.big) L.push(c.h+'：'+c.big); });
+  L.push('下一步：'+r.dir.long);
+  L.push('健保給付（'+P.nhiVer+'）：');
+  r.nhi.forEach(n=>L.push('- '+n.name+'（'+n.sec+'）：'+(n.tag||PILL[n.st][1])+'。'+n.why));
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

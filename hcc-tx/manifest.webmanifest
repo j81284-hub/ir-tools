@@ -1,0 +1,25 @@
+{
+ "name": "HCC 治療路徑",
+ "short_name": "HCC 治療",
+ "description": "HCC 治療路徑：首次治療、復發與惡化後的下一步，依 BCLC、AASLD、ESMO、KLCA、TLCA、JSH、APASL、CNLC 指引。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#7a4b12",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/hcc-tx-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/hcc-tx-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

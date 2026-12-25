@@ -1,0 +1,25 @@
+{
+ "name": "泌尿上皮癌治療路徑",
+ "short_name": "泌尿上皮治療",
+ "description": "泌尿上皮癌治療路徑：NMIBC、BCG 之後、MIBC、UTUC、轉移性第一線與後線；依 HKUA-HKSUO、CUA、JUA 指引。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#234f43",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/uc-tx-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/uc-tx-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

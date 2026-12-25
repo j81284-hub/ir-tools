@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>攝護腺癌治療路徑</title>
+<meta name="description" content="攝護腺癌治療路徑：局部疾病、生化復發、mHSPC、nmCRPC、mCRPC；依 ESMO Pan-Asian 與 CUA-CUOG 指引。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/pca-tx-180.png">
+<link rel="icon" href="../icons/pca-tx-192.png">
+<meta name="theme-color" content="#1d3f69">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>攝護腺癌治療路徑</h1>
+  <p>局部疾病、根治治療後、mHSPC、nmCRPC、mCRPC；依各指引原文</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small>情境</small><b id="vScn">—</b></div>
+  <div class="tile"><small id="tl1">期別</small><b id="vStage">—</b></div>
+  <div class="tile diff" id="tDir" style="grid-column:1 / -1"><small>方向</small><b id="vDir" style="font-size:1rem;line-height:1.35;white-space:normal">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-s">
+  <h2 id="h-s"><span class="hn"></span>現在的情境 <span class="hint">Where the patient is</span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="seg wrap" role="radiogroup" aria-label="情境" data-k="scn" id="scnSeg"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-q" id="qSec">
+  <h2 id="h-q"><span class="hn"></span>這個情境要補的資料 <span class="hint" id="qHint"></span></h2>
+  <div class="fsec" id="boxQ"></div>
+  <p class="hint" id="qNone">這個情境不需要再補資料。</p>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>建議的方向 <span class="hint">Summary</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼寫 <span class="hint">By guideline</span></h2>
+  <p class="hint">粗體是該指引對這個情境的主要建議，點開看條文與出處。括號內是各指引自己的證據與建議等級。</p>
+  <div id="glOut" class="sec" style="gap:8px"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+[hidden]{display:none!important}
+.sum>div{grid-template-columns:1fr 1fr}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px}
+#scnSeg button{padding:10px 6px;text-align:left;padding-left:12px}
+.alert{margin:0;padding:10px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:6px;font-size:.9375rem;line-height:1.55}
+.kv dt{font-weight:600;margin-top:10px}.kv dd{margin:2px 0 0;color:var(--ink);line-height:1.6;font-size:.9375rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.fsec{display:flex;flex-direction:column;gap:12px}
+</style>
+<section class="sec" aria-labelledby="h-fu">
+  <h2 id="h-fu"><span class="hn"></span>追蹤與連結 <span class="hint">Follow-up</span></h2>
+  <div id="foldOut" class="sec"></div>
+  <a class="card lk" href="../pca/"><b>攝護腺癌分期與療效 ›</b><span>AJCC 第 8 版預後分期、風險分級、診斷檢查、英文報告摘要、RECIST 1.1</span></a>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 療效：RECIST 1.1 ---------- */
+const RS_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function recist(s){
+  const b=num(s.rb), c=num(s.rc), n0=num(s.rn); if(b===null||c===null||b<=0) return null;
+  const ref = n0!==null ? Math.min(n0,b) : b;
+  let target;
+  if(c===0) target='CR';
+  else if(c>=ref*1.2 && c-ref>=5) target='PD';
+  else if(c<=b*0.7) target='PR';
+  else target='SD';
+  let overall=target;
+  if(s.rnew || s.rnt==='pd') overall='PD';
+  else if(target==='CR' && s.rnt==='non') overall='PR';
+  return {target, overall, vsBase:(c-b)/b*100, vsNadir: ref>0?(c-ref)/ref*100:null, ref, abs:c-ref};
+}
+
+/* ================= 攝護腺癌 ================= */
+const mkCard = (G, SRC) => (id, head, list, notes, basis) => ({id, name:G[id][0], year:G[id][1], head, list, notes:notes||[], basis, src:SRC[id]});
+const PT = {t1a:'T1a',t1b:'T1b',t1c:'T1c',t2a:'T2a',t2b:'T2b',t2c:'T2c',t3a:'T3a',t3b:'T3b',t4:'T4'};
+const PT_ROWS = [
+  ['T1a','摸不到、影像看不到；切除組織中偶然發現，≤5%'],['T1b','偶然發現，>5%'],['T1c','因 PSA 升高做切片發現，摸不到'],
+  ['T2a','摸得到，侷限在攝護腺，占一葉的一半以內'],['T2b','超過一葉的一半，但只在一側'],['T2c','兩葉都有'],
+  ['T3a','攝護腺外侵犯 (extraprostatic extension)，單側或雙側'],['T3b','侵犯儲精囊 (seminal vesicle)'],['T4','固定，或侵犯儲精囊以外的鄰近構造：外括約肌、直腸、膀胱、提肛肌、骨盆壁'],
+  ['N1','區域淋巴結轉移'],['M1a','非區域淋巴結'],['M1b','骨'],['M1c','其他部位，不論有無骨轉移']];
+const PSG = [['I','cT1a–c 或 cT2a（或 pT2），PSA <10，Grade Group 1'],['IIA','cT1–cT2a 或 pT2，PSA 10–<20，GG 1；或 cT2b–c，PSA <20，GG 1'],['IIB','T1–2，PSA <20，GG 2'],['IIC','T1–2，PSA <20，GG 3 或 4'],['IIIA','T1–2，PSA ≥20，GG 1–4'],['IIIB','T3–4，任何 PSA，GG 1–4'],['IIIC','任何 T，任何 PSA，GG 5'],['IVA','任何 T，N1，M0'],['IVB','M1']];
+const isT12 = t => /^t[12]/.test(t), isT34 = t => t==='t3a'||t==='t3b'||t==='t4';
+function pcaStage(s){
+  const psa=num(s.psa), gg=s.gg?parseInt(s.gg,10):null, t=s.t, p=s.basis==='p';
+  const T = !t ? '' : (p && isT12(t)) ? 'T2' : PT[t];
+  const N = s.n==='n1'?'N1':'N0', M = {m0:'M0',m1a:'M1a',m1b:'M1b',m1c:'M1c'}[s.m]||'M0';
+  let stage='—', miss='';
+  if(M!=='M0') stage='IVB';
+  else if(N==='N1') stage='IVA';
+  else if(!t) miss='T';
+  else if(gg===5) stage='IIIC';
+  else if(isT34(t)) { if(gg) stage='IIIB'; else miss='Grade Group'; }
+  else if(psa===null || !gg) miss = psa===null && !gg ? 'PSA 與 Grade Group' : psa===null ? 'PSA' : 'Grade Group';
+  else if(psa>=20) stage='IIIA';
+  else if(gg>=3) stage='IIC';
+  else if(gg===2) stage='IIB';
+  else stage = (psa<10 && (p || t==='t1a'||t==='t1b'||t==='t1c'||t==='t2a')) ? 'I' : 'IIA';
+  return {stage, miss, T, N, M, psa, gg, pre:p?'p':'c', tnm: T ? (p?'p':'c')+T+' '+N+' '+M : (M!=='M0'||N==='N1' ? N+' '+M : '')};
+}
+/* 風險分級（局部、N0M0）：ESMO 採用的 D'Amico 式分級 */
+function pcaRisk(s){
+  const st=pcaStage(s), psa=st.psa, gg=st.gg, t=s.t;
+  if(st.M!=='M0') return {k:'m1', zh:'轉移性', en:'metastatic disease'};
+  if(st.N==='N1') return {k:'n1', zh:'區域淋巴結轉移', en:'node-positive disease'};
+  if(!t) return {k:'unk', zh:'—', en:''};
+  if(isT34(t)) return {k:'la', zh:'局部晚期', en:'locally advanced disease'};
+  if(t==='t2c' || (gg&&gg>=4) || (psa!==null&&psa>20)) return {k:'high', zh:'高風險', en:'high-risk localised disease'};
+  if(psa===null || !gg) return {k:'unk', zh:'—', en:''};
+  if(t==='t2b' || gg>=2 || psa>=10) return {k:'int', zh:'中風險', en:'intermediate-risk localised disease'};
+  return {k:'low', zh:'低風險', en:'low-risk localised disease'};
+}
+function stampede(s){
+  const st=pcaStage(s); if(st.M!=='M0') return false;
+  if(st.N==='N1') return true;
+  return [isT34(s.t), st.psa!==null&&st.psa>40, st.gg!==null&&st.gg>=4].filter(Boolean).length>=2;
+}
+const PSRC = {
+  esmo:'Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment and follow-up of patients with prostate cancer. ESMO Open 2022. doi:10.1016/j.esmoop.2022.100518',
+  cuas:'2025 Canadian Urological Association–Canadian Uro-oncology Group guideline: Metastatic castration-naive and castration-sensitive prostate cancer (update). Can Urol Assoc J. doi:10.5489/cuaj.9240',
+  cuar:'2025 Canadian Urological Association–Canadian Uro-oncology Group guideline: Metastatic castration-resistant prostate cancer (update). Can Urol Assoc J. doi:10.5489/cuaj.9341'};
+const PG = {esmo:['ESMO Pan-Asian','2022'], cuas:['CUA-CUOG（加拿大）mCSPC','2025'], cuar:['CUA-CUOG（加拿大）CRPC','2025']};
+const pcard = mkCard(PG, PSRC);
+const T_OPTS = [['','未填'],['t1a','T1a　偶然發現，≤5%'],['t1b','T1b　偶然發現，>5%'],['t1c','T1c　PSA 升高切片發現'],['t2a','T2a　一葉的一半以內'],['t2b','T2b　超過一葉的一半，單側'],['t2c','T2c　兩葉'],['t3a','T3a　攝護腺外侵犯'],['t3b','T3b　侵犯儲精囊'],['t4','T4　侵犯鄰近構造']];
+const GG_OPTS = [['','未填'],['1','Grade Group 1　Gleason ≤6'],['2','Grade Group 2　Gleason 3+4'],['3','Grade Group 3　Gleason 4+3'],['4','Grade Group 4　Gleason 8'],['5','Grade Group 5　Gleason 9–10']];
+
+function pcaWorkup(s){
+  const r=pcaRisk(s);
+  const L=[['切片前先做 mpMRI','ESMO [I, B]；PSA 升高的病人用 mpMRI 確認要不要切片 [I, A]'],
+    ['經會陰超音波導引切片 (transperineal biopsy)','感染率比經直腸低，ESMO [III, B]；每一針分開報告，用 ISUP 分級 [II, B]'],
+    ['中風險：腹部骨盆 MRI 或 CT＋骨掃描','ESMO [III, B]'],
+    ['高風險：胸腹骨盆 CT＋骨掃描','ESMO [III, B]。CUA：PSA >20、Gleason >7 或 cT3 以上的新診斷病人做胸腹骨盆 CT 與骨掃描（Level 3, Strong）'],
+    ['PSMA PET-CT 或全身 MRI','放療後生化復發、打算做局部救援或轉移灶導向治療的病人 [ESMO III, B]。初診分期用 PSMA PET，取得的指引沒有列為常規'],
+    ['基因檢測','有癌症家族史者做 BRCA2 等 DDR 基因的 germline 檢測，所有轉移性病人都應考慮 [ESMO III, B]；mCRPC 考慮腫瘤的 HRR 與 MMR／MSI 檢測 [II, B]。CUA：所有 mCSPC 都做 germline 與腫瘤基因檢測（Level 2, Strong）'],
+    ['脊椎 MRI','CRPC 合併脊椎轉移又有神經症狀：緊急做 MRI [ESMO III, A]']];
+  if(r.k==='low') L[2][1]+='；低風險不在需要轉移分期的建議內';
+  return L;
+}
+function pcaDir(s){
+  const st=pcaStage(s), r=pcaRisk(s), alerts=[];
+  if(st.miss && r.k==='unk') return {short:'—', long:'還缺 '+st.miss+'，填了才能分期與分風險。', alerts};
+  if(st.miss) alerts.push('還缺 '+st.miss+'，AJCC 期別無法判定；風險分級依已有的資料。');
+  const D={m1:['ADT＋ARPI','轉移性：ADT 加上 ARPI（abiraterone、apalutamide、enzalutamide、darolutamide），適合化療的可用含 docetaxel 的三合一；低腫瘤量加攝護腺放療。去勢抗性後依用過的藥選下一線。'],
+    n1:['放療＋ADT','區域淋巴結轉移、沒有遠端轉移：體外放療＋長期 ADT，符合 STAMPEDE 條件再加 abiraterone 2 年。'],
+    la:['放療＋長期 ADT','局部晚期：體外放療＋長期 ADT（18–36 個月）；選擇性病人可做根治性攝護腺切除＋骨盆淋巴結廓清。'],
+    high:['放療＋ADT 或手術','高風險：體外放療＋長期 ADT（18–36 個月），或根治性攝護腺切除＋骨盆淋巴結廓清。'],
+    int:['手術或放療','中風險：根治性攝護腺切除或放療（體外或近接）；放療時加 4–6 個月的 ADT。'],
+    low:['主動監測','低風險：主動監測 (active surveillance)；不適合或不願意監測的可手術或放療。'],
+    unk:['—','先填 T。']}[r.k];
+  if(stampede(s) && r.k!=='m1') alerts.push('符合 STAMPEDE 的高風險 M0 條件（N1，或 T3–4、PSA >40、Gleason 8–10 三項中至少兩項）：ESMO 建議放療＋ADT 再加 abiraterone 24 個月。');
+  return {short:D[0], long:D[1], alerts};
+}
+function pcaEn(s){
+  const st=pcaStage(s), r=pcaRisk(s);
+  if(!st.T && st.stage==='—') return 'Stage not assignable: T category not entered.';
+  let t='Prostate cancer'+(st.tnm?', '+st.tnm:'');
+  if(st.psa!==null) t+=', PSA '+st.psa+' ng/mL';
+  if(st.gg) t+=', ISUP grade group '+st.gg;
+  t+= st.stage!=='—' ? ' (AJCC 8th edition stage '+st.stage+')' : ' (AJCC stage not assignable'+(st.miss?': missing '+st.miss.replace(' 與 ',' and '):'')+')';
+  if(r.en) t+=', '+r.en;
+  return t+'.';
+}
+const PCA_FOOT = ['分期：AJCC 第 8 版預後分期。期別分組是整理後的寫法，沒有取得 AJCC 手冊原文。',
+  '風險分級用 ESMO 採用的三級分法（低：T1–T2a、GG 1、PSA <10；中：T2b、GG 2–3 或 PSA 10–20；高：T2c 以上、GG 4–5 或 PSA >20）。Pan-Asian 版的全文沒有把定義列出來，這裡的切點來自通用的 D\'Amico 式定義。',
+  '指引：Pan-Asian adapted ESMO 2022 是我逐條讀過的全文。CUA-CUOG 2025 兩份（mCSPC、CRPC）的 PMC 全文無法直接下載，條文是由網頁擷取工具從 PMC 頁面整理的，沒有逐字核對。',
+  '沒有收錄：EAU（條款禁止把指引或衍生內容用在外部軟體與 AI 系統）、NCCN（授權條款不允許）、ESMO 2026 兩份新版與 ASCO（沒有取得全文）、中國 2022 國家指引（PMC 頁面兩次讀取都被限流）。',
+  'Pan-Asian ESMO 是 2022 年版，早於 darolutamide 的三合一與 PARP 抑制劑併用 ARPI 等較新的資料；這些只出現在 CUA 2025 的卡片裡。',
+  '台灣健保給付條件沒有納入。本工具用來輔助整理，診療決定仍以多專科團隊討論為準。'];
+
+const APP_PCA = {
+  stage:{ name:'攝護腺癌', secA:'腫瘤、PSA 與分級 <span class="hint">Tumor</span>', secB:'攝護腺體積 <span class="hint">PSA density</span>',
+    demoNote:'目前填的是範例（cT3a N0 M0，PSA 18，Grade Group 3），可直接改，或按下方的「全部清空」。',
+    demo:{t:'t3a',psa:'18',gg:'3'},
+    fields:[
+      {sec:'a',k:'basis',t:'seg',l:'分期依據',o:[['c','臨床 cTNM','肛診、影像'],['p','術後病理 pTNM','根治手術後']]},
+      {sec:'a',k:'t',t:'sel',l:'T：原發腫瘤',o:T_OPTS},
+      {sec:'a',k:'n',t:'seg',l:'N：區域淋巴結',o:[['n0','N0'],['n1','N1','有轉移']]},
+      {sec:'a',k:'m',t:'sel',l:'M：遠端轉移',o:[['m0','M0　沒有'],['m1a','M1a　非區域淋巴結'],['m1b','M1b　骨'],['m1c','M1c　其他部位']]},
+      {sec:'a',k:'psa',t:'num',l:'PSA（ng/mL）',ph:'18'},
+      {sec:'a',k:'gg',t:'sel',l:'ISUP Grade Group',o:GG_OPTS},
+      {sec:'b',k:'vol',t:'num',l:'攝護腺體積（mL，選填）',ph:'40',step:'1'}],
+    staging(s){ const st=pcaStage(s);
+      const rows=[]; if(st.tnm) rows.push(['TNM',st.tnm]);
+      if(st.psa!==null||st.gg) rows.push(['PSA／分級',(st.psa!==null?'PSA '+st.psa+' ng/mL':'PSA 未填')+'；'+(st.gg?'Grade Group '+st.gg:'Grade Group 未填')]);
+      const vol=num(s.vol); if(vol && st.psa!==null) rows.push(['PSA density',(Math.round(st.psa/vol*100)/100)+' ng/mL/mL']);
+      if(st.miss) rows.push(['還缺',st.miss]);
+      rows.push(['提醒',[s.basis==='p'?'病理分期沒有 pT1，也不再細分 pT2；pT2 一律當 T2 算':'臨床 T 以肛門指診為準；影像看到的攝護腺外侵犯可以輔助，但 AJCC 的 cT 分類不靠影像','GG 5 不論 T、PSA 都是 IIIC；N1 是 IVA，M1 是 IVB']]);
+      return Object.assign(st,{title:'AJCC 第 8 版',sub:'預後分期 prognostic stage group；'+(s.basis==='p'?'術後病理':'臨床分期'),big: st.stage==='—'?'未判定':'Stage '+st.stage, rows}); },
+    cards(s){ const r=pcaRisk(s); if(r.k==='unk') return [];
+      const rows=[['分法','低：T1–T2a、GG 1、PSA <10；中：T2b、GG 2–3 或 PSA 10–20；高：T2c 以上、GG 4–5 或 PSA >20']];
+      if(stampede(s)) rows.push(['STAMPEDE','符合高風險 M0 條件（N1，或 T3–4、PSA >40、Gleason 8–10 三項中至少兩項）']);
+      return [{h:'風險分級',sub:'局部疾病 localised disease',big:r.zh,rows}]; },
+    tiles(s,st,d){ return [['期別',st.stage],['TNM',st.tnm||'—'],['風險',pcaRisk(s).zh]]; },
+    dir:pcaDir, en:pcaEn, workup:pcaWorkup,
+    tables(s,st){ const cur=st.stage, T=st.T, tk = s.basis==='p'&&isT12(s.t||'') ? '' : (PT[s.t]||'');
+      return '<div class="card" style="overflow-x:auto"><table class="wrap"><thead><tr><th>期別</th><th>條件</th></tr></thead><tbody>'+PSG.map(x=>'<tr'+(x[0]===cur?' class="on"':'')+'><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table></div>'
+        +'<div class="card" style="overflow-x:auto"><table class="wrap"><thead><tr><th>分類</th><th>定義</th></tr></thead><tbody>'+PT_ROWS.map(x=>'<tr'+(x[0]===tk||x[0]===st.N||x[0]===st.M?' class="on"':'')+'><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table></div>'; },
+    folds:[['轉移量與風險的定義','mHSPC',[['高腫瘤量 high-volume（CHAARTED）','有內臟轉移，或骨轉移 ≥4 處且至少 1 處在脊椎與骨盆以外'],['高風險 high-risk（LATITUDE）','下列三項至少兩項：Gleason ≥8、骨轉移 ≥3 處、內臟轉移'],['STAMPEDE 高風險 M0','N1，或 T3–4、PSA >40 ng/mL、Gleason 8–10 三項中至少兩項']]],
+      ['去勢抗性與復發','CRPC',[['nmCRPC 高風險','PSA doubling time <10 個月（CUA；另要求預期餘命 >5 年）'],['CRPC 的影像頻率','CUA：PSADT <10 個月或 PSA >20 時每 3–6 個月，PSADT 較長時每 6–12 個月（expert opinion）'],['生化復發後何時給 ADT','ESMO：不常規提早給，除非 PSA doubling time 很短（流程圖註記 <3 個月）、局部有症狀或已證實轉移'],['Salvage RT 的時機','ESMO：PSA 失敗後盡早開始，例如 PSA <0.5 ng/mL']]]],
+    rsNotes:['攝護腺癌的骨轉移在 RECIST 屬非可測量病灶，療效要合併 PSA、骨掃描與症狀判斷。','ESMO：骨轉移疼痛用單次體外放療緩解 [I, A]。'],
+    foot:PCA_FOOT },
+  tx:{ name:'攝護腺癌治療路徑', secC:'腫瘤 <span class="hint">Tumor</span>', tile:'分類',
+    demoNote:'目前填的是範例（cT3a N0，PSA 18，Grade Group 3，還沒治療），可直接改，或按下方的「全部清空」。',
+    demo:{t:'t3a',psa:'18',gg:'3'},
+    SCN:{loc:['局部疾病，初次治療','M0：監測、手術或放療','局部初治'], post:['根治治療後','輔助放療、生化復發','根治治療後'], mhspc:['轉移性，荷爾蒙敏感','mHSPC：ADT 加什麼','mHSPC'], nmcrpc:['去勢抗性，沒有轉移','nmCRPC','nmCRPC'], mcrpc:['去勢抗性，有轉移','ADT 後又惡化、有轉移','mCRPC']},
+    fields:[
+      {sec:'c',k:'t',t:'sel',l:'cT：原發腫瘤',o:T_OPTS,show:s=>s.scn==='loc'},
+      {sec:'c',k:'n',t:'seg',l:'cN：區域淋巴結',o:[['n0','N0'],['n1','N1','有轉移']],show:s=>s.scn==='loc'},
+      {sec:'c',k:'psa',t:'num',l:'PSA（ng/mL）',ph:'18',show:s=>s.scn==='loc'},
+      {sec:'c',k:'gg',t:'sel',l:'ISUP Grade Group',o:GG_OPTS,show:s=>s.scn==='loc'},
+      {sec:'q',k:'radical',t:'seg',l:'適不適合根治性治療',o:[['yes','適合'],['no','不適合或不願意','年紀、共病']],show:s=>s.scn==='loc'},
+      {sec:'q',k:'prior',t:'seg',l:'做過的根治治療',o:[['rp','根治性攝護腺切除','RP'],['rt','放療','RT']],show:s=>s.scn==='post'},
+      {sec:'q',k:'pstat',t:'seg',l:'目前狀況',o:[['adj','PSA 測不到','切緣陽性或攝護腺外侵犯'],['bcr','PSA 上升','生化復發']],show:s=>s.scn==='post'&&s.prior==='rp'},
+      {sec:'q',k:'fast',t:'seg',l:'PSA doubling time 很短、局部有症狀或已證實轉移',o:[['no','都沒有'],['yes','有其中一項']],show:s=>s.scn==='post'&&!(s.prior==='rp'&&s.pstat==='adj')},
+      {sec:'q',k:'bone',t:'sel',l:'骨轉移',o:[['0','沒有'],['1','1–2 處'],['3','3 處'],['4a','≥4 處，都在脊椎與骨盆'],['4b','≥4 處，至少 1 處在脊椎與骨盆以外']],show:s=>s.scn==='mhspc'},
+      {sec:'q',t:'chks',id:'mh',l:'其他',items:[['visc','內臟轉移 (visceral metastases)'],['g8','Gleason ≥8'],['denovo','初診就有轉移（同時性，de novo）']],show:s=>s.scn==='mhspc'},
+      {sec:'q',k:'fit',t:'seg',l:'體能與共病',o:[['doc','可以用 docetaxel'],['nodoc','不適合化療'],['frail','無法耐受加強治療']],show:s=>s.scn==='mhspc'},
+      {sec:'q',k:'dt10',t:'seg',l:'PSA doubling time',o:[['yes','<10 個月'],['no','≥10 個月']],show:s=>s.scn==='nmcrpc'},
+      {sec:'q',k:'arpi',t:'seg',l:'用過 ARPI',sm:'abiraterone、enzalutamide、apalutamide、darolutamide',o:[['no','沒有'],['yes','用過']],show:s=>s.scn==='mcrpc'},
+      {sec:'q',k:'doc',t:'seg',l:'用過 docetaxel',o:[['no','沒有'],['yes','用過']],show:s=>s.scn==='mcrpc'},
+      {sec:'q',k:'hrr',t:'seg',l:'HRR 基因',o:[['unk','未驗'],['brca','BRCA1／2 突變'],['hrr','其他 HRR 突變'],['neg','沒有']],show:s=>s.scn==='mcrpc',wrap:true},
+      {sec:'q',t:'chks',id:'mc',l:'其他',items:[['bonesx','骨轉移有症狀 <small>疼痛等</small>'],['visc','有內臟轉移 <small>肝、肺等</small>'],['psma','PSMA PET 陽性'],['unfit','不適合再做化療 <small>例如化療後嚴重骨髓抑制、敗血症，或體能不允許</small>']],show:s=>s.scn==='mcrpc'},
+      {sec:'q',t:'hint',id:'crpcdef',l:'怎麼判斷去勢抗性 (CRPC)：手術或放療後接受荷爾蒙治療 (ADT)，在睪固酮維持去勢濃度下 PSA 仍持續上升，或影像出現新的轉移。',show:s=>s.scn==='mcrpc'||s.scn==='nmcrpc'}],
+    pathway(s){
+      const out={cards:[],alerts:[],head:'—',short:'—',need:null,stage:'—',big:''};
+      const E=(h,l,n,b)=>pcard('esmo',h,l,n,b);
+      if(s.scn==='loc'){
+        const z=Object.assign({},s,{m:'m0',basis:'c'}), st=pcaStage(z), r=pcaRisk(z);
+        if(r.k==='unk'){ out.need = !s.t ? '請先在第 2 節選 T' : '還缺 '+st.miss+'，填了才能分風險'; return out; }
+        out.stage=r.zh; out.big = st.stage!=='—' ? 'Stage '+st.stage : '';
+        const b=st.tnm+(st.psa!==null?'，PSA '+st.psa:'')+(st.gg?'，GG '+st.gg:'')+'；'+r.zh, sp=stampede(z);
+        const ww='不適合或不願意做根治性治療：watchful waiting，之後延遲給 ADT [I, A]', noadt='單用 ADT 不建議當作非轉移性疾病的標準初始治療 [I, D]';
+        if(s.radical==='no'){ out.cards=[E('Watchful waiting，延遲給 ADT [I, A]',[ww,noadt],[],b)]; out.head='不適合根治性治療：watchful waiting，有症狀或進展時再給 ADT。'; out.short='Watchful waiting'; return out; }
+        const d=pcaDir(z); out.head=d.long; out.short=d.short; out.alerts=d.alerts.filter(x=>!/還缺/.test(x));
+        if(r.k==='low') out.cards=[E('主動監測 (active surveillance) [II, A]',['低風險：建議主動監測 [II, A]','對監測感到焦慮或不適合監測的病人：根治性攝護腺切除或放療（體外或近接）是選項 [III, B]',noadt],[],b)];
+        else if(r.k==='int') out.cards=[E('根治性攝護腺切除或放療 [I, B]',['中風險：根治性攝護腺切除，或放療（體外或近接）[I, B]','做根治性放療的中風險病人：加短程 ADT 4–6 個月 [I, A]',noadt],['組織分子檢測可以和臨床病理因子一起輔助局部疾病的治療決定 [IV, C]'],b)];
+        else out.cards=[E(sp?'體外放療＋長期 ADT＋abiraterone 24 個月 [I, B]':'體外放療＋長期 ADT [I, B]',['高風險或局部晚期：體外放療＋ADT [I, B]','根治性放療併用長期 ADT，18–36 個月 [I, A]',
+            sp?'這位符合 STAMPEDE 條件：放療＋長期 ADT，再加 abiraterone＋prednisone 24 個月 [I, A]':'符合 STAMPEDE 條件（N1，或 T3–4、PSA >40、Gleason 8–10 三項中至少兩項）時，再加 abiraterone＋prednisone 24 個月 [I, B]；這位不符合',
+            '選擇性的高風險病人：根治性攝護腺切除＋骨盆淋巴結廓清是選項 [III, B]','術前 docetaxel 只影響無復發存活，只限體能好的高風險病人、共同決定後才考慮 [I, C]',noadt],['開始長期 ADT 的病人：給骨骼保護藥物（口服雙磷酸鹽、每 12 個月 zoledronic acid 或每 6 個月 denosumab）[I, B]，或用 DEXA 追蹤 [IV, B]'],b)];
+        out.alerts.push('局部疾病只有 ESMO Pan-Asian 2022 一份指引的全文；CUA 兩份都只涵蓋轉移性與去勢抗性。');
+        return out;
+      }
+      if(s.scn==='post'){
+        out.stage = s.prior==='rp'&&s.pstat==='adj' ? '術後' : '生化復發';
+        if(s.prior==='rp' && s.pstat==='adj'){ const b='根治性攝護腺切除後，PSA 測不到';
+          out.cards=[E('不常規做輔助放療；追蹤 PSA，上升再做 salvage RT',['術後輔助放療不常規建議；切緣陽性或攝護腺外侵犯的選擇性病人可以做 [I, B]','術後追蹤 PSA，PSA 失敗時做 salvage RT [III, B]','Salvage RT 要早開始，例如 PSA <0.5 ng/mL [III, B]'],[],b)];
+          out.head='PSA 測不到：不常規做輔助放療，追蹤 PSA，上升時盡早做 salvage RT；切緣陽性或攝護腺外侵犯的選擇性病人可以做輔助放療。'; out.short='追蹤 PSA'; return out; }
+        const fast=s.fast==='yes';
+        if(s.prior==='rp'){ const b='根治性攝護腺切除後 PSA 上升'+(fast?'；PSA doubling time 短、有症狀或已證實轉移':'');
+          out.cards=[E('盡早 salvage RT（PSA <0.5），併用 ADT 6 個月或 bicalutamide',['PSA 失敗時做 salvage RT [III, B]，盡早開始（例如 PSA <0.5 ng/mL）[III, B]','Salvage RT 併用 ADT 6 個月，或 bicalutamide 150 mg 每天、共 2 年 [I, B]','照攝護腺床時可以加照骨盆淋巴結 [I, C]','局部復發、沒有遠端轉移：討論局部救援治療的利弊，要考慮預期餘命與單純局部復發的自然病程很長 [III, C]',
+            '生化復發不常規提早給 ADT，除非 PSA doubling time 很短、局部有症狀或已證實轉移 [II, D]','因生化復發開始 ADT、沒有轉移的病人：用間歇性而不是連續性 ADT [I, B]'],[],b)];
+          out.head='PSA 上升：盡早做 salvage RT（PSA <0.5 ng/mL 時），併用 ADT 6 個月或 bicalutamide 2 年。'+(fast?'這位有快速 PSA 倍增、症狀或轉移，可以考慮開始 ADT。':''); out.short='Salvage RT'; return out; }
+        const b='放療後 PSA 上升'+(fast?'；PSA doubling time 短、有症狀或已證實轉移':'');
+        out.cards=[E(fast?'可以開始 ADT（間歇性）；先用新一代影像找復發位置':'先用 PSMA PET-CT 或全身 MRI 找復發位置；不常規提早給 ADT',['放療後生化復發、可能做局部救援或轉移灶導向治療的病人：用 68Ga-PSMA PET-CT 或全身 MRI [III, B]','放療後局部復發的救援選項：HIFU、高劑量率近接治療或根治性攝護腺切除',
+          '不常規提早給 ADT，除非 PSA doubling time 很短、局部有症狀或已證實轉移 [II, D]','開始 ADT 而沒有轉移時：間歇性 ADT [I, B]'],['流程圖的註記把「PSA doubling time 短」寫成 <3 個月'],b)];
+        out.head = fast ? '放療後生化復發，而且倍增快、有症狀或已有轉移：可以開始 ADT；先用 PSMA PET-CT 或全身 MRI 定位。' : '放療後生化復發：先用 PSMA PET-CT 或全身 MRI 找復發位置，評估局部救援；不常規提早給 ADT。'; out.short = fast?'ADT（間歇性）':'影像定位，評估救援'; return out;
+      }
+      if(s.scn==='mhspc'){
+        const hv = s.visc || s.bone==='4b', hr = [s.visc, s.g8, s.bone==='3'||s.bone==='4a'||s.bone==='4b'].filter(Boolean).length>=2;
+        out.stage = hv?'高腫瘤量':'低腫瘤量'; out.big = hr?'LATITUDE 高風險':'';
+        const b=(s.denovo?'初診轉移':'治療後才轉移')+'；'+(hv?'高腫瘤量':'低腫瘤量')+'（CHAARTED）；'+(hr?'高風險':'非高風險')+'（LATITUDE）';
+        const frail=s.fit==='frail', doc=s.fit==='doc';
+        out.cards=[E(frail?'只用 ADT（無法耐受加強治療）[III, C]': doc&&(hv||s.denovo)?'ADT＋docetaxel＋abiraterone [I, B]；或 ADT＋ARPI':'ADT＋abiraterone、apalutamide 或 enzalutamide [I, A]',[
+            '體能好的病人：ADT＋docetaxel＋abiraterone／prednisone 當第一線，尤其是初診就有多處骨轉移（>3 處）或內臟轉移 [I, B]','其他病人：ADT 加 abiraterone／prednisone、apalutamide、enzalutamide 或 docetaxel 其中之一 [I, A]','只用 ADT 僅限無法耐受加強治療的虛弱病人 [III, C]；不適合上述所有藥物時用 ADT 當第一線 [III, A]','低腫瘤量：ADT＋原發灶放療 [I, A]'],['2022 年版，還沒有 darolutamide 的資料'],b),
+          pcard('cuas', frail?'ADT；評估能否加 ARPI': doc?'ADT＋ARPI；要用 docetaxel 就一定加 ARPI（三合一）':'ADT＋ARPI（enzalutamide、apalutamide、darolutamide 不分腫瘤量）',[
+            '所有新診斷的轉移性病人都開始 ADT（Level 1, Strong）；連續性 ADT 是標準，選擇性病人可考慮間歇性','Enzalutamide、apalutamide：不分腫瘤量都是選項（Level 1, Strong）；darolutamide＋ADT：不分腫瘤量（Level 1, Moderate）',
+            'Abiraterone＋prednisone＋ADT：高風險（三項中至少兩項）時是選項（Level 1, Strong）；低腫瘤量可以考慮（Level 3, Weak）'+(hr?'。這位是高風險':''),
+            '能耐受 docetaxel 的病人：用三合一（docetaxel＋ARPI＋ADT），不要只用 docetaxel＋ADT（Level 1, Strong）','三合一的選項：darolutamide＋ADT＋docetaxel 不分腫瘤量（Level 1, Strong）；abiraterone＋ADT＋docetaxel 用於高腫瘤量（Level 1, Strong），低腫瘤量可考慮（Level 3, Weak）；enzalutamide＋ADT＋docetaxel 用於同時性轉移（Level 2, Weak）',
+            '低腫瘤量：考慮攝護腺體外放療（Level 2, Strong）'+(hv?'':'。這位是低腫瘤量'),'根治性攝護腺切除只在臨床試驗內做（Expert opinion, Strong）','轉移灶導向治療／SBRT：資料有限，沒有建議條文，個案由多專科討論'],
+            ['所有 mCSPC 都做 germline 與腫瘤基因檢測（Level 2, Strong）','ADT 期間評估骨折風險，補充維生素 D 與鈣；高風險或骨質疏鬆者給骨骼保護藥物','Denosumab 與 zoledronic acid 不用於荷爾蒙敏感期預防骨骼事件（出自 CRPC 那一份）'],b)];
+        out.head = frail ? '無法耐受加強治療：只用 ADT。' : 'ADT 一定要加強：加 ARPI（abiraterone、apalutamide、enzalutamide、darolutamide）；'+(doc?'能耐受化療、尤其高腫瘤量或初診轉移的，用含 docetaxel 的三合一。':'不適合化療就用 ADT＋ARPI。')+(hv?'':'低腫瘤量再加攝護腺放療。');
+        out.short = frail?'ADT': doc&&(hv||s.denovo)?'ADT＋ARPI ± docetaxel':'ADT＋ARPI'+(hv?'':'＋攝護腺放療'); return out;
+      }
+      if(s.scn==='nmcrpc'){
+        const hi=s.dt10==='yes'; out.stage='M0 CRPC'; const b='沒有轉移的去勢抗性；PSA doubling time '+(hi?'<10 個月':'≥10 個月');
+        out.cards=[E(hi?'Apalutamide、darolutamide 或 enzalutamide [I, B]':'高風險才加藥；這位不屬於高風險',['M0 CRPC 且惡化風險高：考慮 apalutamide、darolutamide 或 enzalutamide [I, B]'],[],b),
+          pcard('cuar', hi?'Apalutamide、enzalutamide 或 darolutamide（Level 1, Strong）':'繼續 ADT，定期影像追蹤',['去勢抗性後 ADT 終身繼續（Level 3, Strong）','高風險 nmCRPC（PSA doubling time <10 個月、預期餘命 >5 年）：apalutamide、enzalutamide 或 darolutamide（Level 1, Strong）','影像頻率：PSADT <10 個月或 PSA >20 時每 3–6 個月；PSADT 較長時每 6–12 個月（expert opinion）','可以加上或換用第一代抗雄性素（Level 3, Weak）'],['PSMA PET 在這個階段的角色，指引認為還不清楚'],b)];
+        out.head = hi ? '高風險 nmCRPC：繼續 ADT，加 apalutamide、enzalutamide 或 darolutamide。' : 'PSA doubling time ≥10 個月：繼續 ADT 並定期影像追蹤，兩份指引都把加藥限在高風險。'; out.short = hi?'ADT＋ARPI':'ADT，影像追蹤'; return out;
+      }
+      /* mCRPC */
+      const a=s.arpi==='yes', d=s.doc==='yes', brca=s.hrr==='brca', hrr=s.hrr==='hrr';
+      out.stage='mCRPC'; const b=(a?'用過 ARPI':'沒用過 ARPI')+'；'+(d?'用過 docetaxel':'沒用過 docetaxel')+'；HRR '+({unk:'未驗',brca:'BRCA1／2 突變',hrr:'其他 HRR 突變',neg:'沒有突變'})[s.hrr];
+      const u=!!s.unfit, rn=[], rad=!!s.bonesx&&!s.visc;
+      if(u&&a){ if(brca||hrr) rn.push('Olaparib'); if(rad) rn.push('Radium-223'); if(s.psma&&d) rn.push('Lu-PSMA'); }
+      const luMiss=[]; if(!s.psma) luMiss.push('PSMA PET 陽性'); if(!a) luMiss.push('用過一種 ARPI'); if(!d) luMiss.push('用過一種 taxane');
+      out.rows=[['177Lu-PSMA', luMiss.length ? '還不符合，缺：'+luMiss.join('、')+'。條文要求 PSMA 陽性，並用過至少一種 taxane 與一種 ARPI（CUA Level 1, Strong；ESMO I, A）。' : '符合：PSMA 陽性，用過 taxane 與 ARPI；最多 6 個週期（CUA Level 1, Strong）。'],
+        ['Radium-223', s.visc ? '不適用：有內臟轉移。條文限骨轉移為主、有症狀、沒有內臟轉移 [ESMO I, B]。' : !rad ? '不適用：骨轉移沒有症狀。條文限有症狀的骨轉移 [ESMO I, B]；有骨骼事件風險時用 denosumab 或 zoledronic acid。' : (d||u) ? '符合：骨轉移有症狀、沒有內臟轉移，'+(d?'用過 taxane':'不適合化療')+'（CUA Level 1, Strong；ESMO I, B）。不和 abiraterone 併用。' : 'ESMO 的條件符合 [I, B]；CUA 另要求用過 taxane 或不適合化療。不和 abiraterone 併用。']];
+      const ehU = !a ? 'Abiraterone 或 enzalutamide [I, A]'+(rad?'；radium-223 [I, B]':'') : [brca?'Olaparib [I, B]':null, rad?'Radium-223 [I, B]':null, d?'177Lu-PSMA，體能允許時 [I, A]':null].filter(Boolean).join('；') || '條文裡沒有不含化療的下一線；支持治療';
+      const chU = !a ? (brca?'Abiraterone＋olaparib 或 niraparib；或 abiraterone、enzalutamide': hrr?'Talazoparib＋enzalutamide；或 abiraterone、enzalutamide':'Abiraterone 或 enzalutamide'+(rad?'；或 radium-223':'')) : [(brca||hrr)?'Olaparib':null, rad?'Radium-223（不適合化療也可用）':null, (s.psma&&d)?'177Lu-PSMA-617':null].filter(Boolean).join('；') || '沒有符合條件的非化療選項；支持治療';
+      const eh0 = !a&&!d ? 'Abiraterone 或 enzalutamide [I, A]；或 docetaxel' : !a ? 'Abiraterone、enzalutamide 或 cabazitaxel [I, A]' : !d ? 'Docetaxel [I, A]'+(brca?'；BRCA 突變可用 olaparib [I, B]':'') : 'Cabazitaxel 或 177Lu-PSMA [I, A]';
+      const eh = u ? ehU : eh0;
+      out.cards=[E(eh,['沒做過化療、無症狀或輕微症狀：abiraterone 或 enzalutamide [I, A]','Docetaxel [I, A]','Docetaxel 之後：abiraterone、enzalutamide、cabazitaxel [I, A]','用過新型 ARPI 與 docetaxel：cabazitaxel 或 177Lu-PSMA，能取得且體能允許時使用 [I, A]','BRCA1／2 變異：新型荷爾蒙藥物之後可以考慮 olaparib [I, B]','骨轉移為主、有症狀、沒有內臟轉移：radium-223 [I, B]；不和 abiraterone 併用 [I, E]','骨轉移、有骨骼事件風險：雙磷酸鹽或 denosumab [I, B]','骨轉移疼痛（沒有併發症）：單次體外放療止痛 [I, A]'],['mCRPC 考慮腫瘤的 HRR 與 MMR／MSI 檢測 [II, B]','脊椎轉移合併神經症狀：緊急脊椎 MRI [III, A]'],b),
+        pcard('cuar', u ? chU : !a ? (brca?'Abiraterone＋olaparib 或 niraparib；或 talazoparib＋enzalutamide': hrr?'Talazoparib＋enzalutamide；或 abiraterone、enzalutamide':'Abiraterone 或 enzalutamide；或 docetaxel') : !d ? ((brca||hrr)?'Olaparib；或 docetaxel':'Docetaxel') : (s.psma?'177Lu-PSMA-617 或 cabazitaxel':'Cabazitaxel；PSMA 陽性可用 177Lu-PSMA-617'),[
+          '沒做過化療：abiraterone＋prednisone（Level 1, Strong）或 enzalutamide（Level 1, Strong）；docetaxel 之後也可以用這兩種（Level 1, Strong）','Docetaxel 75 mg/m² 每 3 週＋prednisone（Level 1, Strong）；無症狀病人的時機個別決定（Level 3, Weak）','Docetaxel 中或之後惡化：cabazitaxel（Level 1, Strong）',
+          '177Lu-PSMA-617 最多 6 個週期：PSMA 表現陽性、用過至少一種 taxane 與一種 ARPI（Level 1, Strong）','Radium-223：骨轉移有症狀、沒有內臟轉移，用過 taxane 或不適合化療（Level 1, Strong）；不和 abiraterone 併用，一定要併用骨骼保護藥物',
+          'HRR 突變、用過 ARPI：olaparib（Level 1, Strong）','沒用過 ARPI 的第一線：BRCA1／2 突變用 olaparib＋abiraterone 或 niraparib＋abiraterone；HRR 突變用 talazoparib＋enzalutamide（Level 1, Strong）','骨轉移：denosumab 或 zoledronic acid 每 4 週預防骨骼事件（Level 1, Strong）','懷疑神經內分泌分化：考慮切片，用 platinum＋etoposide（Level 3, Weak）'],
+          ['去勢抗性後 ADT 終身繼續（Level 3, Strong）','脊髓壓迫是急症，緊急 MRI（Level 1, Strong）','所有 CRPC 都建議基因檢測（本文敘述，不是編號條文）'],b)];
+      out.head = !a ? '還沒用過 ARPI：abiraterone 或 enzalutamide，或 docetaxel。'+(brca||hrr?'有 '+(brca?'BRCA':'HRR')+' 突變，CUA 列有 PARP 抑制劑併用 ARPI 的第一線。':'') : !d ? '用過 ARPI、還沒化療：docetaxel。'+(brca||hrr?'有 '+(brca?'BRCA':'HRR')+' 突變可以用 olaparib。':'') : 'ARPI 與 docetaxel 都用過：cabazitaxel 或 177Lu-PSMA-617（要 PSMA 陽性）。';
+      out.short = !a ? 'ARPI 或 docetaxel' : !d ? ((brca||hrr)?'Docetaxel 或 olaparib':'Docetaxel') : 'Cabazitaxel 或 Lu-PSMA';
+      if(u){
+        if(!a){ out.head='不適合再化療、還沒用過 ARPI：改用 abiraterone 或 enzalutamide'+(d?'（docetaxel 之後仍可使用）':'')+'。'+(brca||hrr?'有 '+(brca?'BRCA':'HRR')+' 突變，CUA 另列 PARP 抑制劑併用 ARPI。':'')+(rad?'骨轉移有症狀、沒有內臟轉移，radium-223 也是選項（不和 abiraterone 併用）。':'')+'177Lu-PSMA-617 的條文要先用過 ARPI，排在這一步之後。'; out.short=rad?'ARPI 或 Radium-223':'ARPI'; }
+        else if(rn.length){ out.head='不適合再化療、ARPI 已用過，不含化療的選項：'+[(brca||hrr)?'olaparib（'+(brca?'BRCA':'HRR')+' 突變）':null, rad?'radium-223（骨轉移有症狀、沒有內臟轉移）':null, (s.psma&&d)?'177Lu-PSMA-617（PSMA 陽性，已用過 taxane 與 ARPI）':null].filter(Boolean).join('、')+'。Cabazitaxel 是化療，不列入。'; out.short=rn.slice(0,2).join(' 或 '); }
+        else { out.head='不適合再化療、ARPI 已用過：目前填的條件下，條文裡沒有不含化療的下一線。先補 HRR 基因檢測與 PSMA PET，確認骨轉移有無症狀；同時做支持治療、骨骼保護與止痛放療。'; out.short='先補檢查'; }
+        out.alerts.push('曾因化療嚴重骨髓抑制：radium-223 與 177Lu-PSMA-617 也會抑制骨髓，開始前要確認血球已恢復、骨髓儲備足夠（一般臨床提醒，不是指引條文）。');
+        if(a&&s.psma&&!d) out.alerts.push('177Lu-PSMA-617：CUA 的條文要求用過至少一種 taxane 與一種 ARPI；沒用過 taxane 不在這一條內。');
+        if(a&&!s.psma) out.alerts.push('還沒做 PSMA PET 或結果陰性：177Lu-PSMA-617 要 PSMA 陽性才適用。');
+      }
+      if(s.hrr==='unk') out.alerts.push('還沒驗 HRR 基因（BRCA1／2 等）：決定能不能用 PARP 抑制劑。');
+      if(rad) out.alerts.push('骨轉移有症狀、沒有內臟轉移：radium-223 是選項，不和 abiraterone 併用，要併用骨骼保護藥物。');
+      if(s.visc) out.alerts.push('有內臟轉移：radium-223 不適用；177Lu-PSMA-617 的條文沒有排除內臟轉移，條件仍是 PSMA 陽性、用過 taxane 與 ARPI。');
+      if(a&&d&&!s.psma&&!u) out.alerts.push('177Lu-PSMA-617 需要 PSMA PET 陽性才適用。');
+      out.alerts.push(s.bonesx ? '骨轉移疼痛可做單次體外放療 [ESMO I, A]；有骨骼事件風險加 denosumab 或 zoledronic acid。' : '骨轉移沒有症狀：不需要止痛放療；有骨骼事件風險時加 denosumab 或 zoledronic acid [ESMO I, B]。');
+      return out;
+    },
+    folds:[['放射治療與放射核種治療','Radiotherapy',[['Radium-223','骨轉移為主、有症狀、沒有內臟轉移的 mCRPC [ESMO I, B]；CUA：用過 taxane 或不適合化療都可以（Level 1, Strong）。不和 abiraterone 併用，要併用骨骼保護藥物。'],['177Lu-PSMA-617','PSMA 表現陽性、用過至少一種 taxane 與一種 ARPI，最多 6 個週期（CUA Level 1, Strong）；ESMO：用過 ARPI 與 docetaxel 後，能取得且體能允許時使用 [I, A]。'],['骨轉移止痛','沒有併發症的疼痛性骨轉移：單次體外放療 [ESMO I, A]。'],['脊髓壓迫','有神經症狀時緊急脊椎 MRI [ESMO III, A]；CUA 視為急症（Level 1, Strong）。'],['其他情境的放療','低腫瘤量 mHSPC 的攝護腺放療、根治手術後的輔助與 salvage 放療，分別在「轉移性，荷爾蒙敏感」與「根治治療後」情境裡。']]],
+      ['追蹤與支持治療','Follow-up',[['開始長期 ADT','ESMO：給骨骼保護藥物 [I, B] 或用 DEXA 追蹤 [IV, B]；負重運動、戒菸、節制飲酒、補足鈣與維生素 D [IV, B]'],['CRPC 的影像','CUA：PSADT <10 個月或 PSA >20 時每 3–6 個月，否則每 6–12 個月'],['骨轉移疼痛','ESMO：單次體外放療 [I, A]'],['脊髓壓迫','有神經症狀時緊急脊椎 MRI [ESMO III, A]；CUA 視為急症（Level 1, Strong）']]],
+      ['名詞','Terms',[['高腫瘤量（CHAARTED）','內臟轉移，或骨轉移 ≥4 處且至少 1 處在脊椎與骨盆以外'],['高風險（LATITUDE）','Gleason ≥8、骨轉移 ≥3 處、內臟轉移，三項至少兩項'],['STAMPEDE 高風險 M0','N1，或 T3–4、PSA >40、Gleason 8–10 三項至少兩項'],['ARPI','Androgen receptor pathway inhibitor：abiraterone、enzalutamide、apalutamide、darolutamide']]]],
+    foot:PCA_FOOT.slice(1) }
+};
+if(typeof module!=='undefined') module.exports={APP_PCA,pcaStage,pcaRisk,stampede,pcaEn,pcaDir,num,recist,RS_ZH,mkCard};
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+const APP = APP_PCA;
+</script>
+
+<script>
+/* ---------- 治療路徑版畫面 ---------- */
+const P = APP.tx, FIELDS = P.fields;
+const BLANK = blankOf(FIELDS, {scn:Object.keys(P.SCN)[0]});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+function build(){
+  $('scnSeg').innerHTML = Object.keys(P.SCN).map(k=>'<button type="button" role="radio" data-v="'+k+'">'+P.SCN[k][0]+'<small>'+P.SCN[k][1]+'</small></button>').join('');
+  $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote; $('tl1').textContent=P.tile||'期別';
+  buildFields(FIELDS, {c:'boxC', q:'boxQ'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.pathway(state), sc=state.scn;
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  $('qHint').textContent=P.SCN[sc][0];
+  $('secCwrap').hidden = !FIELDS.some(f=>f.sec==='c' && (!f.show || f.show(state)));
+  $('qNone').hidden = FIELDS.some(f=>f.sec==='q' && (!f.show || f.show(state)));
+  $('vScn').textContent = P.SCN[sc][2] || P.SCN[sc][0];
+  $('vStage').textContent = r.need ? '—' : r.stage;
+  $('vDir').textContent = r.need ? '—' : r.short;
+  let h='';
+  if(r.need) h='<p class="alert">'+esc(r.need)+'</p>';
+  else {
+    h='<article class="card res"><header><h3>'+esc(P.SCN[sc][0])+'<span>'+esc(P.SCN[sc][1])+'</span></h3>'+(r.big?'<span class="big">'+esc(r.big)+'</span>':'')+'</header><dl class="rules"><dt>方向</dt><dd>'+esc(r.head)+'</dd>'
+      +(r.cards[0]?'<dt>條件</dt><dd>'+esc(r.cards[0].basis)+'</dd>':'')+(r.rows||[]).map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></article>';
+    h+=r.alerts.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
+  }
+  $('results').innerHTML=h;
+  const open = new Set([...document.querySelectorAll('#glOut details[open]')].map(d=>d.dataset.g));
+  $('glOut').innerHTML = r.cards.length ? glHtml(r.cards, open) : '<p class="hint">填好上面的資料後，會列出各指引的條文。</p>';
+}
+function summaryText(){
+  const r=P.pathway(state);
+  if(r.need) return r.need;
+  const L=[P.name+'｜'+P.SCN[state.scn][0]+(r.big?'（'+r.big+'）':'')+'：'+r.head];
+  if(r.cards[0]) L.push('條件：'+r.cards[0].basis);
+  (r.rows||[]).forEach(x=>L.push(x[0]+'：'+x[1]));
+  L.push('各指引：'); r.cards.forEach(g=>L.push('- '+g.name+' '+g.year+'：'+g.head));
+  r.alerts.forEach(x=>L.push('※ '+x));
+  return L.join('\n');
+}
+function renum(){ [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; }); }
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ const keep=state.scn; Object.assign(state, BLANK, {demo:false, scn:keep}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+const _render=render; render=function(){ _render(); renum(); };
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

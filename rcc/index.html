@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腎細胞癌分期與療效</title>
+<meta name="description" content="腎細胞癌：AJCC 第 8 版分期、IMDC 風險、診斷檢查、英文報告摘要、RECIST 1.1。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/rcc-180.png">
+<link rel="icon" href="../icons/rcc-192.png">
+<meta name="theme-color" content="#7a3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>腎細胞癌分期與療效</h1>
+  <p>AJCC 第 8 版 TNM、IMDC 風險、術後復發風險、診斷檢查、英文報告摘要、RECIST 1.1</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:.8fr 1.2fr 1.2fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.wk{margin:0;padding:0;list-style:none}
+.wk li{padding:9px 12px;font-size:.9375rem;line-height:1.5}
+.wk li+li{border-top:1px solid var(--line)}
+.wk li small{display:block;color:var(--muted);font-size:.8125rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:flex;flex-direction:column;gap:12px}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>分期結果 <span class="hint">Staging</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+  <a class="card lk" href="../rcc-tx/"><b>腎細胞癌治療路徑 ›</b><span>小腎腫瘤與消融、局部腎癌、術後輔助、轉移性各線；各指引的條文</span></a>
+</section>
+
+<section class="sec" aria-labelledby="h-wk">
+  <h2 id="h-wk"><span class="hn"></span>診斷與分期檢查 <span class="hint">Work-up</span></h2>
+  <div class="card"><ul class="wk" id="wkOut"></ul></div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-rs">
+  <h2 id="h-rs"><span class="hn"></span>療效 <span class="hint">RECIST 1.1</span></h2>
+  <p class="hint">目標病灶 (target lesions) 最長徑加總，淋巴結量短徑。</p>
+  <div class="row">
+    <label class="field">治療前總和（mm）<input data-k="rb" type="number" inputmode="decimal" min="0" step="1" placeholder="60"></label>
+    <label class="field">歷次最小總和（mm，選填）<input data-k="rn" type="number" inputmode="decimal" min="0" step="1"></label>
+    <label class="field">本次總和（mm）<input data-k="rc" type="number" inputmode="decimal" min="0" step="1" placeholder="40"></label>
+  </div>
+  <label class="field">非目標病灶 (non-target lesions)
+    <select data-k="rnt"><option value="none">沒有非目標病灶</option><option value="cr">全部消失 (CR)</option><option value="non">還在，沒有明確惡化 (non-CR/non-PD)</option><option value="pd">明確惡化 (PD)</option></select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="rnew"><span>出現新病灶 (new lesion)</span></label>
+  <div id="rsOut"></div>
+  <details class="card fold">
+    <summary>判讀重點</summary>
+    <ul id="rsNotes"></ul>
+  </details>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+.tb thead th:first-child{white-space:nowrap}
+.tb table.wrap td:last-child{white-space:normal;color:inherit}
+.grid9 td,.grid9 th{text-align:center;padding:7px 4px;white-space:nowrap}
+.grid9 td.on{background:var(--accent);color:#fff;font-weight:700;border-radius:6px}
+.grid9 th:first-child{text-align:left}
+.tb .grid9 td:last-child{color:inherit}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>分期表與判讀 <span class="hint">Reference</span></h2>
+  <div id="tbOut" class="sec"></div>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 療效：RECIST 1.1 ---------- */
+const RS_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function recist(s){
+  const b=num(s.rb), c=num(s.rc), n0=num(s.rn); if(b===null||c===null||b<=0) return null;
+  const ref = n0!==null ? Math.min(n0,b) : b;
+  let target;
+  if(c===0) target='CR';
+  else if(c>=ref*1.2 && c-ref>=5) target='PD';
+  else if(c<=b*0.7) target='PR';
+  else target='SD';
+  let overall=target;
+  if(s.rnew || s.rnt==='pd') overall='PD';
+  else if(target==='CR' && s.rnt==='non') overall='PR';
+  return {target, overall, vsBase:(c-b)/b*100, vsNadir: ref>0?(c-ref)/ref*100:null, ref, abs:c-ref};
+}
+
+/* ================= 腎細胞癌 ================= */
+const mkCard = (G, SRC) => (id, head, list, notes, basis) => ({id, name:G[id][0], year:G[id][1], head, list, notes:notes||[], basis, src:SRC[id]});
+const RT_ROWS = [['T1a','侷限在腎臟，≤4 cm'],['T1b','侷限在腎臟，>4–7 cm'],['T2a','侷限在腎臟，>7–10 cm'],['T2b','侷限在腎臟，>10 cm'],
+  ['T3a','侵犯腎靜脈或其分段分支、腎盂腎盞系統、腎周或腎竇脂肪，但沒有超出 Gerota 筋膜'],['T3b','腫瘤栓到橫膈以下的下腔靜脈 (IVC)'],['T3c','腫瘤栓到橫膈以上的 IVC，或侵犯 IVC 管壁'],['T4','超出 Gerota 筋膜，包括直接延伸到同側腎上腺'],
+  ['N1','區域淋巴結轉移'],['M1','遠端轉移']];
+const RSG = [['I','T1 N0 M0'],['II','T2 N0 M0'],['III','T3 N0 M0，或 T1–3 N1 M0'],['IV','T4 任何 N M0，或任何 T 任何 N M1']];
+const IMDC = [['i_kps','Karnofsky performance status <80%'],['i_time','診斷到開始全身治療不到 1 年'],['i_hb','血紅素低於正常下限'],['i_ca','校正血鈣高於正常上限'],['i_neut','嗜中性球高於正常上限'],['i_plt','血小板高於正常上限']];
+function rccT(s){
+  if(s.ext && s.ext!=='none') return {t3a:'T3a',t3b:'T3b',t3c:'T3c',t4:'T4'}[s.ext];
+  const z=num(s.size); if(z===null||z<=0) return '';
+  return z<=4?'T1a': z<=7?'T1b': z<=10?'T2a':'T2b';
+}
+function rccStage(s){
+  const T=rccT(s), N=s.n==='n1'?'N1':'N0', M=s.m==='m1'?'M1':'M0', pre=s.basis==='p'?'p':'c';
+  let stage='—';
+  if(M==='M1') stage='IV'; else if(!T) stage='—'; else if(T==='T4') stage='IV'; else if(N==='N1'||T[1]==='3') stage='III'; else stage = T[1]==='1'?'I':'II';
+  return {T,N,M,pre,stage,size:num(s.size), tnm: T ? pre+T+' '+N+' '+M : (M==='M1'?N+' M1':'')};
+}
+function imdc(s){ const n=IMDC.filter(f=>s[f[0]]).length; return {n, k:n===0?'fav':n<=2?'int':'poor', zh:n===0?'favourable（良好）':n<=2?'intermediate（中等）':'poor（不良）'}; }
+/* KEYNOTE-564 的術後復發風險（透明細胞癌、腎切除後） */
+function kn564(s){
+  const st=rccStage(Object.assign({},s,{basis:'p'}));
+  if(s.m1ned) return {k:'m1ned', zh:'M1 NED（轉移灶完全切除後無殘存病灶）'};
+  if(st.M==='M1' || !st.T) return {k:'na', zh:'—'};
+  if(st.N==='N1' || st.T==='T4') return {k:'high', zh:'高風險'};
+  if(st.T[1]==='3') return {k:'ih', zh:'中高風險'};
+  if(st.T[1]==='2' && s.g4) return {k:'ih', zh:'中高風險'};
+  return {k:'low', zh:'不在收案條件內'};
+}
+const RSRC = {
+  esmo:'Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment and follow-up of patients with renal cell carcinoma. ESMO Open 2026. doi:10.1016/j.esmoop.2026.108552',
+  acta:'Asian Conference on Tumor Ablation guidelines for renal cell carcinoma. Investig Clin Urol. doi:10.4111/icu.20210168',
+  cua:'Canadian Urological Association guideline: Management of small renal masses – Full-text. Can Urol Assoc J. doi:10.5489/cuaj.7763',
+  ckcf:'Adjuvant therapy for renal cell carcinoma: an update to the Canadian Kidney Cancer Forum consensus statement. Can Urol Assoc J. doi:10.5489/cuaj.9685'};
+const RG = {esmo:['ESMO Pan-Asian','2026'], acta:['ACTA（亞洲腫瘤消融）','2021'], cua:['CUA（加拿大）小腎腫瘤','2022'], ckcf:['加拿大腎癌論壇','2026']};
+const rcard = mkCard(RG, RSRC);
+const EXT_OPTS = [['none','侷限在腎臟'],['t3a','腎靜脈或其分支、腎周或腎竇脂肪、腎盂腎盞系統 (T3a)'],['t3b','腫瘤栓到橫膈以下的 IVC (T3b)'],['t3c','腫瘤栓到橫膈以上的 IVC，或侵犯 IVC 壁 (T3c)'],['t4','超出 Gerota 筋膜，含同側腎上腺 (T4)']];
+const RCC_FOOT = ['分期：AJCC／UICC 第 8 版（ESMO 指定用 UICC 第 8 版 [IV, B]）。T、N、M 與期別是整理後的寫法，沒有取得手冊原文。',
+  'IMDC 六個危險因子與 KEYNOTE-564 的收案分層是原始研究的定義；Pan-Asian ESMO 的全文只指定要用這兩套分類，沒有把條件逐條列出。',
+  '指引：Pan-Asian adapted ESMO 2026 與 ACTA 2021 是我逐條讀過的全文。CUA 小腎腫瘤 2022 與加拿大腎癌論壇 2026 的 PMC 全文無法直接下載，條文是由網頁擷取工具從 PMC 頁面整理的，沒有逐字核對。',
+  '沒有收錄：EAU（條款禁止把指引或衍生內容用在外部軟體與 AI 系統）、NCCN（授權條款不允許）、ESMO 2024 原版（沒有取得全文，用的是它的 Pan-Asian 版）。',
+  '轉移性的各線用藥只有 ESMO Pan-Asian 一份；各國核准與給付不同（例如 tivozanib、belzutifan、axitinib–toripalimab），台灣健保給付條件沒有納入。',
+  '本工具用來輔助整理，診療決定仍以多專科團隊討論為準。'];
+const RCC_FU = [['術後追蹤','ESMO：依風險決定，腎切除後影像追蹤至少 2 年 [IV, B]；可以延長到 5 年，但 2 年以後的效益不明 [IV, C]'],['消融後追蹤','ACTA：前 2 年每 6 個月，之後每年一次到第 5 年（B）'],['主動監測中','CUA：腹部影像第一年每 3–6 個月，穩定後每 6–12 個月（專家意見，無共識）；長到 >4 cm、每年長 >0.5 cm 或出現轉移時考慮治療'],['小腎腫瘤治療後','CUA：定期胸部與腹部影像；eGFR <45 或腎功能持續惡化（尤其合併蛋白尿）轉腎臟科'],['轉移性治療中','ESMO：每 2–4 個月做 CT 評估 [IV, B]；療效持續超過 2 年可以拉長間隔 [V, B]']];
+
+const APP_RCC = {
+  stage:{ name:'腎細胞癌', secA:'腫瘤 <span class="hint">Tumor</span>', secB:'IMDC 危險因子 <span class="hint">轉移性才需要</span>',
+    demoNote:'目前填的是範例（5.2 cm，侷限在腎臟，N0 M0），可直接改，或按下方的「全部清空」。', demo:{size:'5.2'},
+    fields:[
+      {sec:'a',k:'basis',t:'seg',l:'分期依據',o:[['c','臨床 cTNM','影像'],['p','術後病理 pTNM','腎切除後']]},
+      {sec:'a',k:'size',t:'num',l:'腫瘤最大徑（cm）',ph:'5.2'},
+      {sec:'a',k:'ext',t:'sel',l:'局部侵犯範圍',o:EXT_OPTS},
+      {sec:'a',k:'n',t:'seg',l:'N：區域淋巴結',o:[['n0','N0'],['n1','N1','有轉移']]},
+      {sec:'a',k:'m',t:'seg',l:'M：遠端轉移',o:[['m0','M0'],['m1','M1','有轉移']]},
+      {sec:'a',t:'chks',id:'path',l:'病理',items:[['g4','Grade 4 或有 sarcomatoid 成分']],show:s=>s.basis==='p'},
+      {sec:'b',t:'chks',id:'imdc',l:'有的才勾',items:IMDC,show:s=>s.m==='m1'}],
+    staging(s){ const st=rccStage(s); const rows=[];
+      if(st.tnm) rows.push(['TNM',st.tnm]);
+      if(st.T){ const d=RT_ROWS.find(x=>x[0]===st.T); rows.push(['依據',[st.T+'：'+d[1]].concat(st.N==='N1'?['N1：區域淋巴結轉移']:[])]); }
+      rows.push(['提醒',['腎上腺：直接延伸到同側腎上腺是 T4；不相連的腎上腺轉移算 M1','影像上要寫清楚腎靜脈與 IVC 腫瘤栓的最高位置（橫膈上或下）、有沒有侵犯管壁']]);
+      return Object.assign(st,{title:'AJCC 第 8 版',sub:(s.basis==='p'?'術後病理':'臨床分期')+(st.size!==null?'；'+st.size+' cm':''),big:st.stage==='—'?'未判定':'Stage '+st.stage,rows}); },
+    cards(s,st){ const out=[];
+      if(st.M==='M1'){ const i=imdc(s); out.push({h:'IMDC 風險',sub:'轉移性腎細胞癌',big:i.zh.split('（')[0],rows:[['分數',i.n+' 項；'+i.zh],['分法','0 項 favourable；1–2 項 intermediate；≥3 項 poor']]}); }
+      else if(s.basis==='p' && st.T){ const k=kn564(s); out.push({h:'術後復發風險',sub:'KEYNOTE-564 的分層，限透明細胞癌',big:k.k==='low'?'':k.zh,rows:[['歸類',k.zh],['分法','中高風險：pT2 且 Grade 4 或 sarcomatoid，或 pT3，N0 M0；高風險：pT4 N0 M0，或任何 pT、N1 M0']]}); }
+      return out; },
+    tiles(s,st,d){ return [['期別',st.stage],['TNM',st.tnm||'—'],[st.M==='M1'?'IMDC':'方向', st.M==='M1'?imdc(s).zh.split('（')[0]:d.short]]; },
+    dir(s,st){ st=st||rccStage(s); const alerts=[];
+      if(st.stage==='—') return {short:'—',long:'先填腫瘤最大徑或局部侵犯範圍。',alerts};
+      if(st.M==='M1') return {short:'全身治療',long:'轉移性：透明細胞癌第一線用 PD-1 抑制劑組合（合併 VEGFR TKI，或 ipilimumab–nivolumab），依 IMDC 風險與組織型選擇；減積性腎切除一般不先做。',alerts};
+      if(st.T==='T1a' && st.N==='N0') return {short:'監測或局部治療',long:'小腎腫瘤（≤4 cm）：主動監測、部分腎切除或經皮消融都是選項；<2 cm 以主動監測為先，手術首選部分腎切除。',alerts};
+      if(st.stage==='I'||st.stage==='II') return {short:'手術',long:'侷限性腎癌：手術切除是標準，依腫瘤大小與複雜度選部分或根治性腎切除、微創或開腹。',alerts};
+      return {short:'手術＋評估輔助',long:'局部晚期：手術切除；透明細胞癌術後屬中高或高復發風險時，考慮輔助 pembrolizumab 1 年。',alerts}; },
+    en(s,st){ st=st||rccStage(s); if(st.stage==='—') return 'Stage not assignable: tumour size or local extent not entered.';
+      let t='Renal cell carcinoma'+(st.size!==null?', '+st.size+' cm':'')+(st.tnm?', '+st.tnm:'')+' (AJCC 8th edition stage '+st.stage+')';
+      const e={T3a:'extension into the renal vein, perinephric or sinus fat, or collecting system',T3b:'tumour thrombus in the infradiaphragmatic IVC',T3c:'tumour thrombus in the supradiaphragmatic IVC or IVC wall invasion',T4:'extension beyond Gerota fascia'}[st.T];
+      if(e) t+=', with '+e; if(st.N==='N1') t+=', regional nodal metastasis'; if(st.M==='M1') t+=', distant metastasis'; return t+'.'; },
+    workup(s,st){ return [
+      ['多相顯影 CT 或 MRI','疑似腎癌要有斷層影像、組織病理與抽血 [ESMO I, A]。CUA：偶然發現的腎腫瘤用多相顯影腹部 CT 或 MRI'],
+      ['胸部影像','CUA：基準胸部 X 光看有沒有肺轉移（Conditional，low certainty）'],
+      ['腎腫瘤切片 (renal mass biopsy)','CUA：結果會改變處置時做（專家意見）；選擇消融的病人在術前或術中切片。ACTA：消融前一定要切片，避免治療到良性腫瘤（B）。全身治療前要有組織型 [ESMO I, A]'],
+      ['腦部影像','開始全身治療前可以考慮 CT 或 MRI [ESMO IV, B]'],
+      ['腎功能','CUA：基準 creatinine 與 GFR；腎功能不好、預計做根治性腎切除時考慮腎臟核醫掃描'],
+      ['遺傳評估','ESMO：<45 歲、多發或雙側、一或二等親有腎癌、或有相關症候群者 [IV, A]。CUA 的切點是 ≤45 歲'],
+      ['風險分類','可切除的用 KEYNOTE-564 分層，轉移性的用 IMDC [ESMO I, A]']]; },
+    tables(s,st){ return '<div class="card" style="overflow-x:auto"><table class="wrap"><thead><tr><th>期別</th><th>條件</th></tr></thead><tbody>'+RSG.map(x=>'<tr'+(x[0]===st.stage?' class="on"':'')+'><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table></div>'
+        +'<div class="card" style="overflow-x:auto"><table class="wrap"><thead><tr><th>分類</th><th>定義</th></tr></thead><tbody>'+RT_ROWS.map(x=>'<tr'+(x[0]===st.T||x[0]===st.N||x[0]===st.M?' class="on"':'')+'><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table></div>'; },
+    folds:[['IMDC 危險因子','轉移性',IMDC.map(f=>[f[1],'1 分']).concat([['分級','0 分 favourable；1–2 分 intermediate；≥3 分 poor']])],
+      ['消融的重點','ACTA 2021',[['適應症','術後併發症風險高的病人（B）'],['切片','消融前必做（B）'],['選哪一種','<3 cm 的小腎癌各種消融都可以；>3 cm 建議冷凍消融或微波（C）'],['影像導引','CT 最好；外凸型腫瘤可以用超音波（B）'],['避免熱傷害','改變姿勢、撬動探針或 hydrodissection（B）'],['囊性腎腫瘤','熱消融可以治療（B）'],['追蹤','前 2 年每 6 個月，之後每年一次到第 5 年（B）']]],
+      ['追蹤','Follow-up',RCC_FU]],
+    rsNotes:['ESMO：轉移性治療中每 2–4 個月做 CT，影像反應要和臨床一起判斷 [IV, B]。'],
+    foot:RCC_FOOT },
+  tx:{ name:'腎細胞癌治療路徑', secC:'腫瘤 <span class="hint">Tumor</span>', tile:'分類',
+    demoNote:'目前填的是範例（2.8 cm 的小腎腫瘤，還沒治療），可直接改，或按下方的「全部清空」。', demo:{size:'2.8'},
+    SCN:{srm:['小腎腫瘤','≤4 cm：監測、切除或消融','小腎腫瘤'], loc:['局部腎癌','>4 cm 或局部晚期：手術','局部腎癌'], adj:['腎切除後','輔助治療','腎切除後'], m1:['轉移性，第一線','依組織型與 IMDC','轉移性第一線'], m2:['轉移性，後線','第二線以後','轉移性後線']},
+    fields:[
+      {sec:'c',k:'size',t:'num',l:'腫瘤最大徑（cm）',ph:'2.8',show:s=>s.scn==='srm'||s.scn==='loc'||s.scn==='adj'},
+      {sec:'c',k:'ext',t:'sel',l:'局部侵犯範圍',o:EXT_OPTS,show:s=>s.scn==='loc'||s.scn==='adj'},
+      {sec:'c',k:'n',t:'seg',l:'區域淋巴結',o:[['n0','N0'],['n1','N1','有轉移']],show:s=>s.scn==='loc'||s.scn==='adj'},
+      {sec:'c',k:'hist',t:'sel',l:'組織型',o:[['cc','透明細胞癌 clear-cell'],['pap','乳突狀 papillary'],['chr','嫌色性 chromophobe'],['cd','Collecting duct 或 SMARCB1-deficient'],['sarc','以 sarcomatoid 為主'],['fh','Fumarate hydratase-deficient']],show:s=>s.scn==='m1'||s.scn==='adj'},
+      {sec:'q',k:'frail',t:'seg',l:'病人條件',o:[['fit','可以手術'],['comorb','共病多或預期餘命有限']],show:s=>s.scn==='srm'},
+      {sec:'q',t:'chks',id:'adjp',l:'病理與手術',items:[['g4','Grade 4 或有 sarcomatoid 成分'],['m1ned','轉移灶也完全切除，沒有殘存病灶 (M1 NED)']],show:s=>s.scn==='adj'},
+      {sec:'q',t:'chks',id:'imdc',l:'IMDC 危險因子',sm:'有的才勾',items:IMDC,show:s=>s.scn==='m1'},
+      {sec:'q',k:'ici',t:'seg',l:'能不能用免疫檢查點抑制劑',o:[['yes','可以'],['no','禁忌或無法取得']],show:s=>s.scn==='m1'},
+      {sec:'q',k:'first',t:'seg',l:'第一線用的治療',wrap:true,o:[['iotki','PD-1 抑制劑＋VEGFR TKI'],['ioio','Ipilimumab–nivolumab'],['tki','只用 VEGFR TKI']],show:s=>s.scn==='m2'},
+      {sec:'q',k:'line',t:'seg',l:'現在要選第幾線',o:[['2','第二線'],['3','第三線以後']],show:s=>s.scn==='m2'}],
+    pathway(s){
+      const out={cards:[],alerts:[],head:'—',short:'—',need:null,stage:'—',big:''}; const E=(h,l,n,b)=>rcard('esmo',h,l,n,b);
+      if(s.scn==='srm'){
+        const z=num(s.size); if(z===null||z<=0){ out.need='請先在第 2 節填腫瘤最大徑'; return out; }
+        if(z>4){ out.need='>4 cm 不屬於小腎腫瘤，請改選「局部腎癌」'; return out; }
+        const small=z<2, frail=s.frail==='comorb', b='小腎腫瘤 '+z+' cm（cT1a）；'+(frail?'共病多或預期餘命有限':'可以手術'); out.stage='cT1a'; out.big='Stage I';
+        out.cards=[rcard('cua', frail?'觀察或 watchful waiting（Strong，high certainty）': small?'主動監測優先（Conditional，moderate certainty）':'主動監測、部分腎切除或經皮消融都是選項',[
+            '共病多或預期餘命有限：觀察或 watchful waiting 優先（Strong，high certainty）','<2 cm：主動監測優先（Conditional，moderate certainty）','2–4 cm：主動監測或確定性治療（部分腎切除或經皮消融）都是選項（Conditional，low certainty）',
+            '選擇治療時：手術或經皮熱消融（Conditional，low certainty）；要告知消融的療效與傷害資料比手術不確定','疑似惡性：部分腎切除優於根治性腎切除（Strong，moderate certainty）；可行且腫瘤學上安全時用微創（Conditional，moderate certainty）',
+            '消融：冷凍消融與 RFA 結果相近，都可以（Conditional，moderate certainty）；多數資料是 <3 cm，3–4 cm 可以做但要說明，偏好冷凍消融','選擇消融的病人在術前或術中做腎腫瘤切片（專家共識）',
+            '主動監測的停損點：長到 >4 cm、每年長 >0.5 cm、出現轉移，或病人改變意願；超音波看到變大要用斷層影像確認'],['監測頻率沒有共識：腹部影像第一年每 3–6 個月，穩定後每 6–12 個月','有遺傳性腎癌特徵（≤45 歲、雙側或多發、家族史等）轉遺傳諮詢'],b),
+          rcard('acta', z>3?'消融：建議冷凍消融或微波；術前要切片':'消融：各種模式都可以；術前要切片',['適應症：術後併發症風險高的病人（B）','消融前一定要切片，避免治療到良性腫瘤（B）','<3 cm 的小腎癌各種消融都可以；>3 cm 建議冷凍消融或微波（C）'+(z>3?'。這顆 '+z+' cm':''),'CT 導引最好，外凸型腫瘤可以用超音波（B）','用改變姿勢、撬動探針或 hydrodissection 避免鄰近器官熱傷害（B）','囊性腎腫瘤也可以用熱消融（B）','術前影像用來做治療計畫；禁食、檢驗值穩定；麻醉可用 conscious sedation、MAC 或全身麻醉（B）'],['追蹤：前 2 年每 6 個月，之後每年一次到第 5 年（B）'],b),
+          E('保留腎元的處置：從監測到部分腎切除 [III, B]',['小腎腫瘤（T1，≤4 cm）：建議保留腎元的選項，從監測到部分腎切除 [III, B]','侷限性腎癌的標準是手術切除，依大小與複雜度選微創或開腹 [I, A]','有 germline VHL 變異的侷限性腎癌：belzutifan 可以減少手術次數，可以考慮 [III, A]'],[],b)];
+        out.head = frail ? '共病多或預期餘命有限：觀察為先；真的要治療時，經皮消融是手術風險高的病人的選項。' : small ? '<2 cm：主動監測優先；長到 >4 cm 或每年長 >0.5 cm 再治療。' : '2–4 cm：主動監測、部分腎切除或經皮消融都可以，共同決定；手術首選部分腎切除，消融前要切片'+(z>3?'，>3 cm 偏好冷凍消融或微波':'')+'。';
+        out.short = frail?'觀察；必要時消融': small?'主動監測':'監測、部分腎切除或消融'; return out;
+      }
+      if(s.scn==='loc'){
+        const st=rccStage(Object.assign({},s,{m:'m0',basis:'c'})); if(!st.T){ out.need='請先在第 2 節填腫瘤最大徑或局部侵犯範圍'; return out; }
+        if(st.T==='T1a'&&st.N==='N0') out.alerts.push('≤4 cm 且侷限在腎臟：屬於小腎腫瘤，監測與消融的選項請看「小腎腫瘤」情境。');
+        out.stage=st.tnm.replace(' M0',''); out.big='Stage '+st.stage; const b=st.tnm+'，Stage '+st.stage;
+        out.cards=[E('手術切除 [I, A]',['侷限性腎癌的標準是手術切除，依腫瘤大小與複雜度選微創或開腹 [I, A]','組織病理要依最新的 WHO 分類判定亞型 [IV, B]','術後依 KEYNOTE-564 分層評估輔助 pembrolizumab [I, A]','有 germline VHL 變異：belzutifan 可以考慮 [III, A]'],['<45 歲、多發或雙側、有家族史者做遺傳評估 [IV, A]'],b)];
+        out.head='手術切除是標準；術後依病理分層，透明細胞癌屬中高或高復發風險時考慮輔助 pembrolizumab。'; out.short='手術切除';
+        out.alerts.push('部分或根治性腎切除的選擇、靜脈腫瘤栓與淋巴結廓清的細節，取得的指引全文沒有逐條建議。'); return out;
+      }
+      if(s.scn==='adj'){
+        const k=kn564(s); if(k.k==='na'){ out.need='請先在第 2 節填腫瘤最大徑或局部侵犯範圍（病理期別）'; return out; }
+        const st=rccStage(Object.assign({},s,{m:'m0',basis:'p'})), cc=s.hist==='cc', elig=cc && k.k!=='low';
+        out.stage=k.k==='low'?'低風險':k.zh.split('（')[0]; out.big = s.m1ned?'':'Stage '+st.stage; const b=(s.m1ned?'M1 NED':st.tnm)+(s.g4?'，Grade 4 或 sarcomatoid':'')+'；'+k.zh+'；'+(cc?'透明細胞癌':'非透明細胞癌');
+        out.cards=[E(elig ? (s.m1ned?'輔助 pembrolizumab 可以給 [II, B]':'考慮輔助 pembrolizumab，至多 1 年 [I, A]') : cc?'追蹤；不在輔助治療的條件內':'追蹤；輔助 pembrolizumab 的建議限透明細胞癌',['中高或高風險、可切除的透明細胞癌（依 KEYNOTE-564 條件）：仔細說明長期副作用後，考慮輔助 pembrolizumab；術後 12 週內開始，至多 1 年 [I, A]','寡轉移完全切除後（M1、沒有殘存病灶）：可以給輔助 pembrolizumab [II, B]','不建議輔助 VEGFR 標靶治療 [I, D]'],['追蹤：依風險決定，影像至少 2 年 [IV, B]'],b),
+          rcard('ckcf', elig?'應考慮輔助 pembrolizumab':'沒有涵蓋這一群',['符合 KEYNOTE-564 中高風險、高風險或 M1 NED 的透明細胞癌：應考慮輔助 pembrolizumab','諮詢重點：復發風險、pembrolizumab 的副作用、轉介與開始治療的時機','KEYNOTE-564（追蹤中位數 57.2 個月）：OS HR 0.62，DFS HR 0.72；48 個月 OS 91.2% 對 86.0%','嚴重不良事件 20.7% 對 11.5%；所有接受治療的人都暴露在毒性下，包括本來不會復發的人','Pembrolizumab＋belzutifan（LITESPARK-022）：只有新聞稿說 DFS 達標，完整資料未公布，不改變目前做法'],['這是共識聲明的更新，沒有證據等級；加拿大泌尿科醫學會另外在準備正式的指引'],b)];
+        out.head = elig ? '透明細胞癌、'+k.zh.split('（')[0]+'：說明利弊後考慮輔助 pembrolizumab，術後 12 週內開始、至多 1 年。' : cc ? '不在 KEYNOTE-564 的收案條件內：追蹤，不做輔助治療。' : '非透明細胞癌：輔助 pembrolizumab 的建議不涵蓋，追蹤。';
+        out.short = elig?'考慮輔助 pembrolizumab':'追蹤'; return out;
+      }
+      const loc=['減積性腎切除：一般不先做；只在 MDT 討論後，用於選擇性的 intermediate-risk 病人 [II, B]','全身治療後轉移灶有持久且接近完全的反應：延後的減積性腎切除是選項 [II, B]','轉移灶的局部治療或觀察由 MDT 決定；轉移量大、復發間隔短或病程兇猛的病人不適合 [III, B]','腦轉移：立體定位放療 [III, B]，避免全腦放療 [III, D]','骨轉移：評估個別風險後可以考慮 zoledronic acid 或 denosumab，denosumab 腎毒性較小 [IV, C]'];
+      if(s.scn==='m1'){
+        const i=imdc(s), ici=s.ici==='yes', h=s.hist; out.stage = h==='cc' ? 'IMDC '+i.zh.split('（')[0] : ({pap:'乳突狀',chr:'嫌色性',cd:'Collecting duct',sarc:'Sarcomatoid',fh:'FH-deficient'})[h]; out.big='Stage IV';
+        const b='轉移性；'+({cc:'透明細胞癌',pap:'乳突狀',chr:'嫌色性',cd:'collecting duct 或 SMARCB1-deficient',sarc:'以 sarcomatoid 為主',fh:'FH-deficient'})[h]+'；IMDC '+i.n+' 項（'+i.zh+'）'+(ici?'':'；不能用免疫檢查點抑制劑');
+        if(h==='cc'){
+          const fav=i.k==='fav';
+          out.cards=[E(!ici ? (fav?'Sunitinib、pazopanib [I, A] 或 tivozanib':'Sunitinib、pazopanib [I, A]；或 cabozantinib [II, A]') : fav?'PD-1 抑制劑＋VEGFR TKI [I, A]':'PD-1 抑制劑＋VEGFR TKI，或 ipilimumab–nivolumab [I, A]',[
+            'Lenvatinib–pembrolizumab、axitinib–pembrolizumab 或 cabozantinib–nivolumab：不分 IMDC 風險的第一線；沒有偏好的組合，不建議跨試驗比較 [I, A]','Ipilimumab–nivolumab：IMDC intermediate 與 poor 的第一線 [I, A]；favourable 只是選擇性病人的選項 [I, C]',
+            'IMDC favourable：PD-1 組合沒有明確優於 sunitinib，可以改用 sunitinib、pazopanib [I, C] 或 tivozanib [II, C]；少數病人可以先觀察 [III, C]','不能用免疫檢查點抑制劑時：sunitinib、pazopanib [I, A]、tivozanib [II, B]；intermediate 與 poor 也可以用 cabozantinib [II, A]',
+            'Axitinib–toripalimab：intermediate 或 poor 的選項 [I, C]；axitinib–avelumab：其他選項都拿不到時 [I, B]','免疫檢查點抑制劑用滿 2 年可以考慮停藥 [IV, B]；VEGFR TKI 暫停不影響療效 [I, C]'].concat(loc), [],b)];
+          out.head = !ici ? '不能用免疫治療：VEGFR TKI 單方（sunitinib、pazopanib、tivozanib'+(fav?'':'，或 cabozantinib')+'）。' : fav ? 'IMDC favourable：PD-1 抑制劑＋VEGFR TKI；也可以用 TKI 單方，少數病人可以先觀察。' : 'IMDC '+i.zh.split('（')[0]+'：PD-1 抑制劑＋VEGFR TKI，或 ipilimumab–nivolumab。';
+          out.short = !ici?'VEGFR TKI': fav?'PD-1＋TKI，或 TKI 單方':'PD-1＋TKI 或 ipi–nivo';
+        } else {
+          const H={pap:['PD-1 組合優先；單方首選 cabozantinib',['乳突狀：PD-1 抑制劑的組合是優先選項 — ipilimumab–nivolumab 有 12 個月存活效益，是選項 [II, C]；lenvatinib–pembrolizumab、cabozantinib–nivolumab 反應率高，可以替代單方治療 [III, B]','單方的替代選項：cabozantinib 是首選的第一線 VEGFR TKI，不需要另外做分子檢測 [II, B]；sunitinib [II, B]；pembrolizumab [III, B]']],
+            chr:['沒有標準；ipilimumab–nivolumab、sunitinib 等是選項 [II, C]',['嫌色性：ipilimumab–nivolumab 在次群組有 OS 訊號，可以是選項 [II, C]','可用的選項：sunitinib、ipilimumab–nivolumab、lenvatinib–everolimus、everolimus [II, C]；lenvatinib–pembrolizumab [III, C]；pazopanib [IV, C]']],
+            cd:['Cisplatin 為主的化療 [III, C]',['Collecting duct 與 SMARCB1-deficient：建議 cisplatin 為主的化療 [III, C]','替代選項：cabozantinib [III, C]；sunitinib、pazopanib [V, C]']],
+            sarc:['含免疫檢查點抑制劑的治療優先 [III, A]',['以 sarcomatoid 為主：優先用含免疫檢查點抑制劑的治療，包括 ipilimumab–nivolumab、axitinib–pembrolizumab、cabozantinib–nivolumab、lenvatinib–pembrolizumab [III, A]','替代選項：sunitinib [II, B]、pazopanib [V, C]']],
+            fh:['Bevacizumab–erlotinib [III, B]',['Fumarate hydratase-deficient：可以用 bevacizumab–erlotinib [III, B]']]}[h];
+          out.cards=[E(H[0], H[1].concat(['非透明細胞癌建議參加臨床試驗 [IV, A]'], loc), [],b)]; out.head='非透明細胞癌證據少，建議優先臨床試驗。'+H[0]+'。'; out.short=H[0].split(' [')[0].split('；')[0];
+        }
+        out.alerts.push('轉移性的用藥只有 ESMO Pan-Asian 2026 一份指引的全文。'); return out;
+      }
+      /* 後線 */
+      const f=s.first, l3=s.line==='3'; out.stage = l3?'第三線以後':'第二線'; out.big='Stage IV';
+      const b='轉移性透明細胞癌；第一線 '+({iotki:'PD-1 抑制劑＋VEGFR TKI',ioio:'ipilimumab–nivolumab',tki:'只用 VEGFR TKI'})[f]+'；'+(l3?'第三線以後':'第二線');
+      const h = l3 ? 'Belzutifan [I, B]，或換沒用過的 VEGFR TKI' : f==='tki' ? 'Nivolumab 或 cabozantinib [I, A]' : f==='iotki' ? 'Cabozantinib 或 lenvatinib–everolimus [II, B]；或 belzutifan' : 'VEGFR TKI：cabozantinib 或 lenvatinib–everolimus 優先 [II, B]';
+      out.cards=[E(h,['第一線用過 PD-1 抑制劑：接著用 VEGFR TKI 是標準 [I, B]，選還沒用過的 VEGFR 標靶藥 [I, B]','第二線優先用 cabozantinib 或 lenvatinib–everolimus [II, B]；axitinib、pazopanib、sunitinib、tivozanib 也可以 [III, B]','第一線只用 VEGFR TKI：nivolumab 與 cabozantinib 都有 OS 效益 [I, A]；axitinib、everolimus、lenvatinib–everolimus 也可以 [II, B]',
+        'PD-1 抑制劑＋VEGFR TKI 組合之後惡化：belzutifan 是另一個選項 [III, B]','更後線：belzutifan [I, B]，或依序用 VEGFR TKI [III, B]','PD-1 與 VEGFR 標靶都用過的病人：考慮用 belzutifan 取代 everolimus [I, B]；everolimus 只在 belzutifan 與其他 VEGFR TKI 拿不到時考慮 [II, C]','第一線 PD-1 治療惡化後，不建議再用 PD-(L)1 標靶治療 [I, D]'].concat(loc.slice(2)),['Belzutifan 的核准範圍各地不同：美國是 PD-(L)1 與一種 VEGFR TKI 之後；歐洲要兩線以上、含 PD-(L)1 與至少兩種 VEGFR 標靶'],b)];
+      out.head = l3 ? '第三線以後：belzutifan，或換還沒用過的 VEGFR TKI；everolimus 排在最後。' : f==='tki' ? '第一線只用 TKI：第二線用 nivolumab 或 cabozantinib。' : '第一線用過免疫治療：第二線換 VEGFR TKI，優先 cabozantinib 或 lenvatinib–everolimus；不再用 PD-(L)1 抑制劑。';
+      out.short = l3?'Belzutifan 或換 TKI': f==='tki'?'Nivolumab 或 cabozantinib':'Cabozantinib 或 len–evero';
+      out.alerts.push('這個情境的條文是針對透明細胞癌；用藥只有 ESMO Pan-Asian 2026 一份指引的全文。'); return out;
+    },
+    folds:[['追蹤','Follow-up',RCC_FU],['名詞','Terms',[['IMDC','六個危險因子：KPS <80%、診斷到全身治療 <1 年、貧血、高血鈣、嗜中性球過多、血小板過多；0 項 favourable、1–2 項 intermediate、≥3 項 poor'],['KEYNOTE-564 分層','中高風險：pT2 且 Grade 4 或 sarcomatoid，或 pT3，N0 M0；高風險：pT4 N0 M0，或任何 pT、N1 M0；M1 NED：原發與轉移灶都切除後沒有殘存病灶'],['小腎腫瘤','影像上 ≤4 cm、實質性、會顯影、沒有局部侵犯的腎腫瘤（CUA）']]]],
+    foot:RCC_FOOT.slice(1) }
+};
+if(typeof module!=='undefined') module.exports={APP_RCC,rccStage,rccT,imdc,kn564,num,recist,RS_ZH};
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+const APP = APP_RCC;
+</script>
+
+<script>
+/* ---------- 分期版畫面 ---------- */
+const P = APP.stage, FIELDS = P.fields;
+const BLANK = blankOf(FIELDS, {rb:'',rn:'',rc:'',rnt:'none',rnew:false});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB||''; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('rsNotes').innerHTML=['RECIST 1.1：PR 是總和比治療前減少 ≥30%；PD 是比歷次最小總和增加 ≥20%，而且絕對值增加 ≥5 mm；CR 是目標病灶全部消失，淋巴結短徑都 <10 mm。'].concat(P.rsNotes||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function calc(){ const st=P.staging(state); return {st, dir:P.dir(state,st), wk:P.workup(state,st), rr:recist(state)}; }
+function render(){
+  const r=calc(), st=r.st;
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  $('secBwrap').hidden = !FIELDS.some(f=>f.sec==='b' && (!f.show || f.show(state)));
+  P.tiles(state, st, r.dir).forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h='<article class="card res"><header><h3>'+esc(st.title)+'<span>'+esc(st.sub)+'</span></h3><span class="big">'+esc(st.big)+'</span></header><dl class="rules">'
+    +st.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+  (P.cards?P.cards(state,st):[]).forEach(c=>{ h+='<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub)+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>'; });
+  h+='<article class="card res"><header><h3>方向<span>一句話；條文在治療路徑</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(P.en(state,st))+'</p></article>';
+  $('results').innerHTML=h;
+  $('wkOut').innerHTML = r.wk.map(x=>'<li>'+esc(x[0])+'<small>'+esc(x[1])+'</small></li>').join('');
+  $('tbOut').innerHTML = P.tables(state, st);
+  const m=r.rr;
+  $('rsOut').innerHTML = !m ? '<p class="hint">填入治療前與本次的直徑總和即可判讀。</p>'
+    : '<article class="card res"><header><h3>RECIST 1.1 整體反應<span>'+RS_ZH[m.overall]+'</span></h3><span class="big">'+m.overall+'</span></header><dl class="rules">'
+      +'<dt>目標病灶</dt><dd><b>'+m.target+'</b>　與治療前比 '+fmtPct(m.vsBase)+(m.ref!==Number(state.rb)?'；與最小總和（'+m.ref+' mm）比 '+fmtPct(m.vsNadir)+'，絕對值 '+(m.abs>0?'+':'')+m.abs+' mm':'')+'</dd>'
+      +'<dt>判定</dt><dd>'+(state.rnew?'出現新病灶，整體為 PD':state.rnt==='pd'&&m.target!=='PD'?'非目標病灶明確惡化，整體為 PD':m.target==='CR'&&state.rnt==='non'?'目標病灶 CR，但非目標病灶仍在，整體為 PR':'依目標病灶反應判定')+'</dd></dl></article>';
+}
+function summaryText(){
+  const r=calc(), st=r.st;
+  const L=[P.name+'：'+st.title+' '+st.big+(st.tnm?'，'+st.tnm:'')];
+  (P.cards?P.cards(state,st):[]).forEach(c=>{ if(c.big) L.push(c.h+'：'+c.big); });
+  L.push('方向：'+r.dir.long);
+  if(r.rr) L.push('RECIST 1.1：'+r.rr.overall+'（目標病灶 '+r.rr.target+'，與治療前比 '+fmtPct(r.rr.vsBase)+'）');
+  return L.join('\n');
+}
+function renum(){ [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; }); }
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyEnBtn') copy(P.en(state, P.staging(state)), '已複製英文摘要');
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+const _render=render; render=function(){ _render(); renum(); };
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

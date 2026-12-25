@@ -1,0 +1,25 @@
+{
+ "name": "攝護腺癌分期與療效",
+ "short_name": "攝護腺分期",
+ "description": "攝護腺癌：AJCC 第 8 版預後分期、風險分級、診斷檢查、英文報告摘要、RECIST 1.1。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#27548a",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/pca-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/pca-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "攝護腺癌治療路徑",
+ "short_name": "攝護腺治療",
+ "description": "攝護腺癌治療路徑：局部疾病、生化復發、mHSPC、nmCRPC、mCRPC；依 ESMO Pan-Asian 與 CUA-CUOG 指引。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#1d3f69",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/pca-tx-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/pca-tx-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

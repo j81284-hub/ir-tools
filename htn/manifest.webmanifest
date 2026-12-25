@@ -1,0 +1,25 @@
+{
+ "name": "高血壓：分級、目標與健保給付",
+ "short_name": "高血壓",
+ "description": "高血壓：台灣 2022 指引的分級、起始門檻、目標、依共病選藥，與相關健保給付條文。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#8a2f3c",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/htn-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/htn-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

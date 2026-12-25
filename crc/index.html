@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大腸直腸癌分期與療效</title>
+<meta name="description" content="大腸直腸癌：AJCC 第 8 版分期、直腸 MRI、診斷檢查、英文報告摘要、RECIST 1.1。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/crc-180.png">
+<link rel="icon" href="../icons/crc-192.png">
+<meta name="theme-color" content="#8a4b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>大腸直腸癌分期與療效</h1>
+  <p>AJCC 第 8 版 TNM、直腸 MRI、診斷檢查、英文報告摘要、RECIST 1.1</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:.7fr 1.25fr 1.25fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.sub{border-left:3px solid var(--accent-soft);padding-left:10px;display:flex;flex-direction:column;gap:12px}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.wk{margin:0;padding:0;list-style:none}
+.wk li{padding:9px 12px;font-size:.9375rem;line-height:1.5}
+.wk li+li{border-top:1px solid var(--line)}
+.wk li small{display:block;color:var(--muted);font-size:.8125rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small>期別</small><b id="vStage">—</b></div>
+  <div class="tile"><small>TNM</small><b id="vTnm">—</b></div>
+  <div class="tile"><small>方向</small><b id="vDir">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-t">
+  <h2 id="h-t">1　腫瘤與 TNM <span class="hint">Tumor</span></h2>
+  <p class="hint" id="demoNote">目前填的是範例（直腸，離肛門緣 6 cm，cT3c N1b M0，MRF 與 EMVI 陽性），可直接改，或按下方的「全部清空」。</p>
+  <div class="field">原發位置
+    <div class="seg" role="radiogroup" aria-label="原發位置" data-k="site">
+      <button type="button" role="radio" data-v="right">右側結腸<small>盲腸到橫結腸</small></button>
+      <button type="button" role="radio" data-v="left">左側結腸<small>降結腸、乙狀</small></button>
+      <button type="button" role="radio" data-v="rectum">直腸<small>rectum</small></button>
+    </div>
+  </div>
+  <div class="field">分期依據
+    <div class="seg" role="radiogroup" aria-label="分期依據" data-k="basis">
+      <button type="button" role="radio" data-v="c">臨床 cTNM<small>影像、內視鏡</small></button>
+      <button type="button" role="radio" data-v="p">術後病理 pTNM<small>直接手術後</small></button>
+    </div>
+  </div>
+  <label class="field">T：浸潤深度
+    <select data-k="t">
+      <option value="">未填</option>
+      <option value="tis">Tis　原位癌，侷限在黏膜內</option>
+      <option value="t1">T1　黏膜下層 (submucosa)</option>
+      <option value="t2">T2　固有肌層 (muscularis propria)</option>
+      <option value="t3">T3　穿過固有肌層到腸周圍組織</option>
+      <option value="t4a">T4a　穿透臟層腹膜</option>
+      <option value="t4b">T4b　侵犯或沾黏其他器官、構造</option>
+    </select>
+  </label>
+  <label class="field">N：區域淋巴結
+    <select data-k="n">
+      <option value="n0">N0　沒有轉移</option>
+      <option value="n1a">N1a　1 顆</option>
+      <option value="n1b">N1b　2–3 顆</option>
+      <option value="n1c">N1c　沒有淋巴結轉移，但有 tumor deposit</option>
+      <option value="n2a">N2a　4–6 顆</option>
+      <option value="n2b">N2b　7 顆以上</option>
+    </select>
+  </label>
+  <label class="field">M：遠端轉移
+    <select data-k="m">
+      <option value="m0">M0　沒有</option>
+      <option value="m1a">M1a　一個器官或部位，沒有腹膜轉移</option>
+      <option value="m1b">M1b　兩個以上器官或部位，沒有腹膜轉移</option>
+      <option value="m1c">M1c　腹膜轉移</option>
+    </select>
+  </label>
+</section>
+
+<section class="sec" aria-labelledby="h-r" id="rectBox">
+  <h2 id="h-r">2　直腸 MRI <span class="hint">Rectal MRI</span></h2>
+  <div class="row">
+    <label class="field">腫瘤下緣離肛門緣（cm）
+      <input data-k="av" type="number" inputmode="decimal" min="0" step="0.5" placeholder="6">
+    </label>
+    <label class="field" id="t3Field">T3 次分期（超出肌層的深度）
+      <select data-k="t3sub"><option value="">未填</option><option value="a">T3a　&lt;1 mm</option><option value="b">T3b　1–5 mm</option><option value="c">T3c　&gt;5–15 mm</option><option value="d">T3d　&gt;15 mm</option></select>
+    </label>
+  </div>
+  <div class="field">Mesorectal fascia (MRF)
+    <div class="seg" role="radiogroup" aria-label="MRF" data-k="mrf">
+      <button type="button" role="radio" data-v="neg">MRF−<small>距離 &gt;1 mm</small></button>
+      <button type="button" role="radio" data-v="pos">MRF+<small>距離 ≤1 mm 或侵犯</small></button>
+    </div>
+  </div>
+  <div class="field">Extramural vascular invasion (EMVI)
+    <div class="seg" role="radiogroup" aria-label="EMVI" data-k="emvi">
+      <button type="button" role="radio" data-v="neg">EMVI−</button>
+      <button type="button" role="radio" data-v="pos">EMVI+</button>
+    </div>
+  </div>
+  <div class="field">側方淋巴結 (lateral lymph nodes)
+    <div class="seg" role="radiogroup" aria-label="側方淋巴結" data-k="lat">
+      <button type="button" role="radio" data-v="none">沒有<small>短徑 &lt;5 mm</small></button>
+      <button type="button" role="radio" data-v="susp">疑似<small>5–&lt;10 mm</small></button>
+      <button type="button" role="radio" data-v="pos">確診<small>≥10 mm</small></button>
+    </div>
+  </div>
+  </div>
+  <p class="hint">名詞的定義在最下面的「直腸 MRI 判讀」。側方淋巴結的大小切點依 CSCO。</p>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res">3　分期結果 <span class="hint">Staging</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+  <a class="card lk" href="../crc-tx/"><b>大腸直腸癌治療路徑 ›</b><span>初次治療、內視鏡切除後、直腸術前治療後、術後輔助、第四期各線、術後復發；各指引的條文</span></a>
+</section>
+
+<section class="sec" aria-labelledby="h-wk">
+  <h2 id="h-wk">4　診斷與分期檢查 <span class="hint">Work-up</span></h2>
+  <p class="hint">依原發位置與期別列出；括號內是指引的建議等級。</p>
+  <div class="card"><ul class="wk" id="wkOut"></ul></div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-rs">
+  <h2 id="h-rs">5　療效 <span class="hint">RECIST 1.1</span></h2>
+  <p class="hint">目標病灶 (target lesions) 最長徑加總，淋巴結量短徑。</p>
+  <div class="row">
+    <label class="field">治療前總和（mm）<input data-k="rb" type="number" inputmode="decimal" min="0" step="1" placeholder="60"></label>
+    <label class="field">歷次最小總和（mm，選填）<input data-k="rn" type="number" inputmode="decimal" min="0" step="1"></label>
+    <label class="field">本次總和（mm）<input data-k="rc" type="number" inputmode="decimal" min="0" step="1" placeholder="40"></label>
+  </div>
+  <label class="field">非目標病灶 (non-target lesions)
+    <select data-k="rnt"><option value="none">沒有非目標病灶</option><option value="cr">全部消失 (CR)</option><option value="non">還在，沒有明確惡化 (non-CR/non-PD)</option><option value="pd">明確惡化 (PD)</option></select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="rnew"><span>出現新病灶 (new lesion)</span></label>
+  <div id="rsOut"></div>
+  <details class="card fold">
+    <summary>判讀重點</summary>
+    <ul>
+      <li>RECIST 1.1：PR 是總和比治療前減少 ≥30%；PD 是比歷次最小總和增加 ≥20%，而且絕對值增加 ≥5 mm；CR 是目標病灶全部消失，淋巴結短徑都 &lt;10 mm。</li>
+      <li>ESMO：治療中至少每 12 週做一次 CT 或 MRI，並驗腫瘤標記 [IV, B]；評估能否切除或做局部治療時，一般每 8–12 週重新評估 [IV, A]。</li>
+      <li>CSCO：有機會轉為可切除的病人每 2 個月評估一次。</li>
+      <li>直腸術前治療的療效不用 RECIST，看「直腸 MRI 判讀」裡的治療後 MRI 與 cCR 條件。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+.tb thead th:first-child{white-space:nowrap}
+.tb table.wrap td:last-child{white-space:normal;color:inherit}
+.grid9 td,.grid9 th{text-align:center;padding:7px 4px;white-space:nowrap}
+.grid9 td.on{background:var(--accent);color:#fff;font-weight:700;border-radius:6px}
+.grid9 th:first-child{text-align:left}
+.tb .grid9 td:last-child{color:inherit}
+.tb .fold dl{margin:0;padding:0 12px 12px}
+.tb .fold dt{font-weight:600;font-size:.9375rem;margin-top:10px}
+.tb .fold dd{margin:2px 0 0;font-size:.875rem;line-height:1.55;color:var(--muted)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb">6　分期表與判讀 <span class="hint">Reference</span></h2>
+  <div class="card" style="overflow-x:auto"><table class="grid9">
+    <thead><tr><th>M0</th><th>N0</th><th>N1</th><th>N2a</th><th>N2b</th></tr></thead>
+    <tbody id="gTable"></tbody>
+  </table></div>
+  <p class="hint">N1 包含 N1a、N1b、N1c。Tis N0 是 Stage 0；M1a 是 IVA、M1b 是 IVB、M1c 是 IVC，不論 T、N。</p>
+  <div class="card" style="overflow-x:auto"><table class="wrap">
+    <thead><tr><th>分類</th><th>定義</th></tr></thead>
+    <tbody id="defTable"></tbody>
+  </table></div>
+  <details class="card fold"><summary>直腸 MRI 判讀 <span>CSCO 2024</span></summary><dl id="mriOut"></dl></details>
+  <details class="card fold"><summary>追蹤 <span>Follow-up</span></summary><dl id="fuOut"></dl></details>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul>
+    <li>分期：AJCC／UICC 第 8 版。期別分組對照 NCI 與已發表的第 8 版對照表核對過，沒有取得 AJCC 手冊原文；T、N、M 的文字定義是整理後的寫法。</li>
+    <li>AJCC 第 9 版（結腸、直腸各一份 protocol）適用 2027 年 1 月 1 日以後診斷的病例，期別分組有更動。完整的 protocol 要另外購買，這裡沒有收錄；拿到原文後可以加上並列對照。</li>
+    <li>這個工具只給一句治療方向；各指引的條文在「大腸直腸癌治療路徑」。診斷檢查、直腸 MRI 判讀與追蹤依 CSCO 2024（doi:10.1002/cac2.12639）、JSCCR 2024（doi:10.1007/s10147-025-02899-8）與 Pan-Asian adapted ESMO 2023（doi:10.1016/j.esmoop.2023.101558）的全文整理。</li>
+    <li>沒有取得全文、所以沒有引用：ESMO 局部直腸癌 2025、ESMO 局部結腸癌 2020、ASCO。沒有收錄 NCCN。</li>
+    <li>直腸低位、中位以離肛門緣 5 cm 分界是慣用切點，不是出自上述指引；CSCO 只用 10 cm 區分是否比照結腸。</li>
+    <li>療效：Eisenhauer EA, et al. Eur J Cancer 2009;45:228–247（RECIST 1.1）。</li>
+    <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 療效：RECIST 1.1 ---------- */
+const RS_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function recist(s){
+  const b=num(s.rb), c=num(s.rc), n0=num(s.rn); if(b===null||c===null||b<=0) return null;
+  const ref = n0!==null ? Math.min(n0,b) : b;
+  let target;
+  if(c===0) target='CR';
+  else if(c>=ref*1.2 && c-ref>=5) target='PD';
+  else if(c<=b*0.7) target='PR';
+  else target='SD';
+  let overall=target;
+  if(s.rnew || s.rnt==='pd') overall='PD';
+  else if(target==='CR' && s.rnt==='non') overall='PR';
+  return {target, overall, vsBase:(c-b)/b*100, vsNadir: ref>0?(c-ref)/ref*100:null, ref, abs:c-ref};
+}
+
+/* ---------- 大腸直腸癌：分期（AJCC 第 8 版） ---------- */
+const SITE = {right:['右側結腸','right-sided colon','盲腸到橫結腸'], left:['左側結腸','left-sided colon','降結腸、乙狀結腸'], rectum:['直腸','rectum','']};
+const T_ROWS = [
+  ['Tis','原位癌：侷限在黏膜內（侵犯 lamina propria，沒有穿過 muscularis mucosae）'],
+  ['T1','侵犯黏膜下層 (submucosa)'],
+  ['T2','侵犯固有肌層 (muscularis propria)，沒有穿過'],
+  ['T3','穿過固有肌層，到漿膜下或結腸、直腸周圍組織'],
+  ['T4a','穿透臟層腹膜 (visceral peritoneum)'],
+  ['T4b','直接侵犯或沾黏其他器官、構造']];
+const N_ROWS = [
+  ['N0','沒有區域淋巴結轉移'],
+  ['N1a','1 顆區域淋巴結轉移'],
+  ['N1b','2–3 顆'],
+  ['N1c','沒有淋巴結轉移，但漿膜下、腸繫膜或腸周圍組織有 tumor deposit'],
+  ['N2a','4–6 顆'],
+  ['N2b','7 顆以上']];
+const M_ROWS = [
+  ['M0','沒有遠端轉移'],
+  ['M1a','轉移到一個器官或部位，沒有腹膜轉移'],
+  ['M1b','轉移到兩個以上器官或部位，沒有腹膜轉移'],
+  ['M1c','腹膜轉移，不論有沒有其他器官轉移']];
+const TL = {tis:'Tis',t1:'T1',t2:'T2',t3:'T3',t4a:'T4a',t4b:'T4b'};
+const NL = {n0:'N0',n1a:'N1a',n1b:'N1b',n1c:'N1c',n2a:'N2a',n2b:'N2b'};
+const ML = {m0:'M0',m1a:'M1a',m1b:'M1b',m1c:'M1c'};
+/* 列：T1–T4b；欄：N0、N1（a／b／c）、N2a、N2b */
+const GRID = {T1:['I','IIIA','IIIA','IIIB'], T2:['I','IIIA','IIIB','IIIB'], T3:['IIA','IIIB','IIIB','IIIC'], T4a:['IIB','IIIB','IIIC','IIIC'], T4b:['IIC','IIIC','IIIC','IIIC']};
+const NCOL = {N0:0,N1a:1,N1b:1,N1c:1,N2a:2,N2b:3};
+const T3SUB = {a:'T3a（<1 mm）', b:'T3b（1–5 mm）', c:'T3c（>5–15 mm）', d:'T3d（>15 mm）'};
+
+function staging(s){
+  const T=TL[s.t]||'', N=NL[s.n]||'N0', M=ML[s.m]||'M0', pre=s.basis==='p'?'p':'c';
+  const why=[], notes=[];
+  let stage='—';
+  if(T){
+    if(M==='M1a') stage='IVA'; else if(M==='M1b') stage='IVB'; else if(M==='M1c') stage='IVC';
+    else if(T==='Tis') stage = N==='N0' ? '0' : '—';
+    else stage = GRID[T][NCOL[N]];
+  }
+  const group = stage==='—'?'—': stage==='0'?'0': stage[1]==='V'?'IV': stage.replace(/[ABC]$/,'');
+  if(T){
+    const tr=T_ROWS.find(x=>x[0]===T); why.push(T+'：'+tr[1]);
+    if(N!=='N0') why.push(N+'：'+N_ROWS.find(x=>x[0]===N)[1]);
+    if(M!=='M0') why.push(M+'：'+M_ROWS.find(x=>x[0]===M)[1]);
+    if(T==='Tis' && N!=='N0' && M==='M0') notes.push('Tis 合併淋巴結轉移沒有對應的期別，請重新確認浸潤深度。');
+  }
+  if(N==='N1c') notes.push('N1c 只在沒有任何淋巴結轉移時使用；有淋巴結轉移時，tumor deposit 不另外加進陽性淋巴結數。');
+  if(s.site==='rectum') notes.push('直腸的區域淋巴結：mesorectal、乙狀結腸繫膜遠端、直腸血管旁、internal iliac。CSCO 把 external iliac、common iliac、obturator、鼠蹊淋巴結轉移算 cM；腫瘤往下到齒狀線時，鼠蹊淋巴結算區域淋巴結。日本規約的 N 分類另有 N3，和 AJCC 不同。');
+  if(pre==='c' && T && T!=='Tis') notes.push('這是影像與內視鏡推估的臨床分期 (cTNM)；N1a／N1b／N2a／N2b 的顆數以病理為準。');
+  notes.push('AJCC 第 9 版把結腸與直腸分成兩份 protocol，期別分組也重排（加重浸潤深度與 tumor deposit 的權重），適用 2027-01-01 以後診斷的病例；完整對照表沒有公開，這裡仍用第 8 版。');
+  return {T,N,M,pre,stage,group,why,notes};
+}
+
+/* ---------- 直腸 MRI ---------- */
+function rect(s){
+  if(s.site!=='rectum') return {is:false, colonLike:true, hr:[], level:null};
+  const av=num(s.av);
+  const level = av===null ? null : av<=5 ? 'low' : av<=10 ? 'mid' : 'high';
+  const hr=[];
+  if(s.t==='t4a'||s.t==='t4b') hr.push('c'+TL[s.t]);
+  if(s.emvi==='pos') hr.push('EMVI+');
+  if(s.n==='n2a'||s.n==='n2b') hr.push('cN2');
+  if(s.mrf==='pos') hr.push('MRF+');
+  if(s.lat==='pos') hr.push('側方淋巴結陽性');
+  return {is:true, av, level, colonLike: level==='high', hr,
+    levelZh: level===null?'高度未填': level==='low'?'低位（≤5 cm）': level==='mid'?'中位（>5–10 cm）':'高位（>10 cm）'};
+}
+
+/* ---------- 小工具 ---------- */
+const hasN = s => s.n && s.n!=='n0';
+const isT34 = s => s.t==='t3'||s.t==='t4a'||s.t==='t4b';
+const ENDO = [['e_sm','黏膜下浸潤深度 ≥1,000 µm'],['e_lvi','淋巴管或血管侵犯 (lymphovascular invasion)'],['e_hist','低分化腺癌、印戒細胞癌或黏液癌'],['e_bud','Tumor budding G2／G3'],['e_vm','切緣陽性或無法評估（腫瘤離切緣 <1 mm）']];
+const HRF = [['h_pd','低分化（高惡性度；MSI-H 除外）'],['h_lvi','血管或淋巴管侵犯'],['h_pni','神經周圍侵犯 (perineural invasion)'],['h_obs','術前腸阻塞或腫瘤處穿孔'],['h_margin','切緣陽性、不明，或切緣距離不足'],['h_ln12','檢出的淋巴結少於 12 顆']];
+const CRSF = [['c_n','原發腫瘤淋巴結陽性'],['c_dfi','同時性轉移，或原發切除後 12 個月內出現轉移'],['c_num','肝轉移超過 1 顆'],['c_cea','術前 CEA >200 ng/mL'],['c_size','最大的轉移灶 >5 cm']];
+const crs = s => CRSF.reduce((a,f)=>a+(s[f[0]]?1:0),0);
+const rasState = s => (s.ras==='mut'||s.braf==='mut') ? 'mut' : (s.ras==='wt'&&s.braf==='wt') ? 'wt' : 'unk';
+const leftSided = s => s.site!=='right';
+
+function scenario(s, st){
+  if(st.stage==='—') return 'none';
+  if(st.group==='IV') return s.mres==='res'?'m_res': s.mres==='pot'?'m_pot':'m_unres';
+  if(st.group==='0') return 's0';
+  if(s.t==='t1' && !hasN(s)) return s.endo ? 't1_endo' : (s.basis==='p' ? 'loc_p' : 't1');
+  const R=rect(s);
+  if(R.is && !R.colonLike) return s.basis==='p' ? 'rect_p' : (isT34(s)||hasN(s)) ? 'rect_la' : 'rect_early';
+  return s.basis==='p' ? 'loc_p' : 'loc_c';
+}
+
+const SRC = {
+  jsccr:'Japanese Society for Cancer of the Colon and Rectum (JSCCR) guidelines 2024 for the treatment of colorectal cancer. Int J Clin Oncol. doi:10.1007/s10147-025-02899-8',
+  csco:'The Chinese Society of Clinical Oncology (CSCO): Clinical guidelines for the diagnosis and treatment of colorectal cancer, 2024 update. Cancer Commun. doi:10.1002/cac2.12639',
+  esmo:'Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment and follow-up of patients with metastatic colorectal cancer. ESMO Open 2023. doi:10.1016/j.esmoop.2023.101558'};
+const GNAME = {jsccr:['JSCCR（日本）','2024'], csco:['CSCO（中國）','2024'], esmo:['ESMO Pan-Asian（轉移性）','2023']};
+const card = (id, head, list, notes, basis) => ({id, name:GNAME[id][0], year:GNAME[id][1], head, list, notes:notes||[], basis, src:SRC[id]});
+
+/* ---------- JSCCR 2024 ---------- */
+function jsccr(s, st, sc){
+  const R=rect(s), d=s.mmr==='d', rs=rasState(s), left=leftSided(s);
+  const adjNotes = ['術後約 8 週內開始，療程一般 6 個月','Irinotecan 與標靶藥沒有輔助治療的效益，不建議','周術期全身治療前驗 MSI／MMR-IHC：強建議；驗 RAS、BRAF：弱建議 (CQ9)'];
+  if(sc==='s0') return card('jsccr','內視鏡切除 (endoscopic resection)',
+    ['黏膜內癌或輕度黏膜下浸潤、能一次完整切除 (en bloc) 的病灶做內視鏡切除，大小與肉眼型態不限','Snare polypectomy 或 EMR 能一次切除的上限約 20 mm，更大的用 ESD','改做腸切除時，pTis 不需要淋巴結廓清 (D0)，也可以做 D1'],
+    ['pTis 分片切除且水平切緣陽性：約 6 個月後做大腸鏡看局部復發 (CQ2)','pStage 0 只需要定期內視鏡看切緣與吻合處，不需要追蹤其他器官'],'cTis，Stage 0');
+  if(sc==='t1') return card('jsccr','輕度浸潤做內視鏡切除；深部浸潤做腸切除＋D2',
+    ['預測為輕度黏膜下浸潤、能 en bloc 切除：內視鏡切除（EMR 或 ESD），切下來的檢體同時是診斷','深部浸潤的內視鏡徵象：緊滿感、糜爛、潰瘍、皺襞集中、變形僵硬；用 NBI／BLI 放大內視鏡或 EUS 判斷','腸切除時做 D2：pT1 約 10% 有淋巴結轉移，約 2% 到中間淋巴結'].concat(R.is?['直腸：第二 Houston valve（腹膜反折）以下的 cTis、輕度浸潤 cT1 可以做局部切除 (local excision)，追加治療的標準和內視鏡切除相同']:[]),
+    ['內視鏡切除後依病理決定要不要追加腸切除 (CQ1)；勾選上方「已做內視鏡切除」可以套用'],'cT1 N0 M0');
+  if(sc==='t1_endo'){
+    const f=['e_sm','e_lvi','e_hist','e_bud'].filter(k=>s[k]).length;
+    return card('jsccr', f ? '有淋巴結轉移危險因子：弱建議追加腸切除 (CQ1)' : '沒有危險因子：追蹤 (CQ2)',
+      ['淋巴結轉移的危險因子：黏膜下浸潤 ≥1,000 µm、低分化／印戒細胞／黏液癌、浸潤前緣 budding G2／3、淋巴管或血管侵犯','有任何一項：弱建議追加腸切除＋淋巴結廓清，並考慮病灶位置、病人身體狀況與意願','只有浸潤深度 ≥1,000 µm、其他都陰性：淋巴結轉移率約 1.3%；但 ≥2,000 µm 即使其他因子陰性也應考慮追加切除'],
+      ['pT1 追蹤除了大腸鏡，還要用 CT 與腫瘤標記看淋巴結與遠端復發；復發多在 3 年內，也有晚期復發 (CQ2)'].concat(s.e_vm?['切緣陽性：JSCCR 的處理寫在 Fig. 11，取得的全文沒有圖，這裡沒有引用']:[]),
+      '內視鏡切除後 pT1；勾選的危險因子 '+f+' 項');
+  }
+  if(sc==='loc_c') return card('jsccr','腸切除＋淋巴結廓清',
+    ['術前或術中懷疑淋巴結轉移：D3 廓清','沒有淋巴結轉移時依浸潤深度：cT1 做 D2；cT2 至少 D2，也可以做 D3','術後 pStage III、復發風險高的 pStage II：考慮輔助化療 (CQ6、CQ7)'],
+    ['腹腔鏡手術依術者經驗、腫瘤位置與進行度、肥胖與手術史決定；JCOG0404 的次群組中 RS、cN2、肥胖、T4 用腹腔鏡的預後較差','機器人手術 (CQ3)：日本健保自 2018 年給付直腸癌、2022 年給付結腸癌'].concat(R.is&&R.colonLike?['高位直腸（RS、Ra）：依腫瘤位置做 TSME，遠端切緣 3 cm']:[]),
+    'c'+st.T+' '+st.N+' M0，Stage '+st.stage);
+  if(sc==='loc_p' || sc==='rect_p'){
+    const rt = sc==='rect_p' ? ['直腸直接手術後的輔助化療證據比結腸少，藥物效果視為相近，參考結腸癌的試驗決定 (CQ6)','術後放療的適應症：pT3 以上或 pN 陽性、剝離面陽性 (RM1) 或不明 (RMX)'] : [];
+    if(st.group==='I') return card('jsccr','追蹤，不在輔助化療的適應症內',['輔助化療的適應症是 R0 切除後的 Stage III，以及復發風險高的 Stage II','追蹤約 5 年，前 3 年間隔較短'],rt,'p'+st.T+' N0 M0，Stage I');
+    if(st.group==='II'){
+      const hi = s.t==='t4a'||s.t==='t4b'||s.h_obs||s.h_pd||s.h_ln12;
+      return card('jsccr', hi ? '高風險第二期：考慮輔助化療 (CQ7)' : '第二期、沒有高風險因子：追蹤',
+        ['復發風險高的 Stage II 考慮輔助化療','日本觀察性研究用的高風險條件：T4、穿孔或穿透、低分化腺癌或黏液癌、廓清淋巴結少於 12 顆（符合任一項，UFT＋LV 可能改善存活）','沒有高風險因子：UFT 單方 1 年沒有比單純手術減少復發'],
+        (d?['MSI-H／dMMR：預後較好，第二期用 5-FU 類單方反而常比單純手術差，不該給']:[]).concat(adjNotes, rt),'p'+st.T+' N0 M0，Stage '+st.stage+(hi?'，有高風險條件':''));
+    }
+    const low = (s.t==='t1'||s.t==='t2'||s.t==='t3') && (s.n==='n1a'||s.n==='n1b'||s.n==='n1c');
+    return card('jsccr','輔助化療：CAPOX 或 FOLFOX（強建議，CQ6）',
+      ['Oxaliplatin 併用（CAPOX、FOLFOX）：比 5-FU＋l-LV 減少約 20% 的復發或死亡','5-FU 類單方的選項：capecitabine、5-FU＋l-LV、UFT＋LV、S-1',
+       low ? '這位屬低復發風險（T1–3、N1）：CAPOX 3 個月不劣於 6 個月，grade ≥2 感覺神經病變明顯較少' : 'IDEA：整體上 3 個月沒有證明不劣於 6 個月；FOLFOX 以 6 個月較好，CAPOX 3 個月在低風險（T1–3、N1）不劣於 6 個月'],
+      (d?['MSI-H／dMMR：5-FU 類單方在第三期沒有比單純手術好；加上 oxaliplatin 才改善 DFS 與 OS']:[]).concat(adjNotes, rt),'p'+st.T+' '+st.N+' M0，Stage '+st.stage);
+  }
+  if(sc==='rect_early') return card('jsccr','直接手術：TME 或 TSME',
+    ['根治手術的原則是 TME，或依腫瘤位置做 TSME','保留肛門括約肌的條件：遠端與環周切緣都能陰性 (DM0、RM0)，而且術後肛門功能可以維持','沒有淋巴結轉移時依浸潤深度廓清：cT2 至少 D2'],
+    ['ISR 的條件：環周切緣可以乾淨（沒有侵犯外括約肌或提肛肌），遠端切緣足夠（T2／T3 約 2 cm、T1 約 1 cm）；低分化或括約肌張力差的不建議'],'直腸 cT2 N0 M0，Stage I');
+  if(sc==='rect_la') return card('jsccr','標準是直接手術（TME＋必要時 LLND）；局部復發風險高的考慮術前放療',
+    ['TME 或 TSME，保留自律神經','側方淋巴結廓清 (LLND)：腫瘤下緣在腹膜反折以下、cT3 或 cT4 是適應症 (CQ10)','術前影像側方淋巴結腫大的病人，即使做過術前 CRT，殘存轉移的比例仍高，不建議省略 LLND','術前放療：適應症是 cT3 以上或 cN 陽性；日本沒有明確證據，預測局部復發風險高的病人才考慮 (CQ11)','只做術前化療、不做放療：局部復發風險高的病人弱建議不做 (CQ11)','TNT：目前弱建議不要常規做，應在設計完善的臨床試驗中進行 (CQ12)','術前治療後 cCR 的不手術觀察 (NOM／watch-and-wait)：不該隨意施行，應在有明確 protocol 的前瞻性試驗中進行 (CQ13)'],
+    ['JCOG0212（側方淋巴結短徑 <10 mm）：只做 ME 沒有證明不劣於 ME＋LLND，局部復發 12.6% 對 7.4%','MRI 判斷側方淋巴結轉移：短徑 5 mm 的切點比 10 mm 準確，但只靠大小仍有限制','術前 CRT 併用 5-FU 或 capecitabine；以保肛為目的時，放療結束後 6–8 週手術'].concat(d?['MSI-H／dMMR 局部進行直腸癌：免疫檢查點抑制劑效果很好，臨床試驗進行中 (CQ9)']:[]),
+    '直腸 c'+st.T+' '+st.N+' M0，Stage '+st.stage);
+  /* 第四期 */
+  const lv = ['肝切除的條件：能耐受手術、原發灶已控制或可控制、肝轉移能完全切除、沒有肝外轉移或可控制、殘肝功能足夠','肺轉移可切除時考慮切除；無法手術、肺轉移 ≤3 顆且其他病灶可控制時可考慮 SBRT','腹膜轉移：P1 強烈建議完全切除，容易切除的 P2 建議切除，P3 的切除效果未確立'];
+  const img = ['MRI 對 <10 mm 肝轉移的敏感度明顯高於 CT；FDG-PET 用於肝轉移的證據不足','化療後影像上消失的肝轉移：術中顯影超音波有助偵測 (CQ16)','Thermal ablation（MCT、RFA）可以和藥物或切除併用 (CQ18)；肝動脈灌注一般不建議'];
+  if(sc==='m_res') return card('jsccr','原發與轉移都可切除：兩者都切除',
+    ['原發灶做根治切除，並考慮切除遠端轉移；同時或分次切除都可行'].concat(lv,['肝轉移切除後的輔助化療：弱建議 (CQ20)，能減少復發但沒有延長存活','可切除肝轉移的術前化療：效果未確立，要仔細評估 (CQ19)']),img,st.T+' '+st.N+' '+st.M+'，Stage '+st.stage+'，轉移可切除');
+  const sys1 = d ? ['Pembrolizumab：MSI-H／dMMR 的第一線 (CQ23)；KEYNOTE-177 的 PFS 明顯優於化療']
+    : (s.fit==='vul'&&sc==='m_unres') ? ['不適合強力治療 (vulnerable)：5-FU＋l-LV、capecitabine、UFT＋LV 或 S-1，併用 bevacizumab'].concat(rs==='wt'?['RAS 野生型也可以用 cetuximab 或 panitumumab 單方']:[])
+    : ['Doublet＋bevacizumab：FOLFOX、CAPOX、SOX、FOLFIRI 或 S-1＋irinotecan','FOLFOXIRI＋bevacizumab'].concat(rs==='mut'?[]:[(rs==='wt'?'RAS 野生型':'若 RAS 野生型')+'：FOLFOX 或 FOLFIRI＋cetuximab／panitumumab；左側原發（降結腸、乙狀結腸、直腸）效果好，右側效益有限'+(rs==='wt'&&!left?'（這位是右側）':'')]);
+  const mNotes = ['第一線前驗 RAS (KRAS／NRAS)、BRAF V600E、MSI／MMR-IHC；HER2 可以同時驗','Oxaliplatin 在 12–16 週後計畫性停用 (stop-and-go)；5-FU 類＋bevacizumab 維持治療延長 PFS，bevacizumab 單方不建議 (CQ25)','遠端轉移不可切除、原發灶可切除：依症狀與對預後的影響決定要不要切原發灶 (CQ5)'];
+  if(sc==='m_pot') return card('jsccr','先做全身治療，有效就評估切除 (conversion)',
+    ['原本不可切除的肝、肺轉移，全身治療有效後變成可切除時做切除，預後比只做全身治療好'].concat(sys1, lv.slice(0,1)), mNotes.concat(img.slice(0,2)), st.T+' '+st.N+' '+st.M+'，Stage '+st.stage+'，可能轉為可切除');
+  const base = st.T+' '+st.N+' '+st.M+'，Stage '+st.stage+'，轉移不可切除';
+  if(s.fit==='frail') return card('jsccr','不適合全身治療 (frail)：最佳支持療法',['全身狀況變差、主要器官功能不全或有嚴重共病，判定不適合全身治療時給 BSC','骨轉移：疼痛控制、預防骨折；病理性骨折或脊髓壓迫時考慮手術或放療','骨盆病灶的症狀（疼痛、出血、排便障礙）可用緩和放療，總劑量 45–50 Gy'],[],base);
+  if(s.line==='1') return card('jsccr', d?'第一線：pembrolizumab（MSI-H／dMMR）': s.fit==='vul'?'第一線：5-FU 類單方＋bevacizumab': rs==='wt'&&left?'第一線：doublet＋anti-EGFR 或＋bevacizumab':'第一線：doublet（或 FOLFOXIRI）＋bevacizumab', sys1, mNotes, base+'；'+(s.fit==='vul'?'vulnerable':'fit'));
+  const tgt = (s.braf==='mut'?['BRAF V600E：encorafenib＋cetuximab，或再加 binimetinib（第二、三線，BEACON 試驗）']:[]).concat(d?['MSI-H／dMMR：pembrolizumab、nivolumab 或 ipilimumab＋nivolumab (CQ23)']:[]);
+  if(s.line==='2'){
+    const l = s.prior1==='iri' ? ['FOLFOX、CAPOX 或 SOX＋bevacizumab'].concat(rs==='wt'?['FOLFOX＋cetuximab／panitumumab（RAS 野生型）']:[])
+      : ['FOLFIRI＋bevacizumab、ramucirumab 或 aflibercept','CAPIRI、S-1＋irinotecan 或 irinotecan＋bevacizumab'].concat(rs==='wt'?['FOLFIRI 或 irinotecan＋cetuximab／panitumumab（RAS 野生型）']:[]);
+    return card('jsccr','第二線：換另一種 doublet＋標靶'+(s.braf==='mut'?'；BRAF V600E 用 encorafenib＋cetuximab':''), tgt.concat(l), ['NTRK 融合：entrectinib 或 larotrectinib'], base+'；第一線用過 '+(s.prior1==='iri'?'irinotecan':'oxaliplatin'));
+  }
+  return card('jsccr','第三線以後：FTD/TPI ± bevacizumab、regorafenib',
+    tgt.concat(['Trifluridine/tipiracil (FTD/TPI)＋bevacizumab，或 FTD/TPI 單方 (CQ24)','Regorafenib'], rs==='wt'?['Cetuximab／panitumumab ± irinotecan（RAS 野生型、還沒用過 anti-EGFR）']:[], s.her2==='pos'?['HER2 陽性：pertuzumab＋trastuzumab；anti-EGFR 對 HER2 陽性效果有限，還沒用過 anti-EGFR 的病人也建議用']:[]),
+    ['Comprehensive genomic profiling 在第一線開始後到後線之間的適當時機送驗 (CQ26)','TMB-H 但非 MSI-H：pembrolizumab 的效益不確定，要和 FTD/TPI ± bevacizumab、regorafenib 權衡 (CQ23)','NTRK 融合：entrectinib 或 larotrectinib'], base+'；oxaliplatin 與 irinotecan 都用過');
+}
+
+/* ---------- CSCO 2024 ---------- */
+function csco(s, st, sc){
+  const R=rect(s), d=s.mmr==='d', rs=rasState(s), left=leftSided(s);
+  if(sc==='s0') return R.is
+    ? card('csco', R.av!==null&&R.av>8 ? '內視鏡切除（Grade I）' : '經肛門切除或內視鏡切除（Grade I）',
+        ['直腸高度上皮內瘤變，離肛門緣 ≤8 cm：經肛門切除或內視鏡切除（Grade I）；TEM（Grade II）','離肛門緣 8–15 cm：內視鏡切除（Grade I）；TEM、腹腔鏡或開腹直腸節段切除（Grade II）'],['局部切除後的處理和結腸息肉內視鏡切除後相同'],'直腸 cTis')
+    : card('csco','內視鏡切除：依大小選 EMR 或 ESD',['5–20 mm 的平坦病灶、可完整切除的 ≤20 mm 高度上皮內瘤變：EMR（Grade I）、ESD（Grade II）','>20 mm 的黏膜或黏膜下腺瘤：分片 EMR（Grade I）、ESD（Grade II）；分片切除局部復發率較高，要加強追蹤','側向發育型腫瘤 ≥20 mm、合併纖維化的息肉：ESD（Grade I）'],['病理為高度上皮內瘤變：觀察','切緣不確定：3–6 個月內複查內視鏡；切緣陰性：1 年內複查'],'cTis');
+  const cur = '內視鏡切除算治癒的組織學條件：黏膜下浸潤 <1 mm、沒有淋巴管血管侵犯、分化良好、沒有 tumor budding、腫瘤離切緣 ≥1 mm';
+  if(sc==='t1') return R.is && !R.colonLike
+    ? card('csco', s.anal==='yes' ? '經肛門局部切除，或直腸根治手術（Grade I）' : '直腸根治手術（Grade I）',
+        s.anal==='yes' ? ['保肛困難：經肛門局部切除或根治手術（Grade I）','強烈希望保肛：同步化放療（Grade II）；之後 cCR 可 watch-and-wait，ycT1 做經肛門局部切除'] : ['保肛不困難：直腸根治手術（Grade I）','內視鏡切除或經肛門局部切除，包括 TEM（Grade II）'],
+        ['局部切除後有下列任一項要補做根治手術：低分化、血管侵犯、切緣陽性、浸潤到黏膜下層外 1/3 (SM3)、黏膜下浸潤 >1 mm、或其實是 T2；不同意手術時考慮化療與放療','因內科因素無法手術的 cT1–2N0：同步化放療（Grade II）'],'直腸 cT1 N0 M0；保肛'+(s.anal==='yes'?'困難':'不困難'))
+    : card('csco','黏膜下浸潤 <1 mm 做 ESD；否則結腸切除＋淋巴結廓清',['T1（黏膜下浸潤 <1 mm）：ESD（Grade I），手術（Grade II）','其餘 cT1–4 N0–2 M0：結腸切除＋區域淋巴結廓清（Grade I）',cur],['T1 的區域淋巴結轉移風險約 15%，內視鏡切除無法得知淋巴結狀態；切除後除大腸鏡外還要追蹤 CEA、腹部超音波、胸腹 CT'],'cT1 N0 M0');
+  if(sc==='t1_endo'){
+    const poor = s.e_vm||s.e_lvi||s.e_hist, notcur = s.e_sm||s.e_bud;
+    return card('csco', poor ? '預後不良：結腸切除＋區域淋巴結廓清（Grade I）' : '預後良好：觀察',
+      ['預後良好（要全部符合）：完整切除、切緣陰性、低惡性度、沒有血管或淋巴管侵犯 → 觀察','預後不良（任一項）：檢體破碎、切緣無法評估或陽性（腫瘤離切緣 <1 mm）、高惡性度、血管或淋巴管侵犯 → 結腸切除＋區域淋巴結廓清（Grade I）；觀察是 Grade III','無蒂息肉 (sessile) 即使預後良好，復發與血行轉移的風險仍較高，要先告知；手術是 Grade II 的選項'],
+      [cur].concat(notcur&&!poor?['勾選了浸潤深度 ≥1 mm 或 budding：不符合上面的治癒條件，但不在「預後不良」的定義裡，要個別討論']:[]),
+      '內視鏡切除後 pT1 N0 M0；'+(poor?'有預後不良因子':'沒有勾選預後不良因子'));
+  }
+  if(sc==='loc_c'){
+    const l=['結腸切除＋區域淋巴結廓清（Grade I）；血管根部與廓清範圍外的可疑淋巴結也要切除或切片'];
+    if(s.t==='t4b') l.push(d?'cT4b 且 dMMR／MSI-H：可考慮先用免疫檢查點抑制劑（PD-1 ± CTLA-4 單株抗體）再做根治手術（Grade II）':'cT4b 無法合併切除達到根治時：轉化藥物治療（Grade I）、同步化放療（Grade II），每 2 個月評估');
+    l.push('阻塞：手術（Grade I），或先放支架再擇期根治手術（Grade II）；阻塞時不建議腹腔鏡。穿孔：手術');
+    return card('csco', s.t==='t4b'&&d ? '結腸切除＋淋巴結廓清；可考慮術前免疫治療' : '結腸切除＋區域淋巴結廓清（Grade I）', l,
+      ['術後依病理期別決定輔助化療：把上方的分期依據改成「術後病理」可以套用'].concat(R.is?['CSCO：離肛門緣 >10 cm 的高位直腸癌依結腸癌的原則治療']:[]),'c'+st.T+' '+st.N+' M0，Stage '+st.stage);
+  }
+  const reg = ['合併化療：CAPEOX 或 mFOLFOX6，依 IDEA 以 CAPEOX 優先；5-FU 類單方：capecitabine（優先）或 5-FU/LV','術後恢復後盡早開始，一般約 3 週，不晚於 2 個月；總療程 6 個月','70 歲以上在 5-FU/LV 上加 oxaliplatin 沒有證據有效益','Irinotecan、標靶藥與免疫檢查點抑制劑不建議用於輔助治療'];
+  if(sc==='loc_p'){
+    if(st.group==='I') return card('csco','觀察（Category 1A）',['T1–2 N0 M0：觀察'],['追蹤：每 6 個月一次，共 5 年'],'p'+st.T+' N0 M0，Stage I');
+    if(st.group==='II'){
+      const t4 = s.t==='t4a'||s.t==='t4b', rf = HRF.filter(f=>s[f[0]]).length;
+      let head, basis;
+      if(!t4 && d){ head='低風險（T3N0、dMMR）：觀察（Category 1A）'; basis='低風險'; }
+      else if(t4 || rf){ head = (s.mmr==='unk'&&!t4?'若為 pMMR，':'')+'高風險：合併化療（Grade I，Category 1A）'; basis='高風險'; }
+      else { head = (s.mmr==='unk'?'若為 pMMR，':'')+'一般風險：5-FU 類單方（Grade I）或觀察（Grade II）'; basis='一般風險'; }
+      return card('csco', head,
+        ['低風險：T3N0、dMMR／MSI-H，不論有沒有高風險因子 → 觀察（1A）','一般風險：T3N0、pMMR、沒有高風險因子 → 5-FU 類單方（Grade I，1A）；觀察（Grade II）','高風險：T3N0、pMMR 且有高風險因子，或 T4N0 → 合併化療（Grade I，1A）；5-FU 類單方只限 pMMR（Grade II，1B）；觀察（Grade III）','高風險因子：T4、低分化（MSI-H 除外）、血管侵犯、神經周圍侵犯、術前阻塞或穿孔、切緣陽性或不明、切緣不足、淋巴結檢出 <12 顆'],
+        ['所有第二期都要驗 MMR；dMMR／MSI-H 的第二期預後較好，5-FU 類單方可能沒有效益','沒有高風險因子的第二期不適合用 FOLFOX','高風險第二期可以考慮 3 個月的 CAPEOX'].concat(reg.slice(0,2)),
+        'p'+st.T+' N0 M0，Stage '+st.stage+'，'+basis+(s.mmr==='unk'?'（MMR 未知）':''));
+    }
+    const low = (s.t==='t1'||s.t==='t2'||s.t==='t3') && (s.n==='n1a'||s.n==='n1b'||s.n==='n1c');
+    return card('csco','合併化療：CAPEOX 或 mFOLFOX6（Grade I，Category 1A）',['Tany N+ M0：合併化療（Grade I，1A）；5-FU 類單方（Grade II，1B）', low?'這位是低風險第三期（T1–3、N1）：可以考慮 3 個月的 CAPEOX':'低風險第三期（T1–3、N1）可以考慮 3 個月 CAPEOX；這位不屬於低風險，療程 6 個月'],reg,'p'+st.T+' '+st.N+' M0，Stage '+st.stage);
+  }
+  if(sc==='rect_p'){
+    const obs = (s.t==='t1'||s.t==='t2') && !hasN(s);
+    return card('csco', obs ? '觀察' : '輔助化療＋輔助化放療＋輔助化療（Category 1A）',
+      ['沒有做術前放療、根治手術後 pT1–2 N0：觀察','沒有做術前放療、術後 pT3–4 或 N+，重新評估後能接受化放療：輔助化療 → 輔助化放療 → 輔助化療（Grade I，1A）；或輔助化放療 → 輔助化療（Grade II，1B）','做過術前化放療的病人：術後要輔助化療，周術期總療程 6 個月；≤ypII 期可以考慮 5-FU 類單方'],
+      ['術後輔助治療盡早開始，不晚於術後 8 週；放療最晚不超過 12 週','輔助化療與放療合計不超過 6 個月'],'直腸 p'+st.T+' '+st.N+' M0，Stage '+st.stage);
+  }
+  if(sc==='rect_early') return card('csco','直腸根治手術（Grade I）',
+    s.anal==='yes' ? ['cT2N0、保肛困難：直腸根治手術（Grade I）','強烈希望保肛：術前同步化放療（Grade II）；之後 cCR → watch-and-wait，ycT1 → 經肛門局部切除，ycT2 → 根治手術'] : ['cT2N0、保肛不困難：直腸根治手術（Grade I），沒有其他等級的選項'],
+    ['中低位直腸癌做 TME；高位直腸癌做 wide mesorectal excision（直腸繫膜至少切 5 cm）','不做根治手術時的化放療：50–54 Gy／25–30 次；治療結束 2–3 個月用骨盆 MRI、腹部骨盆 CT、大腸鏡與肛門指診評估','因內科因素無法手術：同步化放療（Grade II）；短程放療 ± 化療（Grade III）'],'直腸 cT2 N0 M0；保肛'+(s.anal==='yes'?'困難':'不困難'));
+  if(sc==='rect_la'){
+    const grpB = s.t==='t4a'||s.t==='t4b'||(s.t==='t3'&&s.mrf==='pos');
+    const sel = !grpB && s.anal!=='yes' && R.level==='mid' && s.lat!=='pos' && s.n!=='n2a' && s.n!=='n2b' && ((s.t==='t2'&&hasN(s)) || s.t==='t3');
+    const lowrisk = !grpB && s.anal!=='yes' && s.t==='t3' && (s.t3sub==='a'||s.t3sub==='b') && s.emvi!=='pos' && s.mrf!=='pos';
+    const l=['同步化放療 ± 間隔期化療 → 重新評估 → 直腸根治手術 → 輔助化療（Grade I，Category 1A）'];
+    if(grpB || s.anal==='yes') l.push('Grade II（1B）：化療＋同步化放療 → 手術 ± 化療','Grade II（1B）：加強的同步化放療（capecitabine＋irinotecan）→ 手術 → 輔助化療','Grade II（1B）：短程放療 (5×5 Gy)＋12–16 週化療 → 手術');
+    else {
+      l.push('Grade II（1B）：短程放療 (5×5 Gy) → 手術 → 輔助化療');
+      if(sel) l.push('Grade II（1B）：這位符合選擇性放療的條件（中高位、保肛不困難、cT2N1 或 cT3N0–1）— 先 FOLFOX 6 個週期，做不到 4 個週期或腫瘤縮小 <20% 才加同步化放療，再手術');
+      l.push('Grade III：直接根治手術 ± 輔助治療'+(lowrisk?'；這位是局部低復發風險（MRF−、EMVI−、T3a／b、保肛不困難），可以考慮手術＋輔助化療':'（限局部低復發風險：有腹膜覆蓋、MRF−、EMVI−、T3a／b、保肛不困難）'));
+    }
+    const n=[];
+    if(d) n.push('這張表適用 pMMR／MSS 或 MMR 未知。dMMR／MSI-H，尤其保肛困難或 T4b 無法 R0 切除：可以考慮術前免疫治療（例如 dostarlimab），再由 MDT 決定手術時機與方式');
+    if(R.hr.length) n.push('MRI 高復發風險（'+R.hr.join('、')+'）：若用短程放療，放療後要做鞏固化療再手術');
+    if(s.lat==='pos') n.push('影像確診側方淋巴結轉移（短徑 ≥10 mm）：術前同步化放療，之後做側方淋巴結廓清；治療後影像上消失的可以追蹤');
+    else if(s.lat==='susp') n.push('側方淋巴結短徑 5–<10 mm 是疑似轉移（治療前建議用 ≥7 mm 當診斷閾值）；影像沒有確診時不建議預防性側方廓清');
+    n.push('同步化放療後 6–11 週手術；鞏固化療（FOLFOX、CAPEOX、5-FU/LV 或 capecitabine）12–16 週，結束後 2–4 週、MRI 重新評估後手術','新輔助治療後 cCR：保肛不困難 → 根治手術（Grade I）或 watch-and-wait（Grade II）；保肛困難且病人強烈希望 → watch-and-wait（Grade I）。考慮不手術時優先用化放療後接鞏固化療的模式','放療不建議併用 bevacizumab 或 cetuximab');
+    if(R.level===null) n.push('這一節適用 MRI 上離肛門緣 <10 cm 的中低位直腸癌；>10 cm 依結腸癌原則。請填離肛門緣距離');
+    return card('csco', d ? '可考慮術前免疫治療（dMMR／MSI-H）；否則術前同步化放療' : '術前同步化放療 ± 間隔期化療，再手術（Grade I，1A）', l, n,
+      '直腸 c'+st.T+' '+st.N+' M0；'+(grpB?'cT3 MRF+ 或 cT4':'cT3 MRF− 或 cT1–2 N+')+(grpB?'':'；保肛'+(s.anal==='yes'?'困難':'不困難')));
+  }
+  /* 第四期 */
+  const rn = R.is ? ['同時性轉移的直腸癌：原發灶與全身治療的順序由 MDT 決定；原發灶局部復發風險高、轉移可切除時是同步化放療＋全身治療＋手術（Grade I）'] : [];
+  const base = st.T+' '+st.N+' '+st.M+'，Stage '+st.stage;
+  if(sc==='m_res'){
+    const c=crs(s), hi=c>=3;
+    return card('csco', hi ? 'CRS 高：新輔助化療 → 切除原發與轉移 → 輔助化療' : 'CRS 低：切除原發與轉移 → 輔助化療',
+      ['只有肝轉移、無症狀、CRS 0–2：結腸切除＋同時或分期切除轉移灶＋術後輔助化療（Grade I）；Grade II 是先做新輔助化療','CRS 3–5：新輔助化療＋結腸切除＋同時或分期切除轉移灶（或 RFA 等局部治療）＋術後輔助化療（Grade I）','新輔助化療一般 2–3 個月以免藥物性肝損傷，首選含 oxaliplatin（FOLFOX／CAPEOX）','局部治療包括 RFA、微波消融 (MWA)、SBRT'],
+      ['Clinical Risk Score：原發淋巴結陽性、同時性或原發切除後 12 個月內轉移、肝轉移 >1 顆、術前 CEA >200 ng/mL、最大轉移灶 >5 cm，各 1 分','肝轉移超過 5 顆：依初始不可切除處理','局限的肺轉移預後相對好，資料有限，MDT 討論後比照肝轉移的原則'].concat(rn), base+'，轉移可切除；CRS '+c+'（'+(hi?'高':'低')+'）');
+  }
+  if(sc==='m_pot'){
+    const l = d ? ['MSI-H／dMMR：可以用 PD-1 抑制劑做轉化治療（依 KEYNOTE-177）'] : [];
+    if(rs==='mut') l.push('RAS 或 BRAF 突變：FOLFOX／CAPEOX／FOLFIRI＋bevacizumab（2A），或 FOLFOXIRI ± bevacizumab（1A）— Grade I');
+    else {
+      if(rs==='unk') l.push('RAS、BRAF 還沒有結果：先驗，下面是野生型的選項；突變型用 doublet＋bevacizumab 或 FOLFOXIRI ± bevacizumab');
+      l.push(left ? '野生型、左側：FOLFOX 或 FOLFIRI＋cetuximab（Grade I，2A）；doublet ± bevacizumab、FOLFOXIRI ± bevacizumab（Grade II）' : '野生型、右側：FOLFOX／CAPEOX／FOLFIRI＋bevacizumab（2A）或 FOLFOXIRI ± bevacizumab（1A）— Grade I；FOLFOX／FOLFIRI ± cetuximab（Grade II，2B）');
+    }
+    return card('csco', '轉化治療，每 2 個月評估能否切除', l, ['選反應率高的化療或化療＋標靶；不建議兩種標靶併用','Bevacizumab 最後一次給藥到手術至少隔 6 週，術後 6–8 週才恢復使用','原發灶無症狀：先全身治療再評估原發與轉移的局部治療（Grade I）；出血、穿孔：先切原發灶；阻塞：先解除阻塞（支架、造口或切除）'].concat(rn), base+'，可能轉為可切除；'+(left?'左側':'右側'));
+  }
+  const b2 = base+'，緩和性治療';
+  if(s.fit==='frail') return card('csco','不適合全身治療：最佳支持療法',['CSCO 的緩和治療表分成適合與不適合強力治療兩類，沒有另列不適合任何全身治療的病人；最佳支持療法列在後線與無法切除原發灶的選項中'],rn,b2);
+  if(s.line==='1'){
+    if(d) return card('csco','第一線：pembrolizumab（Grade I，Category 1A）',['MSI-H／dMMR：pembrolizumab（Grade I，1A）','Nivolumab＋ipilimumab（Grade III，Category 3）'],rn,b2+'；MSI-H／dMMR');
+    if(s.fit==='vul') return card('csco','第一線：5-FU 類單方 ± bevacizumab（Grade I，1A）',['不適合強力治療：5-FU 類單方 ± bevacizumab（Grade I，1A）','減量的 doublet（FOLFOX／CAPEOX／FOLFIRI）± bevacizumab（Grade II，2B）'].concat(rs==='wt'?['野生型：cetuximab 單方（限左側）或減量 doublet ± cetuximab（Grade II，2B）']:[],['Trifluridine/tipiracil＋bevacizumab（Grade III，2B）']),rn,b2+'；不適合強力治療');
+    if(rs==='mut') return card('csco','第一線：doublet ± bevacizumab（Grade I，1A）',['RAS 或 BRAF 突變：FOLFOX／CAPEOX／FOLFIRI ± bevacizumab（Grade I，1A）','FOLFOXIRI ± bevacizumab（Grade II，1B）'],rn,b2+'；RAS 或 BRAF 突變');
+    const l = left ? ['野生型、左側：FOLFOX 或 FOLFIRI ± cetuximab（1A）、CAPEOX（1A）— Grade I','Doublet＋bevacizumab（1A）、FOLFOXIRI ± bevacizumab（1B）— Grade II'] : ['野生型、右側：FOLFOX／CAPEOX／FOLFIRI ± bevacizumab（Grade I，1A）','FOLFOXIRI ± bevacizumab（1B）；bevacizumab 有禁忌時用 FOLFOX／FOLFIRI ± cetuximab（2A）— Grade II'];
+    return card('csco', rs==='unk' ? '先驗 RAS、BRAF；野生型'+(left?'左側可加 cetuximab':'右側用 doublet ± bevacizumab') : left ? '第一線：FOLFOX／FOLFIRI ± cetuximab（Grade I，1A）' : '第一線：doublet ± bevacizumab（Grade I，1A）',
+      (rs==='unk'?['RAS、BRAF 還沒有結果：突變型用 FOLFOX／CAPEOX／FOLFIRI ± bevacizumab（Grade I，1A）']:[]).concat(l), rn, b2+'；適合強力治療，'+(left?'左側':'右側'));
+  }
+  const ici = d ? ['MSI-H／dMMR、前面沒用過免疫檢查點抑制劑：envafolimab、serplulimab、tislelizumab、pucotenlimab，或 pembrolizumab、nivolumab（Grade II，2A）；nivolumab＋ipilimumab（Grade III，2A）'] : [];
+  const brafL = s.braf==='mut' ? ['BRAF V600E（RAS 野生型）：BRAF 抑制劑＋cetuximab ± MEK 抑制劑'+(s.line==='2'&&s.prior1==='iri'?'':'，或 irinotecan＋cetuximab＋vemurafenib')+'（Grade III，2B）'] : [];
+  if(s.line==='2'){
+    const l = s.prior1==='iri'
+      ? (rs==='wt' ? ['FOLFOX ± 標靶（cetuximab 或 bevacizumab）（2A）、CAPEOX ± bevacizumab（1A）— Grade I'] : ['FOLFOX／CAPEOX ± bevacizumab（Grade I，1A）'])
+      : (rs==='wt' ? ['FOLFIRI ± 標靶（cetuximab 或 bevacizumab）（Grade I，2A）','Irinotecan ± cetuximab、irinotecan＋capecitabine ± bevacizumab（Grade II）'] : ['FOLFIRI ± bevacizumab（Grade I，1A）','Irinotecan ± bevacizumab、irinotecan＋capecitabine ± bevacizumab（Grade II）']);
+    return card('csco','第二線：'+(s.prior1==='iri'?'FOLFOX／CAPEOX':'FOLFIRI')+' ± 標靶（Grade I）', ici.concat(l, brafL, ['無法耐受 5-FU：oxaliplatin 或 irinotecan＋raltitrexed（Grade II，2A）']), (rs==='unk'?['RAS、BRAF 未知：這裡列的是突變型（不含 cetuximab）的選項']:[]).concat(rn), b2+'；第一線用過 '+(s.prior1==='iri'?'irinotecan':'oxaliplatin'));
+  }
+  return card('csco','第三線：regorafenib、fruquintinib、TAS-102 ± bevacizumab（Grade I，1A）',
+    ici.concat(rs==='wt'?['Cetuximab ± irinotecan（沒用過 cetuximab）（Grade I，1A）']:[],['Regorafenib（1A）、fruquintinib（1A）、trifluridine/tipiracil (TAS-102) ± bevacizumab（1A）— Grade I','臨床試驗（Grade II）'], brafL, s.her2==='pos'?['HER2 擴增：anti-HER2 治療（Grade III，2B）']:[]),
+    ['最佳支持療法、其他局部治療列在 Grade III'].concat(rn), b2+'；oxaliplatin 與 irinotecan 都用過');
+}
+
+/* ---------- Pan-Asian adapted ESMO（轉移性）2023 ---------- */
+function esmo(s, st, sc){
+  const d=s.mmr==='d', rs=rasState(s), left=leftSided(s);
+  const base = st.T+' '+st.N+' '+st.M+'，Stage '+st.stage;
+  const loc = ['只有肝轉移而無法切除、或肝內寡轉移：小的轉移灶可以考慮 thermal ablation (TA) [III, B]；切除後復發的小型肝轉移，TA 是有效的選項 [II, B]','只有肺轉移或含肺病灶的寡轉移：依大小、數目、位置與肺功能，TA 可以和切除一起考慮 [III, B]','SBRT 是選項，但還不清楚哪些病人最受益 [III, B]','TACE、TARE／SIRT、HAIC：非治癒性目的，可在專精中心考慮 [III, C]；較早線別當鞏固治療只限臨床試驗 [V, D]'];
+  const bio = ['mCRC 診斷時驗 MMR、KRAS／NRAS exon 2、3、4 與 BRAF [I, A]；RAS 野生型加驗 HER2 擴增（IHC 或 FISH）[III, B]','分期用顯影胸腹骨盆 CT [IV, A]；CT 上不典型的肝病灶、或肝轉移可切除／可能可切除時做肝臟 MRI [IV, A]','FDG-PET：腫瘤標記升高但找不到轉移，或界定可能可切除轉移的範圍時有用 [IV, B]'];
+  if(sc==='m_res') return card('esmo','預後好、手術條件佳可以不做周術期化療；預後不明確用含 oxaliplatin 的周術期化療',
+    ['可切除轉移、預後條件好、手術條件佳：周術期全身治療可能不需要 [III, B]','預後情況不明確：建議周術期含 oxaliplatin 的化療 [II, B]','只有腹膜轉移：做完整的 cytoreductive surgery [II, A]；HIPEC 仍屬試驗性，臨床試驗外不建議 [II, D]','所有 mCRC 都在 MDT 討論 [V, A]'].concat(loc.slice(0,3)), bio, base+'，轉移可切除');
+  if(sc==='m_pot'){
+    const l=[];
+    if(rs!=='mut' && left) l.push((rs==='unk'?'若 RAS 野生型，':'')+'左側、RAS 野生型：以完全切除為目標時，轉化治療用 anti-EGFR 單株抗體 [II, A]');
+    if(rs!=='wt' || !left) l.push('右側或 RAS 突變：FOLFOXIRI＋bevacizumab 最佳，其次是 doublet＋bevacizumab，依能否耐受 triplet 決定 [II, A]');
+    if(rs==='wt' && !left) l.push('RAS 野生型、右側：需要較高反應率做轉化治療時，可以用 doublet＋cetuximab 或 panitumumab [II, C]');
+    l.push('每 8–12 週用影像重新評估能否手術或做其他局部治療 [IV, A]','第一線化療中惡化的病人，第二線治療有效後仍要評估切除；動脈內化療可以當第二線選項，目的包括達到肝切除 [III, C]');
+    return card('esmo', rs==='wt'&&left ? '轉化治療：doublet＋anti-EGFR' : rs==='unk'&&left ? '轉化治療：先驗 RAS；野生型用 doublet＋anti-EGFR' : '轉化治療：FOLFOXIRI＋bevacizumab 或 doublet＋bevacizumab', l.concat(loc.slice(0,1), loc.slice(3)), bio, base+'，可能轉為可切除；'+(left?'左側':'右側'));
+  }
+  const b2=base+'，轉移不可切除';
+  const com = ['原發灶沒有症狀、轉移不可切除：切除原發灶不能當作標準做法 [I, D]','治療中至少每 12 週做影像評估（CT 或 MRI）並驗腫瘤標記 [IV, B]'];
+  if(s.line==='1'){
+    if(d) return card('esmo','第一線：pembrolizumab [I, A]',['dMMR／MSI-H：pembrolizumab 優於標準化療與標靶，是第一線的標準治療 [I, A；ESMO-MCBS 4]'],com.concat(bio.slice(0,1)),b2+'；dMMR／MSI-H');
+    if(s.fit!=='fit'){
+      const l=['有共病、高齡、或轉移無法做治癒性治療且沒有明顯症狀：5-FU 類單方 ± bevacizumab [I, B]'];
+      if(rs==='wt'&&left) l.push('虛弱或高齡、無法耐受化療、左側且 RAS 野生型：可以考慮 anti-EGFR 單方 [III, C]');
+      l.push('無法耐受 5-FU 或 capecitabine 的心毒性、手足症候群：可以用 S-1 替代 [III, B]');
+      return card('esmo','第一線：5-FU 類單方 ± bevacizumab [I, B]',l,com,b2+'；不適合強力治療');
+    }
+    const l=[];
+    if(rs==='wt'&&left) l.push('RAS、BRAF 野生型、左側：doublet＋anti-EGFR 是首選 [I, A]；cetuximab 不建議和 capecitabine 或 bolus 5-FU 的化療併用 [I, E]');
+    else if(rs==='wt') l.push('RAS 野生型、右側：化療 ± bevacizumab 是首選 [II, B]');
+    else if(rs==='mut') l.push('RAS 突變：doublet（FOLFOX、CAPOX、FOLFIRI）＋bevacizumab；第一線建議化療併用生物製劑 [I, A]，bevacizumab 可以併用 doublet 或 triplet [I, B]');
+    else l.push('先確定 RAS 狀態（腫瘤切片 [I, A]；沒有檢體時用 liquid biopsy [II, B]）。野生型左側：doublet＋anti-EGFR [I, A]；野生型右側：化療 ± bevacizumab [II, B]');
+    l.push('FOLFOXIRI＋bevacizumab：體能好、沒有共病的病人可以選 [I, B]；>75 歲、PS 2 或有明顯共病不該用 triplet [IV, E]');
+    if(s.braf==='mut' && !left) l.push('右側且 BRAF V600E：考慮 FOLFOXIRI ± bevacizumab，但 doublet＋bevacizumab 的結果可能相近 [II, B]');
+    l.push('不建議 anti-VEGF 和 anti-EGFR 併用 [I, E]；不建議 FOLFOXIRI 併用 anti-EGFR [I, D]');
+    return card('esmo', rs==='wt'&&left ? '第一線：doublet＋anti-EGFR [I, A]' : rs==='unk' ? '第一線：先驗 RAS，再選 anti-EGFR 或 bevacizumab' : '第一線：doublet（或 FOLFOXIRI）＋bevacizumab', l,
+      ['Oxaliplatin＋bevacizumab 治療至少 4 個月沒有惡化：可以用 5-FU 類＋bevacizumab 維持 [I, B]；FOLFIRI 耐受好可以用到惡化 [V, B]'].concat(com), b2+'；'+(left?'左側':'右側'));
+  }
+  if(s.line==='2'){
+    const l=[];
+    if(s.braf==='mut') l.push('BRAF V600E：encorafenib＋cetuximab 是第二線的最佳選擇 [I, A；ESMO-MCBS 4]；可取得時可以加 binimetinib');
+    if(d) l.push('dMMR／MSI-H、第一線化療後惡化：ipilimumab＋nivolumab [III, B]；nivolumab 或 pembrolizumab 單方是選項 [III, C]');
+    l.push(s.prior1==='iri' ? '第一線用 irinotecan：第二線改含 oxaliplatin 的化療（FOLFOX 或 CAPOX）[II, A]；之前只用過 irinotecan＋5-FU 類化療的，建議 bevacizumab＋FOLFOX [I, A]' : '第一線用 oxaliplatin：第二線改含 irinotecan 的化療或 irinotecan 單方 [II, A]');
+    l.push('第二線用抗血管新生藥物＋化療，不論第一線有沒有用過 bevacizumab、RAS 狀態與原發位置 [I, A]');
+    if(s.prior1!=='iri') l.push('Aflibercept 或 ramucirumab＋FOLFIRI 可以取代 bevacizumab＋FOLFIRI [I, A]');
+    if(rs==='wt') l.push(left ? 'RAS 野生型、沒用過 anti-EGFR、左側：可以考慮 FOLFIRI 或 irinotecan＋cetuximab／panitumumab [II, C]' : 'RAS 野生型、右側：第二線建議抗血管新生藥物＋化療 [II, B]');
+    return card('esmo', s.braf==='mut' ? '第二線：encorafenib＋cetuximab [I, A]' : '第二線：換化療骨架＋抗血管新生藥物 [I, A]', l, com.slice(1), b2+'；第一線用過 '+(s.prior1==='iri'?'irinotecan':'oxaliplatin'));
+  }
+  const l=[];
+  if(s.braf==='mut') l.push('BRAF V600E、治療過的病人：encorafenib＋cetuximab [I, A]');
+  if(rs==='wt') l.push('RAS、BRAF 野生型、沒用過 anti-EGFR：cetuximab 或 panitumumab 單方 [I, A]；對 irinotecan 無效的病人，cetuximab＋irinotecan 優於 cetuximab 單方 [II, B]','仍維持 RAS 野生型的特定病人可以考慮 anti-EGFR rechallenge [III, C]');
+  l.push('Trifluridine–tipiracil ± bevacizumab [I, A]','Regorafenib [I, A]','Fruquintinib 是另一個選項 [I, B]');
+  if(s.her2==='pos') l.push('HER2 陽性：可以選 HER2 雙重阻斷，尤其 RAS 野生型 [III, C；ESCAT II-B]');
+  return card('esmo','第三線：trifluridine–tipiracil ± bevacizumab、regorafenib、fruquintinib', l, ['病程中應該用到所有可用的治療 [I, B]','偵測到 NTRK 融合：larotrectinib 或 entrectinib [III, A]'].concat(com.slice(1)), b2+'；oxaliplatin 與 irinotecan 都用過');
+}
+
+function guidelines(s, st){
+  const sc=scenario(s, st);
+  if(sc==='none') return [];
+  const out=[jsccr(s,st,sc), csco(s,st,sc)];
+  if(sc[0]==='m' && s.fit!=='frail') out.push(esmo(s,st,sc));
+  return out.filter(Boolean);
+}
+
+/* ---------- 方向（各指引的交集；不一致時直接寫出來） ---------- */
+function direction(s, st){
+  const sc=scenario(s, st), d=s.mmr==='d', R=rect(s);
+  const alerts=[];
+  let short='—', long='先選 T（浸潤深度）、N、M。';
+  if(sc==='s0'){ short='內視鏡切除'; long='原位癌 (Tis)：內視鏡切除（EMR／ESD）'+(R.is?'或經肛門局部切除':'')+'。'; }
+  else if(sc==='t1'){ short='內視鏡或手術'; long='cT1 N0：預測為輕度黏膜下浸潤的做內視鏡切除（直腸可局部切除），深部浸潤的做腸切除＋淋巴結廓清。切除後依病理決定要不要追加手術。'; }
+  else if(sc==='t1_endo'){
+    const j=['e_sm','e_lvi','e_hist','e_bud'].some(k=>s[k]), c=s.e_vm||s.e_lvi||s.e_hist;
+    short = (j||c) ? '考慮追加切除' : '追蹤';
+    long = (j||c) ? '內視鏡切除後的 pT1 有危險因子：'+(j&&c?'JSCCR 與 CSCO 都建議':j?'JSCCR 弱建議':'CSCO 建議')+'追加腸切除＋淋巴結廓清'+(j!==!!c?'；另一份指引的條件沒有勾到，看下方各自的定義':'')+'。' : '內視鏡切除後的 pT1、沒有勾選危險因子：追蹤，除大腸鏡外要用 CT 與腫瘤標記看淋巴結與遠端復發。';
+  }
+  else if(sc==='loc_c'){ short='手術'; long='腸切除＋區域淋巴結廓清，術後依病理期別決定輔助化療。'+(s.t==='t4b'&&d?' cT4b 且 dMMR：CSCO 列有術前免疫治療的選項。':''); }
+  else if(sc==='loc_p'){
+    if(st.group==='I'){ short='追蹤'; long='Stage I：術後追蹤，不需要輔助化療。'; }
+    else if(st.group==='III'){ short='輔助化療'; long='Stage III：輔助化療，首選含 oxaliplatin 的 CAPOX 或 FOLFOX；低風險（T1–3、N1）可以考慮 3 個月的 CAPOX。'; }
+    else { const t4=s.t==='t4a'||s.t==='t4b', rf=HRF.some(f=>s[f[0]]), lowd=!t4&&d, hi=!lowd&&(t4||rf);
+      short = hi?'考慮輔助化療': lowd?'追蹤':'個別決定';
+      long = 'Stage II：'+(hi?'有高風險條件（T4 或勾選的因子）。CSCO 建議合併化療；JSCCR 對復發風險高的第二期建議考慮輔助化療，兩份指引列的因子不完全相同':lowd?'T3N0 且 dMMR／MSI-H，CSCO 歸低風險、觀察（不論有沒有高風險因子）；5-FU 類單方不該給':'沒有高風險因子，JSCCR 以追蹤為主；CSCO 對 pMMR 的一般風險列 5-FU 類單方（Grade I）或觀察（Grade II）')+'。'; }
+  }
+  else if(sc==='rect_early'){ short='手術 (TME)'; long='直腸 cT2 N0：直接做根治手術（TME／TSME）。保肛困難又強烈希望保肛時，CSCO 列有術前同步化放療的選項。'; }
+  else if(sc==='rect_la'){ short = d ? '術前治療／免疫' : '術前治療或手術';
+    long='局部進行直腸癌，兩份指引不一致：CSCO 以術前同步化放療（± 鞏固化療）再手術為 Grade I；JSCCR 的標準仍是直接手術（TME＋必要時側方淋巴結廓清），局部復發風險高的才考慮術前放療，TNT 與 watch-and-wait 都不建議常規做。'+(d?' dMMR／MSI-H：CSCO 可考慮術前免疫治療。':''); }
+  else if(sc==='rect_p'){ const obs=(s.t==='t1'||s.t==='t2')&&!hasN(s); short=obs?'追蹤':'輔助治療';
+    long = obs ? '直腸 pT1–2 N0：術後觀察。' : '直腸術後 pT3–4 或 N+（沒有做過術前放療）：CSCO 建議輔助化療與輔助化放療；JSCCR 對 Stage III 建議輔助化療，術後放療的適應症是 pT3 以上、pN 陽性或剝離面陽性／不明。'; }
+  else if(sc==='m_res'){ short='切除轉移'; long='原發與轉移都可切除：兩者都切除。周術期化療各指引不同：CSCO 依 Clinical Risk Score 決定先手術或先化療；ESMO 對預後好的可以不做；JSCCR 對肝切除後的輔助化療是弱建議。'; }
+  else if(sc==='m_pot'){ short='轉化治療'; long='先用反應率高的全身治療，每 2–3 個月重新評估能否切除或做局部治療。'; }
+  else if(sc==='m_unres'){
+    if(s.fit==='frail'){ short='支持療法'; long='不適合全身治療：最佳支持療法與症狀處置。'; }
+    else if(d && s.line==='1'){ short='免疫治療'; long='MSI-H／dMMR 第一線：pembrolizumab，三份指引一致。'; }
+    else { short='全身治療'; long = s.line==='1' ? '第一線全身治療：依 RAS／BRAF、原發位置（左、右側）與體能選 doublet＋anti-EGFR 或＋bevacizumab。' : s.line==='2' ? '第二線：換化療骨架並加標靶；BRAF V600E 用 encorafenib＋cetuximab。' : '第三線以後：trifluridine/tipiracil ± bevacizumab、regorafenib、fruquintinib；依 RAS、HER2、BRAF 還有其他選項。'; }
+  }
+  if(st.stage!=='—'){
+    if(R.is && R.level===null && st.group!=='IV' && st.group!=='0') alerts.push('還沒有填離肛門緣距離：目前當作中低位直腸處理。CSCO 以 MRI 上離肛門緣 10 cm 為界，>10 cm 依結腸癌原則。');
+    if(R.is && R.colonLike && st.group!=='IV') alerts.push('離肛門緣 >10 cm：CSCO 依結腸癌的原則治療，下方套用的是結腸的建議。');
+    if(s.mmr==='unk' && (st.group==='II'||st.group==='III'||st.group==='IV'||sc==='rect_la')) alerts.push('MMR／MSI 還沒有結果：會影響第二、三期的術後治療、直腸的術前治療與第四期第一線的選擇。');
+    if(st.group==='IV' && rasState(s)==='unk' && s.fit!=='frail') alerts.push('RAS 或 BRAF 還沒有結果：決定能不能用 anti-EGFR、要不要用 encorafenib＋cetuximab。');
+    if(R.is && s.lat==='pos') alerts.push('側方淋巴結：internal iliac 算區域淋巴結 (N)；external iliac、common iliac 屬遠端轉移 (M1)。Obturator 在 CSCO 算非區域，AJCC 第 9 版改列區域淋巴結。');
+    if(sc==='t1_endo' && s.basis!=='p') alerts.push('已做內視鏡切除：T 是病理的 pT1，N 仍是臨床判斷。');
+  }
+  return {sc, short, long, alerts};
+}
+
+/* ---------- 分期版：只給一句方向，細節在治療路徑 ---------- */
+function stageDir(s, st){
+  if(st.stage==='—') return {short:'—', long:'先選 T（浸潤深度）、N、M。'};
+  const R=rect(s), rl=R.is && !R.colonLike;
+  if(st.group==='IV') return {short:'MDT：能否切除', long:'第四期：先由多專科團隊判斷原發與轉移能不能切除，並驗 MMR／MSI、RAS、BRAF。可切除就切除，不可切除以全身治療為主。'};
+  if(st.group==='0') return {short:'內視鏡切除', long:'原位癌 (Tis)：內視鏡切除（EMR／ESD）'+(R.is?'或經肛門局部切除':'')+'。'};
+  if(s.basis==='p'){
+    if(st.group==='I') return {short:'追蹤', long:'Stage I：術後追蹤，不需要輔助化療。'};
+    if(st.group==='II') return {short:'依危險因子', long:'Stage II：要不要輔助化療看 T4、高風險因子與 MMR／MSI。'+(rl?'直腸直接手術後 pT3–4 另外考慮術後放療。':'')};
+    return {short:'輔助化療', long:'Stage III：輔助化療，首選含 oxaliplatin 的 CAPOX 或 FOLFOX。'+(rl?'直腸直接手術後另外考慮術後放療。':'')};
+  }
+  if(s.t==='t1' && s.n==='n0') return {short:'內視鏡或手術', long:'cT1 N0：預測為輕度黏膜下浸潤的做內視鏡切除（直腸可局部切除），深部浸潤的做腸切除＋淋巴結廓清。'};
+  if(rl && (isT34(s)||hasN(s))) return {short:'術前治療或手術', long:'局部進行直腸癌，指引不一致：CSCO 以術前同步化放療再手術為 Grade I；JSCCR 的標準是直接手術（TME，必要時加側方淋巴結廓清），局部復發風險高的才考慮術前放療。'};
+  if(rl) return {short:'手術 (TME)', long:'直腸 cT2 N0：直接做根治手術（TME／TSME）。'};
+  return {short:'手術', long:'腸切除＋區域淋巴結廓清，術後依病理期別決定輔助化療。'};
+}
+
+/* ---------- 診斷與分期檢查 ---------- */
+function workup(s, st){
+  const R=rect(s), iv=st.group==='IV';
+  const L=[
+    ['全大腸鏡＋切片 (full colonoscopy + biopsy)','CSCO Grade I。明顯腸阻塞時一般不做，腸道準備可能加重阻塞或造成穿孔；做不完整的改用清腸後的顯影腹部骨盆 CT'],
+    ['肛門指診 (digital rectal exam)','CSCO Grade I（2024 新增）；直腸癌一律要做，也能摸出骨盆底的腹膜轉移'],
+    ['胸部 CT＋顯影腹部骨盆 CT','CSCO Grade I；ESMO [IV, A]。對顯影劑有禁忌時改用顯影腹部骨盆 MRI＋不顯影胸部 CT']];
+  if(R.is) L.push(['高解析骨盆 MRI (high-resolution pelvic MRI)','CSCO Grade I。判斷 cT3 以上、cN、MRF、EMVI 與肛管構造最好的工具；報告結論要寫 cT、cN、EMVI±、MRF±、anal±、側方淋巴結±'],
+    ['經直腸超音波 (ERUS)','CSCO Grade I。cT2 以下的分期比 MRI 準；MRI 與 ERUS 的 T 分期都優於 CT']);
+  L.push(['肝臟 MRI','CT 無法確定肝轉移、或要改變肝轉移的治療決定時做（CSCO Grade I）；肝轉移可切除或可能可切除時做 [ESMO IV, A]。肝細胞特異性顯影劑對 <1 cm 與化療後 CT 看不到的病灶更有幫助']);
+  L.push(['CEA、CA19-9','CSCO Grade II']);
+  L.push(['PET/CT','不是常規檢查（CSCO）。其他影像無法確定轉移、或重大治療決定前可用；腫瘤標記升高卻找不到病灶、或界定可能可切除轉移的範圍 [ESMO IV, B]']);
+  L.push(['MMR／MSI', iv ? 'mCRC 診斷時驗 MMR、KRAS／NRAS (exon 2、3、4)、BRAF [ESMO I, A]；RAS 野生型加驗 HER2 [III, B]' : '第二、三期術後治療選擇前強烈建議（JSCCR CQ9）；CSCO：所有第二期都要驗。RAS、BRAF 有預後意義，JSCCR 弱建議']);
+  return L;
+}
+
+/* ---------- 英文摘要（一句） ---------- */
+function enSummary(s, st){
+  if(st.stage==='—') return 'Stage not assignable: T category not entered.';
+  const R=rect(s);
+  const site = s.site==='rectum' ? 'Rectal cancer' : s.site==='right' ? 'Right-sided colon cancer' : 'Left-sided colon cancer';
+  let t=site;
+  if(R.is && R.av!==null) t+=', '+R.av+' cm from the anal verge';
+  const tsub = (R.is && s.t==='t3' && s.t3sub && st.pre==='c') ? s.t3sub : '';
+  t+=', '+st.pre+st.T+tsub+' '+st.N+' '+st.M+' (AJCC 8th edition stage '+st.stage+')';
+  if(R.is && st.pre==='c' && st.T!=='Tis'){
+    const f=[];
+    f.push(s.mrf==='pos'?'mesorectal fascia involved':'mesorectal fascia clear');
+    f.push(s.emvi==='pos'?'EMVI positive':'EMVI negative');
+    f.push(s.lat==='pos'?'lateral pelvic lymph node metastasis':s.lat==='susp'?'suspicious lateral pelvic lymph nodes':'no suspicious lateral pelvic lymph nodes');
+    t+=', '+f.join(', ');
+  }
+  if(st.M==='M1a') t+=', with distant metastasis confined to one organ';
+  else if(st.M==='M1b') t+=', with distant metastases in more than one organ';
+  else if(st.M==='M1c') t+=', with peritoneal metastasis';
+  return t+'.';
+}
+
+/* ---------- 追蹤 ---------- */
+const FOLLOW = [
+  ['JSCCR：pStage I–III','追蹤約 5 年，前 3 年間隔較短。約 87% 的復發在術後 3 年內、97% 以上在 5 年內；直腸癌的肺轉移與局部復發比結腸癌多，肺復發出現得比肝轉移晚'],
+  ['JSCCR：pStage 0','只需要定期內視鏡看切緣與吻合處'],
+  ['CSCO：I 期','每 6 個月一次，共 5 年'],
+  ['CSCO：II–III 期','每 3 個月一次共 3 年，之後每 6 個月到術後 5 年，5 年後每年一次。每次：理學檢查（含肛門指診）、CEA；I–II 期做肝臟超音波；III 期或 CEA、超音波異常時每年做胸腹骨盆 CT'],
+  ['CSCO：直腸','另外每年做顯影骨盆 MRI'],
+  ['CSCO：大腸鏡','術後 1 年內做；術前因阻塞沒做完整的，術後 3–6 個月做。有進行性腺瘤 1 年內複查；沒有則 3 年內複查，之後每 5 年'],
+  ['第四期 R0 切除或消融後','CSCO：前 3 年每 3 個月，之後每 6 個月到 5 年；每 6–12 個月做顯影胸腹骨盆 CT（直腸加骨盆 MRI）。ESMO：前 2 年每 3 個月做 CT 或 MRI 與 CEA，之後每 6 個月 [I, A]'],
+  ['PET/CT','不當常規追蹤工具；只在 CEA 持續升高而常規影像陰性時用（CSCO）']];
+
+const MRI_TERMS = [
+  ['T3 次分期','腫瘤超出固有肌層、進入直腸繫膜的垂直距離：T3a <1 mm、T3b 1–5 mm、T3c >5–15 mm（原文寫 6–15 mm）、T3d >15 mm'],
+  ['MRF 陽性','原發腫瘤、直腸繫膜內轉移淋巴結或 EMVI 距離 mesorectal fascia ≤1 mm。沒有侵犯臟層腹膜時記為 T3 MRF+；侵犯超出 MRF 的構造是 T4b。能清楚診斷的 tumor deposit 距 MRF ≤1 mm 也算 MRF+'],
+  ['T4a 與 MRF','侵犯臟層腹膜且距 MRF >1 mm 是 T4a MRF−；距 MRF ≤1 mm 或侵犯 MRF 是 T4a MRF+'],
+  ['EMVI','腫瘤穿過固有肌層後侵犯周圍血管形成癌栓；MRI 上血管形態不規則，流空訊號部分或全部被腫瘤訊號取代'],
+  ['cN','短徑 ≥5 mm、形態不規則、邊界不清、訊號不均勻'],
+  ['側方淋巴結','包括 internal iliac、obturator、external iliac。短徑 ≥5 且 <10 mm 是疑似，≥10 mm 是確診；治療前建議用 ≥7 mm 當診斷閾值。新輔助治療後沒有公認的殘存標準，明顯縮小或消失代表殘存機率低'],
+  ['Anal+','腫瘤侵犯內括約肌、括約肌間隙或外括約肌；用平行肛管的冠狀切面判斷'],
+  ['位置','腫瘤下緣到外括約肌下緣與恥骨直腸肌下緣的距離，以及所在象限；前 1/4 象限（10 點到 2 點）要特別註記'],
+  ['治療後 MRI','化放療結束後 6–8 週評估（TNT、鞏固化療或免疫治療可再延後 6–12 週）。用小 FOV 高解析 T2WI（不抑脂）與 DWI／ADC；結論寫 ymrcT、ymrcN、ymrEMVI、ymrMRF'],
+  ['cCR 的影像條件','治療後 T2WI 與 DWI 看不到腫瘤訊號或只剩纖維化，原本的淋巴結消失或短徑 <5 mm；還要肛門指診正常、內視鏡只剩疤痕或淺潰瘍。符合三項時不必切片']];
+
+if(typeof module!=='undefined') module.exports={num,recist,RS_ZH,SITE,T_ROWS,N_ROWS,M_ROWS,GRID,NCOL,TL,NL,ML,T3SUB,ENDO,HRF,CRSF,crs,staging,rect,scenario,rasState,guidelines,direction,stageDir,workup,jsccr,csco,esmo,card,hasN,isT34,enSummary,FOLLOW,MRI_TERMS,SRC,GNAME};
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const BLANK = {site:'left',basis:'c',t:'',n:'n0',m:'m0',av:'',t3sub:'',mrf:'neg',emvi:'neg',lat:'none',rb:'',rn:'',rc:'',rnt:'none',rnew:false};
+const DEMO = Object.assign({}, BLANK, {site:'rectum',t:'t3',n:'n1b',av:'6',t3sub:'c',mrf:'pos',emvi:'pos'});
+const state = Object.assign({demo:true}, DEMO);
+const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function build(){
+  $('mriOut').innerHTML=MRI_TERMS.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+  $('fuOut').innerHTML=FOLLOW.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+}
+function calc(){ const st=staging(state); return {st, dir:stageDir(state,st), wk:workup(state,st), rr:recist(state)}; }
+
+function render(){
+  const r=calc(), st=r.st, R=rect(state);
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+  $('demoNote').hidden = !state.demo;
+  /* 顯示／隱藏 */
+  $('rectBox').hidden = !R.is;
+  $('t3Field').hidden = state.t!=='t3';
+  /* 上方三格 */
+  $('vStage').textContent = st.stage==='—' ? '—' : st.stage;
+  $('vTnm').textContent = st.T ? st.pre+st.T+' '+st.N+' '+st.M : '—';
+  $('vDir').textContent = r.dir.short;
+  /* 分期 */
+  const sub = SITE[state.site][0]+(R.is?'，'+R.levelZh:'')+'；'+(st.pre==='p'?'術後病理':'臨床分期');
+  let h='<article class="card res"><header><h3>AJCC 第 8 版<span>'+esc(sub)+'</span></h3><span class="big">'+(st.stage==='—'?'未判定':'Stage '+st.stage)+'</span></header><dl class="rules">'
+    +(st.T?'<dt>TNM</dt><dd>'+st.pre+st.T+(R.is&&state.t==='t3'&&state.t3sub&&st.pre==='c'?state.t3sub:'')+' '+st.N+' '+st.M+'</dd>':'')
+    +(st.why.length?'<dt>依據</dt><dd>'+li(st.why.map(esc))+'</dd>':'')
+    +(R.is&&st.T&&st.pre==='c'&&R.hr.length?'<dt>MRI 風險</dt><dd>CSCO 的高復發風險條件：'+esc(R.hr.join('、'))+'</dd>':'')
+    +'<dt>提醒</dt><dd>'+li(st.notes.map(esc))+'</dd></dl></article>';
+  h+='<article class="card res"><header><h3>方向<span>一句話；條文在治療路徑</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +(R.is&&R.level===null&&st.stage!=='—'?'<div style="padding:0 12px 12px"><p class="alert">還沒有填離肛門緣距離：CSCO 以 MRI 上 10 cm 為界，>10 cm 的高位直腸癌依結腸癌原則治療。</p></div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(enSummary(state,st))+'</p></article>';
+  $('results').innerHTML=h;
+  /* 檢查 */
+  $('wkOut').innerHTML = r.wk.map(x=>'<li>'+esc(x[0])+'<small>'+esc(x[1])+'</small></li>').join('');
+  /* 表 */
+  const ni = NCOL[st.N];
+  $('gTable').innerHTML = Object.keys(GRID).map(t=>'<tr><th>'+t+'</th>'+GRID[t].map((v,i)=>'<td class="'+(st.M==='M0'&&t===st.T&&i===ni?'on':'')+'">'+v+'</td>').join('')+'</tr>').join('');
+  $('defTable').innerHTML = T_ROWS.concat(N_ROWS,M_ROWS).map(x=>'<tr'+(x[0]===st.T||(st.T&&(x[0]===st.N||x[0]===st.M))?' class="on"':'')+'><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>').join('');
+  /* RECIST */
+  const m=r.rr;
+  $('rsOut').innerHTML = !m ? '<p class="hint">填入治療前與本次的直徑總和即可判讀。</p>'
+    : '<article class="card res"><header><h3>RECIST 1.1 整體反應<span>'+RS_ZH[m.overall]+'</span></h3><span class="big">'+m.overall+'</span></header><dl class="rules">'
+      +'<dt>目標病灶</dt><dd><b>'+m.target+'</b>　與治療前比 '+fmtPct(m.vsBase)+(m.ref!==Number(state.rb)?'；與最小總和（'+m.ref+' mm）比 '+fmtPct(m.vsNadir)+'，絕對值 '+(m.abs>0?'+':'')+m.abs+' mm':'')+'</dd>'
+      +'<dt>判定</dt><dd>'+(state.rnew?'出現新病灶，整體為 PD':state.rnt==='pd'&&m.target!=='PD'?'非目標病灶明確惡化，整體為 PD':m.target==='CR'&&state.rnt==='non'?'目標病灶 CR，但非目標病灶仍在，整體為 PR':'依目標病灶反應判定')+'</dd></dl></article>';
+}
+
+function summaryText(){
+  const r=calc(), st=r.st, R=rect(state);
+  if(st.stage==='—') return '大腸直腸癌：尚未選 T，期別未判定。';
+  const L=['大腸直腸癌，'+SITE[state.site][0]+(R.is&&R.av!==null?'（離肛門緣 '+R.av+' cm）':'')+'：AJCC 第 8 版 Stage '+st.stage+'，'+st.pre+st.T+' '+st.N+' '+st.M];
+  if(R.is && st.pre==='c') L.push('直腸 MRI：MRF'+(state.mrf==='pos'?'+':'−')+'、EMVI'+(state.emvi==='pos'?'+':'−')+'、側方淋巴結'+({none:'陰性',susp:'疑似',pos:'陽性'})[state.lat]);
+  L.push('方向：'+r.dir.long);
+  if(r.rr) L.push('RECIST 1.1：'+r.rr.overall+'（目標病灶 '+r.rr.target+'，與治療前比 '+fmtPct(r.rr.vsBase)+'）');
+  return L.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyEnBtn') copy(enSummary(state, staging(state)), '已複製英文摘要');
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

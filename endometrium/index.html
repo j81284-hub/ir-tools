@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子宮內膜癌分期與治療</title>
+<meta name="description" content="子宮內膜癌：FIGO 2023 與 2009 分期、分子分型、ESGO 2025 風險分組、各指引治療建議、RECIST 1.1。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/endometrium-180.png">
+<link rel="icon" href="../icons/endometrium-192.png">
+<meta name="theme-color" content="#a3324e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>子宮內膜癌分期與治療</h1>
+  <p>FIGO 2023 與 2009、TNM 第 8 版、分子分型、ESGO 風險分組、各指引治療建議、RECIST 1.1</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small>FIGO 2023</small><b id="vStage">—</b></div>
+  <div class="tile"><small>FIGO 2009</small><b id="vF09">—</b></div>
+  <div class="tile" id="tRisk"><small>ESGO 風險</small><b id="vRisk">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-t">
+  <h2 id="h-t">1　子宮內的範圍 <span class="hint">Uterus，MRI 與病理</span></h2>
+  <p class="hint" id="demoNote">目前填的是範例（G3 endometrioid，肌層侵犯 &lt;50%，MMRd），可直接改，或按下方的「全部清空」。</p>
+  <label class="field">組織型態與分化 (histology &amp; grade)
+    <select data-k="hist">
+      <option value="lg">低惡性度 endometrioid（G1–2）：非侵襲性</option>
+      <option value="g3">高惡性度 endometrioid（G3）</option>
+      <option value="serous">Serous carcinoma</option>
+      <option value="clear">Clear cell carcinoma</option>
+      <option value="cs">Carcinosarcoma</option>
+      <option value="other">Undifferentiated、mixed、mesonephric-like、腸胃型黏液癌</option>
+    </select>
+  </label>
+  <div class="field">肌層侵犯 (myometrial invasion)
+    <div class="seg" role="radiogroup" aria-label="肌層侵犯" data-k="myo">
+      <button type="button" role="radio" data-v="none">沒有<small>息肉或內膜</small></button>
+      <button type="button" role="radio" data-v="lt50">&lt;50%<small>superficial</small></button>
+      <button type="button" role="radio" data-v="ge50">≥50%<small>deep</small></button>
+    </div>
+  </div>
+  <div class="field">淋巴血管侵犯 LVSI（病理）
+    <div class="seg" role="radiogroup" aria-label="LVSI" data-k="lvsi">
+      <button type="button" role="radio" data-v="none">沒有</button>
+      <button type="button" role="radio" data-v="focal">局部<small>focal</small></button>
+      <button type="button" role="radio" data-v="subst">大量<small>≥5 條血管</small></button>
+    </div>
+  </div>
+  <label class="card check"><input type="checkbox" data-k="cx"><span>子宮頸間質侵犯 <small>cervical stromal invasion；只有腺體受侵犯不算</small></span></label>
+  <p class="hint">G3 endometrioid、serous、clear cell、carcinosarcoma 等在 FIGO 2023 都算侵襲性組織型態 (aggressive histological types)。</p>
+</section>
+
+<section class="sec" aria-labelledby="h-e">
+  <h2 id="h-e">2　子宮外的範圍 <span class="hint">Extrauterine spread</span></h2>
+  <label class="field">卵巢或輸卵管 (adnexa)
+    <select data-k="adn">
+      <option value="none">沒有侵犯</option>
+      <option value="ia3">單側卵巢，符合 IA3 的條件</option>
+      <option value="yes">有侵犯（不符合 IA3 條件）</option>
+    </select>
+  </label>
+  <p class="hint" id="ia3Note">IA3 的條件：低惡性度 endometrioid；肌層侵犯 &lt;50%；沒有大量 LVSI；沒有其他轉移；卵巢腫瘤單側、侷限在卵巢內，被膜沒有侵犯或破裂（相當於 pT1a）。</p>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="serosa"><span>子宮漿膜下或穿出漿膜 <small>uterine subserosa / serosa</small></span></label>
+    <label class="check"><input type="checkbox" data-k="vag"><span>陰道或子宮旁組織 <small>vagina / parametria</small></span></label>
+    <label class="check"><input type="checkbox" data-k="pperi"><span>骨盆腹膜轉移 <small>pelvic peritoneum</small></span></label>
+    <label class="check"><input type="checkbox" data-k="mucosa"><span>膀胱或腸黏膜侵犯 <small>bladder / bowel mucosa</small></span></label>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-n">
+  <h2 id="h-n">3　淋巴結與遠端轉移 <span class="hint">Nodes &amp; metastasis</span></h2>
+  <label class="field">骨盆淋巴結 (pelvic lymph nodes)
+    <select data-k="pln"><option value="none">沒有轉移</option><option value="macro">有轉移（影像可見，或病理巨轉移 &gt;2 mm）</option><option value="micro">微轉移（病理，0.2–2 mm）</option></select>
+  </label>
+  <label class="field">主動脈旁淋巴結，到腎血管為止 (para-aortic lymph nodes)
+    <select data-k="paln"><option value="none">沒有轉移</option><option value="macro">有轉移（影像可見，或病理巨轉移 &gt;2 mm）</option><option value="micro">微轉移（病理，0.2–2 mm）</option></select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="aperi"><span>骨盆以外的腹腔腹膜轉移，含網膜 <small>abdominal peritoneal metastasis → IVB</small></span></label>
+  <div class="field">遠端轉移 (distant metastasis)
+    <div class="card" id="metsBox"></div>
+  </div>
+  <p class="hint">Isolated tumor cells 記為 pN0(i+)，不改變期別。</p>
+</section>
+
+<section class="sec" aria-labelledby="h-p">
+  <h2 id="h-p">4　分子分型與年齡 <span class="hint">Molecular class</span></h2>
+  <label class="field">分子分型 (molecular classification)
+    <select data-k="mol">
+      <option value="unk">未知或沒有做</option>
+      <option value="pole">POLEmut（預後好）</option>
+      <option value="mmrd">MMRd（mismatch repair deficient）</option>
+      <option value="nsmp">NSMP（no specific molecular profile）</option>
+      <option value="p53">p53abn（預後差）</option>
+    </select>
+  </label>
+  <div class="field" id="erBox">Estrogen receptor (ER)，NSMP 分組用
+    <div class="seg" role="radiogroup" aria-label="ER" data-k="er">
+      <button type="button" role="radio" data-v="unk">不知道</button>
+      <button type="button" role="radio" data-v="pos">陽性</button>
+      <button type="button" role="radio" data-v="neg">陰性</button>
+    </div>
+  </div>
+  <div class="field">年齡
+    <div class="seg" role="radiogroup" aria-label="年齡" data-k="age">
+      <button type="button" role="radio" data-v="lt60">60 歲以下</button>
+      <button type="button" role="radio" data-v="ge60">超過 60 歲</button>
+    </div>
+  </div>
+  <p class="hint">同時有 POLEmut 與 p53abn 時算 POLEmut；同時有 MMRd 與 p53abn 時算 MMRd。</p>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res">5　分期結果 <span class="hint">Staging</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+  <p class="hint">子宮內膜癌是手術病理分期。術前只有影像與切片時，這裡算出來的是推估值，LVSI、淋巴結微轉移與分子分型要等病理。</p>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl">6　各指引的治療建議 <span class="hint">Treatment by guideline</span></h2>
+  <p class="hint">依期別、組織型態、分子分型套進各指引。粗體是該指引的主要建議，點開看完整內容與出處。只涵蓋新診斷的子宮內膜癌。</p>
+  <div id="glOut" class="sec" style="gap:8px"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-rs">
+  <h2 id="h-rs">7　療效 <span class="hint">RECIST 1.1</span></h2>
+  <p class="hint">目標病灶 (target lesions) 最長徑加總，淋巴結量短徑。</p>
+  <div class="row">
+    <label class="field">治療前總和（mm）<input data-k="rb" type="number" inputmode="decimal" min="0" step="1" placeholder="60"></label>
+    <label class="field">歷次最小總和（mm，選填）<input data-k="rn" type="number" inputmode="decimal" min="0" step="1"></label>
+    <label class="field">本次總和（mm）<input data-k="rc" type="number" inputmode="decimal" min="0" step="1" placeholder="40"></label>
+  </div>
+  <label class="field">非目標病灶 (non-target lesions)
+    <select data-k="rnt"><option value="none">沒有非目標病灶</option><option value="cr">全部消失 (CR)</option><option value="non">還在，沒有明確惡化 (non-CR/non-PD)</option><option value="pd">明確惡化 (PD)</option></select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="rnew"><span>出現新病灶 (new lesion)</span></label>
+  <div id="rsOut"></div>
+  <details class="card fold">
+    <summary>判讀重點</summary>
+    <ul>
+      <li>RECIST 1.1：PR 是總和比治療前減少 ≥30%；PD 是比歷次最小總和增加 ≥20%，而且絕對值增加 ≥5 mm；CR 是目標病灶全部消失，淋巴結短徑都 &lt;10 mm。</li>
+      <li>RECIST 用在晚期或復發、接受全身性治療的病人；早期病人以手術病理分期為準。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+.tb thead th:first-child{white-space:nowrap}
+[hidden]{display:none!important}
+.big sub,.tile b sub{font-size:.62em;font-weight:600;vertical-align:baseline;position:relative;top:.28em;margin-left:1px}
+.tile b{overflow-wrap:anywhere}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb">8　分期表 <span class="hint">FIGO 2023 與 2009</span></h2>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>期別</th><th>FIGO 2023 定義</th></tr></thead>
+    <tbody id="f23Table"></tbody>
+  </table></div>
+  <p class="hint">分子分型：I、II 期的 POLEmut 一律記為 IAm<sub>POLEmut</sub>；侷限在子宮、有肌層侵犯的 p53abn 一律記為 IICm<sub>p53abn</sub>。MMRd 與 NSMP 不改變期別，只加註。III、IV 期的期別不變。</p>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>期別</th><th>FIGO 2009 定義</th><th>TNM 第 8 版</th></tr></thead>
+    <tbody id="f09Table"></tbody>
+  </table></div>
+  <p class="hint">TNM 第 8 版的 N：N1mi、N1a 是骨盆淋巴結的微轉移與巨轉移；N2mi、N2a 是主動脈旁淋巴結。</p>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul>
+    <li>FIGO 2023：FIGO staging of endometrial cancer: 2023（doi:10.3802/jgo.2023.34.e85），依全文整理。FIGO 2009 的定義依 FIGO Cancer Report 2025 的新舊對照表。</li>
+    <li>TNM 第 8 版（AJCC／UICC）對應 FIGO 2009；T、N、M 的對應沒有逐條對照原始手冊。</li>
+    <li>風險分組：ESGO–ESTRO–ESP 2025，只收錄分子分型已知的分組表。分子分型未知時的分組表在原文附錄，沒有取得。</li>
+    <li>治療建議的出處列在每一張卡裡。FIGO Cancer Report 2025 與 JSGO 2023 依全文整理；ESGO–ESTRO–ESP 2025 依作者稿整理，術前影像的建議沒有讀到。JSGO 的術後復發風險分類是圖，沒有收錄。</li>
+    <li>沒有收錄 NCCN、ESMO 與 ASCO。</li>
+    <li>健保給付條件沒有納入。</li>
+    <li>療效：Eisenhauer EA, et al. Eur J Cancer 2009;45:228–247（RECIST 1.1）。</li>
+    <li>只涵蓋子宮內膜的癌 (carcinoma) 與 carcinosarcoma，不含子宮肉瘤 (uterine sarcoma)、非典型增生與保留生育的黃體素治療。</li>
+    <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 療效：RECIST 1.1 ---------- */
+const RS_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function recist(s){
+  const b=num(s.rb), c=num(s.rc), n0=num(s.rn); if(b===null||c===null||b<=0) return null;
+  const ref = n0!==null ? Math.min(n0,b) : b;
+  let target;
+  if(c===0) target='CR';
+  else if(c>=ref*1.2 && c-ref>=5) target='PD';
+  else if(c<=b*0.7) target='PR';
+  else target='SD';
+  let overall=target;
+  if(s.rnew || s.rnt==='pd') overall='PD';
+  else if(target==='CR' && s.rnt==='non') overall='PR';
+  return {target, overall, vsBase:(c-b)/b*100, vsNadir: ref>0?(c-ref)/ref*100:null, ref, abs:c-ref};
+}
+
+/* ---------- 子宮內膜癌：FIGO 2023、FIGO 2009、TNM 第 8 版 ---------- */
+const METS = [
+  ['mNode','腎血管以上或腹腔外的淋巴結，含腹股溝','lymph nodes above the renal vessels or extra-abdominal'],
+  ['mLung','肺轉移','lung metastases'],
+  ['mLiver','肝轉移','liver metastases'],
+  ['mBone','骨轉移','bone metastases'],
+  ['mBrain','腦或其他遠端轉移','brain or other distant metastases']
+];
+const HIST = {
+  lg:['低惡性度 endometrioid G1–2','low-grade endometrioid carcinoma',false],
+  g3:['高惡性度 endometrioid G3','grade 3 endometrioid carcinoma',true],
+  serous:['Serous carcinoma','serous carcinoma',true],
+  clear:['Clear cell carcinoma','clear cell carcinoma',true],
+  cs:['Carcinosarcoma','carcinosarcoma',true],
+  other:['其他侵襲性型態','undifferentiated or other aggressive-type carcinoma',true]
+};
+const MOL = {unk:['未知',''], pole:['POLEmut','POLEmut'], mmrd:['MMRd','MMRd'], nsmp:['NSMP','NSMP'], p53:['p53abn','p53abn']};
+const RISK = {low:['低','Low','p-ok'], int:['中','Intermediate','p-na'], hi:['中高','High-intermediate','p-warn'], high:['高','High','p-bad'],
+  unc:['未定','Uncertain','p-na'], adv:['轉移性','Metastatic','p-bad'], unk:['待分子分型','—','p-na'], er:['待 ER','—','p-na']};
+const F23_ROWS = [
+  ['IA1','非侵襲性組織型態，侷限在內膜息肉或子宮內膜'],
+  ['IA2','非侵襲性，肌層侵犯 <50%，沒有或只有局部 (focal) LVSI'],
+  ['IA3','低惡性度 endometrioid，侷限在子宮與卵巢，並符合四項條件'],
+  ['IB','非侵襲性，肌層侵犯 ≥50%，沒有或只有局部 LVSI'],
+  ['IC','侵襲性組織型態，侷限在息肉或子宮內膜'],
+  ['IIA','非侵襲性，子宮頸間質侵犯'],
+  ['IIB','非侵襲性，大量 (substantial) LVSI，≥5 條血管'],
+  ['IIC','侵襲性組織型態，有任何肌層侵犯'],
+  ['IIIA1','卵巢或輸卵管（不符合 IA3 條件）'],
+  ['IIIA2','子宮漿膜下 (subserosa) 或穿出漿膜'],
+  ['IIIB1','陰道或子宮旁組織'],
+  ['IIIB2','骨盆腹膜'],
+  ['IIIC1','骨盆淋巴結；i 微轉移、ii 巨轉移'],
+  ['IIIC2','主動脈旁淋巴結（到腎血管為止），不論骨盆淋巴結；i、ii'],
+  ['IVA','膀胱或腸黏膜'],
+  ['IVB','骨盆以外的腹腔腹膜轉移'],
+  ['IVC','遠端轉移，含腎血管以上的淋巴結、肺、肝、腦、骨']
+];
+const F09_ROWS = [
+  ['IA','沒有肌層侵犯或 <50%','T1a N0 M0'],
+  ['IB','肌層侵犯 ≥50%','T1b N0 M0'],
+  ['II','子宮頸間質侵犯，未超出子宮','T2 N0 M0'],
+  ['IIIA','子宮漿膜或附屬器 (adnexa)','T3a N0 M0'],
+  ['IIIB','陰道或子宮旁組織','T3b N0 M0'],
+  ['IIIC1','骨盆淋巴結','T1–3 N1 M0'],
+  ['IIIC2','主動脈旁淋巴結，不論骨盆淋巴結','T1–3 N2 M0'],
+  ['IVA','膀胱或腸黏膜','T4 任何 N M0'],
+  ['IVB','遠端轉移，含腹腔內轉移與腹股溝淋巴結','任何 T、N，M1']
+];
+
+function staging(s){
+  const H=HIST[s.hist], aggr=H[2], why=[], notes=[];
+  const mets=METS.filter(a=>s[a[0]]);
+  const ia3ok = s.adn==='ia3' && s.hist==='lg' && s.myo!=='ge50' && s.lvsi!=='subst' && !s.cx;
+  const adnSpread = s.adn==='yes' || (s.adn==='ia3' && !ia3ok);
+  const sub = v => v==='micro'?'i':'ii';
+  let anat;
+  /* FIGO 2023 */
+  if(mets.length){ anat='IVC'; why.push('遠端轉移：'+mets.map(a=>a[1]).join('、')); }
+  else if(s.aperi){ anat='IVB'; why.push('骨盆以外的腹腔腹膜轉移'); }
+  else if(s.mucosa){ anat='IVA'; why.push('膀胱或腸黏膜侵犯'); }
+  else if(s.paln!=='none'){ anat='IIIC2'+sub(s.paln); why.push('主動脈旁淋巴結'+(s.paln==='micro'?'微轉移':'巨轉移')); }
+  else if(s.pln!=='none'){ anat='IIIC1'+sub(s.pln); why.push('骨盆淋巴結'+(s.pln==='micro'?'微轉移':'巨轉移')); }
+  else if(s.pperi){ anat='IIIB2'; why.push('骨盆腹膜轉移'); }
+  else if(s.vag){ anat='IIIB1'; why.push('陰道或子宮旁組織侵犯'); }
+  else if(s.serosa){ anat='IIIA2'; why.push('子宮漿膜下或穿出漿膜'); }
+  else if(adnSpread){ anat='IIIA1'; why.push('卵巢或輸卵管侵犯'); }
+  else if(aggr){
+    if(s.myo!=='none'||s.cx){ anat='IIC'; why.push('侵襲性組織型態（'+H[0]+'），'+(s.myo!=='none'?'有肌層侵犯':'子宮頸間質侵犯')); }
+    else { anat='IC'; why.push('侵襲性組織型態（'+H[0]+'），侷限在息肉或子宮內膜'); }
+  } else {
+    if(s.lvsi==='subst'){ anat='IIB'; why.push('非侵襲性組織型態，大量 LVSI'); }
+    else if(s.cx){ anat='IIA'; why.push('非侵襲性組織型態，子宮頸間質侵犯'); }
+    else if(ia3ok){ anat='IA3'; why.push('低惡性度 endometrioid，侷限在子宮與單側卵巢，符合 IA3 條件'); }
+    else if(s.myo==='ge50'){ anat='IB'; why.push('非侵襲性組織型態，肌層侵犯 ≥50%，沒有或只有局部 LVSI'); }
+    else if(s.myo==='lt50'){ anat='IA2'; why.push('非侵襲性組織型態，肌層侵犯 <50%，沒有或只有局部 LVSI'); }
+    else { anat='IA1'; why.push('非侵襲性組織型態，侷限在息肉或子宮內膜'); }
+  }
+  if(s.adn==='ia3' && !ia3ok && !mets.length){
+    const r=[]; if(s.hist!=='lg') r.push('不是低惡性度 endometrioid'); if(s.myo==='ge50') r.push('肌層侵犯 ≥50%'); if(s.lvsi==='subst') r.push('大量 LVSI');
+    if(s.cx) r.push('有子宮頸間質侵犯（原文沒有說明這種情況能不能算 IA3，請由病理醫師判定）');
+    notes.push('卵巢侵犯不符合 IA3 條件：'+r.join('、')+'，歸 IIIA1');
+  }
+  const early = /^I[ABC]|^II[ABC]/.test(anat) && !/^III/.test(anat);
+  /* 分子分型 */
+  let stage=anat, changed=false; const m=MOL[s.mol][1];
+  if(early && anat!=='IA3'){
+    if(s.mol==='pole'){ if(anat!=='IA') { stage='IA'; changed=true; } why.push('POLEmut，侷限在子宮體或只延伸到子宮頸：不論 LVSI 與組織型態，歸 IAmPOLEmut'); }
+    else if(s.mol==='p53' && s.myo!=='none'){ if(anat!=='IIC') changed=true; stage='IIC'; why.push('p53abn，侷限在子宮且有肌層侵犯：不論 LVSI、組織型態與有無子宮頸侵犯，歸 IICmp53abn'); }
+  }
+  if(anat==='IA3' && (s.mol==='pole'||s.mol==='p53')) notes.push('IA3 合併 '+m+'：FIGO 2023 的分子分期規則寫的是侷限在子宮的腫瘤，這裡不更動期別，只加註分子分型');
+  if(s.mol==='p53' && early && s.myo==='none' && anat!=='IA3') notes.push('p53abn 但沒有肌層侵犯：不符合 IICmp53abn 的條件，期別不變');
+  if(!early && s.mol!=='unk') notes.push('III、IV 期的期別不因分子分型改變，只加註（如 IIIm'+m+'）');
+  if(s.mol==='unk') notes.push('沒有分子分型時，FIGO 2023 只依解剖與病理分期；有 POLEmut 或 p53abn 時 I、II 期會改變');
+  const label = stage+(m?'m'+m:'');
+  /* FIGO 2009 與 TNM 第 8 版 */
+  let T = s.mucosa?'T4' : s.vag?'T3b' : (s.serosa||s.adn!=='none'||s.pperi)?'T3a' : s.cx?'T2' : s.myo==='ge50'?'T1b':'T1a';
+  const N = s.paln==='micro'?'N2mi':s.paln==='macro'?'N2a':s.pln==='micro'?'N1mi':s.pln==='macro'?'N1a':'N0';
+  const M = (mets.length||s.aperi)?'cM1':'M0';
+  let f09;
+  if(M!=='M0') f09='IVB'; else if(T==='T4') f09='IVA'; else if(N[1]==='2') f09='IIIC2'; else if(N[1]==='1') f09='IIIC1';
+  else f09={T3b:'IIIB',T3a:'IIIA',T2:'II',T1b:'IB',T1a:'IA'}[T];
+  if(s.pperi && T==='T3a' && !s.serosa && s.adn==='none') notes.push('FIGO 2009 沒有列出骨盆腹膜轉移，這裡比照漿膜歸 IIIA（T3a），請依院內慣例確認');
+  if(f09!==anat.replace(/i+$/,'') && !(f09==='IA'&&/^IA/.test(anat))) notes.push('FIGO 2009 是 '+f09+'，和 FIGO 2023 不同；引用舊試驗（PORTEC-3、GOG-258 等）時要用 2009 的期別對照');
+  if(anat==='IA3') notes.push('FIGO 2009 沒有 IA3，卵巢病灶視為轉移時是 IIIA（T3a）；若病理判定為兩個獨立的原發腫瘤則分別分期');
+  notes.push('只有子宮頸腺體受侵犯（沒有間質侵犯）仍算 I 期；腹水細胞學陽性另外記錄，不改變期別');
+  return {anat, stage, label, mol:m, changed, early, aggr, T, N, M, f09, why, notes, mets:mets.length>0};
+}
+
+/* ESGO／ESTRO／ESP 2025 的風險分組（分子分型已知） */
+function risk(s, st){
+  const a=st.anat.replace(/i+$/,'');
+  if(a==='IVB'||a==='IVC') return 'adv';
+  if(s.mol==='unk') return 'unk';
+  const adv = /^III/.test(a)||a==='IVA';
+  if(s.mol==='pole') return adv?'unc':'low';
+  if(adv) return 'high';
+  if(a==='IA1'||a==='IC') return 'low';
+  if(s.mol==='p53') return 'high';
+  let lowNsmp=false;
+  if(s.mol==='nsmp'){
+    if(s.hist!=='lg'||s.er==='neg') return 'high';
+    if(s.er!=='pos') return 'er';
+    lowNsmp=true;
+  }
+  /* 這裡剩 MMRd 與 NSMP 低惡性度 ER 陽性 */
+  if(a==='IA2'||a==='IA3') return 'low';
+  if(a==='IB') return 'int';
+  if(a==='IIA') return lowNsmp?'int':'hi';
+  if(a==='IIB') return 'hi';
+  /* IIC：MMRd */
+  return (s.cx||s.lvsi==='subst')?'hi':'int';
+}
+
+function guidelines(s, st){
+  const out=[], rk=risk(s,st), a=st.anat.replace(/i+$/,''), H=HIST[s.hist];
+  const metas = a==='IVB'||a==='IVC', adv = /^III/.test(a)||a==='IVA';
+  const basis='FIGO 2023 '+st.label+'（FIGO 2009 '+st.f09+'；'+st.T+' '+st.N+' '+st.M+'）';
+  const mmrd = s.mol==='mmrd';
+
+  /* ESGO／ESTRO／ESP 2025 */
+  { const g={id:'esgo', name:'ESGO／ESTRO／ESP 歐洲', year:'2025', list:[], notes:[], basis:basis+'；風險分組：'+RISK[rk][0]+(RISK[rk][1]!=='—'?' ('+RISK[rk][1]+')':''),
+      src:'ESGO–ESTRO–ESP 子宮內膜癌指引 2025 年更新版，Lancet Oncol 2025;26:e423。依倫敦大學學院 (UCL) 典藏的作者稿整理，括號內是證據等級與建議強度。'};
+    if(metas){ g.head = mmrd ? '免疫檢查點抑制劑加 carboplatin–paclitaxel' : s.mol==='unk' ? 'Carboplatin–paclitaxel；先確認 MMR，MMRd 要加免疫檢查點抑制劑' : 'Carboplatin–paclitaxel，可考慮加免疫檢查點抑制劑';
+      g.list.push(mmrd ? 'MMRd 第一線：免疫檢查點抑制劑 (ICI；dostarlimab、durvalumab 或 pembrolizumab) 加 carboplatin–paclitaxel，之後 ICI 維持治療 [I, A]' : s.mol==='unk' ? '第一線依 MMR 狀態決定，請先確認：MMRd 用 ICI 加 carboplatin–paclitaxel 再以 ICI 維持 [I, A]；非 MMRd 以 carboplatin–paclitaxel 為主' : '非 MMRd 第一線：carboplatin–paclitaxel；可考慮加 ICI，或 ICI 之後以 durvalumab 加 olaparib 維持');
+      g.list.push('HER2 3+：可加 trastuzumab');
+      g.list.push('低惡性度、ER 陽性、進展慢的腫瘤：可用黃體素 (progestins)');
+      g.list.push('第二線：沒用過 ICI 的 MMRd 用 ICI 單藥；非 MMRd 用 pembrolizumab 加 lenvatinib');
+    } else {
+      const HEAD={low:'不需要輔助治療', int:'陰道近接治療 (vaginal brachytherapy)，或不做輔助治療', hi:'骨盆體外放療 (EBRT)', high:'EBRT 併同步與輔助化療',
+        unc:'沒有明確建議，個案討論是否降階', unk:'先做分子分型；未知時的分組表沒有收錄', er:'NSMP 要有 ER 結果才能分組'};
+      g.head=HEAD[rk];
+      if(rk==='low') g.list.push('低風險：不建議輔助治療 [II, A]');
+      if(rk==='int'){ g.list.push('中風險：考慮陰道近接治療 [I, A]'); g.list.push('不做輔助治療也是選項 [III, C]，特別是 60 歲以下或低惡性度 [II, A]'); }
+      if(rk==='hi'){ g.list.push('中高風險：建議 EBRT 以控制骨盆 [II, A]'); g.list.push('陰道近接治療是替代選項，特別是 pN0 [II, B]'); g.list.push('pN0、沒有大量 LVSI、低惡性度：可以不做輔助治療 [IV, B]'); }
+      if(rk==='high'){ g.list.push('高風險：EBRT 併同步與輔助化療 [I, A]，或化療與放療依序進行 [I, B]'); g.list.push('替代選項：化療 ± 近接治療 [I, B]');
+        if(mmrd && adv) g.list.push('III–IVA 期的 MMRd：考慮輔助化療加 ICI（± EBRT）[II, B]'); }
+      if(rk==='unc'){ g.list.push('III–IVA 期的 POLEmut 沒有明確分組；可逐案考慮從高風險的治療降階 [IV, B]'); }
+      if(rk==='unk'){ g.list.push('這份指引的風險分組以 FIGO 2023 加分子分型為準；分子分型未知時的病理分組表在原文附錄，本工具沒有取得，所以不自動分組');
+        g.list.push('建議所有病人都做分子分型（POLE、MMR、p53）'); }
+      if(rk==='er'){ g.list.push('NSMP 分成「低惡性度且 ER 陽性」與「高惡性度或 ER 陰性」兩類，風險不同，請在第 3 節填 ER'); }
+      g.list.push('手術：全子宮切除 (total hysterectomy) 加雙側輸卵管卵巢切除，並做淋巴結分期；首選微創手術');
+      g.list.push('Sentinel lymph node 用 ICG 子宮頸注射');
+      if(s.hist==='serous'||s.hist==='cs'||s.hist==='other') g.list.push('Serous、carcinosarcoma、undifferentiated：加做網膜切除 (omentectomy)');
+      g.notes.push('風險依估計的 5 年復發率分：低 <8%、中 8–15%、中高 15–25%、高 >25%');
+      g.notes.push('保留卵巢只考慮 45 歲以下、IA1 或 IA2、分子風險低的病人');
+    }
+    out.push(g);
+  }
+
+  /* FIGO Cancer Report 2025 */
+  { const g={id:'figo', name:'FIGO Cancer Report', year:'2025', list:[], notes:[], basis, src:'Cancer of the corpus uteri: A 2025 update. FIGO Cancer Report 2025，Int J Gynecol Obstet。doi:10.1002/ijgo.70326'};
+    if(metas){ g.head='Carboplatin–paclitaxel ± 免疫治療';
+      g.list.push('晚期或復發：含鉑化療 ± 免疫治療；carboplatin–paclitaxel 的效果不劣於 TAP，毒性較低');
+      g.list.push('化療加 PD-1／PD-L1 抑制劑（RUBY 的 dostarlimab、KEYNOTE-868 的 pembrolizumab）有好處，MMRd 受益最大');
+      g.list.push('沒用過免疫治療、化療後惡化：pembrolizumab 加 lenvatinib 優於第二線化療（KEYNOTE-775）；3 級以上副作用很常見');
+      g.list.push('低惡性度或荷爾蒙受體陽性：黃體素治療');
+      g.list.push('HER2 陽性：trastuzumab 併 carboplatin–paclitaxel 在一個第二期試驗延長存活');
+      if(a==='IVB') g.list.push('只有腹腔內病灶的 IV 期：可考慮減積手術 (cytoreductive surgery)；術後併發症風險高或有腹水時，先做化療也是選項');
+      g.list.push('有症狀的骨盆腫瘤、骨或腦轉移：緩和性放療');
+    } else if(adv){ g.head='手術分期後，輔助化放療或化療';
+      g.list.push('III–IV 期考慮輔助化放療，或單做化療（Level A）');
+      g.list.push('淋巴結陽性時，加輔助化療可改善 PFS 與 OS（Level A）');
+      g.list.push('PORTEC-3：化放療比單做放療好，III 期受益最大；GOG-258：化療再加放療沒有延長存活，但骨盆與主動脈旁淋巴結復發較少');
+      if(mmrd) g.list.push('MMRd：KEYNOTE-B21 整體沒有改善 disease-free survival，MMRd 次族群的分析顯示加 pembrolizumab 可能有好處');
+      g.list.push('無法切除的 III 期：術前骨盆放療 ± 化療，或 neoadjuvant 化療，之後重新評估能不能切除');
+    } else {
+      const f=[]; if(s.age==='ge60') f.push('年齡 >60'); if(s.myo==='ge50') f.push('深層肌層侵犯'); if(s.hist==='g3') f.push('G3'); if(s.hist==='serous'||s.hist==='clear') f.push('serous 或 clear cell'); if(s.lvsi!=='none') f.push('LVSI');
+      const noMyo = a==='IA1'||a==='IC';
+      const lowR = s.mol==='pole' || a==='IA3' || (s.hist==='lg' && s.myo!=='ge50' && !s.cx && s.lvsi==='none' && s.mol!=='p53') || (a==='IA1' && s.lvsi==='none');
+      const higher = !noMyo && (s.mol==='p53' || (s.hist==='g3' && (s.myo==='ge50'||s.lvsi!=='none')) || ['serous','clear','cs','other'].includes(s.hist));
+      if(lowR){ g.head='不需要輔助治療'; g.list.push(s.mol==='pole'?'I–II 期的 POLEmut 屬低風險，不需要輔助治療':a==='IA3'?'IA3（低惡性度 endometrioid 同時在內膜與卵巢，符合條件）：預後好，不建議輔助治療':'低風險（I 期、低惡性度、沒有或只有淺層肌層侵犯）：不需要輔助治療'); }
+      else if(higher){ g.head = (s.mol==='p53'||s.hist==='serous') ? '骨盆 EBRT；與病人討論是否加輔助化療' : '骨盆 EBRT';
+        g.list.push('風險較高的 I–II 期（G3 合併深層侵犯或 LVSI、不利的組織型態、不利的分子分型）：骨盆 EBRT 仍是標準');
+        if(s.mol==='p53'||s.hist==='serous') g.list.push('p53abn 或 serous：PORTEC-3 的族群中輔助化療有存活好處；完整手術分期的早期病人是否同樣受益並不清楚，要和病人討論（Level B）'); }
+      else if(f.length>=2){ g.head='陰道近接治療 (vaginal brachytherapy)'; g.list.push('有兩項以上中高風險因子（'+f.join('、')+'）：陰道近接治療優於 EBRT，陰道控制率相當而生活品質較好（PORTEC-2）'); }
+      else { g.head='依危險因子個別決定'; g.list.push('報告列的中高風險因子是年齡 >60、深層肌層侵犯、G3、serous 或 clear cell、LVSI；目前符合 '+f.length+' 項'+(f.length?'（'+f.join('、')+'）':'')+'，兩項以上才建議陰道近接治療');
+        if(a==='IC') g.list.push('侵襲性組織型態但沒有肌層侵犯（IC）：報告沒有單獨列出輔助治療');
+        if(s.mol==='p53' && noMyo) g.list.push('p53abn 但沒有肌層侵犯：報告沒有單獨說明');
+        if(s.cx) g.list.push('子宮頸間質侵犯：報告沒有單獨列出輔助治療，I–II 期有強烈不利因子時考慮 EBRT'); }
+      g.list.push('手術：筋膜外全子宮切除 (extrafascial total hysterectomy) 加雙側輸卵管卵巢切除；早期以腹腔鏡為標準');
+      g.list.push('Sentinel lymph node biopsy 可取代系統性淋巴結廓清；ICG 子宮頸注射的雙側顯影率較高');
+      if(s.cx) g.list.push('肉眼可見的子宮頸侵犯：radical hysterectomy 沒有存活好處，手術範圍以切緣乾淨為準；術前 MRI 排除膀胱侵犯');
+      g.notes.push('輔助放療可減少陰道與骨盆復發，但不改善整體存活（PORTEC-1、GOG-99、ASTEC）');
+    }
+    g.notes.push('PORTEC-3、GOG-249、GOG-258 用的是 FIGO 2009 分期，套到 FIGO 2023 時要留意期別移動 (stage migration)');
+    if(!metas) g.notes.push('影像：MRI 評估肌層侵犯深度；高風險病人加做胸腹骨盆 CT');
+    out.push(g);
+  }
+
+  /* JSGO 2023 */
+  { const g={id:'jsgo', name:'JSGO 日本婦人科腫瘍學會', year:'2023', list:[], notes:[], basis, src:'Japan Society of Gynecologic Oncology 2023 guidelines for treatment of uterine body neoplasm. J Gynecol Oncol 2025;36:e119。doi:10.3802/jgo.2025.36.e119'};
+    if(metas){ g.head='能切乾淨就手術，否則 TC 或 AP 化療';
+      g.list.push('術前判斷為 IV 期：做得到全子宮切除加最大減積時，建議手術（CQ11）');
+      g.list.push('切除困難或可能有殘存病灶：建議術前化療（CQ18）');
+      g.list.push('無法切除或有殘存病灶的晚期：TC（paclitaxel ＋ carboplatin）或 AP（doxorubicin ＋ cisplatin）（CQ21）');
+      if(s.hist==='cs') g.list.push('Carcinosarcoma：含 ifosfamide、platinum、paclitaxel 的處方（CQ21）');
+      if(s.hist==='lg') g.list.push('G1 endometrioid 或 ER／PR 陽性：黃體素治療（CQ21）');
+      g.list.push('局部控制或緩解症狀：放射治療（CQ22）');
+      g.notes.push('復發時：沒用過含鉑化療用 TC；用過則 lenvatinib 加 pembrolizumab；MSI-high、dMMR 或 TMB-high 可用 pembrolizumab 單藥（CQ21）');
+    } else {
+      const lowPre = !adv && s.hist==='lg' && s.myo!=='ge50' && !s.cx;
+      g.head = adv ? '手術為主，術後輔助化療' : lowPre ? '全子宮切除加雙側附屬器切除；可省略骨盆淋巴結廓清' : '全子宮切除、雙側附屬器切除加骨盆淋巴結廓清';
+      g.list.push(s.vag ? '推測有陰道或子宮旁組織侵犯：modified radical 或 radical hysterectomy，以完整切除為目標（CQ01）' : '沒有陰道或子宮旁組織侵犯：全子宮切除（筋膜外）或擴大單純子宮切除（CQ01）');
+      g.list.push(lowPre ? 'G1–2、術前推測 IA 期：建議省略骨盆淋巴結廓清（CQ02）' : '術前評估為中、高復發風險：建議骨盆淋巴結廓清，並建議加做到腎靜脈的主動脈旁淋巴結廓清（CQ03）');
+      g.list.push('Sentinel node 陰性就省略骨盆淋巴結廓清：只建議在有經驗的機構以臨床試驗進行（CQ04）');
+      if(s.hist!=='lg' || adv) g.list.push('特殊組織型態、G3，或術中發現子宮外病灶：建議網膜切除（CQ05）');
+      g.list.push(adv ? '晚期不建議內視鏡手術（CQ10）' : s.cx ? '推測 II 期：可做內視鏡（腹腔鏡或機器手臂）手術（CQ10）' : '推測 I 期：建議內視鏡（腹腔鏡或機器手臂）手術（CQ10）');
+      g.list.push('術後輔助化療：高風險建議 AP，也可用 TC；中風險可比照；低風險不建議（CQ13）');
+      g.list.push('術後放射治療是減少骨盆復發的選項之一（CQ14）');
+      if(s.hist==='cs') g.list.push('Carcinosarcoma 的術後化療：含 ifosfamide、platinum、paclitaxel 的兩藥組合（CQ13）');
+      g.notes.push('術後復發風險（低、中、高）的分類在原文 Fig. 9，是圖，本工具沒有收錄，所以不自動判定屬於哪一級');
+      g.notes.push('原則上不建議保留卵巢；年輕、G1、術前推測 IA 而強烈希望保留的病人，充分說明風險後可以考慮（CQ06）');
+    }
+    g.notes.push('影像：MRI 評估肌層與子宮頸間質侵犯；CT 與 MRI 評估淋巴結與遠端轉移；判斷困難時用 PET/CT（CQ09）');
+    out.push(g);
+  }
+  return out;
+}
+
+/* ---------- 英文影像報告摘要：一句；只用 ASCII 字元 ---------- */
+function enSummary(s, st){
+  const f=[];
+  f.push(s.myo==='none'?'no myometrial invasion':s.myo==='lt50'?'superficial (<50%) myometrial invasion':'deep (>=50%) myometrial invasion');
+  if(s.cx) f.push('cervical stromal invasion');
+  if(s.serosa) f.push('serosal involvement');
+  if(s.adn!=='none') f.push('adnexal involvement');
+  if(s.vag) f.push('vaginal or parametrial involvement');
+  if(s.pperi) f.push('pelvic peritoneal involvement');
+  if(s.mucosa) f.push('bladder or bowel mucosal invasion');
+  const n=[]; if(s.pln!=='none') n.push('pelvic'); if(s.paln!=='none') n.push('para-aortic');
+  const m = (s.aperi?['abdominal peritoneal metastases']:[]).concat(METS.filter(a=>s[a[0]]).map(a=>a[2]));
+  const join = a => a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  let t='Endometrial cancer ('+HIST[s.hist][1]+') with '+join(f);
+  if(n.length) t+=', with '+n.join(' and ')+' lymph node metastasis';
+  if(!n.length && !m.length) t+=', without nodal or distant metastasis';
+  else if(!m.length) t+=', without distant metastasis';
+  else t+=', with '+join(m);
+  t+='; FIGO 2023 stage '+st.label+' (FIGO 2009 stage '+st.f09+'; '+st.T+' '+st.N+' '+st.M+', AJCC 8th edition).';
+  return t;
+}
+
+if(typeof module!=='undefined') module.exports={staging,risk,guidelines,recist,enSummary,METS,HIST,MOL,RISK,F23_ROWS,F09_ROWS};
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const BLANK = {hist:'lg',myo:'none',lvsi:'none',cx:false,adn:'none',serosa:false,vag:false,pperi:false,pln:'none',paln:'none',mucosa:false,aperi:false,mol:'unk',er:'unk',age:'lt60',rb:'',rn:'',rc:'',rnt:'none',rnew:false};
+METS.forEach(a=>{ BLANK[a[0]]=false; });
+const DEMO = Object.assign({}, BLANK, {hist:'g3',myo:'lt50',mol:'mmrd'});
+const state = Object.assign({demo:true}, DEMO);
+const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const stHtml = st => st.stage+(st.mol?'m<sub>'+st.mol+'</sub>':'');
+
+function build(){
+  $('metsBox').innerHTML = METS.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+' <small>'+a[2]+' → IVC</small></span></label>').join('');
+}
+function calc(){ const st=staging(state); return {st, rk:risk(state,st), gl:guidelines(state,st), rr:recist(state)}; }
+
+function render(){
+  const r=calc(), st=r.st, R=RISK[r.rk];
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+  $('demoNote').hidden = !state.demo;
+  $('ia3Note').hidden = state.adn!=='ia3';
+  $('erBox').hidden = state.mol!=='nsmp';
+  $('vStage').innerHTML=stHtml(st); $('vF09').textContent=st.f09; $('vRisk').textContent=R[0];
+  $('tRisk').classList.toggle('diff', r.rk==='high'||r.rk==='adv');
+  /* 分期 */
+  let h='<article class="card res"><header><h3>FIGO 2023<span>'+esc(HIST[state.hist][0])+(st.changed?'；期別因分子分型而改變':'')+'</span></h3><span class="big">'+stHtml(st)+'</span></header><dl class="rules">'
+    +(st.mol&&st.stage!==st.anat?'<dt>解剖分期</dt><dd>'+st.anat+'　<span class="hint">不看分子分型時</span></dd>':'')
+    +'<dt>依據</dt><dd>'+li(st.why.map(esc))+'</dd><dt>提醒</dt><dd>'+li(st.notes.map(esc))+'</dd></dl></article>';
+  h+='<article class="card res"><header><h3>FIGO 2009<span>TNM 第 8 版：'+st.T+' '+st.N+' '+st.M+'</span></h3><span class="big">Stage '+st.f09+'</span></header></article>';
+  h+='<article class="card res"><header><h3>ESGO 風險分組<span>ESGO–ESTRO–ESP 2025'+(R[1]!=='—'?'，'+R[1]:'')+'</span></h3><span class="pill '+R[2]+'" style="margin-top:2px">'+R[0]+'</span></header>'
+    +(r.rk==='unk'?'<p class="hint" style="margin:0;padding:8px 12px">要有分子分型才能分組；請在第 4 節填入。</p>':r.rk==='er'?'<p class="hint" style="margin:0;padding:8px 12px">NSMP 要填 ER 才能分組。</p>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(enSummary(state,st))+'</p></article>';
+  $('results').innerHTML=h;
+  /* 各指引 */
+  const open = new Set([...document.querySelectorAll('#glOut details[open]')].map(d=>d.dataset.g));
+  $('glOut').innerHTML = r.gl.map(g=>
+    '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+    +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>建議</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+    +(g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+  /* 表 */
+  const key = st.anat.replace(/i+$/,'');
+  $('f23Table').innerHTML = F23_ROWS.map(x=>'<tr'+(x[0]===key?' class="on"':'')+'><th>'+x[0]+'</th><td>'+x[1]+'</td></tr>').join('');
+  $('f09Table').innerHTML = F09_ROWS.map(x=>'<tr'+(x[0]===st.f09?' class="on"':'')+'><th>'+x[0]+'</th><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join('');
+  /* RECIST */
+  const m=r.rr;
+  $('rsOut').innerHTML = !m ? '<p class="hint">填入治療前與本次的直徑總和即可判讀。</p>'
+    : '<article class="card res"><header><h3>RECIST 1.1 整體反應<span>'+RS_ZH[m.overall]+'</span></h3><span class="big">'+m.overall+'</span></header><dl class="rules">'
+      +'<dt>目標病灶</dt><dd><b>'+m.target+'</b>　與治療前比 '+fmtPct(m.vsBase)+(m.ref!==Number(state.rb)?'；與最小總和（'+m.ref+' mm）比 '+fmtPct(m.vsNadir)+'，絕對值 '+(m.abs>0?'+':'')+m.abs+' mm':'')+'</dd>'
+      +'<dt>判定</dt><dd>'+(state.rnew?'出現新病灶，整體為 PD':state.rnt==='pd'&&m.target!=='PD'?'非目標病灶明確惡化，整體為 PD':m.target==='CR'&&state.rnt==='non'?'目標病灶 CR，但非目標病灶仍在，整體為 PR':'依目標病灶反應判定')+'</dd></dl></article>';
+}
+
+function summaryText(){
+  const r=calc(), st=r.st, R=RISK[r.rk];
+  const L=['子宮內膜癌，'+HIST[state.hist][0]+'：FIGO 2023 Stage '+st.label+'；FIGO 2009 Stage '+st.f09+'，'+st.T+' '+st.N+' '+st.M+'（TNM 第 8 版）', '依據：'+st.why.join('；'), 'ESGO 2025 風險分組：'+R[0]+(R[1]!=='—'?'（'+R[1]+'）':'')];
+  L.push('各指引主要建議：');
+  r.gl.forEach(g=>L.push('- '+g.name.split(' ')[0]+' '+g.year+'：'+g.head));
+  if(r.rr) L.push('RECIST 1.1：'+r.rr.overall+'（目標病灶 '+r.rr.target+'，與治療前比 '+fmtPct(r.rr.vsBase)+'）');
+  return L.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyEnBtn') copy(enSummary(state, staging(state)), '已複製英文摘要');
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

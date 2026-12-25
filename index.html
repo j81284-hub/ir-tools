@@ -23,6 +23,8 @@ h3{margin:0;font-size:1rem}
 p{margin:0}
 .muted{color:var(--muted);font-size:.875rem}
 .tools{display:flex;flex-direction:column;gap:10px}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp h2 .muted{font-weight:400}
 .tool{display:flex;gap:14px;align-items:center;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
 .tool img{width:56px;height:56px;border-radius:13px;flex:none}
 .tool b{display:block;font-size:1.0625rem}
@@ -42,36 +44,115 @@ p{margin:0}
     <p class="muted">介入放射 (interventional radiology) 與放射科的臨床計算與查詢</p>
   </header>
 
-  <div class="tools">
-    <a class="tool" href="coag/">
-      <img src="icons/coag-192.png" alt="">
-      <div><b>術前凝血與停藥查詢</b><span>處置出血風險分級、INR 與血小板門檻、抗凝血藥與抗血小板藥的停藥與恢復時間（SIR 2019）</span></div>
-    </a>
-    <a class="tool" href="hcc/">
-      <img src="icons/hcc-192.png" alt="">
-      <div><b>HCC 分期與療效</b><span>BCLC 2026、台灣癌登版 BCLC、AJCC 第 8 版、Child-Pugh、ALBI、各指引治療建議、mRECIST</span></div>
-    </a>
-    <a class="tool" href="lirads/">
-      <img src="icons/lirads-192.png" alt="">
-      <div><b>LI-RADS 判讀</b><span>CT/MRI 診斷演算法 v2018（LR-1 到 LR-5、LR-M、LR-TIV、ancillary features）與治療後反應 TRA v2024</span></div>
-    </a>
-    <a class="tool" href="nhi/">
-      <img src="icons/nhi-192.png" alt="">
-      <div><b>HCC 健保給付查詢</b><span>藥品與特材的給付條件、第一線到後線的給付路徑、送審檢核表（藥品 115 年 12 月版）</span></div>
-    </a>
-    <a class="tool" href="hcc-stage/">
-      <img src="icons/hccs-192.png" alt="">
-      <div><b>HCC 分期（個管師版）</b><span>只留分期：BCLC 2026、台灣癌登版 BCLC、AJCC 第 8 版、Child-Pugh、ALBI</span></div>
-    </a>
-    <a class="tool" href="ovary/">
-      <img src="icons/ovary-192.png" alt="">
-      <div><b>卵巢癌分期與治療</b><span>FIGO 2014、AJCC 第 8 版 TNM、ESGO 可切除性條件、各指引初始治療、RECIST 1.1 與 CA-125</span></div>
-    </a>
-    <a class="tool" href="pancreas/">
-      <img src="icons/pancreas-192.png" alt="">
-      <div><b>胰臟癌分期與治療</b><span>AJCC 第 8 版、IAP 2017 可切除性分類、ESMO、ASCO、JPS、台灣胰臟醫學會的治療建議、RECIST 1.1 與 CA 19-9</span></div>
-    </a>
-  </div>
+  <section class="grp">
+    <h2>介入放射與肝癌 <span class="muted">Interventional radiology, HCC</span></h2>
+    <div class="tools">
+      <a class="tool" href="coag/">
+        <img src="icons/coag-192.png" alt="">
+        <div><b>術前凝血與停藥查詢</b><span>處置出血風險分級、INR 與血小板門檻、抗凝血藥與抗血小板藥的停藥與恢復時間（SIR 2019）</span></div>
+      </a>
+      <a class="tool" href="hcc/">
+        <img src="icons/hcc-192.png" alt="">
+        <div><b>HCC 分期與療效</b><span>BCLC 2026、台灣癌登版 BCLC、AJCC 第 8 版、Child-Pugh、ALBI、各指引治療建議、mRECIST</span></div>
+      </a>
+      <a class="tool" href="hcc-tx/">
+        <img src="icons/hcc-tx-192.png" alt="">
+        <div><b>HCC 治療路徑</b><span>首次治療、復發與惡化後的下一步（含第三、第四線）；BCLC、AASLD、ESMO、KLCA、TLCA、JSH、APASL、CNLC 指引的條文</span></div>
+      </a>
+      <a class="tool" href="lirads/">
+        <img src="icons/lirads-192.png" alt="">
+        <div><b>LI-RADS 判讀</b><span>CT/MRI 診斷演算法 v2018（LR-1 到 LR-5、LR-M、LR-TIV、ancillary features）與治療後反應 TRA v2024</span></div>
+      </a>
+      <a class="tool" href="nhi/">
+        <img src="icons/nhi-192.png" alt="">
+        <div><b>HCC 健保給付查詢</b><span>藥品與特材的給付條件、第一線到後線的給付路徑、送審檢核表（藥品 115 年 12 月版）</span></div>
+      </a>
+      <a class="tool" href="hcc-stage/">
+        <img src="icons/hccs-192.png" alt="">
+        <div><b>HCC 分期（個管師版）</b><span>只留分期：BCLC 2026、台灣癌登版 BCLC、AJCC 第 8 版、Child-Pugh、ALBI</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="grp">
+    <h2>腫瘤分期與治療 <span class="muted">Oncology</span></h2>
+    <div class="tools">
+      <a class="tool" href="ovary/">
+        <img src="icons/ovary-192.png" alt="">
+        <div><b>卵巢癌分期與治療</b><span>FIGO 2014、AJCC 第 8 版 TNM、ESGO 可切除性條件、各指引初始治療、RECIST 1.1 與 CA-125</span></div>
+      </a>
+      <a class="tool" href="cervix/">
+        <img src="icons/cervix-192.png" alt="">
+        <div><b>子宮頸癌分期與治療</b><span>FIGO 2018、AJCC 第 9 版 TNM、各指引治療建議、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="endometrium/">
+        <img src="icons/endometrium-192.png" alt="">
+        <div><b>子宮內膜癌分期與治療</b><span>FIGO 2023 與 2009、分子分型、ESGO 2025 風險分組、各指引治療建議、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="pancreas/">
+        <img src="icons/pancreas-192.png" alt="">
+        <div><b>胰臟癌分期與治療</b><span>AJCC 第 8 版、IAP 2017 可切除性分類、ESMO、ASCO、JPS、台灣胰臟醫學會的治療建議、RECIST 1.1 與 CA 19-9</span></div>
+      </a>
+      <a class="tool" href="lung/">
+        <img src="icons/lung-192.png" alt="">
+        <div><b>肺癌分期與治療</b><span>TNM 第 9 版（並列第 8 版）、NSCLC 各指引治療建議、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="breast/">
+        <img src="icons/breast-192.png" alt="">
+        <div><b>乳癌分期與治療</b><span>AJCC 第 8 版解剖分期、亞型、各指引治療建議、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="crc/">
+        <img src="icons/crc-192.png" alt="">
+        <div><b>大腸直腸癌分期與療效</b><span>AJCC 第 8 版分期、直腸 MRI、診斷檢查、英文報告摘要、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="crc-tx/">
+        <img src="icons/crc-tx-192.png" alt="">
+        <div><b>大腸直腸癌治療路徑</b><span>初次治療、內視鏡切除後、直腸術前治療後、輔助治療、第四期各線、術後復發；JSCCR、CSCO、ESMO 的條文</span></div>
+      </a>
+      <a class="tool" href="pca/">
+        <img src="icons/pca-192.png" alt="">
+        <div><b>攝護腺癌分期與療效</b><span>AJCC 第 8 版預後分期、風險分級、PSA density、診斷檢查、英文報告摘要、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="pca-tx/">
+        <img src="icons/pca-tx-192.png" alt="">
+        <div><b>攝護腺癌治療路徑</b><span>局部疾病、根治治療後、mHSPC、nmCRPC、mCRPC（含不適合化療、放射核種治療）；ESMO Pan-Asian、CUA-CUOG 的條文</span></div>
+      </a>
+      <a class="tool" href="rcc/">
+        <img src="icons/rcc-192.png" alt="">
+        <div><b>腎細胞癌分期與療效</b><span>AJCC 第 8 版 TNM、IMDC 風險、術後復發風險、診斷檢查、英文報告摘要、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="rcc-tx/">
+        <img src="icons/rcc-tx-192.png" alt="">
+        <div><b>腎細胞癌治療路徑</b><span>小腎腫瘤與消融、局部腎癌、術後輔助、轉移性各線；ESMO Pan-Asian、ACTA、CUA 的條文</span></div>
+      </a>
+      <a class="tool" href="uc/">
+        <img src="icons/uc-192.png" alt="">
+        <div><b>泌尿上皮癌分期與療效</b><span>膀胱與上泌尿道的 AJCC 第 8 版 TNM、NMIBC 風險分級、診斷檢查、英文報告摘要、RECIST 1.1</span></div>
+      </a>
+      <a class="tool" href="uc-tx/">
+        <img src="icons/uc-tx-192.png" alt="">
+        <div><b>泌尿上皮癌治療路徑</b><span>NMIBC、BCG 之後、MIBC、上泌尿道、轉移性各線；HKUA-HKSUO、CUA、JUA 的條文</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="grp">
+    <h2>慢性病與健保給付 <span class="muted">Chronic disease, NHI</span></h2>
+    <div class="tools">
+      <a class="tool" href="dm/">
+        <img src="icons/dm-192.png" alt="">
+        <div><b>糖尿病：目標、選藥與健保給付</b><span>診斷切點、HbA1c 目標、依心腎共病選藥；SGLT2 抑制劑、DPP-4 抑制劑、GLP-1 受體促效劑的健保檢核（115 年 12 月版）</span></div>
+      </a>
+      <a class="tool" href="lipid/">
+        <img src="icons/lipid-192.png" alt="">
+        <div><b>高血脂：風險分級與健保給付</b><span>台灣 ASCVD 風險分級、LDL-C 目標；statin、ezetimibe、PCSK9、降三酸甘油酯藥物的健保檢核（115 年 12 月版）</span></div>
+      </a>
+      <a class="tool" href="htn/">
+        <img src="icons/htn-192.png" alt="">
+        <div><b>高血壓：分級、目標與健保給付</b><span>台灣 2022 指引的分級、起始門檻、目標、依共病選藥、阻抗性高血壓；相關健保給付條文</span></div>
+      </a>
+    </div>
+  </section>
 
   <section>
     <h2>安裝到主畫面</h2>
@@ -89,7 +170,7 @@ p{margin:0}
       <li>供醫療專業人員輔助計算與查詢，不能取代臨床判斷；實際決定以病人狀況、院內規範與多專科團隊討論為準。</li>
       <li>各工具頁面底部列有依據的指引與版本，指引更新後內容可能過期。</li>
       <li>所有計算都在你的裝置上完成，不會上傳任何病人資料。</li>
-      <li id="ver">版本 2026-12-24</li>
+      <li id="ver">版本 2026-12-25</li>
     </ul>
   </footer>
 </main>

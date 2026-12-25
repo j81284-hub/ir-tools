@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCC 治療路徑</title>
+<meta name="description" content="HCC 治療路徑：首次治療、復發與惡化後的下一步，依 BCLC、AASLD、ESMO、KLCA、TLCA、JSH、APASL、CNLC 指引。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/hcc-tx-180.png">
+<link rel="icon" href="../icons/hcc-tx-192.png">
+<meta name="theme-color" content="#7a4b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>HCC 治療路徑</h1>
+  <p>首次治療、治療後追蹤、復發與惡化的下一步；依各指引原文</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small>情境</small><b id="vScn">—</b></div>
+  <div class="tile"><small>目前 BCLC</small><b id="vStage">—</b></div>
+  <div class="tile diff" id="tDir" style="grid-column:1 / -1"><small>方向</small><b id="vDir" style="font-size:1rem;line-height:1.35;white-space:normal">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-s">
+  <h2 id="h-s">1　現在的情境 <span class="hint">Where the patient is</span></h2>
+  <p class="hint" id="demoNote">目前填的是範例（4 顆、最大 4 cm，做過 2 次 TACE 沒有明顯壞死），可直接改，或按下方的「全部清空」。</p>
+  <div class="seg wrap" role="radiogroup" aria-label="情境" data-k="scn" id="scnSeg"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c">
+  <h2 id="h-c">2　目前的腫瘤與肝功能 <span class="hint">Current status</span></h2>
+  <div id="tumBox" class="sec">
+    <div class="row">
+      <label class="field">存活腫瘤顆數<input data-k="n" type="number" inputmode="numeric" min="1" step="1" placeholder="4"></label>
+      <label class="field">最大徑（cm）<input data-k="s1" type="number" inputmode="decimal" min="0" step="0.1" placeholder="4"></label>
+    </div>
+    <div class="field">大血管侵犯 (macrovascular invasion)
+      <div class="seg" role="radiogroup" aria-label="大血管侵犯" data-k="vi">
+        <button type="button" role="radio" data-v="none">沒有</button>
+        <button type="button" role="radio" data-v="macro">分支<small>Vp1–3</small></button>
+        <button type="button" role="radio" data-v="major">主幹<small>Vp4</small></button>
+      </div>
+    </div>
+    <div class="card">
+      <label class="check"><input type="checkbox" data-k="n1"><span>區域淋巴結轉移 <small>regional lymph nodes</small></span></label>
+      <label class="check"><input type="checkbox" data-k="m1"><span>遠端轉移 <small>distant metastasis</small></span></label>
+    </div>
+  </div>
+  <div class="field">Child-Pugh
+    <div class="seg" role="radiogroup" aria-label="Child-Pugh" data-k="cpManual">
+      <button type="button" role="radio" data-v="A">A</button>
+      <button type="button" role="radio" data-v="B">B</button>
+      <button type="button" role="radio" data-v="C">C</button>
+    </div>
+  </div>
+  <div class="field">體能 ECOG PS
+    <div class="seg" role="radiogroup" aria-label="ECOG" data-k="ps">
+      <button type="button" role="radio" data-v="0">0</button>
+      <button type="button" role="radio" data-v="1">1</button>
+      <button type="button" role="radio" data-v="2">2</button>
+      <button type="button" role="radio" data-v="3">3–4</button>
+    </div>
+  </div>
+  <label class="field">AFP（ng/mL，選填）<input data-k="afp" type="number" inputmode="decimal" min="0" step="1" placeholder="例如 350"></label>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="decomp"><span>肝硬化失代償 <small>腹水、肝腦病變、黃疸等</small></span></label>
+    <label class="check"><input type="checkbox" data-k="lt"><span>可做肝移植 <small>年齡、共病與捐肝來源都可行</small></span></label>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-q" id="qSec">
+  <h2 id="h-q">3　這個情境要補的資料 <span class="hint" id="qHint"></span></h2>
+
+  <div class="sec" data-scn="first"><p class="hint">首次治療只需要第 2 節的資料。要算 AJCC、台灣版 BCLC 或 mRECIST，請用「HCC 分期與療效」。</p></div>
+
+  <div class="sec" data-scn="adj">
+    <div class="field">做過的根治治療
+      <div class="seg" role="radiogroup" aria-label="根治治療" data-k="adjPrior"><button type="button" role="radio" data-v="res">切除</button><button type="button" role="radio" data-v="abl">消融</button></div>
+    </div>
+    <div class="card">
+      <label class="check"><input type="checkbox" data-k="adjHigh"><span>有高復發風險因子 <small>&gt;5 cm、超過 3 顆、血管侵犯、分化不良等</small></span></label>
+      <label class="check"><input type="checkbox" data-k="hbv"><span>HBV DNA 測得到</span></label>
+    </div>
+    <p class="hint">這個情境假設目前沒有存活腫瘤，第 2 節的腫瘤欄位不用填。</p>
+  </div>
+
+  <div class="sec" data-scn="rec">
+    <div class="field">原本的治療
+      <div class="seg" role="radiogroup" aria-label="原本的治療" data-k="recPrior"><button type="button" role="radio" data-v="res">切除</button><button type="button" role="radio" data-v="abl">消融</button></div>
+    </div>
+    <div class="field">復發的型態
+      <div class="seg" role="radiogroup" aria-label="復發型態" data-k="recPat"><button type="button" role="radio" data-v="local">局部<small>切緣或消融區</small></button><button type="button" role="radio" data-v="intra">肝內他處<small>新病灶</small></button></div>
+    </div>
+    <p class="hint">第 2 節請填復發時的腫瘤狀況；有血管侵犯或肝外轉移也在那裡勾。</p>
+  </div>
+
+  <div class="sec" data-scn="lt">
+    <label class="card check"><input type="checkbox" data-k="ltWait"><span>預期等候移植超過 3 個月</span></label>
+    <p class="hint">AFP 請填在第 2 節，&gt;1,000 ng/mL 會影響移植資格。</p>
+  </div>
+
+  <div class="sec" data-scn="postlt">
+    <div class="field">移植到復發的時間
+      <div class="seg" role="radiogroup" aria-label="移植到復發" data-k="pltTime"><button type="button" role="radio" data-v="lt1">1 年內</button><button type="button" role="radio" data-v="ge1">滿 1 年以上</button></div>
+    </div>
+    <div class="field">復發的型態
+      <div class="seg" role="radiogroup" aria-label="移植後復發型態" data-k="pltPat"><button type="button" role="radio" data-v="sol">單一病灶</button><button type="button" role="radio" data-v="multi">多發或轉移</button></div>
+    </div>
+    <label class="card check"><input type="checkbox" data-k="pltTki"><span>已經用過 TKI <small>sorafenib 或 lenvatinib</small></span></label>
+    <p class="hint">這個情境不用填第 2 節的腫瘤欄位。</p>
+  </div>
+
+  <div class="sec" data-scn="tace">
+    <div class="field">已做的 TACE 次數
+      <div class="seg" role="radiogroup" aria-label="TACE 次數" data-k="taceN"><button type="button" role="radio" data-v="1">1 次</button><button type="button" role="radio" data-v="2">2 次以上</button></div>
+    </div>
+    <div class="field">最近一次的反應（mRECIST）
+      <div class="seg" role="radiogroup" aria-label="TACE 反應" data-k="taceResp"><button type="button" role="radio" data-v="or">有反應<small>CR／PR</small></button><button type="button" role="radio" data-v="none">無明顯壞死<small>SD</small></button><button type="button" role="radio" data-v="pd">惡化<small>PD</small></button></div>
+    </div>
+    <div class="card">
+      <label class="check"><input type="checkbox" data-k="taceUns"><span>瀰漫、浸潤型或兩葉廣泛 <small>無法選擇性插管</small></span></label>
+      <label class="check"><input type="checkbox" data-k="taceLiver"><span>TACE 後肝功能變差</span></label>
+    </div>
+    <p class="hint">新出現的血管侵犯或肝外轉移，請在第 2 節勾選。</p>
+  </div>
+
+  <div class="sec" data-scn="sys">
+    <div class="field">現在要選第幾線
+      <div class="seg" role="radiogroup" aria-label="線別" data-k="sysLine"><button type="button" role="radio" data-v="2">第二線</button><button type="button" role="radio" data-v="3">第三線</button><button type="button" role="radio" data-v="4">第四線以後</button></div>
+    </div>
+    <label class="field">第一線用的藥
+      <select data-k="sysPrior"><option value="ab">Atezolizumab ＋ bevacizumab</option><option value="dt">Durvalumab ＋ tremelimumab</option><option value="ni">Nivolumab ＋ ipilimumab</option><option value="len">Lenvatinib</option><option value="sor">Sorafenib</option></select>
+    </label>
+    <div class="field">停藥原因
+      <div class="seg" role="radiogroup" aria-label="停藥原因" data-k="sysWhy"><button type="button" role="radio" data-v="pd">惡化</button><button type="button" role="radio" data-v="intol">不耐受</button></div>
+    </div>
+    <div class="field" id="usedBox">第二線以後已經用過的藥 <small class="hint">第一線的藥會自動算入</small>
+      <div class="card" id="usedList"></div>
+    </div>
+    <p class="hint">AFP、Child-Pugh 與 ECOG 請填在第 2 節；這個情境不用填腫瘤欄位。</p>
+  </div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res">4　建議的方向 <span class="hint">Summary</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl">5　各指引怎麼寫 <span class="hint">By guideline</span></h2>
+  <p class="hint">粗體是該指引對這個情境的主要建議，點開看條文與出處。括號內是各指引自己的證據等級。</p>
+  <div id="glOut" class="sec" style="gap:8px"></div>
+  <details class="card fold" id="restageBox">
+    <summary>依目前分期，各指引的治療（同首次治療）</summary>
+    <div id="restageOut" style="padding:0 12px 12px"></div>
+  </details>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+[hidden]{display:none!important}
+.sum>div{grid-template-columns:1fr 1fr}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px}
+.seg.wrap button{padding:10px 6px;text-align:left;padding-left:12px}
+.seg.wrap button:first-child{grid-column:1 / -1}
+.alert{margin:0;padding:10px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:6px;font-size:.9375rem;line-height:1.55}
+.kv dt{font-weight:600;margin-top:10px}.kv dd{margin:2px 0 0;color:var(--ink);line-height:1.6;font-size:.9375rem}
+.rs{margin:0;padding:0;list-style:none}.rs li{padding:7px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.45}.rs li:first-child{border-top:0}.rs small{color:var(--muted);display:block}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+</style>
+<section class="sec" aria-labelledby="h-fu">
+  <h2 id="h-fu">6　追蹤與名詞 <span class="hint">Follow-up &amp; terms</span></h2>
+  <details class="card fold" open>
+    <summary>治療後怎麼追蹤</summary>
+    <dl class="kv" id="fuOut" style="padding:0 12px 12px;margin:0"></dl>
+  </details>
+  <details class="card fold">
+    <summary>名詞：TSM、UTP、TACE 無效、up-to-11、Milan、5-5-500</summary>
+    <dl class="kv" id="termOut" style="padding:0 12px 12px;margin:0"></dl>
+  </details>
+  <a class="card lk" href="../hcc/"><b>HCC 分期與療效 ›</b><span>BCLC（國際版與台灣版）、AJCC、mRECIST、診斷標準</span></a>
+  <a class="card lk" href="../nhi/"><b>HCC 健保給付查詢 ›</b><span>全身性治療、TACE 微球、消融針等的給付條件與送審檢核</span></a>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul>
+    <li>首次治療的指引卡沿用「HCC 分期與療效」的內容（TLCA、BCLC 2026、EASL 2025、AASLD 2023、ESMO、JSH、APASL、KLCA、CNLC）。</li>
+    <li>治療後各情境的條文依全文整理：BCLC 2026、AASLD 2023、Pan-Asian adapted ESMO 2026、KLCA-NCC 2022、TLCA 2023 與 2025 中期共識、JSH 2021、APASL 2017、CNLC 2024。出處列在每張卡裡。</li>
+    <li>JSH 用的是 2021 年版（第 5 版）英文版全文，治療後的各情境都有 JSH 卡；首次治療那張 JSH 卡沿用分期工具，是另一個版本。2021 年版早於免疫治療之後的第二線與較新的第一線組合。</li>
+    <li>EASL 2025 沒有取得可逐條核對的全文，治療後的情境沒有列。沒有收錄 NCCN。</li>
+    <li>AASLD 對輔助治療的 2025 年更新是依二手資料，更新版原文沒有取得。</li>
+    <li>CNLC 只整理了有標證據等級的條文，沒有逐段讀完。</li>
+    <li>各指引沒有寫到的組合（例如移植 1 年內的單一復發），工具會直接標示沒有明確建議，不替指引補上。</li>
+    <li>健保給付只在全身性治療的情境附一句提醒，完整條件請用健保給付查詢。</li>
+    <li>本工具用來整理指引條文，治療決定仍以多專科團隊討論為準。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+
+/* ---------- 純函式（不碰 DOM） ---------- */
+function num(v){ if(v===''||v==null) return null; const n=Number(v); return Number.isFinite(n)&&n>=0?n:null; }
+
+function tumor(s){
+  const n0=num(s.n), s1=num(s.s1); if(n0===null||n0<1||s1===null||s1<=0) return null;
+  const n=Math.floor(n0);
+  const extra=[num(s.s2),num(s.s3)].filter(x=>x!==null&&x>0).slice(0,Math.max(0,n-1));
+  const sizes=[s1].concat(extra).sort((a,b)=>b-a);
+  return {n, max:sizes[0], sizes, total:sizes.reduce((a,b)=>a+b,0), complete:sizes.length>=n};
+}
+
+function childPugh(s){
+  const b=num(s.bili), a=num(s.alb), i=num(s.inr);
+  if(b===null||a===null||i===null){ return {score:null, cls:(s.cpManual||'A'), manual:true}; }
+  const pb=b<2?1:b<=3?2:3, pa=a>3.5?1:a>=2.8?2:3, pi=i<1.7?1:i<=2.3?2:3;
+  const score=pb+pa+pi+Number(s.asc||1)+Number(s.he||1);
+  return {score, cls: score<=6?'A':score<=9?'B':'C', manual:false};
+}
+
+/* ALBI = log10(bilirubin µmol/L)×0.66 + albumin g/L×(−0.085) */
+function albi(s){
+  const b=num(s.bili), a=num(s.alb); if(b===null||a===null||b<=0) return null;
+  const score=Math.log10(b*17.1)*0.66 + a*10*-0.085;
+  const grade= score<=-2.60?1:score<=-1.39?2:3;
+  return {score, grade, m: grade===2?(score<=-2.27?'2a':'2b'):String(grade)};
+}
+
+const SURV = {'0':'>5 年','A':'>5 年','B':'>2.5 年','C':'>2 年','D':'<1 年'};
+const NAME = {'0':'極早期 Very early','A':'早期 Early','B':'中期 Intermediate','C':'晚期 Advanced','D':'末期 End stage'};
+function txFor(stage, t){
+  if(stage==='0') return '不考慮移植者：消融 (ablation)。可能的移植候選人：門脈壓與 bilirubin 正常者切除 (resection)，否則消融或肝移植';
+  if(stage==='A') return t.n===1
+    ? '門脈壓與 bilirubin 正常：切除，可行時採微創。門脈壓或 bilirubin 升高：可移植者肝移植，有移植禁忌者消融'
+    : '肝移植 (LT)；有移植禁忌者消融';
+  if(stage==='B') return '分三群：符合擴大移植條件（大小、AFP）者，肝移植；結節界線清楚、門脈血流保留、可選擇性插管者，TACE；瀰漫、浸潤或兩葉廣泛者，全身性治療 (systemic treatment)';
+  if(stage==='C') return '全身性治療。第一線：atezolizumab + bevacizumab、tremelimumab + durvalumab、camrelizumab + rivoceranib、ipilimumab + nivolumab；不可行時 sorafenib、lenvatinib、durvalumab、tislelizumab';
+  return '最佳支持療法 (best supportive care)';
+}
+const STAGE_NOTES = {
+  '0':['經皮消融以 MW、RFA 為首選；TARE、EBRT 是消融性替代選項，TACE 屬非消融性','3–4 cm 以下的腫瘤，MW 的局部控制比 RFA 可靠，可行時優先','AFP >1,000 ng/mL 視為移植禁忌'],
+  'A':['消融選項同 0 期：MW、RFA 首選，TARE、EBRT 為替代','第一選項不可行或失敗：TACE 或 TARE；進全身性治療前也可考慮 EBRT 或切除','AFP >1,000 ng/mL 視為移植禁忌'],
+  'B':['TARE、EBRT 不是 TACE 的第一線替代；TACE 因技術因素做不了時，可用來延後全身性治療','TACE 合併全身性治療目前不建議在臨床試驗外使用','做 TARE 應採個人化劑量 (personalised dosimetry)'],
+  'C':['大血管侵犯（Vp1–Vp4）仍以全身性治療為首選；有禁忌或不可行時可考慮 TARE（個人化劑量）或 EBRT，證據尚不充分','Sorafenib 之後的第二線：regorafenib、cabozantinib、ramucirumab（AFP ≥400 ng/mL）；其他第一線之後沒有驗證過的順序，優先考慮臨床試驗'],
+  'D':['2026 年版把預期存活從 3 個月改為 <1 年，因為這群病人差異大','失代償原因可逆時（如 HBV、戒酒），再代償 (recompensation) 後可回到一般治療路徑']
+};
+
+function bclcIntl(s, t, cp){
+  if(!t) return null;
+  const ps=Number(s.ps||0), macro=s.vi==='macro'||s.vi==='major', spread=macro||s.n1||s.m1, why=[], notes=[];
+  const dr=[]; if(cp.cls==='C') dr.push('Child-Pugh C'); if(Number(s.asc||1)>=2) dr.push('腹水'); if(Number(s.he||1)>=2) dr.push('肝腦病變'); if(s.decomp) dr.push('其他失代償事件');
+  const decomp = dr.length>0;
+  let stage, inferred=false, tx=null;
+  const byBurden = () => {
+    if(t.n===1){ why.push(t.max<=2?'單顆 ≤2 cm':'單顆（不論大小）'); return t.max<=2?'0':'A'; }
+    if(t.n<=3 && t.max<=3){ why.push(t.n+' 顆，每顆 ≤3 cm'); return 'A'; }
+    why.push(t.n>3?'多發，>3 顆':t.n+' 顆，至少一顆 >3 cm'); return 'B';
+  };
+  if(ps>=3){
+    stage='D'; why.push('ECOG PS '+ps+'（腫瘤造成的明顯症狀）');
+  } else if(decomp){
+    if(s.lt && !spread){
+      why.push('失代償肝硬化（'+dr.join('、')+'），但可做肝移植'); stage=byBurden();
+      tx='肝移植 (LT)；等候期間可用消融或經動脈治療做 bridging';
+      notes.push('失代償病人只有在腫瘤負荷可移植時才留在 0、A、B 期');
+    } else {
+      stage='D'; why.push('失代償肝硬化（'+dr.join('、')+'）');
+      why.push(spread?'有大血管侵犯或肝外擴散，無法移植':'未勾選可做肝移植');
+    }
+  } else if(spread){
+    stage='C';
+    if(macro) why.push('大血管侵犯 (macrovascular invasion)');
+    if(s.n1||s.m1) why.push('肝外擴散 (extrahepatic spread)');
+    why.push('不論肝內腫瘤多寡；PS 0–2');
+  } else if(ps>=1){
+    stage='C'; inferred=true; why.push('ECOG PS '+ps+'，沒有血管侵犯或肝外擴散');
+    notes.push('2026 年版圖示的 C 期寫的是血管侵犯或肝外擴散、PS 0–2，沒有單列 PS 1–2；這裡依歷來慣例歸 C');
+    notes.push('PS 指腫瘤造成的症狀；來自肝硬化、衰弱或其他共病的體能下降不應因此升期');
+  } else {
+    stage=byBurden();
+  }
+  if(cp.cls==='B' && !decomp) notes.push('Child-Pugh B：國際版看的是代償與否，請確認沒有失代償事件');
+  return {stage, why, inferred, decomp, lt:!!tx, notes:notes.concat(STAGE_NOTES[stage]), tx: tx||txFor(stage,t), surv:SURV[stage]};
+}
+
+function bclcTw(s, t, cp){
+  if(!t) return null;
+  const ps=Number(s.ps||0), macro=s.vi==='macro'||s.vi==='major', why=[]; let stage, inferred=false;
+  if(cp.cls==='C' || ps>=3){
+    stage='D'; if(cp.cls==='C') why.push('Child-Pugh C'); if(ps>=3) why.push('ECOG PS '+ps);
+  } else if(macro || s.n1 || s.m1){
+    stage='C'; if(macro) why.push('門靜脈侵犯 (portal invasion)'); if(s.n1) why.push('N1'); if(s.m1) why.push('M1');
+  } else if(ps===2){
+    stage='C'; inferred=true; why.push('PS 2 不符合 0、A、B 期的 PS 0–1');
+  } else if(t.n===1){
+    if(t.max<=2 && cp.cls==='A'){ stage='0'; why.push('單顆 ≤2 cm，Child-Pugh A'); }
+    else if(t.max<=5){ stage='A'; why.push(t.max<=2?'單顆 ≤2 cm 但 Child-Pugh B（0 期限 Child-Pugh A）':'單顆 ≤5 cm'); }
+    else { stage='B'; why.push('單顆 >5 cm'); }
+  } else if(t.n<=3 && t.max<=3){
+    stage='A'; why.push(t.n+' 顆，每顆 ≤3 cm');
+  } else { stage='B'; why.push('多發 (multinodular)'); }
+  return {stage, why, inferred};
+}
+
+function diffReason(s, t, cp, a, b){
+  if(!a||!b||a.stage===b.stage) return null;
+  const ps=Number(s.ps||0), r=[];
+  if(t.n===1 && t.max>5 && a.stage==='A' && b.stage==='B') r.push('單顆 >5 cm：國際版仍是 A，台灣癌登版算 B');
+  if(ps===1 && a.stage==='C' && b.stage!=='C') r.push('PS 1：國際版歸 C，台灣癌登版的 0、A、B 期容許 PS 0–1');
+  if(cp.cls!=='C' && a.stage==='D' && b.stage!=='D') r.push('國際版把失代償且無法移植者歸 D，台灣癌登版要 Child-Pugh C 才是 D');
+  if(cp.cls==='C' && a.stage!=='D' && b.stage==='D') r.push('國際版：失代償但可移植者，仍依腫瘤負荷分期；台灣癌登版 Child-Pugh C 一律是 D');
+  if(t.n===1 && t.max<=2 && cp.cls==='B' && a.stage==='0') r.push('台灣癌登版的 0 期限 Child-Pugh A');
+  return r.length ? r : ['兩版的肝功能與 PS 條件不同'];
+}
+
+function ajcc(s, t){
+  if(!t) return null;
+  const hasVI = s.vi && s.vi!=='none', why=[]; let T;
+  if(s.vi==='major' || s.adj){ T='T4'; why.push(s.vi==='major'?'侵犯門靜脈或肝靜脈主要分支':'直接侵犯鄰近器官或穿破臟層腹膜'); }
+  else if(t.n===1){
+    if(t.max<=2){ T='T1a'; why.push('單顆 ≤2 cm（不論有無血管侵犯）'); }
+    else if(!hasVI){ T='T1b'; why.push('單顆 >2 cm，無血管侵犯'); }
+    else { T='T2'; why.push('單顆 >2 cm，有血管侵犯'); }
+  } else if(t.max<=5){ T='T2'; why.push('多發，沒有任何一顆 >5 cm'); }
+  else { T='T3'; why.push('多發，至少一顆 >5 cm'); }
+  const N=s.n1?'N1':'N0', M=s.m1?'M1':'M0';
+  const stage = s.m1?'IVB': s.n1?'IVA': {T1a:'IA',T1b:'IB',T2:'II',T3:'IIIA',T4:'IIIB'}[T];
+  return {T,N,M,stage,why};
+}
+
+/* 腫瘤負荷準則；st: ok / bad / na（資料不足）/ skip（不適用） */
+function totalBounds(t){
+  const k=t.sizes.length, min=t.sizes[k-1];
+  return {lo:t.total, hi:t.total+(t.n-k)*min};   /* 沒填的腫瘤不會比已填的最小一顆大 */
+}
+function burden(s, t){
+  if(!t) return [];
+  const spread = s.vi==='macro'||s.vi==='major'||s.n1||s.m1, out=[], tb=totalBounds(t), r1=x=>Math.round(x*10)/10;
+  const sumChk = lim => tb.hi<=lim ? 'ok' : tb.lo>lim ? 'bad' : 'na';
+  const sumTxt = () => t.complete ? '（目前總和 '+r1(t.total)+' cm）' : '（請補填其他腫瘤直徑）';
+  const milan = (t.n===1&&t.max<=5)||(t.n<=3&&t.max<=3);
+  out.push({k:'Milan', st: spread?'bad':milan?'ok':'bad', tx: spread?'有大血管侵犯或肝外擴散':'單顆 ≤5 cm，或 ≤3 顆且每顆 ≤3 cm'});
+  let u, ut='單顆 ≤6.5 cm，或 ≤3 顆、最大 ≤4.5 cm 且直徑總和 ≤8 cm';
+  if(spread){ u='bad'; ut='有大血管侵犯或肝外擴散'; }
+  else if(t.n===1) u = t.max<=6.5?'ok':'bad';
+  else if(t.n>3 || t.max>4.5) u='bad';
+  else { u=sumChk(8); ut+=sumTxt(); }
+  out.push({k:'UCSF', st:u, tx:ut});
+  const sum = r1(t.max+t.n);
+  out.push({k:'Up-to-seven', st: sum<=7?'ok':'bad', tx:'最大直徑 + 腫瘤數目 = '+sum+(sum<=7?'（≤7）':'（>7）')});
+  let d, dt='降期入選條件：單顆 >5 至 8 cm；或 2–3 顆每顆 ≤5 cm、總和 ≤8 cm；或 4–5 顆每顆 ≤3 cm、總和 ≤8 cm；且 AFP <1,000 ng/mL';
+  if(spread){ d='bad'; dt='有大血管侵犯或肝外擴散'; }
+  else if(milan){ d='skip'; dt='已在 Milan 內，不需降期 (downstaging)'; }
+  else if(t.n===1) d = t.max<=8?'ok':'bad';
+  else if(t.n<=3){ d = t.max>5?'bad':sumChk(8); if(d!=='bad') dt+=sumTxt(); }
+  else if(t.n<=5){ d = t.max>3?'bad':sumChk(8); if(d!=='bad') dt+=sumTxt(); }
+  else d='bad';
+  out.push({k:'UNOS downstaging', st:d, tx:dt});
+  return out;
+}
+
+/* ---------- 英文報告摘要：影像報告用，一句（腫瘤描述與分期），只用 ASCII 字元 ---------- */
+function enSummary(s, t, cp, al, a, b, j, bd){
+  if(!t||!a||!b||!j) return '';
+  const cm=x=>(Math.round(x*10)/10)+' cm', and=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+  const pos=[], neg=[];
+  if(s.vi==='micro') pos.push('microvascular invasion');
+  else if(s.vi==='macro') pos.push('macrovascular invasion not involving a major branch');
+  else if(s.vi==='major') pos.push('invasion of a major portal or hepatic vein branch');
+  else neg.push('vascular invasion');
+  if(s.adj) pos.push('direct invasion of adjacent organs or perforation of the visceral peritoneum');
+  if(s.n1) pos.push('regional nodal metastasis');
+  if(s.m1) pos.push('distant metastasis');
+  if(!s.n1&&!s.m1) neg.push('nodal/distant metastasis'); else if(!s.n1) neg.push('nodal metastasis'); else if(!s.m1) neg.push('distant metastasis');
+  const bclc = a.stage===b.stage ? 'BCLC stage '+a.stage+' (2026 update and Taiwan Cancer Registry 2019 version)'
+    : 'BCLC stage '+a.stage+' (2026 update; stage '+b.stage+' by the Taiwan Cancer Registry 2019 version)';
+  const out=[(t.n===1 ? 'Solitary HCC, '+cm(t.max) : 'Multifocal HCC ('+t.n+' nodules, largest '+cm(t.max)+')')
+    +(pos.length?', with '+and(pos):'')+(neg.length?', without '+neg.join(' or '):'')
+    +'; '+bclc+', AJCC 8th edition '+j.T+' '+j.N+' '+j.M+' (stage '+j.stage+').'];
+  return out.join(' ');
+}
+
+/* ---------- 各指引的治療建議：依各指引自己的分類節點對應 ---------- */
+function guidelines(s, t, cp, a){
+  if(!t || !a) return [];
+  const ps=Number(s.ps||0), macro=s.vi==='macro'||s.vi==='major', major=s.vi==='major', ehm=!!(s.n1||s.m1);
+  const n=t.n, mx=t.max, single=n===1, C=cp.cls, st=a.stage;
+  const milan = !macro && !ehm && ((single&&mx<=5)||(n<=3&&mx<=3));
+  const within33 = n<=3 && mx<=3, sum=Math.round((mx+n)*10)/10;
+  const bdTxt = (single?'單顆':n+' 顆')+'，最大 '+mx+' cm';
+  const out=[];
+  const na = x => '（本例'+x+'，不適用）';
+
+  /* 1. TLCA 台灣 2025 */
+  (function(){
+    const g={id:'tlca', name:'TLCA 台灣肝癌醫學會', year:'2025', basis:[ehm?'有肝外轉移':'無肝外轉移','Child-Pugh '+C, macro?'有大血管侵犯 (MVI)':'無大血管侵犯', bdTxt].join('；'), list:[], notes:[],
+      src:'TLCA 中期肝癌共識（Clin Mol Hepatol 2025;31:1213–1232）Fig. 2 全期別治療流程'};
+    if(ehm){
+      if(C==='C'){ g.head='最佳支持療法'; g.list=['最佳支持療法 (best supportive care)']; }
+      else { g.head='全身性治療'; g.list=['全身性治療（Child-Pugh B 要謹慎），可合併 RT、TACE、Y90-SIRT 或切除','化學治療（限 Child-Pugh A、WBC >4,000/µL、platelet >100 k）']; }
+    } else if(C==='C'){
+      if(macro){ g.head='最佳支持療法'; g.list=['最佳支持療法 (best supportive care)']; }
+      else { g.head='符合移植條件者肝移植，否則支持療法';
+        g.list=['Milan 內且 ≤65 歲，或 UCSF 內且 ≤70 歲：肝移植（DDLT、LDLT）；等候期間可用切除、TACE、局部消融、RT 做 bridging','不符合者：最佳支持療法'];
+        g.notes.push('本例腫瘤'+(milan?'在 Milan 內':'超出 Milan，請看上方 UCSF 結果')); }
+    } else if(macro){
+      g.head='切除，其次全身性治療'; g.list=['切除 (resection)','全身性治療 (systemic therapy)','TACE + RT、Y90-SIRT 或 HAIC'];
+    } else {
+      if(single){ g.head = mx<5 ? '切除，其次局部消融' : '切除，其次 TACE ± 全身性治療';
+        g.list=['切除','局部消融 (LA)，限 <5 cm'+(mx>=5?na(' '+mx+' cm'):''),'TACE ± 全身性治療','RT（以上都不可行時）']; }
+      else if(n<=3 && mx<=3){ g.head='切除，其次局部消融'; g.list=['切除','局部消融 (LA)','TACE ± 全身性治療','RT（以上都不可行時）']; }
+      else if(n<=3){ g.head='切除，其次 RFA／MWA'; g.list=['切除','RFA／MWA','TACE ± 全身性治療（起初不可切除者）','Y90-SIRT','RT（以上都不可行時）']; }
+      else { g.head='切除，其次 TACE ± 全身性治療'; g.list=['切除','TACE ± 全身性治療（起初不可切除者）','Y90-SIRT']; }
+      const ucsf = burden(s,t).find(x=>x.k==='UCSF').st;
+      if(milan) g.notes.push('本例在 Milan 內：≤65 歲可考慮肝移植');
+      else if(ucsf!=='bad') g.notes.push('超出 Milan：若在 UCSF 內且 ≤70 歲仍可考慮肝移植（見上方 UCSF 結果）');
+      if(!single && !within33 && sum>11){ g.head='高腫瘤負荷：全身性治療 ± 局部區域治療'; g.list.unshift('超過 up-to-11，屬高腫瘤負荷分支：全身性治療 ± 局部區域治療 (LRT)；以下為一般多發腫瘤的順序'); }
+      if(!single && !within33){
+        g.notes.push(sum<=7 ? '最大直徑 + 顆數 = '+sum+'，在 up-to-7 內，適合 TACE'
+          : sum<=11 ? '最大直徑 + 顆數 = '+sum+'，介於 up-to-7 與 up-to-11，TACE 相對不適合'
+          : '最大直徑 + 顆數 = '+sum+'，超過 up-to-11，不適合 TACE，第一線改全身性治療');
+        g.notes.push('影像型態不良（confluent multinodular、infiltrative）也算不適合 TACE：全身性治療 ± 局部區域治療');
+        g.notes.push('適合 TACE 者可合併全身性治療以延長 PFS；DEB-TACE 與 cTACE 療效相當，TARE 可替代 TACE');
+        g.notes.push('TACE 失敗 ≥2 次為 refractory：免疫治療為主，也可局部消融、RT 或 Y90-SIRT');
+      }
+      g.notes.push('治療有效後評估治癒性轉換 (curative conversion)：切除、移植或局部治療');
+    }
+    out.push(g);
+  })();
+
+  /* 2. BCLC 2026 */
+  const bhead = a.lt ? '肝移植' : {'0':'消融（不考慮移植者）','A': single?'切除':'肝移植，有禁忌者消融','B':'TACE（依三個子群決定）','C':'全身性治療','D':'最佳支持療法'}[st];
+  out.push({id:'bclc', name:'BCLC', year:'2026', basis:'BCLC '+st+' 期（國際版）', head:bhead, list:[a.tx], notes:a.notes.slice(), src:'Reig M, et al. J Hepatol 2026;84:631–654'});
+
+  /* 3–6. 以 BCLC 分期為架構的指引 */
+  const decompNote = a.decomp;
+  (function(){ /* EASL 2025 */
+    const g={id:'easl', name:'EASL 歐洲肝臟研究學會', year:'2025', basis:'採 BCLC 分期；本例 '+st+' 期', list:[], notes:[], src:'EASL Clinical Practice Guidelines. J Hepatol 2025;82:315–374'};
+    if(st==='0'){ g.head='切除或熱消融，不分優先'; g.list=['切除（盡量微創）或熱消融 (thermal ablation)，兩者不分優先；需要大範圍肝切除時選消融','RFA 與 MWA 不分優劣','Milan 內不適合切除者考慮肝移植；單顆 ≤2 cm 可採 ablate-and-wait']; }
+    else if(st==='A' && single){ g.head='切除'; g.list=['肝功能良好、殘肝足夠者切除（strong）','不適合切除且在 Milan 內：考慮肝移植','不適合切除或移植、消融後復發風險高（>3 cm 或緊鄰大血管）：radiation segmentectomy 或 EBRT 可替代消融','不適合消融或消融後復發：SIRT 或 EBRT 可替代 TACE']; }
+    else if(st==='A'){ g.head='肝移植（Milan 內）；切除與局部治療不分優劣'; g.list=['Milan 內、不適合切除者：考慮肝移植','多顆腫瘤可切除時，切除與局部區域治療目前分不出優劣（weak）','等候移植 >6 個月者做移植前局部治療']; }
+    else if(st==='B'){ g.head='可選擇性治療者 TACE'; g.list=['腫瘤小而少、非浸潤型、門脈血流保留：TACE／TAE 優先於全身性治療','DEB-TACE 與 cTACE 等效，bland TAE 為替代','連續 1–2 次 TACE 無反應且肝功能尚可：換其他治療','不適合 TACE／TAE 或手術：全身性治療；SIRT 只在全身性治療有禁忌、且可做 lobar approach 時考慮','超出移植條件者，成功降期到 Milan 內可移植']; g.notes.push('腫瘤負荷大者，TACE／SIRT 不建議合併 TKI；合併免疫治療證據不足','AFP >1,000 ng/mL 為移植絕對禁忌'); }
+    else if(st==='C'){ g.head='含 PD-1／PD-L1 抑制劑的合併治療'; g.list=['Child-Pugh A、ECOG 0–1：給含至少一種 PD-1 或 PD-L1 抑制劑的合併治療（strong）','免疫合併治療因惡化或副作用停用後，可考慮 TKI']; if(macro && !ehm) g.notes.push('節段或葉門靜脈侵犯、無肝外擴散：不建議用 SIRT 取代全身性治療（strong）；EBRT 也不建議取代免疫合併治療'); }
+    else { g.head='支持療法；不常規給全身性治療'; g.list=['失代償肝硬化不常規給全身性治療；Child-Pugh 7–8 分可審慎考慮']; }
+    if(decompNote && st!=='D') g.notes.push('本例為失代償：不常規給全身性治療，以移植評估為主');
+    out.push(g);
+  })();
+  (function(){ /* AASLD 2023 */
+    const g={id:'aasld', name:'AASLD 美國肝病研究學會', year:'2023', basis:'採 BCLC 分期；本例 '+st+' 期', list:[], notes:[], src:'Singal AG, et al. Hepatology 2023;78:1922–1965'};
+    if(st==='0'||st==='A'){ g.head='切除；不適合手術者消融';
+      g.list=['代償良好、無臨床顯著門脈高壓 (CSPH)、殘肝足夠：切除','有 CSPH 或失代償且可移植：肝移植','不適合或拒絕手術：單顆 ≤5 cm 以局部消融做治癒性治療；≤3 cm 首選熱消融（RFA 或 MWA，不分優劣）','>3 cm 或不適合消融：radiation segmentectomy 或 EBRT'];
+      if(single && mx>5) g.notes.push('本例單顆 '+mx+' cm，超過局部消融的 5 cm 範圍'); }
+    else if(st==='B'){ g.head='TACE，TARE 為替代'; g.list=['TACE（Level 1，strong）','TARE 可替代 TACE','不適合或局部治療無效：全身性治療','超出 Milan、符合 UNOS 降期條件：降期成功並觀察 3–6 個月後可移植']; g.notes.push('不建議在臨床試驗外把全身性治療與經動脈治療合併','AFP >1,000 ng/mL 須降到 <500 才算降期成功'); }
+    else if(st==='C'){ g.head='Atezolizumab + bevacizumab 或 durvalumab + tremelimumab'; g.list=['Child-Pugh A（或審慎挑選的 B）、ECOG 0–1：全身性治療','第一線首選 atezolizumab + bevacizumab 或 durvalumab + tremelimumab；兩者都有禁忌時 sorafenib 或 lenvatinib','第二線：免疫合併治療之後用 sorafenib 或 lenvatinib；TKI 之後用 cabozantinib、regorafenib，AFP ≥400 ng/mL 可用 ramucirumab']; g.notes.push('用 atezolizumab + bevacizumab 前先做 EGD 評估靜脈瘤'); }
+    else { g.head='最佳支持療法'; g.list=['最佳支持療法，並做 advance care planning','早期 HCC 合併失代償且可移植者，首選肝移植']; }
+    out.push(g);
+  })();
+  (function(){ /* ESMO 2025 + Pan-Asian 2026 */
+    const g={id:'esmo', name:'ESMO（含 2026 Pan-Asian 改編版）', year:'2025', basis:'採 BCLC 分期；本例 '+st+' 期', list:[], notes:[], src:'Vogel A, et al. Ann Oncol 2025;36:491–506；Pan-Asian 改編版 ESMO Open 2026;11:107771（TOS 等亞洲學會背書）'};
+    if(st==='0'){ g.head='MWA 或 RFA；也可切除'; g.list=['MWA 或 RFA（II, A）','單顆腫瘤也可切除；肝硬化者採微創']; }
+    else if(st==='A'){ g.head = single ? '切除' : '肝移植（Milan 內）或消融';
+      g.list=['單顆 >2 cm、無門脈高壓：切除（II, A）','Milan 內：肝移植；等候 >3 個月可用 TACE、TARE、消融、SBRT 做 bridging','MWA／RFA 可替代切除；≤3 顆且 ≤3 cm、不適合手術者消融','單顆 3–5 cm：消融合併 TACE 可考慮','不適合消融或消融後復發：SBRT、質子治療或 HDR brachytherapy','單顆 ≤8 cm、不適合切除：選擇性 TARE']; }
+    else if(st==='B'){ g.head='TACE（DEB-TACE 或 cTACE）'; g.list=['DEB-TACE 或 cTACE（I, B）；TARE 或 bland embolisation 為替代','第 2 次 TACE 後沒有明顯壞死就停止','TACE 合併 durvalumab–bevacizumab 或 pembrolizumab–lenvatinib 可以考慮，但長期效益未明（I, C）','不適合經動脈治療者可考慮切除','不適合或局部治療後惡化：全身性治療']; }
+    else if(st==='C'){ g.head='Atezolizumab–bevacizumab 或 durvalumab–tremelimumab'; g.list=['第一線：atezolizumab–bevacizumab 或 durvalumab–tremelimumab（I, A）','也可用 camrelizumab–rivoceranib 或 nivolumab–ipilimumab（I, B）','不適合合併治療：durvalumab 或 tislelizumab；免疫治療有禁忌：lenvatinib 或 sorafenib','第二線：regorafenib、cabozantinib，AFP ≥400 ng/mL 用 ramucirumab；免疫治療之後可用 lenvatinib']; }
+    else { g.head='最佳支持療法'; g.list=['最佳支持療法；疼痛或骨轉移可用 SBRT／EBRT']; }
+    out.push(g);
+  })();
+  (function(){ /* NCCN v2.2026 */
+    const g={id:'nccn', name:'NCCN', year:'2026 第 2 版', basis:'不用 BCLC，分可切除／可移植、局限肝內不可切除、轉移；本例對應 '+st+' 期', list:[], notes:['NCCN 全文需登入，這裡依公開摘要整理，細節請核對原文'], src:'NCCN Guidelines: Hepatocellular Carcinoma, Version 2.2026'};
+    if(st==='0'||st==='A'){ g.head='切除或肝移植；不能手術者消融優先'; g.list=['肝功能與殘肝足夠：切除','符合 UNOS 條件：肝移植，等候期間做 bridging','不能手術：局部區域治療，消融優先；≤3 cm 單獨消融可治癒，3–5 cm 合併經動脈治療']; }
+    else if(st==='B'){ g.head='局部區域治療或全身性治療'; g.list=['局限肝內、不可切除：局部區域治療（消融、TACE／TARE 等動脈導向治療、放療）','>5 cm 無法切除：動脈導向治療、放療或全身性治療','不適合局部治療：全身性治療']; }
+    else if(st==='C'){ g.head='全身性治療'; g.list=['首選（category 1）：atezolizumab + bevacizumab、tremelimumab + durvalumab、nivolumab + ipilimumab','其他：durvalumab、lenvatinib、sorafenib、tislelizumab','後線：第一線沒用過的方案都可考慮']; }
+    else { g.head='最佳支持療法'; g.list=['最佳支持療法']; }
+    out.push(g);
+  })();
+
+  /* 7. JSH 日本 2025 */
+  (function(){
+    const g={id:'jsh', name:'JSH 日本肝臟學會', year:'2025（第 6 版）', basis:['Child-Pugh '+C, ehm?'有肝外轉移':'無肝外轉移', macro?'有脈管侵襲':'無脈管侵襲', bdTxt].join('；'), list:[], notes:[], src:'肝細胞癌診療ガイドライン 2025 年版（第 6 版）治療アルゴリズム'};
+    const opt = arr => '選項治療：'+arr.join('、');
+    if(C==='C'){ g.head='符合條件者肝移植，否則緩和治療'; g.list=['Milan 內或 5-5-500 內（≤5 cm、≤5 顆、AFP ≤500 ng/mL，無遠端轉移與脈管侵襲），且 ≤65 歲：肝移植','無法移植：緩和治療']; }
+    else if(ehm){ g.head='藥物療法'; g.list=['藥物療法（限 Child-Pugh A）']; }
+    else if(macro){ g.head='切除，其次藥物療法'; g.list=['切除','藥物療法（限 Child-Pugh A）',opt(['HAIC','放射線治療','TACE'])]; }
+    else if(n<=3 && mx<=3){ g.head='切除或消融，同等推薦'; g.list=['切除或消融 (ablation)，同等推薦',opt(['TACE','放射線治療','肝移植'])]; }
+    else if(n<=3){ g.head='切除，其次 TACE'; g.list=['切除','TACE',opt(['消融（限 5 cm 以下）'+(mx>5?na(' '+mx+' cm'):''),'放射線治療','肝移植','藥物療法（限 Child-Pugh A）'])]; }
+    else { g.head='TACE，其次藥物療法'; g.list=['TACE','藥物療法（限 Child-Pugh A）',opt(['消融（限 4–5 顆且每顆 ≤3 cm）'+((n>5||mx>3)?na('超出此範圍'):''),'切除','HAIC'])]; }
+    if(C==='B') g.notes.push('藥物療法限 Child-Pugh A，本例為 B');
+    if(C!=='C' && !ehm && (macro || n<=3)) g.notes.push('放射線治療：SBRT 限 5 cm 以下；粒子線治療 4 cm 以上有保險給付');
+    if(C!=='C' && !ehm && !macro && n<=3) g.notes.push('選項裡的肝移植限 Child-Pugh B、移植條件內、≤65 歲');
+    if(C!=='C' && !ehm) g.notes.push('切除要另外以肝障礙度（含 ICG）評估');
+    out.push(g);
+  })();
+
+  /* 8. APASL */
+  (function(){
+    const g={id:'apasl', name:'APASL 亞太肝臟研究學會', year:'2017（2024 更新全身性治療）', basis:[ehm?'有肝外轉移':'無肝外轉移','Child-Pugh '+C, macro?'有大血管侵犯':'無大血管侵犯', bdTxt].join('；'), list:[], notes:[], src:'Omata M, et al. Hepatol Int 2017;11:317–370；APASL 全身性治療指引 2024'};
+    const sys='全身性治療：免疫合併治療（atezolizumab + bevacizumab、durvalumab + tremelimumab 等）；資源有限或有禁忌時 lenvatinib 或 sorafenib';
+    if(ehm){ if(C==='C'){ g.head='最佳支持療法'; g.list=['最佳支持療法']; } else { g.head='全身性治療'; g.list=[sys]; } }
+    else if(C==='C'){ g.head='肝移植或最佳支持療法'; g.list=['肝移植；不能移植者最佳支持療法']; }
+    else if(macro){ g.head='可切除者切除；不可切除者全身性治療'; g.list=['可切除：切除','不可切除：'+sys,'亞太地區也常做 TACE']; }
+    else { const abl = n<=3 && mx<=3;
+      g.head = '可切除者切除' + (abl?'或局部消融':'');
+      g.list=['可切除：切除'+(abl?'；≤3 顆且 ≤3 cm 也可局部消融':''),
+        '不可切除：'+(n<=3 ? (mx<=3 ? '局部消融' : 'TACE；亞太地區也用全身性治療') : 'TACE；亞太地區也用全身性治療')]; }
+    out.push(g);
+  })();
+
+  /* 9. KLCA-NCC 韓國 2022（mUICC） */
+  (function(){
+    const g={id:'klca', name:'KLCA-NCC 韓國', year:'2022', list:[], notes:[], src:'2022 KLCA-NCC Korea Practice Guidelines（Clin Mol Hepatol 2022;28:583–705）'};
+    const small=mx<=2, vi=macro; let stage, best, alt=[];
+    if(s.m1){ stage='IVb 期（遠端轉移）'; best=['第一線全身性治療']; alt=['全身性治療 + TACE','全身性治療 + EBRT']; }
+    else if(s.n1){ stage='IVa 期（淋巴結轉移）'; best=['第一線全身性治療']; alt=['全身性治療 + TACE','全身性治療 + EBRT']; }
+    else if(single && small && !vi){ stage='I 期（單顆、≤2 cm、無血管侵犯）'; best=['切除','RFA']; alt=['cTACE','TARE','其他局部消融','EBRT']; }
+    else if(single && !small && !vi){ stage='II 期（單顆、>2 cm、無血管侵犯）'; best=['切除','肝移植（≤5 cm）'+(mx>5?na(' '+mx+' cm'):''),'RFA（≤3 cm）'+(mx>3?na(' '+mx+' cm'):'')]; alt=['cTACE、TARE','DEB-TACE（>3 cm）','TACE + RFA（3–5 cm）','其他局部消融（≤3 cm）','EBRT ± TACE']; }
+    else if(!single && small && !vi){ stage='II 期（多顆、≤2 cm、無血管侵犯）'; best=['肝移植（Milan 內）','cTACE','RFA（≤3 顆）'+(n>3?na(' '+n+' 顆'):'')]; alt=['切除（≤3 顆）','其他局部消融（≤3 顆）','EBRT（≤3 顆）']; }
+    else if(single && small && vi){ stage='II 期（單顆、≤2 cm、有血管侵犯）'; best=['cTACE','cTACE + EBRT','第一線全身性治療（Vp3–4）']; alt=['切除','TARE','EBRT']; }
+    else if(!single && !small && !vi){ stage='III 期（多顆、>2 cm、無血管侵犯）'; best=['cTACE','肝移植（Milan 內）','RFA（≤3 顆且 ≤3 cm）'+(!within33?na('超出此範圍'):'')]; alt=['切除（≤3 顆）','TARE（局限性腫瘤）','EBRT（≤3 顆且 ≤3 cm）','其他局部消融（≤3 顆且 ≤3 cm）']; }
+    else if(single && !small && vi){ stage='III 期（單顆、>2 cm、有血管侵犯）'; best=['第一線全身性治療','cTACE + EBRT','cTACE']; alt=['切除','EBRT','TARE（Vp1–2）']; }
+    else if(!single && small && vi){ stage='III 期（多顆、≤2 cm、有血管侵犯）'; best=['第一線全身性治療','cTACE + EBRT','cTACE（Vp1–2）']; }
+    else { stage='IVa 期（多顆、>2 cm、有血管侵犯）'; best=['第一線全身性治療','cTACE + EBRT']; alt=['cTACE','HAIC']; }
+    g.basis='mUICC '+stage; const okb=best.filter(x=>!x.includes('不適用')); g.head=okb[0].split('（')[0]+(okb[1]?'、'+okb[1].split('（')[0]:''); g.list=['最佳選項：'+best.join('；')]; if(alt.length) g.list.push('替代選項：'+alt.join('；'));
+    if(C==='C'){ g.head='表格不適用（限 Child-Pugh A）'; g.list=['第一線治療表限 Child-Pugh A；Child-Pugh C 且在 Milan 內者評估肝移植，否則支持療法']; }
+    g.notes.push('第一線全身性治療：atezolizumab + bevacizumab 或 durvalumab + tremelimumab；不能用時 sorafenib 或 lenvatinib');
+    if(C!=='A' || ps>=2) g.notes.push('此表限 Child-Pugh A、無門脈高壓、ECOG 0–1；本例不完全符合，需個別調整');
+    out.push(g);
+  })();
+
+  /* 10. CNLC 中國 2024 */
+  (function(){
+    const g={id:'cnlc', name:'CNLC 中國', year:'2024', list:[], notes:[], src:'China Liver Cancer Guidelines 2024（Liver Cancer 2025;14:779–835）'};
+    let stage;
+    if(ps>=3 || C==='C'){ stage='IV'; g.list=['支持治療','肝移植','緩和治療']; g.head='支持治療；符合條件者肝移植'; }
+    else if(ehm){ stage='IIIb'; g.list=['全身性治療','TACE','放射線治療']; g.head='全身性治療'; }
+    else if(macro){ stage='IIIa'; g.list=['TACE，或 TACE + 全身性治療','全身性治療','切除','放射線治療']; g.head='TACE 或 TACE + 全身性治療'; }
+    else if(n>=4){ stage='IIb'; g.list=['TACE','切除','全身性治療']; g.head='TACE'; }
+    else if(n>=2 && mx>3){ stage='IIa'; g.list=['切除','TACE','切除 + 消融，或 TACE + 消融','肝移植']; g.head='切除，其次 TACE'; }
+    else if(n>=2 || mx>5){ stage='Ib'; g.list=['切除','TACE','消融，或 TACE + 消融','肝移植']; g.head='切除，其次 TACE'; }
+    else { stage='Ia'; g.list=['切除','消融','肝移植']; g.head='切除，其次消融'; }
+    g.basis='CNLC '+stage+' 期';
+    if(stage.startsWith('III')||stage==='IIb') g.notes.push('第一線全身性治療：atezolizumab + bevacizumab、sintilimab + bevacizumab biosimilar、camrelizumab + apatinib、donafenib、lenvatinib、tislelizumab、sorafenib、FOLFOX4');
+    out.push(g);
+  })();
+  /* 共同調整 */
+  out.forEach(g=>{
+    if(a.lt && ['easl','aasld','esmo','nccn'].includes(g.id)){ g.head='肝移植（失代償、可移植）'; g.list.unshift('失代償肝硬化且符合移植條件：肝移植為首選'); }
+    if(ps>=2 && ['tlca','jsh','apasl'].includes(g.id)) g.notes.unshift('這份流程不看體能狀態；本例 ECOG PS '+ps+'，積極治療需另外評估');
+  });
+  return out;
+}
+
+const OVERALL_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function mrecist(s){
+  const base=num(s.mb), cur=num(s.mc), nadIn=num(s.mn);
+  if(base===null||cur===null||base<=0) return null;
+  const ref = nadIn===null ? base : Math.min(base, nadIn);
+  const e=1e-9; let target;
+  if(cur===0) target='CR';
+  else if(ref===0 || cur >= ref*1.2 - e) target='PD';
+  else if(cur <= base*0.7 + e) target='PR';
+  else target='SD';
+  const nt=s.nt||'none'; let overall;
+  if(s.newles || target==='PD' || nt==='pd') overall='PD';
+  else if(target==='CR') overall = (nt==='sd') ? 'PR' : 'CR';
+  else overall = target;
+  return {target, overall, vsBase:(cur-base)/base*100, vsNadir: ref>0 ? (cur-ref)/ref*100 : null, ref};
+}
+/* ---------- 診斷標準：影像即可診斷，或需要切片（各指引） ---------- */
+/* d.dxBg：cir 肝硬化｜hbv 慢性 B 肝無肝硬化｜hcv 慢性 C 肝無肝硬化｜prior 曾有 HCC｜none 都沒有
+   d.dxSize：lt1｜ge1　　d.dxImg：typ 典型（nonrim APHE ＋ washout）｜atyp 不典型｜m LR-M｜tiv 靜脈內腫瘤
+   st：img 影像即可｜bx 需要切片｜mdt 追蹤或切片｜fu 追蹤 */
+function dxcrit(d){
+  const bg=d.dxBg, small=d.dxSize==='lt1', im=d.dxImg, out=[];
+  const liR = bg==='cir'||bg==='hbv'||bg==='prior';          /* LI-RADS 族群：AASLD、EASL */
+  const asia = bg==='cir'||bg==='hbv'||bg==='hcv';            /* 台灣、韓國的高危險群 */
+  const P=(id,name,year,st,head,pts,src)=>out.push({id,name,year,st,head,pts,src});
+
+  { let st,head; const pts=[];
+    if(!liR){ st='bx'; head='病理確診：沒有肝硬化也沒有慢性 B 肝時，影像條件的準確度不足'; }
+    else if(im==='m'){ st='bx'; head='LR-M 要切片'; pts.push('LR-M 幾乎都是惡性，但只有約三到四成是 HCC'); }
+    else if(im==='tiv'){ st='bx'; head='LR-TIV 建議切片'; pts.push('LR-TIV 是 HCC 的陽性預測值較低'); }
+    else if(small){ st='fu'; head='小於 1 cm：3–6 個月後以超音波與 AFP 追蹤'; pts.push('CT、MRI 對 <1 cm 病灶的診斷表現不佳','連續兩次以上追蹤都穩定，可回到每半年一次的監測'); }
+    else if(im==='typ'){ st='img'; head='LR-5 可直接診斷 HCC，不需要切片'; pts.push('LR-5 是 HCC 的機率 95–99%','10–19 mm：nonrim APHE 加 washout 或 threshold growth，或加兩項主要特徵；≥20 mm：nonrim APHE 加任一項主要特徵','多專科團隊仍可考慮對 LR-4、LR-5 切片，用來確認診斷或做分子分析'); }
+    else { st='mdt'; head='LR-4：多專科討論，3 個月內重做 CT／MRI 或直接切片；LR-3：3–6 個月後重做 CT／MRI'; pts.push('LR-4 是 HCC 的機率約 75%，LR-3 約 30%','診斷結果會馬上影響處置時，建議切片而不是等追蹤'); }
+    if(bg==='hbv') pts.push('沒有肝硬化的慢性 B 肝：文中驗證的是 HCC 風險中到高的病人（例如 PAGE-B ≥10）');
+    pts.push('AFP 或 liquid biopsy 不能單獨用來診斷 HCC');
+    P('aasld','AASLD 美國肝病研究學會','2023',st,head,pts,'Singal AG, et al. Hepatology 2023;78:1922–1965（採用 LI-RADS）');
+  }
+  { let st,head; const pts=[];
+    if(!liR){ st='bx'; head='要切片：非侵入性條件只適用於肝硬化、慢性 B 肝或曾有 HCC 的病人'; }
+    else if(im==='m'){ st='bx'; head='LR-M：流程圖走切片'; }
+    else if(im==='tiv'){ st='bx'; head='不符合非侵入性診斷條件時要切片'; pts.push('指引採用 LI-RADS 的 LR-TIV 類別，沒有另訂處置'); }
+    else if(small){ st='fu'; head='未達 LR-5 的大小門檻（10 mm），不能用影像診斷'; pts.push('追蹤方式這裡沒有整理，請看原文'); }
+    else if(im==='typ'){ st='img'; head='LR-5 可用影像診斷（LI-RADS CT/MR v2018 或 CEUS v2017）'; pts.push('多相位 CT 與動態 MRI 都可以，沒有優先順序','MRI 用 extracellular agent 優於 gadoxetic acid；過渡期或肝膽期的低訊號只算輔助特徵，不等於 washout','CEUS：nonrim APHE 加上晚出現（>60 秒）而且輕度的 washout'); }
+    else { st='bx'; head='不符合非侵入性診斷條件時要切片'; }
+    pts.push('切片時建議同時取非腫瘤的肝實質；不建議常規做分子分析');
+    P('easl','EASL 歐洲肝臟研究學會','2025',st,head,pts,'EASL Clinical Practice Guidelines. J Hepatol 2025;82:315–374');
+  }
+  { let st,head; const pts=[];
+    if(bg==='prior'){ st='mdt'; head='條文只列肝硬化與慢性 B、C 型肝炎，沒有另外寫曾有 HCC 的病人'; pts.push('有肝硬化或慢性 B、C 肝時，請改選那個背景'); }
+    else if(!asia){ st='bx'; head='沒有肝硬化，也沒有慢性 B、C 肝：可做切片'; }
+    else if(small){ st='fu'; head='小於 1 cm 而且無法確定惡性：每 3–6 個月追蹤超音波、AFP 及／或 PIVKA-II'; }
+    else if(im==='typ'){ st='img'; head='大於 1 cm、典型血管表現：不必切片就能診斷'; pts.push('CEUS、多相位 CT、MRI 或 EOB-MRI 都可以','指引仍鼓勵取得組織證明 (tissue proof)'); }
+    else { st='bx'; head='血管表現不典型：可做切片'; pts.push('不適合切片時，EOB-MRI 肝膽期低訊號或 CEUS Kupffer 期低灌流可作為替代的診斷依據'); if(im==='m'||im==='tiv') pts.push('指引沒有使用 LR-M、LR-TIV 的分類'); }
+    pts.push('切片結果不是 HCC：每 3–6 個月追蹤影像與 AFP、PIVKA-II，共 2 年，直到結節消失、變大或出現典型表現');
+    P('tlca','TLCA 台灣肝癌醫學會、GEST','2023',st,head,pts,'Teng W, et al. Liver Cancer 2024;13:468–486');
+  }
+  { let st,head; const pts=[];
+    if(bg==='none'){ st='mdt'; head='條文沒有寫明沒有慢性肝病的病人能不能只靠影像診斷'; pts.push('典型血管表現（動脈期顯影加門脈期 washout）在這份指引可用影像診斷，但條文沒有交代適用族群','AASLD 與 EASL 對這類病人都要求切片'); }
+    else if(im==='typ'){ st='img'; head='典型血管表現（動脈期顯影加門脈期 washout）：不論大小都可以用影像診斷'; pts.push('動態 CT、動態 MRI 或 CEUS 都可以','要先排除 high-flow 血管瘤、膽管癌與混合型肝癌'); }
+    else if(im==='atyp'){ st='mdt'; head='不典型：要再做進一步檢查'; pts.push('有動脈期顯影但沒有 washout：EOB-MRI 肝膽期低訊號可診斷 HCC；等訊號或高訊號要切片','沒有動脈期顯影而肝膽期低訊號：建議做 Sonazoid CEUS；≥1 cm 建議切片，用來區分早期 HCC 與 dysplastic nodule'); }
+    else { st='mdt'; head='指引沒有 LR-M、LR-TIV 的分類；典型血管表現以外的病灶要進一步檢查'; pts.push('要排除膽管癌與混合型肝癌'); }
+    P('apasl','APASL 亞太肝臟研究學會','2017',st,head,pts,'Omata M, et al. Hepatol Int 2017;11:317–370');
+  }
+  { let st,head; const pts=[];
+    if(bg==='none'){ st='bx'; head='不在高危險群（慢性 B 肝、慢性 C 肝、肝硬化）：以病理診斷'; }
+    else if(bg==='prior'&&im==='typ'){ st='img'; head='曾有 HCC：新出現或變大的結節有典型表現，不論大小都可診斷為復發'; pts.push('只有輔助特徵時，要加上變大才算'); }
+    else if(im==='m'||im==='tiv'){ st='bx'; head='影像不典型而難以確診時要切片'; pts.push('影像診斷條件不能用在 targetoid 表現或 T2 明顯高訊號的病灶'); }
+    else if(small){ st='fu'; head='小於 1 cm：6 個月內追蹤'; }
+    else if(im==='typ'){ st='img'; head='≥1 cm、APHE 加 washout：可診斷為 definite HCC'; pts.push('多相位 CT 或 MRI；用 hepatocyte-specific agent 時，肝膽期的低訊號也算 washout','病灶不能有 T2 明顯高訊號或 targetoid 表現','CEUS 是第二線：APHE 加上晚出現（≥60 秒）而且輕度的 washout，或 Kupffer 期 washout'); }
+    else { st='mdt'; head='靠輔助特徵歸為 probable HCC：3 個月內追蹤影像或切片；indeterminate：6 個月內追蹤影像或切片'; pts.push('沒有 APHE：要有一項偏惡性、一項偏 HCC 的輔助特徵；有 APHE 沒有 washout：一項輔助特徵即可'); }
+    pts.push('血管性疾病造成的肝硬化（Budd-Chiari、Fontan 相關肝病）常有類似 HCC 的良性增生結節，影像診斷要小心');
+    P('klca','KLCA-NCC 韓國','2022',st,head,pts,'2022 KLCA-NCC Korea Practice Guidelines. Clin Mol Hepatol 2022;28:583–705');
+  }
+  { let st,head; const pts=[];
+    const jp = bg==='cir'||bg==='hbv'||bg==='hcv';
+    if(bg==='prior'){ st='mdt'; head='演算法的對象是肝硬化與慢性 B、C 型肝炎，沒有另外寫曾有 HCC 的病人'; pts.push('有肝硬化或慢性 B、C 肝時，請改選那個背景'); }
+    else if(!jp){ st='mdt'; head='不在監測與診斷演算法的對象內'; pts.push('演算法從高危險群（肝硬化、慢性 B 肝、慢性 C 肝）的超音波監測開始，沒有寫其他背景的診斷條件'); }
+    else if(im==='m'||im==='tiv'){ st='mdt'; head='演算法沒有 LR-M、LR-TIV 的分類；影像無法判定良惡性時做 CEUS 或切片'; pts.push('EOB-MRI 與其他影像都無法判定結節的良惡性時，可能需要 CEUS 或肝切片'); }
+    else if(im==='typ'){ st='img'; head='動脈期顯影加門脈期或平衡期 washout：直接依 HCC 治療';
+      pts.push('原文對這個典型表現沒有另設大小下限','Dynamic CT、dynamic MRI、CEUS 都可以；都做得到時建議 EOB-MRI（CQ5，Strong，A）','EOB-MRI：門脈期低訊號算 washout；1 cm 以上、只在過渡期或肝膽期低訊號時，要先排除血管瘤 (cavernous hemangioma)'); }
+    else if(small){ st='fu'; head='小於 1 cm、沒有 washout：每 3 個月超音波追蹤';
+      pts.push('超音波看不到的病灶，改用 dynamic CT／MRI 每 3 個月追蹤','變大或腫瘤指標上升時，重做 dynamic CT／MRI'); }
+    else { st='mdt'; head='1 cm 以上、有顯影但沒有 washout：先做 EOB-MRI；仍無法判定時做 CEUS 或切片';
+      pts.push('CT 上富血管但沒有 washout：建議 EOB-MRI（CQ6，Weak，B）','動脈期不顯影的病灶：小於 1.5 cm 每 3 個月超音波追蹤；1.5 cm 以上做 EOB-MRI，肝膽期低訊號時考慮 CEUS、切片等（CQ7）');
+ }
+    pts.push('腫瘤指標 AFP、PIVKA-II、AFP-L3 是輔助診斷；小型 HCC 建議測兩種以上（CQ2，Strong，A）');
+    P('jsh','JSH 日本肝臟學會','2021',st,head,pts,'Clinical Practice Guidelines for Hepatocellular Carcinoma 2021 Version（第 5 版英文版），Japan Society of Hepatology；Chapter 1 Surveillance and Diagnosis');
+  }
+  return out;
+}
+
+if(typeof module!=='undefined') module.exports={dxcrit,enSummary,tumor,childPugh,albi,bclcIntl,bclcTw,diffReason,ajcc,burden,mrecist,guidelines};
+
+/* ====================================================================
+   HCC 治療路徑：依情境列出各指引的建議
+   ==================================================================== */
+const SCN = {
+  first:['首次治療','第一次治療怎麼選'],
+  adj:['根治治療後，無復發','要不要輔助治療、怎麼追蹤'],
+  rec:['切除／消融後復發','再治療的選擇'],
+  lt:['移植候選','橋接與降期'],
+  postlt:['移植後復發','切除、局部治療或 TKI'],
+  tace:['TACE 之後','重複、停止或換全身性治療'],
+  sys:['全身性治療之後','第二線以後']
+};
+const SRC = {
+  bclc:'Reig M, et al. BCLC strategy for prognosis prediction and treatment recommendations: The 2026 update. J Hepatol 2026;84:631–654',
+  aasld:'Singal AG, et al. AASLD Practice Guidance on prevention, diagnosis, and treatment of hepatocellular carcinoma. Hepatology 2023;78:1922–1965',
+  esmo:'Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment, and follow-up of patients with hepatocellular carcinoma. ESMO Open 2026。doi:10.1016/j.esmoop.2026.107771。括號內是證據等級與建議強度。',
+  klca:'2022 KLCA-NCC Korea Practice Guidelines for the Management of Hepatocellular Carcinoma. Clin Mol Hepatol 2022;28:583–705。括號內是證據等級與建議強度。',
+  tlca:'TLCA 2023 update（Liver Cancer，doi:10.1159/000537686）；TLCA management consensus guidelines for intermediate-stage HCC（Clin Mol Hepatol 2025，doi:10.3350/cmh.2025.0724）',
+  apasl:'Omata M, et al. Asia–Pacific clinical practice guidelines on the management of hepatocellular carcinoma: a 2017 update. Hepatol Int。doi:10.1007/s12072-017-9799-9',
+  cnlc:'China Liver Cancer Guidelines for the Diagnosis and Treatment of Hepatocellular Carcinoma (2024 Edition). Liver Cancer 2025。doi:10.1159/000546574',
+  jsh:'Clinical Practice Guidelines for Hepatocellular Carcinoma 2021 Version（第 5 版英文版），Japan Society of Hepatology。括號內是建議強度與證據等級。'
+};
+const GNAME = {bclc:['BCLC','2026'], aasld:['AASLD 美國肝病研究學會','2023'], esmo:['ESMO（Pan-Asian 改編版）','2025／2026'], klca:['KLCA-NCC 韓國','2022'], tlca:['TLCA 台灣肝癌醫學會','2023、2025'], apasl:['APASL 亞太肝臟研究學會','2017'], cnlc:['CNLC 中國','2024'], jsh:['JSH 日本肝臟學會','2021']};
+const card = (id, head, list, notes, basis) => ({id, name:GNAME[id][0], year:GNAME[id][1], head, list, notes:notes||[], basis:basis||'', src:SRC[id]});
+
+function core(s){
+  const t=tumor(s), cp=childPugh(s), a=bclcIntl(s,t,cp);
+  const macro=s.vi==='macro'||s.vi==='major', ehs=!!(s.n1||s.m1), ps=Number(s.ps||0), afp=num(s.afp);
+  const milan = !!t && !macro && !ehs && ((t.n===1&&t.max<=5)||(t.n<=3&&t.max<=3));
+  const upto11 = t ? t.n+t.max : null;
+  return {t, cp, a, macro, ehs, ps, afp, milan, upto11, C:cp.cls};
+}
+
+/* JSH 2021 治療演算法（CQ10–15）套到目前的腫瘤狀況 */
+function jshAlgo(k){
+  const {t,macro,ehs,C,afp}=k; if(!t) return null;
+  const r555 = !macro && !ehs && t.n<=5 && t.max<=5 && (afp===null || afp<=500);
+  if(C==='C') return (k.milan||r555) ? '肝移植（Milan 或 5-5-500 內）' : '超出移植條件：緩和治療';
+  if(ehs) return '藥物治療';
+  if(macro) return '可切除就切除；不可切除用全身性藥物治療';
+  if(t.n>=4) return '栓塞 (TACE／TAE)；其次 HAIC 或全身性藥物治療';
+  if(t.max<=3) return t.n===1 ? '切除或 RFA' : '切除或經皮消融';
+  return t.n===1 ? '切除' : '切除；其次栓塞';
+}
+
+function pathway(s){
+  const k=core(s), out={scn:s.scn, cards:[], alerts:[], head:'—', restage:null, need:null, k};
+  const {t,a,macro,ehs,ps,afp,milan,C}=k;
+  const poor = C==='C' || ps>=3;
+  const needT = ['first','rec','lt','tace'].includes(s.scn);
+  if(needT && !t){ out.need='請先在第 2 節填腫瘤顆數與最大徑'; return out; }
+  const stg = a ? a.stage : null;
+  const B = x => (t?('目前 '+(t.n===1?'單顆':t.n+' 顆')+'、最大 '+t.max+' cm；'):'')+'Child-Pugh '+C+'，ECOG '+(ps>=3?'3–4':ps)+(x?'；'+x:'');
+
+  /* ---------------- 首次治療 ---------------- */
+  if(s.scn==='first'){
+    out.cards = guidelines(s,t,k.cp,a).filter(g=>g.id!=='nccn');
+    const bc=out.cards.find(g=>g.id==='bclc');
+    out.head = 'BCLC '+stg+'：'+(bc&&bc.head ? bc.head : a.tx.split('。')[0].split('；')[0]);
+    out.restage={stage:stg, tx:a.tx};
+    return out;
+  }
+
+  /* ---------------- 根治治療後（沒有復發） ---------------- */
+  if(s.scn==='adj'){
+    const abl = s.adjPrior==='abl', b=B((abl?'消融後':'切除後')+(s.adjHigh?'，有高復發風險因子':''));
+    out.head='不做輔助全身性治療；定期影像追蹤';
+    out.cards.push(card('esmo','不建議輔助全身性治療',[
+      '切除或消融後，不建議用 TKI 或含免疫檢查點抑制劑的組合做輔助治療 [I, E]',
+      '追蹤：前 2 年每 3 個月做多相顯影 CT 或 MRI，之後每 6 個月，至少到 5 年；同時評估有沒有肝功能失代償 [III, A]'],[],b));
+    out.cards.push(card('aasld','2025 更新：臨床試驗以外不做輔助全身性治療',[
+      '2023 年版原本建議高復發風險者在切除或消融後用含免疫檢查點抑制劑的輔助治療（Level 2, Strong），依據是 IMbrave050 的期中分析',
+      'IMbrave050 追蹤到中位 35.1 個月的更新分析（J Hepatol 2026）：RFS 的好處沒有維持，HR 0.90',
+      'AASLD 2025 年的更新改為不建議在臨床試驗以外做輔助全身性治療；這一點依二手資料，更新版原文沒有取得',
+      '切除後每 3–6 個月做多相顯影 CT 或 MRI 追蹤復發（Level 3, Strong）',
+      '切除前的 neoadjuvant 全身性治療只在臨床試驗中進行（Level 2, Weak）'],
+      ['2023 年版列的高復發風險因子：腫瘤 >5 cm、超過 3 顆、微血管或大血管侵犯、分化不良'],b));
+    out.cards.push(card('bclc','流程中沒有輔助治療；病理高風險者考慮移植',[
+      '切除檢體有微血管侵犯 (microvascular invasion) 或衛星結節：是復發的預測因子，可據此考慮 ab initio 肝移植',
+      '對只有期中結果、存活資料還不成熟的第三期試驗，BCLC 2026 主張等最終結果再納入建議'],[],b));
+    out.cards.push(card('klca','不建議輔助 TACE、sorafenib 或化療',[
+      '根治治療後不建議用 TACE、sorafenib 或細胞毒性化療做輔助治療 (B1)',
+      '≤2 cm、沒有淋巴結或遠端轉移，根治治療（切除、RFA、PEI）後可考慮 CIK 細胞免疫治療 (A2)',
+      'HBV 相關 HCC 根治治療後，血中測得到 HBV DNA 者要考慮抗病毒治療，以降低復發 (B1)']
+      ,['HCV 相關 HCC：DAA 與復發風險的關係還不清楚 (C1)'],b));
+    out.cards.push(card('cnlc', s.adjHigh?'高復發風險者建議輔助 TACE':'高風險才建議輔助 TACE',[
+      '有高復發風險因子者建議術後輔助 TACE（evidence 1）：術前腫瘤破裂、>5 cm、多發、微血管侵犯或肉眼可見腫瘤栓、切緣陽性、分化不良、術後腫瘤指標沒有降到正常',
+      '有微血管侵犯者：HAIC（mFOLFOX）可減少復發並改善存活（evidence 1, B）',
+      'HBV 感染者長期用 nucleoside analog 抗病毒（evidence 1, A）',
+      '治療滿 2 年後追蹤間隔可拉長到 3–6 個月，建議終身追蹤（evidence 3, B）'],
+      ['這一點和歐美指引不同：ESMO 與 KLCA 都不建議輔助 TACE'],b));
+    out.cards.push(card('tlca','以 AFP、PIVKA-II 與影像追蹤',[
+      '連續測 AFP 與 PIVKA-II 有助於早期發現切除或移植後的復發（Statement 4-1）',
+      '消融後用 EOB-MRI 可早期評估 RFA 的效果，偵測復發的富血管 HCC 比多排 CT 好（Statement 4-3）'],[],b));
+    out.cards.push(card('jsh','比照超高危險群監測；病毒性肝炎者抗病毒治療',[
+      '切除或消融後的追蹤：比照初發 HCC 超高危險群的監測，用腫瘤指標與影像（CQ47，Strong，C）；超高危險群的監測是每 3–4 個月超音波與腫瘤指標，可併用 dynamic CT／MRI',
+      '病毒性肝炎相關的 HCC：抗病毒治療可能抑制復發並改善存活（CQ48，Weak，B）',
+      '切除前以改善預後為目的的術前治療：不建議（CQ25，Weak，C）'],
+      ['術後輔助化療的隨機試驗多數是陰性結果，這一版沒有建議其他輔助治療'],b));
+    out.cards.push(card('apasl','HBV 者抗病毒治療',['Nucleos(t)ide analog 可能降低 HBV 相關 HCC 根治治療後的復發 (B2)'],['這一版寫於免疫治療時代之前'],b));
+    if(s.hbv) out.alerts.push('HBV DNA 測得到：KLCA、CNLC、APASL 都建議抗病毒治療');
+    return out;
+  }
+
+  /* ---------------- 切除／消融後復發 ---------------- */
+  if(s.scn==='rec'){
+    const abl = s.recPrior==='abl', local = s.recPat==='local';
+    const b=B((abl?'消融後':'切除後')+(local?'局部復發':'肝內他處復發')+(macro?'，大血管侵犯':'')+(ehs?'，肝外轉移':'')+(milan?'；在 Milan 條件內':'；超出 Milan 條件'));
+    const sysNow = stg==='C', bsc = stg==='D';
+    out.restage={stage:stg, tx:a.tx};
+    out.head = bsc ? '最佳支持療法' : sysNow ? '全身性治療（依目前分期）' : (milan&&s.lt) ? '救援性肝移植 (salvage LT)' : milan ? '再切除或消融' : '經動脈治療，或降期後移植';
+    out.cards.push(card('aasld', bsc?'最佳支持療法':sysNow?'全身性治療':(milan&&s.lt)?'救援性肝移植':milan?'局部治療 (LRT)':'肝臟導向治療；降期成功者考慮移植',[
+      '切除後復發、仍在 Milan 條件內、可移植：肝移植是首選（Level 3, Strong）',
+      'AFP 明顯升高，或不適合移植：可以直接做局部治療 (LRT)（Level 3, Weak）',
+      '侷限在肝內但超出 Milan：肝臟導向治療，降期成功者考慮移植',
+      '有血管侵犯、肝外轉移或不適合 TACE：考慮全身性治療',
+      '輔助治療期間或剛結束就復發：視同 atezolizumab–bevacizumab 失敗，改用其他全身性治療'],
+      ['輔助治療後復發的建議是依既有資料外推與專家意見（Level 4, Weak）','輔助治療後復發的人腫瘤生物學可能較差，列入移植名單後先觀察一段時間可能有幫助'],b));
+    out.cards.push(card('bclc', (milan&&s.lt)?'可移植就優先移植':'依復發的位置、型態與目前分期決定',[
+      '切除或消融後的復發，依復發的位置與型態、以及能不能移植來決定；可以移植就優先，由 tumour board 做最後決定',
+      '重新分期後照該期的建議治療（treatment-stage migration）：目前相當於 BCLC '+stg+' 期',
+      '單顆 <5 cm 的復發：質子治療對 RFA、SBRT 對 RFA 的隨機試驗，存活都沒有差別',
+      '小型的晚期復發 (late recurrence)：切除與 RFA 併 cTACE 相比，存活沒有差別',
+      '極早期可以「先消融、等復發」，復發時仍在條件內再考慮移植'],
+      ['AFP >1,000 ng/mL 代表移植後復發風險過高'],b));
+    out.cards.push(card('esmo', abl?'消融後復發：SBRT、質子或近接治療可替代':'依目前分期治療',[
+      '不適合熱消融、或熱消融後復發的早期腫瘤（BCLC A）：SBRT、質子治療、影像導引 HDR 近接治療可作為替代 [II, B]',
+      '3–5 cm 的單顆腫瘤：可考慮熱消融併 TACE [II, B]',
+      '要不要切除或消融，要考量技術限制並由 MDT 討論 [III, A]'],
+      ['這份指引沒有為復發另立流程，其餘照目前的分期'],b));
+    out.cards.push(card('klca', (milan&&s.lt)?'救援性肝移植，條件同第一次移植':'依復發時間、殘肝功能與腫瘤條件選擇',[
+      '切除後復發：依復發的時間點、殘肝功能、體能、復發腫瘤的大小、位置與顆數選再治療的方式 (C1)',
+      '切除後復發可做救援性肝移植，適應症和第一次移植相同 (B1)',
+      '≤3 cm 的復發或殘存 HCC：質子治療的局部控制不劣於 RFA，存活與毒性沒有差別 (A2)',
+      '有 HCC 病史的人，新出現或變大的結節只要有典型影像表現，不論大小都可診斷為復發 (C1)'],[],b));
+    out.cards.push(card('cnlc','能切除就再切除',[
+      '復發的 HCC，手術切除的預後仍優於 RFA（evidence 2, B）'],['指引中關於復發的其他段落沒有逐條整理'],b));
+    out.cards.push(card('jsh','照初發的演算法：'+jshAlgo(k),[
+      '切除或消融後的復發：建議照初發 HCC 的治療演算法處理（CQ49，Strong，C）',
+      '演算法：1–3 顆且 ≤3 cm 切除或消融；>3 cm 以切除為第一線，2–3 顆時栓塞為第二線（CQ10、CQ11，Strong，A）',
+      '4 顆以上：栓塞為第一線，HAIC 或全身性藥物治療為第二線（CQ12，Strong，B）',
+      '有血管侵犯：可切除就切除，不可切除用全身性藥物治療（CQ15，Strong，B）；有肝外轉移：藥物治療（CQ14，Strong，A）',
+      'Child-Pugh C：在 Milan 或 5-5-500 內建議肝移植（CQ13，Strong，B）'],
+      ['1–3 顆、≤5 cm、難以切除或消融：可考慮 SBRT（CQ43，Weak，B）；不適合切除或消融的 HCC 可考慮粒子線治療（CQ44，Weak，B）'],b));
+    out.cards.push(card('apasl','Child-Pugh A：救援性肝移植是第二線選項',['Child-Pugh A 的 HCC 先由多專科團隊討論能否切除，肝移植可作為救援性的第二線治療 (B2)'],[],b));
+    if(local && abl) out.alerts.push('消融區邊緣的局部復發：可再消融；位置不適合時 ESMO 列 SBRT、質子或近接治療為替代');
+    if(sysNow) out.alerts.push('已有大血管侵犯或肝外轉移（BCLC C）：改看「首次治療」情境的全身性治療建議，或健保給付查詢');
+    return out;
+  }
+
+  /* ---------------- 移植候選：橋接與降期 ---------------- */
+  if(s.scn==='lt'){
+    const hiAfp = afp!==null && afp>1000;
+    const b=B((milan?'在 Milan 條件內':'超出 Milan 條件')+(afp!==null?'；AFP '+afp+' ng/mL':'')+(macro?'；大血管侵犯':'')+(ehs?'；肝外轉移':''));
+    out.restage={stage:stg, tx:a.tx};
+    out.head = (macro||ehs) ? '有血管侵犯或肝外轉移：不適合移植' : hiAfp ? 'AFP >1,000：先降到 <500 才考慮移植' : milan ? (s.ltWait?'列入移植；等候期間做橋接治療':'列入移植') : '先降期，成功後觀察 3–6 個月再移植';
+    const noLT = macro||ehs ? '有血管侵犯或肝外轉移：不符合 Milan 條件' : null;
+    out.cards.push(card('aasld', noLT||(milan?'等候時間長就做橋接治療':'降期到 Milan 內、觀察 3–6 個月後移植'),[
+      '評估中或已列入名單、肝功能儲備足夠、預期等候時間長：做局部橋接治療 (bridging)，降低退出名單的風險（Level 3, Strong）',
+      '橋接治療不指定哪一種局部治療，依腫瘤大小、位置與中心經驗選（Level 3, Weak）',
+      '不建議常規用全身性治療做橋接，但用過並不妨礙移植資格（Level 5, Weak）',
+      '起始腫瘤超出 Milan、符合 UNOS 降期條件：降到 Milan 內並觀察 3–6 個月後考慮移植（Level 2, Strong）',
+      'AFP >1,000 ng/mL：要降到 <500 才算降期成功（Level 2, Strong）',
+      '有臨床顯著門脈高壓或失代償肝硬化的早期 HCC、可移植者：肝移植是首選（Level 2, Strong）'],[],b));
+    out.cards.push(card('esmo', noLT||(milan?'符合 Milan：建議肝移植':'可考慮 UCSF 條件'),[
+      '符合 Milan 條件、預期復發率 <10% 且 5 年存活 70%：建議肝移植 [II, A]',
+      '超出 Milan 者可考慮 UCSF 條件 [III, B]；預期 5 年 OS >50% 時移植優於局部治療 [II, B]',
+      '預期等候超過 3 個月：可用 HDR 近接治療、SBRT、TACE、TARE 或熱消融做橋接 [III, B]；等候移植的小腫瘤，TARE 優於 TACE [II, A]',
+      '全身性治療（含免疫檢查點抑制劑）降期後、病灶侷限在肝內的可移植病人可考慮移植；距離最後一劑越近，急性排斥風險可能越高 [IV, C]',
+      '移植後不建議輔助抗癌治療 [IV, E]'],[],b));
+    out.cards.push(card('bclc', hiAfp?'AFP >1,000：移植禁忌':'擴大條件與降期由各地規範決定',[
+      'AFP >1,000 ng/mL 代表移植後復發風險過高，普遍視為移植禁忌，不論腫瘤負荷',
+      'Milan 是基準；部分超出 Milan 的 BCLC B 病人，降期成功且 AFP 低於當地門檻時，移植後結果可與 Milan 內相當',
+      '降期後 AFP 要降多少、維持多久才能移植，目前沒有定論',
+      '移植前的這類治療，BCLC 統稱 bridging therapy；捐肝短缺時可考慮活體捐贈，但要權衡捐贈者風險'],[],b));
+    out.cards.push(card('klca', noLT||(milan?'不適合切除、在 Milan 內：肝移植是首選':'降到 Milan 內後移植'),[
+      '不適合切除但在 Milan 條件內（單顆 ≤5 cm，或 ≤3 顆且每顆 ≤3 cm）：肝移植是首選 (A1)',
+      '移植時間無法預期時，建議做局部治療或 TACE (B1)',
+      '原本超出 Milan，經 TACE、RFA 等降到 Milan 內：移植的結果優於其他治療 (B1)',
+      '沒有明確血管侵犯或肝外轉移、其他有效治療都不適用時，少數情況可考慮擴大適應症 (C2)'],[],b));
+    { const r555 = !macro && !ehs && t.n<=5 && t.max<=5 && (afp===null||afp<=500), dec = C==='C'||!!s.decomp;
+      out.cards.push(card('jsh', noLT||((milan||r555) ? (dec?'符合條件：肝移植':'大小在條件內；JSH 的移植對象是失代償肝硬化') : '超出 Milan 與 5-5-500'),[
+      '移植適應症：Milan 內合併失代償肝硬化；或超出 Milan 但在 5-5-500 內，即腫瘤 ≤5 cm、≤5 顆、AFP ≤500 ng/mL，沒有遠端轉移與血管侵犯（CQ26，Strong，B）',
+      'Child-Pugh C：在 Milan 或 5-5-500 內建議肝移植（CQ13，Strong，B）',
+      '移植前的治療：沒有建議任何特定的移植前治療（CQ27，Weak，C）；橋接能不能降低退出名單或移植後復發，還沒有定論',
+      '本例'+(r555?'在':'不在')+' 5-5-500 內'+(afp===null?'（沒有填 AFP，只看大小與顆數）':'')],
+      ['CQ26 的英文條文句首寫的是 Hepatectomy，依題目與上下文應是肝移植，這裡照肝移植整理'],b)); }
+    out.cards.push(card('cnlc','降期成功後移植',[
+      '降期治療後接受移植者，存活和原本就在條件內的人相近（evidence 2, B）',
+      '體外放射治療可作為等候移植期間的橋接治療（evidence 2, B）',
+      '橋接治療能不能降低復發，證據有限（evidence 2, B）'],[],b));
+    if(!s.lt) out.alerts.push('第 2 節沒有勾「可做肝移植」：以上是移植候選人的建議');
+    return out;
+  }
+
+  /* ---------------- 移植後復發 ---------------- */
+  if(s.scn==='postlt'){
+    const sol = s.pltPat==='sol', late = s.pltTime==='ge1', hi = afp!==null && afp>=400;
+    const b='移植後'+(late?'滿 1 年以上':'1 年內')+'復發；'+(sol?'單一病灶':'多發或轉移')+(afp!==null?'；AFP '+afp+' ng/mL':'')+(s.pltTki?'；已用過 TKI':'');
+    out.head = poor ? '最佳支持療法' : sol ? (late?'切除，或局部治療':'個別討論：局部治療或 TKI') : (s.pltTki ? (hi?'TKI 之後：ramucirumab 等後線':'TKI 之後的後線治療') : 'TKI（sorafenib 或 lenvatinib）；避免免疫治療');
+    out.cards.push(card('esmo', sol&&late?'切除；也可做局部治療':sol?'1 年內的單一病灶沒有明確建議':'TKI 為第一線全身性治療',[
+      '移植滿 1 年後出現的單一轉移：建議切除 [IV, A]；也可依大小與位置做局部治療 [IV, B]',
+      '多發的肝內復發或轉移：TKI 可作為第一線全身性治療 [IV, B]',
+      'TKI 之後、AFP ≥400 ng/mL：可考慮 ramucirumab [IV, B]',
+      '因 HCC 接受移植的人，不常規建議把免疫抑制劑換成 mTOR inhibitor [I, D]'],[],b));
+    out.cards.push(card('aasld','不要用免疫檢查點抑制劑；sorafenib 或 lenvatinib',[
+      '移植後復發不建議用免疫檢查點抑制劑，移植肝喪失與死亡的風險增加（Level 4, Strong）',
+      '這群病人的第一線用 sorafenib 或 lenvatinib',
+      '移植後用多相顯影的腹部 CT 或 MRI 加胸部 CT 追蹤復發（Level 2, Strong）'],
+      ['免疫抑制：calcineurin inhibitor 與復發增加有關，mTOR inhibitor 可能有抗腫瘤作用；SiLVER 試驗整體沒有證明 sirolimus 改善長期無復發存活，Milan 內的次族群有改善'],b));
+    out.cards.push(card('klca','依復發時間、肝功能與腫瘤條件選擇',['移植後復發：依復發時間、肝功能、體能、腫瘤大小、位置與顆數選再治療的方式 (C1)'],[],b));
+    out.cards.push(card('jsh', sol?'可切除就切除':'藥物治療；沒用 mTOR inhibitor 者可加上',[
+      '移植後復發：可切除就切除，不可切除用藥物治療（CQ52，Weak，C）',
+      '還沒用 mTOR inhibitor 的病人可以加上（CQ52，Weak，C）',
+      '移植後以 mTOR inhibitor 管理可抑制 HCC 復發（CQ51，Weak，C）',
+      '移植後的追蹤：比照切除或消融後，用腫瘤指標與影像，照超高危險群的監測（CQ50，Strong，C）'],
+      ['和 ESMO 不同：ESMO 不常規建議改用 mTOR inhibitor'],b));
+    out.cards.push(card('cnlc','免疫抑制以 mTOR inhibitor 為主',[
+      '移植後用含 mTOR inhibitor（rapamycin、everolimus）的免疫抑制，與較少的復發轉移有關（evidence 2, B）',
+      '早期停用或不用類固醇、移植後早期降低 calcineurin inhibitor 劑量，與較低的復發率有關（evidence 3, B）'],
+      ['和 ESMO 不同：ESMO 不常規建議改用 mTOR inhibitor'],b));
+    out.alerts.push('移植後復發要避免免疫檢查點抑制劑（AASLD），這一點和一般晚期 HCC 的第一線不同');
+    return out;
+  }
+
+  /* ---------------- TACE 之後 ---------------- */
+  if(s.scn==='tace'){
+    const n2 = s.taceN==='2', resp=s.taceResp, beyond = k.upto11>11;
+    const b=B('已做 '+(n2?'2 次以上':'1 次')+' TACE；'+({or:'有客觀反應',none:'沒有明顯壞死或客觀反應',pd:'惡化'}[resp])+(macro?'；新出現大血管侵犯':'')+(ehs?'；新出現肝外轉移':'')+(s.taceLiver?'；肝功能變差':'')+(s.taceUns?'；瀰漫或無法選擇性插管':''));
+    const stop = macro || ehs || s.taceUns || s.taceLiver || (n2 && resp!=='or');
+    out.restage={stage:stg, tx:a.tx};
+    out.head = poor||stg==='D' ? '最佳支持療法' : stop ? '停止 TACE，改全身性治療' : resp==='or' ? '依需要重複 TACE (on-demand)' : '可再做一次；第二次後仍無明顯壞死就停止';
+    out.cards.push(card('esmo', (n2&&resp!=='or')?'第二次後仍無明顯壞死：停止 TACE':'用 mRECIST 評估；兩次無效就停',[
+      '做完第二次仍沒有達到明顯壞死 (substantial necrosis)：應停止 TACE [III, A]',
+      '用 mRECIST 評估局部治療的效果 [III, A]',
+      '不建議用預後分數來挑選第一次或重複 TACE 的病人（臨床試驗以外）[III, D]',
+      'TACE 併免疫治療加抗血管新生藥物（如 atezolizumab–bevacizumab、durvalumab–bevacizumab、pembrolizumab–lenvatinib）可以考慮，長期好處還沒確立 [I, C]；上述組合不可行時可併 lenvatinib [II, C]',
+      '全身性治療第一線：atezolizumab–bevacizumab 或 durvalumab–tremelimumab [I, A]'],[],b));
+    out.cards.push(card('klca', stop?'符合換治療的條件':'兩次以上無效才換治療',[
+      '第一次 TACE 起 6 個月內做了 2 次以上 on-demand TACE，出現下列任一情況就考慮換其他治療 (C1)：沒有客觀反應、新出現血管侵犯、新出現肝外轉移',
+      '預期 TACE 反應不完全的腫瘤可併體外放射治療 (B2)',
+      'cTACE 要用選擇性或超選擇性技術，從腫瘤供應動脈給藥 (B1)',
+      '殘肝功能足夠時，TARE 可替代 cTACE，生活品質較好、栓塞後症候群較少 (B2)'],[],b));
+    out.cards.push(card('tlca', (macro||ehs)?'出現血管侵犯或肝外轉移：全身性治療':(n2&&resp!=='or')?'TACE 無效：免疫治療為第一線':s.taceUns||beyond?'不適合 TACE：直接全身性治療':'TACE，可併全身性治療',[
+      'TACE 無效 (TACE-refractory，至少兩次 TACE 失敗) 的中期 HCC：建議免疫治療作為第一線，lenvatinib 或 sorafenib 為替代（2025 Statement 5）',
+      '不適合 TACE 的中期 HCC：第一線就用全身性治療（2025 Statement 3）',
+      '不適合 TACE 的情況：腫瘤負荷超出 up-to-11，或影像型態不利（2025 Statement 2）；本例顆數加最大徑＝'+(Math.round(k.upto11*10)/10)+(beyond?'，超出 up-to-11':'，在 up-to-11 內'),
+      '適合 TACE 的人，全身性治療併 TACE 可改善 PFS（2025 Statement 4）',
+      'Y90 TARE 可替代 TACE（2025 Statement 6）',
+      '以根治為目標的轉化 (curative conversion)：肝臟導向治療、全身性治療或併用之後接根治性治療（2025 Statement 8）'],
+      ['2023 年版 Statement 3-2：TACE 無效或不適合 TACE 者可考慮全身性治療'],b));
+    out.cards.push(card('jsh', (macro||ehs||(n2&&resp!=='or')) ? 'TACE 不應答 (TACE failure)：改藥物治療' : '兩次後改善不佳或出現新病灶，就判定不應答',[
+      'TACE 不應答的定義，符合任一項（CQ37，Weak，C）：做 2 次 TACE 後原病灶改善不佳或出現新的肝內病灶；出現血管侵犯或肝外轉移；腫瘤指標持續升高',
+      '不適合切除、移植、消融、TACE 等，而體能好、Child-Pugh A：建議藥物治療（CQ38，Strong，A）',
+      '栓塞併分子標靶藥物值得考慮（CQ36，Weak，B）',
+      'TACE 的療效用 dynamic CT 或 dynamic MRI 評估（CQ35，Strong，A）',
+      '4 顆以上：栓塞為第一線，HAIC 或全身性藥物治療為第二線（CQ12，Strong，B）'],
+      ['TACE／TAE 的對象：Child-Pugh A／B、富血管、4 顆以上或 1–3 顆但 >3 cm，無法手術也不適合消融（CQ33，Strong，A）'],b));
+    out.cards.push(card('bclc', stop?'Untreatable progression：轉到下一期的治療':'TACE 仍是 BCLC B 的標準',[
+      'Untreatable progression (UTP)：代表目前的策略失敗，即使影像上沒有惡化，也要轉到下一個 BCLC 分期的建議治療',
+      '腫瘤分布或肝功能使 TACE 無法有效執行時，直接進全身性治療',
+      '瀰漫、浸潤或兩葉廣泛的 BCLC B：建議全身性治療',
+      'TACE 仍是標準的經動脈治療，沒有 head-to-head 試驗證明其他方式的 OS 更好'],[],b));
+    out.cards.push(card('aasld','局部治療無效或不適合：全身性治療',[
+      'BCLC B、不適合局部治療或局部治療後惡化，肝功能保留（Child-Pugh A 或慎選的 B）、ECOG 0–1：給全身性治療（Level 1, Strong）',
+      '不建議在臨床試驗以外把 TACE 與 multikinase inhibitor 併用',
+      'TARE 可替代 TACE（Level 3, Strong）'],[],b));
+    out.cards.push(card('apasl','重複 TACE 無效：考慮其他治療',['不適合 TACE，或重複 TACE 沒有反應的病人，可考慮其他治療策略 (B2)'],[],b));
+    if(s.taceLiver) out.alerts.push('TACE 後肝功能變差本身就是該停的訊號；Child-Pugh 掉到 B 以後，全身性治療的選擇與健保給付都會受限');
+    return out;
+  }
+
+  /* ---------------- 全身性治療之後 ---------------- */
+  if(s.scn==='sys'){
+    const p=s.sysPrior, ici = p==='ab'||p==='dt'||p==='ni', hi = afp!==null && afp>=400;
+    const PN={ab:'atezolizumab–bevacizumab',dt:'durvalumab–tremelimumab',ni:'nivolumab–ipilimumab',len:'lenvatinib',sor:'sorafenib'}[p];
+    const b='第一線 '+PN+(s.sysWhy==='intol'?' 不耐受':' 後惡化')+'；Child-Pugh '+C+'，ECOG '+(ps>=3?'3–4':ps)+(afp!==null?'；AFP '+afp+' ng/mL':'');
+    if(s.sysLine==='3' || s.sysLine==='4'){
+      const l4 = s.sysLine==='4';
+      const U={ici:ici||!!s.u_ici, len:p==='len'||!!s.u_len, sor:p==='sor'||!!s.u_sor, rego:!!s.u_rego, cabo:!!s.u_cabo, ram:!!s.u_ram, pd1:!!s.u_pd1};
+      const UN={ici:'免疫治療組合',len:'lenvatinib',sor:'sorafenib',rego:'regorafenib',cabo:'cabozantinib',ram:'ramucirumab',pd1:'anti-PD-1 單方'};
+      const b3=(l4?'第四線以後':'第三線')+'；第一線 '+PN+'；用過 '+Object.keys(U).filter(x=>U[x]).map(x=>UN[x]).join('、')+'；Child-Pugh '+C+'，ECOG '+(ps>=3?'3–4':ps)+(afp!==null?'；AFP '+afp+' ng/mL':'');
+      const caboFit = U.sor && !U.cabo && !l4;
+      const left=[];
+      if(!poor){
+        left.push('臨床試驗：BCLC 2026 在第二線以後都把它放第一位');
+        if(!U.cabo) left.push(caboFit ? 'Cabozantinib：用過 sorafenib、之前不超過兩種全身性治療，正是 CELESTIAL 收的病人；目前唯一有第三期第三線資料的藥（OS 10.2 對 8.0 個月）'
+          : U.sor ? 'Cabozantinib：有 sorafenib 之後的第三期證據，但 CELESTIAL 只收之前不超過兩種全身性治療的病人，第四線以後沒有資料'
+          : 'Cabozantinib：第三期試驗只做在用過 sorafenib 的病人；沒用過 sorafenib 時，KLCA 列為可嘗試 (D1)、JSH 列為值得考慮');
+        if(!U.rego) left.push(U.sor ? 'Regorafenib：RESORCE 收的是能耐受 sorafenib、之後惡化的第二線病人（KLCA：sorafenib ≥400 mg/day 至少 3 週）；用在第三線以後沒有隨機試驗' : 'Regorafenib：試驗條件是先耐受 sorafenib；沒用過 sorafenib 時沒有第三期證據');
+        if(!U.ram){ if(hi) left.push('Ramucirumab：AFP ≥400 ng/mL 符合；REACH-2 是 sorafenib 之後的第二線'+(U.sor?'':'，這位沒用過 sorafenib')); else if(afp===null) left.push('Ramucirumab：只限 AFP ≥400 ng/mL，請在第 2 節填 AFP'); }
+        if(!U.len) left.push('Lenvatinib：免疫治療之後應該考慮 [ESMO IV, A]；sorafenib 之後 JSH 列為值得考慮，沒有證據');
+        if(!U.sor) left.push('Sorafenib：免疫治療之後可以考慮 [ESMO IV, B]，lenvatinib 之後 [IV, C]');
+        if(!U.ici && !U.pd1) left.push('免疫治療：nivolumab–ipilimumab 或 pembrolizumab，TKI 之後可以考慮（KLCA B1、TLCA 3-6）；CheckMate 040 允許之前用過多線治療');
+        else left.push('免疫治療再挑戰 (rechallenge)：BCLC 列為可以考慮，但不是經驗證的標準做法');
+        left.push('局部治療：門脈侵犯、沒有肝外轉移、肝功能保留時可考慮 HAIC（KLCA C2、JSH CQ41）；BCLC 列 TARE、EBRT 為可考慮');
+      }
+      out.left = left;
+      out.head = poor ? '最佳支持療法' : caboFit ? 'Cabozantinib，或臨床試驗' : '臨床試驗，或依序用還沒用過的藥';
+      out.cards.push(card('bclc', poor?'最佳支持療法':'第三線：cabozantinib；第二線以後優先臨床試驗',[
+        '治療流程圖的第三線只列 cabozantinib，接在 sorafenib 之後的第二線後面；本文說 cabozantinib 作為第三線也證明有效',
+        '第二線以後，臨床試驗仍是首選；無法參加時依 CUSE 架構選擇',
+        '序貫治療的可靠證據主要在 sorafenib 之後；免疫治療或 lenvatinib 之後的建議依第一、二期試驗、世代研究與專家共識',
+        '免疫治療再挑戰、TKI、局部治療（TARE、EBRT）或第二期試驗的組合可以考慮，但都不是經驗證的標準',
+        '能一線接一線治療，本身就是預後較好的標記，不代表某一種用藥順序能改善存活',
+        '有絕對禁忌或拿不到全身性治療時，可以在 CUSE 架構下考慮 TARE、EBRT，證據有限'],[],b3));
+      out.cards.push(card('aasld', poor?'最佳支持療法':'Cabozantinib 是唯一有第三期第三線資料的藥',[
+        'CELESTIAL（cabozantinib 對安慰劑）約 25% 的病人之前用過兩種全身性治療，是目前唯一評估第三線的第三期資料；OS 10.2 對 8.0 個月，PFS 與 ORR 也較好',
+        '「第二線以後」的建議：肝功能保留（Child-Pugh A 或慎選的 B）、ECOG 0–1，第一線惡化或不耐受時建議後線治療（Level 1, Strong）',
+        'Sorafenib 或 lenvatinib 之後：cabozantinib 或 regorafenib，AFP ≥400 ng/mL 可用 ramucirumab（Level 1, Strong）',
+        'Ipilimumab–nivolumab（CheckMate 040，第二期）：收用過 sorafenib 的病人，允許之前多線治療，ORR 32%',
+        '治療策略圖把第二、三線的部分選項畫成虛線，表示還需要更多研究'],['建議條文沒有另外列第三線或第四線的用藥順序'],b3));
+      out.cards.push(card('esmo', poor?'最佳支持療法':'把還沒用過的核准藥物依序使用 [III, A]',[
+        '免疫治療組合或 lenvatinib 之後，建議把所有核准的藥物依序使用 [III, A]',
+        'Sorafenib 之後：regorafenib 或 cabozantinib [I, A]；AFP ≥400 ng/mL 可考慮 ramucirumab [I, B]',
+        '第一線免疫治療之後：lenvatinib 應該考慮 [IV, A]，sorafenib 可以考慮 [IV, B]',
+        '全身性化療沒有證明改善存活，不建議 [II, D]',
+        '肝功能差或 ECOG ≥2（BCLC D）：最佳支持療法 [III, A]',
+        '骨轉移疼痛或腫瘤量大造成的肝痛：EBRT [III, A]／[II, A]'],['沒有另外寫第三線、第四線的條文'],b3));
+      out.cards.push(card('klca', poor?'不在後線治療的適應症內':'Cabozantinib（試驗含第三線，A1）；其餘屬可嘗試 (D1)',[
+        'Cabozantinib (A1)：第三期試驗收 sorafenib 後惡化、之前用過一到兩種全身性治療的病人，27% 是第三線；Child-Pugh A、ECOG 0–1',
+        'Sorafenib 後惡化的其他選項：regorafenib (A1)、AFP ≥400 用 ramucirumab (A1)、pembrolizumab (B1)、nivolumab–ipilimumab (B1)',
+        'Lenvatinib、atezolizumab–bevacizumab 或 durvalumab–tremelimumab 之後：其他核准的 TKI 與免疫治療都列為可嘗試 (D1)',
+        '門脈侵犯、沒有肝外轉移、肝功能保留，而第一、二線全身性治療失敗或無法使用：可考慮 HAIC (C2)'],['建議條文以第一線失敗後為對象，沒有另外寫第三線'],b3));
+      out.cards.push(card('jsh', poor?'不在藥物治療的適應症內':'第二線以後：regorafenib、ramucirumab、cabozantinib（sorafenib 之後才有證據）',[
+        'CQ40 的題目就是「第二線以後」：sorafenib 後惡化且可耐受 → regorafenib；AFP ≥400 ng/mL → ramucirumab；用過 sorafenib、全身性藥物治療後惡化 → cabozantinib；都限 Child-Pugh A（Strong，A）',
+        '流程解說：sorafenib 之後，lenvatinib 也值得考慮，但沒有證據',
+        '流程解說：atezolizumab–bevacizumab 之後，sorafenib、lenvatinib、regorafenib、ramucirumab、cabozantinib 值得考慮；lenvatinib 之後，sorafenib、regorafenib、ramucirumab、cabozantinib 值得考慮；都沒有證據支持',
+        '多發肝內病灶或血管侵犯、不適合切除、移植、局部治療與 TACE 的晚期 HCC：可做 HAIC（CQ41，Weak，B）'],['沒有規定第三線、第四線的先後順序'],b3));
+      out.cards.push(card('tlca','這份共識只寫到第二線',[
+        'Sorafenib 或 lenvatinib 後惡化、Child-Pugh A：regorafenib、cabozantinib、AFP ≥400 ng/mL 用 ramucirumab（2023 Statement 3-5）',
+        'Sorafenib 或 lenvatinib 不耐受或惡化：可考慮 nivolumab–ipilimumab、pembrolizumab（2023 Statement 3-6）'],['沒有第三線以後的條文'],b3));
+      out.cards.push(card('cnlc', poor?'不在後線治療的適應症內':'Apatinib（試驗含第二線以後）、regorafenib、ramucirumab、PD-1 抑制劑',[
+        'Apatinib：核准用於至少一線全身性治療失敗或不耐受的晚期 HCC（evidence 1, A）；第三期試驗收的是第二線或更後線的病人，OS 優於安慰劑',
+        '其他列在第二線的藥：regorafenib（用過 sorafenib，evidence 1, A）、ramucirumab（用過 sorafenib 且 AFP ≥400 μg/L，evidence 1, A）、pembrolizumab、camrelizumab、tislelizumab'],['部分藥物只在中國核准；沒有另外寫第三線的順序'],b3));
+      if(poor) out.alerts.push('Child-Pugh C 或 ECOG ≥3：各指引的後線治療都限肝功能保留、體能好的病人');
+      if(ps===2) out.alerts.push('ECOG 2：ESMO 把 ECOG ≥2 歸在最佳支持療法；AASLD 的後線建議限 ECOG 0–1');
+      if(l4) out.alerts.push('第四線以後沒有隨機試驗；CELESTIAL 只收之前不超過兩種全身性治療的病人。這裡列的是還沒用過的藥，不是指引排好的順序');
+      out.alerts.push('健保（藥品給付規定 115/12/23 版）：regorafenib、ramucirumab 只在 sorafenib 失敗後給付，而且只能擇一、不得互換；之後條文沒有第三線藥物。Cabozantinib 的給付只列腎細胞癌與甲狀腺癌。第三線以後是自費或臨床試驗');
+      if(C==='B') out.alerts.push('Child-Pugh B：後線試驗幾乎只收 Child-Pugh A，AASLD 只列「慎選的 Child-Pugh B」');
+      return out;
+    }
+    out.head = poor ? '最佳支持療法' : ici ? 'TKI：lenvatinib 或 sorafenib' : p==='sor' ? ('Regorafenib 或 cabozantinib'+(hi?'；AFP ≥400 可用 ramucirumab':'')) : 'Sorafenib，或其他已核准的藥物';
+    out.cards.push(card('esmo', poor?'最佳支持療法':ici?'Lenvatinib；sorafenib 也可以':p==='sor'?'Regorafenib 或 cabozantinib':'Sorafenib；所有核准藥物都可依序使用',[
+      '第一線免疫治療之後：lenvatinib 應該考慮 [IV, A]，sorafenib 可以考慮 [IV, B]',
+      '第一線 lenvatinib 之後：sorafenib 可以考慮 [IV, C]',
+      'Sorafenib 之後：regorafenib 或 cabozantinib [I, A]；AFP ≥400 ng/mL 可考慮 ramucirumab [I, B]',
+      '免疫治療組合或 lenvatinib 之後，建議把所有核准的藥物依序使用 [III, A]',
+      '全身性化療沒有證明改善存活，不建議 [II, D]',
+      '肝功能差或 ECOG ≥2（BCLC D）：最佳支持療法 [III, A]'],[],b));
+    out.cards.push(card('aasld', poor?'最佳支持療法':ici?'Sorafenib 或 lenvatinib':'Cabozantinib 或 regorafenib'+(hi?'，或 ramucirumab':''),[
+      '肝功能保留（Child-Pugh A 或慎選的 B）、ECOG 0–1，第一線惡化或不耐受：建議第二線治療（Level 1, Strong）',
+      'Atezolizumab–bevacizumab 或 durvalumab–tremelimumab 之後：不能進臨床試驗時首選 sorafenib 或 lenvatinib（Level 5, Weak）；也可用 cabozantinib、regorafenib 或 ipilimumab–nivolumab（Level 5, Weak）',
+      'Sorafenib 或 lenvatinib 之後：cabozantinib 或 regorafenib，AFP ≥400 ng/mL 可用 ramucirumab（Level 1, Strong）'],[],b));
+    out.cards.push(card('klca', p==='sor'?'Regorafenib、cabozantinib、ramucirumab 或免疫治療':'可嘗試其他已核准的藥物 (D1)',[
+      'Sorafenib 後惡化（Child-Pugh A、ECOG 0–1）：regorafenib（須耐受 sorafenib ≥400 mg/day 至少 3 週）(A1)、cabozantinib (A1)、AFP ≥400 用 ramucirumab (A1)、pembrolizumab (B1)、nivolumab–ipilimumab (B1)',
+      'Lenvatinib 後惡化：可嘗試 sorafenib、regorafenib、cabozantinib、ramucirumab（AFP ≥400）、atezolizumab–bevacizumab、durvalumab–tremelimumab、pembrolizumab、nivolumab–ipilimumab 或 nivolumab (D1)',
+      'Atezolizumab–bevacizumab 後惡化：可嘗試 sorafenib、lenvatinib、regorafenib、cabozantinib、durvalumab–tremelimumab 或 nivolumab–ipilimumab (D1)',
+      'Durvalumab–tremelimumab 後惡化：可嘗試 sorafenib、lenvatinib、regorafenib、cabozantinib、ramucirumab（AFP ≥400）或 atezolizumab–bevacizumab (D1)',
+      '門脈侵犯、沒有肝外轉移、肝功能保留，而第一、二線全身性治療失敗或無法使用：可考慮 HAIC (C2)'],[],b));
+    out.cards.push(card('bclc', p==='sor'?'Regorafenib、cabozantinib 或 ramucirumab':'沒有經驗證的標準第二線；優先臨床試驗',[
+      'Sorafenib 之後：regorafenib、cabozantinib，AFP >400 ng/mL 用 ramucirumab；cabozantinib 也有第三線的證據',
+      '第二線的隨機試驗只做在第一線用 sorafenib 的病人；免疫治療之後沒有跨國第三期試驗',
+      '第二線以後優先參加臨床試驗；免疫治療或 lenvatinib 之後的選擇依第一、二期試驗、世代研究與專家共識',
+      '免疫治療再挑戰、TKI、局部治療（TARE、EBRT）可以考慮，但都不是經驗證的標準第二線',
+      'Pembrolizumab 第二線：兩個試驗的統合分析顯示 OS 改善（HR 0.79）'],[],b));
+    out.cards.push(card('tlca', p==='sor'||p==='len'?'Regorafenib、cabozantinib、ramucirumab':'（這兩份共識沒有寫免疫治療後的第二線）',[
+      'Sorafenib 或 lenvatinib 後惡化、Child-Pugh A：regorafenib、cabozantinib、AFP ≥400 ng/mL 用 ramucirumab（2023 Statement 3-5；sorafenib 後 E1／R A，lenvatinib 後 E3／R B）',
+      'Sorafenib 或 lenvatinib 不耐受或惡化：可考慮 nivolumab–ipilimumab、pembrolizumab（2023 Statement 3-6）'],[],b));
+    out.cards.push(card('jsh', p==='sor' ? 'Regorafenib、ramucirumab（AFP ≥400）或 cabozantinib' : p==='len' ? 'Sorafenib、regorafenib、ramucirumab、cabozantinib 值得考慮（沒有證據）' : 'Sorafenib、lenvatinib、regorafenib、ramucirumab、cabozantinib 值得考慮（沒有證據）',[
+      'Sorafenib 後影像判定惡化、可耐受 sorafenib、Child-Pugh A：regorafenib（CQ40，Strong，A）',
+      'Sorafenib 後惡化或因副作用停藥、Child-Pugh A、AFP ≥400 ng/mL：ramucirumab（CQ40）',
+      '用過 sorafenib、全身性藥物治療後惡化、Child-Pugh A：cabozantinib（CQ40）',
+      '第一線是 atezolizumab–bevacizumab；因自體免疫疾病等共病不適用時用 sorafenib 或 lenvatinib（CQ39，Strong，A）',
+      '多發肝內病灶或血管侵犯、不適合切除、移植、局部治療與 TACE 的晚期 HCC：可做 HAIC（CQ41，Weak，B）',
+      '藥物治療的腫瘤反應用 RECIST 或 modified RECIST 評估（CQ42，Strong，A）'],
+      ['CQ40 的建議句只涵蓋 sorafenib 之後。藥物治療流程的解說另外寫：atezolizumab–bevacizumab 之後，sorafenib、lenvatinib、regorafenib、ramucirumab、cabozantinib 值得考慮；lenvatinib 之後，sorafenib、regorafenib、ramucirumab、cabozantinib 值得考慮；兩者都沒有證據支持','這一版早於 durvalumab–tremelimumab 等較新的第一線'],b));
+    out.cards.push(card('cnlc','Regorafenib、apatinib、ramucirumab 或 PD-1 抑制劑',[
+      '第二線：regorafenib、apatinib、ramucirumab（AFP ≥400 μg/L）、pembrolizumab、camrelizumab、tislelizumab',
+      'Regorafenib 用於 sorafenib 治療過的病人（evidence 1, A）'],['部分藥物只在中國核准'],b));
+    if(poor) out.cards.forEach(c=>{ if(c.id!=='esmo'&&c.id!=='aasld') c.head='Child-Pugh C 或 ECOG ≥3：不在第二線的適應症內'; });
+    if(ps===2) out.alerts.push('ECOG 2：ESMO 把 ECOG ≥2 歸在最佳支持療法；AASLD 的第二線建議限 ECOG 0–1');
+    out.alerts.push('健保（藥品給付規定 115/12/23 版）：regorafenib 與 ramucirumab（AFP ≥400）只在 sorafenib 失敗後給付；lenvatinib 或免疫治療失敗後沒有後線給付');
+    if(C==='B') out.alerts.push('Child-Pugh B：多數第二線試驗只收 Child-Pugh A，AASLD 只列「慎選的 Child-Pugh B」');
+    return out;
+  }
+  return out;
+}
+
+/* 追蹤與名詞：固定內容 */
+const FOLLOW = [
+  ['根治治療後（切除、消融）','ESMO：前 2 年每 3 個月做多相顯影 CT 或 MRI，之後每 6 個月，至少到 5 年 [III, A]。AASLD：切除後每 3–6 個月（Level 3, Strong）。CNLC：滿 2 年後可拉長到 3–6 個月，終身追蹤。JSH 2021：比照超高危險群的監測，每 3–4 個月超音波與腫瘤指標，可併用 dynamic CT／MRI（CQ47，Strong，C）。'],
+  ['局部或全身性治療中','ESMO：每 3–4 個月做動態 CT 或 MRI 評估惡化，同時看有沒有肝功能失代償 [III, A]。'],
+  ['移植後','AASLD：多相顯影腹部 CT 或 MRI 加胸部 CT（Level 2, Strong）。JSH 2021：比照切除或消融後的追蹤（CQ50，Strong，C）。'],
+  ['怎麼判定殘存或復發','ESMO：存活腫瘤定義為動脈期有顯影 [III, A]，局部治療後用 mRECIST [III, B]。KLCA：有 HCC 病史者，新出現或變大的結節只要影像典型，不論大小都可診斷為復發 (C1)。JSH 2021：TACE 與放射治療後用 dynamic CT 或 dynamic MRI（CQ35、CQ46），藥物治療用 RECIST 或 mRECIST（CQ42）。'],
+  ['腫瘤指標','TLCA：連續測 AFP 與 PIVKA-II 有助於早期發現切除或移植後的復發（Statement 4-1）。JSH 2021：治療前腫瘤指標偏高的人，治療後的數值是有效的療效指標（CQ3，Strong，B）。'],
+  ['分期時的肝外影像','JSH 2021：有肝外轉移危險因子者建議胸部 CT 與 FDG-PET；不適合 FDG-PET 時可做骨掃描；有神經學症狀或肺轉移時可用頭部 CT／MRI 篩檢腦轉移（CQ9，Weak，C）。']
+];
+const TERMS = [
+  ['Treatment-stage migration (TSM)','BCLC：因為共病、年齡、可行性、治療失敗、明顯反應或病人意願，改用其他分期的治療。'],
+  ['Untreatable progression (UTP)','BCLC：目前的策略失敗，即使影像沒有惡化，也轉到下一期的建議治療；最早是為 TACE 定義的，現在適用所有分期。'],
+  ['TACE 無效 (refractoriness)','KLCA：6 個月內 2 次以上 on-demand TACE 後，沒有客觀反應、新出現血管侵犯或肝外轉移。TLCA 2025：至少兩次 TACE 失敗。ESMO：第二次後仍無明顯壞死就停。JSH 2021：2 次 TACE 後原病灶改善不佳或出現新的肝內病灶、出現血管侵犯或肝外轉移、腫瘤指標持續升高，任一項成立（CQ37）。'],
+  ['Up-to-11','TLCA 2025：腫瘤顆數加最大徑（cm）超過 11，屬不適合 TACE 的腫瘤負荷。'],
+  ['Milan 條件','單顆 ≤5 cm，或 ≤3 顆且每顆 ≤3 cm，沒有血管侵犯或肝外轉移。'],
+  ['5-5-500','JSH 2021：腫瘤 ≤5 cm、≤5 顆、AFP ≤500 ng/mL，沒有遠端轉移與血管侵犯。'],
+  ['Salvage LT／ab initio LT','復發後才做的救援性移植；或切除後因病理高風險（微血管侵犯、衛星結節）而在復發前就安排移植。']
+];
+
+if(typeof module!=='undefined') Object.assign(module.exports,{pathway,core,jshAlgo,SCN,SRC,GNAME,FOLLOW,TERMS});
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const BLANK = {scn:'first',n:'',s1:'',s2:'',s3:'',vi:'none',n1:false,m1:false,ps:'0',bili:'',alb:'',inr:'',asc:'1',he:'1',cpManual:'A',decomp:false,lt:false,afp:'',adjPrior:'res',adjHigh:false,hbv:false,recPrior:'res',recPat:'intra',ltWait:true,pltTime:'ge1',pltPat:'sol',pltTki:false,taceN:'1',taceResp:'or',taceUns:false,taceLiver:false,sysPrior:'ab',sysWhy:'pd',sysLine:'2',u_sor:false,u_len:false,u_rego:false,u_cabo:false,u_ram:false,u_ici:false,u_pd1:false};
+const DEMO = Object.assign({}, BLANK, {scn:'tace',n:'4',s1:'4',taceN:'2',taceResp:'none'});
+const state = Object.assign({demo:true}, DEMO);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function build(){
+  $('scnSeg').innerHTML = Object.keys(SCN).map(k=>'<button type="button" role="radio" data-v="'+k+'">'+SCN[k][0]+'<small>'+SCN[k][1]+'</small></button>').join('');
+  $('fuOut').innerHTML = FOLLOW.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+  $('usedList').innerHTML = [['u_sor','Sorafenib'],['u_len','Lenvatinib'],['u_rego','Regorafenib'],['u_cabo','Cabozantinib'],['u_ram','Ramucirumab'],['u_ici','免疫治療組合<small>atezolizumab–bevacizumab、durvalumab–tremelimumab、nivolumab–ipilimumab</small>'],['u_pd1','Anti-PD-1 單方<small>pembrolizumab、nivolumab</small>']].map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('');
+  $('termOut').innerHTML = TERMS.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+}
+
+function render(){
+  const r=pathway(state), k=r.k, needT=['first','rec','lt','tace'].includes(state.scn);
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+  $('demoNote').hidden = !state.demo;
+  $('tumBox').hidden = !needT;
+  document.querySelectorAll('#qSec [data-scn]').forEach(d=>{ d.hidden = d.dataset.scn!==state.scn; });
+  $('qHint').textContent = SCN[state.scn][0];
+  $('usedBox').hidden = !(state.scn==='sys' && state.sysLine!=='2');
+  const fl={ab:'u_ici',dt:'u_ici',ni:'u_ici',len:'u_len',sor:'u_sor'}[state.sysPrior];
+  document.querySelectorAll('#usedList input').forEach(el=>{ const same=el.dataset.k===fl; el.disabled=same; el.closest('label').style.opacity=same?'.5':''; if(same) el.checked=true; else el.checked=!!state[el.dataset.k]; });
+  $('vScn').textContent = ({first:'首次治療',adj:'根治治療後',rec:'復發',lt:'移植候選',postlt:'移植後復發',tace:'TACE 之後',sys:'全身性治療後'})[state.scn];
+  $('vStage').textContent = (needT && k.a) ? k.a.stage : '—';
+  $('vDir').textContent = r.need ? '—' : r.head;
+  let h='';
+  if(r.need){ h='<p class="alert">'+esc(r.need)+'</p>'; }
+  else {
+    h='<article class="card res"><header><h3>'+esc(SCN[state.scn][0])+'<span>'+esc(SCN[state.scn][1])+'</span></h3></header><dl class="rules"><dt>方向</dt><dd><b>'+esc(r.head)+'</b></dd>'
+      +(r.restage?'<dt>目前分期</dt><dd>BCLC '+r.restage.stage+'　<span class="hint">'+(k.milan?'在 Milan 條件內':'超出 Milan 條件')+'</span></dd>':'')
+      +(r.cards[0]&&r.cards[0].basis?'<dt>條件</dt><dd>'+esc(Array.isArray(r.cards[0].basis)?r.cards[0].basis.join('；'):r.cards[0].basis)+'</dd>':'')+'</dl></article>';
+    if(r.left&&r.left.length) h+='<article class="card res"><header><h3>還沒用過、可以考慮的選項<span>依證據強弱排列，不是指引規定的順序</span></h3></header><ul style="margin:0;padding:0 12px 12px 30px;font-size:.9375rem;line-height:1.55;display:flex;flex-direction:column;gap:6px"><li>'+r.left.map(esc).join('</li><li>')+'</li></ul></article>';
+    h+=r.alerts.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
+  }
+  $('results').innerHTML=h;
+  const open = new Set([...document.querySelectorAll('#glOut details[open]')].map(d=>d.dataset.g));
+  $('glOut').innerHTML = r.cards.map(g=>{
+    const list=(g.list||[]).map(x=>typeof x==='string'?x:String(x));
+    return '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+esc(g.name)+' <small>'+esc(g.year)+'</small></span><span class="ghead">'+esc(g.head||'')+'</span></summary>'
+    +'<dl class="rules">'+(g.basis?'<dt>歸類</dt><dd>'+esc(Array.isArray(g.basis)?g.basis.join('；'):g.basis)+'</dd>':'')+'<dt>條文</dt><dd>'+(list.length>1?'<ol><li>'+list.map(esc).join('</li><li>')+'</li></ol>':esc(list[0]||''))+'</dd>'
+    +((g.notes||[]).length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>'; }).join('');
+  /* 依目前分期的首次治療建議 */
+  const showRs = !r.need && (state.scn==='rec'||state.scn==='tace'||state.scn==='lt') && k.t && k.a;
+  $('restageBox').hidden = !showRs;
+  if(showRs){
+    const gs=guidelines(state,k.t,k.cp,k.a).filter(g=>g.id!=='nccn');
+    $('restageOut').innerHTML='<p class="hint" style="margin:0 0 6px">目前相當於 BCLC '+k.a.stage+' 期。復發或惡化後重新分期，再照該期的建議治療。</p><ul class="rs">'+gs.map(g=>'<li><small>'+esc(g.name)+' '+esc(g.year)+'</small>'+esc(g.head||'')+'</li>').join('')+'</ul>';
+  }
+}
+
+function summaryText(){
+  const r=pathway(state);
+  if(r.need) return r.need;
+  const L=['HCC 治療路徑｜'+SCN[state.scn][0]+'：'+r.head];
+  if(r.cards[0]&&r.cards[0].basis) L.push('條件：'+(Array.isArray(r.cards[0].basis)?r.cards[0].basis.join('；'):r.cards[0].basis));
+  if(r.restage) L.push('目前分期：BCLC '+r.restage.stage);
+  L.push('各指引：'); r.cards.forEach(g=>L.push('- '+g.name+' '+g.year+'：'+(g.head||'')));
+  if(r.left&&r.left.length){ L.push('還沒用過、可以考慮的選項：'); r.left.forEach(x=>L.push('- '+x)); }
+  r.alerts.forEach(x=>L.push('※ '+x));
+  return L.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ const keep=state.scn; Object.assign(state, BLANK, {demo:false, scn:keep}); syncInputs(); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

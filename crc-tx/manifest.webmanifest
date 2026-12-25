@@ -1,0 +1,25 @@
+{
+ "name": "大腸直腸癌治療路徑",
+ "short_name": "大腸癌治療",
+ "description": "大腸直腸癌治療路徑：初次治療、內視鏡切除後、直腸術前治療後、輔助治療、第四期各線、術後復發；依 JSCCR、CSCO、ESMO 指引。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#6b3a17",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/crc-tx-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/crc-tx-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高血壓：分級、目標與健保給付</title>
+<meta name="description" content="高血壓：台灣 2022 指引的分級、起始門檻、目標、依共病選藥，與相關健保給付條文。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/htn-180.png">
+<link rel="icon" href="../icons/htn-192.png">
+<meta name="theme-color" content="#8a2f3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>高血壓：分級、目標與健保給付</h1>
+  <p>台灣 2022 指引的血壓分級、起始藥物門檻、目標、依共病選藥、阻抗性高血壓；相關健保給付條文</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:.85fr 1.05fr 1.3fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-nhi">
+  <h2 id="h-nhi"><span class="hn"></span>健保給付 <span class="hint">NHI reimbursement</span></h2>
+  <p class="hint" id="nhiHead"></p>
+  <div id="nhiOut" class="sec"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引建議 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 高血壓：台灣 2022 指引分級、起始門檻、目標、健保給付 ---------- */
+const H_VER = '藥品給付規定 115/12/23 版';
+const H_SRC = {
+  tw22:'2022 Guidelines of the Taiwan Society of Cardiology and the Taiwan Hypertension Society for the Management of Hypertension. Acta Cardiol Sin 2022. doi:10.6515/ACS.202205_38(3).20220321A',
+  ths26:'2026 THS guidelines for the management of hypertension in older adults. J Formos Med Assoc 2026. doi:10.1016/j.jfma.2026.09.040（只讀到摘要；重點另見 Hypertens Res 2026. doi:10.1038/s41440-026-02790-7）',
+  intl:'轉述自評論文章（不是指引原文）：2025 AHA/ACC high blood pressure guideline: a commentary from the European Renal Best Practice. Nephrol Dial Transplant 2026. doi:10.1093/ndt/gfag055'
+};
+function htnGrade(sbp, dbp){
+  if(sbp===null||dbp===null) return null;
+  if(sbp>=140||dbp>=90) return {g:'g2', zh:'第 2 級高血壓', s:'第 2 級', def:'≥140 或 ≥90'};
+  if(sbp>=130||dbp>=80) return {g:'g1', zh:'第 1 級高血壓', s:'第 1 級', def:'130–139 或 80–89'};
+  if(sbp>=120) return {g:'el', zh:'血壓偏高', s:'偏高', def:'120–129 且 <80'};
+  return {g:'nl', zh:'正常血壓', s:'正常', def:'<120 且 <80'};
+}
+function htnCalc(s){
+  const sbp=num(s.sbp), dbp=num(s.dbp), age=num(s.age), G=htnGrade(sbp,dbp), nd=parseInt(s.nd,10);
+  const old = age!==null && age>=65;
+  const hr=[]; if(s.cad) hr.push('冠狀動脈疾病'); if(s.stroke) hr.push('中風'); if(s.pad) hr.push('周邊動脈疾病'); if(s.ckd) hr.push('慢性腎臟病'); if(s.hmod) hr.push('高血壓引起的器官損傷 (HMOD)'); if(s.rf3) hr.push('危險因子 ≥3 項');
+  const lowThr = hr.length>0 || s.hf || old;
+  const thrWhy = hr.concat(s.hf?['心衰竭']:[], old?['≥65 歲']:[]);
+  const thr = s.preg ? [140,90] : lowThr ? [130,80] : [140,90];
+  const tgt = s.preg ? [140,90] : [130,80];
+  const tgtTxt = '<'+tgt[0]+'/'+tgt[1];
+  const above = G && (sbp>=thr[0]||dbp>=thr[1]), atT = G && sbp<tgt[0] && dbp<tgt[1];
+  const combo = G && (sbp-tgt[0]>=20 || dbp-tgt[1]>=10);
+  const resistant = nd>=4 || (nd===3 && G && !atT && s.opt);
+  const tRows=[];
+  if(s.preg){ tRows.push(['懷孕','原有高血壓：藥物治療目標 <140/90（COR I, LOE A）。妊娠高血壓：≥140/90 開始藥物（I, C）。SBP >170 或 DBP >110 是急症，要住院（I, C）。']); }
+  else {
+    tRows.push(['通用目標','<130/80，以居家血壓 722 平均為準（COR I, LOE A）。']);
+    if(s.cad||s.stroke||s.pad||s.rf3) tRows.push(['SBP <120','已有 ASCVD 或高心血管風險，耐受得了可以考慮（IIa, B）；出現器官灌流不足的徵象就放寬（IIb, C）。']);
+    if(s.cad) tRows.push(['冠狀動脈疾病','<130/80（I, A）。']);
+    if(s.stroke) tRows.push(['中風','恢復期先 <140/90（I, B）；慢性期多數病人考慮 <130/80（IIa, A）。']);
+    if(s.dm) tRows.push(['糖尿病','<130/80，居家或標準診間血壓（I, B）。']);
+    if(s.ckd) tRows.push(['慢性腎臟病','未透析：SBP <130（I, B）；耐受良好可考慮 <120（IIb, B）。蛋白尿沒有另訂目標。']);
+    if(s.hf) tRows.push(['心衰竭','SBP ≥130 開始藥物、目標 SBP <130（I, C）。']);
+    if(old) tRows.push(['≥65 歲','SBP ≥130 開始藥物、目標 SBP <130（I, B）。']);
+    if(s.anti) tRows.push(['使用抗血栓藥','<130/80，降低顱內出血風險（I, B）。']);
+  }
+  const rows=[];
+  rows.push(['分級', G ? G.zh+'（'+G.def+' mmHg）；居家與診間用同一組切點，沒有居家血壓才用標準診間測量' : '填入收縮壓與舒張壓']);
+  if(G && s.bpm==='office') rows.push(['量測','診斷與分級以居家血壓 (HBPM) 為主；診間血壓沒有照標準流程量，不建議拿來診斷或調藥（COR III, LOE C）。']);
+  rows.push(['起始藥物門檻', s.preg ? '≥140/90（妊娠高血壓；I, C）' : lowThr ? '≥130/80（'+thrWhy.join('、')+'）' : '≥140/90（低風險：沒有 ASCVD、HMOD，危險因子 <3 項；I, A）']);
+  rows.push(['目標', tgtTxt+(s.preg?'（懷孕）':'（居家血壓）')]);
+  let short, long; const alerts=[];
+  if(!G){ short='先填血壓'; long='填入血壓後，會給分級、起始藥物門檻與目標。建議用居家血壓 722 平均：連續 7 天、早晚各一次、每次量 2 下。'; }
+  else if(nd===0){
+    if(above){ short = combo ? '起始合併治療' : '開始藥物'; long = '血壓 '+sbp+'/'+dbp+' 已達起始門檻 ≥'+thr[0]+'/'+thr[1]+'：生活型態 (S-ABCDE) 加藥物治療。'+(combo ? '比目標高出 ≥20/10 mmHg，建議一開始就合併兩種藥，最好是單錠複方（I, B）。' : '可從單一藥物開始；也可考慮半劑量的起始合併（IIa, B）。')+'開始或調藥後 2 週量一輪 722。'; }
+    else if(G.g==='g1'){ short='先生活型態'; long='第 1 級、低風險：先做生活型態改變 (S-ABCDE)，血壓到 ≥140/90 再開始藥物。每月量一輪 722 追蹤。'; }
+    else if(G.g==='el'){ short='生活型態'; long='血壓偏高：做生活型態改變 (S-ABCDE)，每 6 個月量一輪 722。'; }
+    else { short='每年追蹤'; long='正常血壓：每年量一輪 722。'; }
+  } else if(atT){
+    short='達標，續用'; long='血壓 '+sbp+'/'+dbp+' 已達目標 '+tgtTxt+'。維持治療，每 3 個月量一輪 722。'+(sbp<=tgt[0]-20 && dbp<=tgt[1]-10 ? '居家平均已低於目標 ≥20/10 mmHg，可考慮減量：一次只把一種藥減半，至少隔 2 週再減下一步（IIb, C）。' : '');
+    if(nd>=4) long+='需要 4 種以上藥物才控制住，仍屬阻抗性高血壓，建議查次發性原因。';
+  } else if(resistant){
+    short='阻抗性高血壓'; long='3 種藥到最佳劑量仍 ≥130/80，或需要 4 種以上：屬阻抗性高血壓。先把利尿劑調到最佳，再加 MRA（spironolactone 25–50 mg；I, B）；查次發性原因，尤其原發性醛固酮症；可評估腎動脈交感神經阻斷術（IIa, B）。';
+  } else if(nd===3){ short='排除假性阻抗'; long='已用 3 種藥仍未達標：先排除假性阻抗（用居家或 24 小時血壓排除白袍效應、確認量測方式、服藥順從性、鹽分、酒精、NSAID），並把劑量調到最佳。'+(s.diu?'':'三種藥裡應包含利尿劑。'); }
+  else { short='加藥或複方'; long='血壓 '+sbp+'/'+dbp+' 未達目標 '+tgtTxt+'：確認服藥與量測後加上另一類第一線藥，最好用單錠複方。依居家血壓調整：晚上控制不好換長效藥，早上控制不好改睡前服用，整天都高就加藥（IIa, B）。每月量一輪 722。'; }
+  if(s.preg) alerts.push('懷孕：ACEI、ARB、DRI、ARNI、MRA 應避免或停用（COR III）；首選 methyldopa、labetalol、nifedipine（I, C）。');
+  if(G && (sbp>150||dbp>110) || resistant || (age!==null&&age<30&&G&&(G.g==='g1'||G.g==='g2'))) alerts.push('建議篩檢原發性醛固酮症 (ARR)：血壓持續 >150/110、阻抗性高血壓、低血鉀、腎上腺腫塊、30 歲前發病或有早發家族史。');
+  if(s.dm&&!lowThr&&!s.preg&&G&&G.g==='g1'&&nd===0) alerts.push('糖尿病的目標是 <130/80；讀到的條文沒有為糖尿病另列起始門檻，這裡把糖尿病當一項危險因子，沒有自動把門檻降到 130/80。');
+  if(G&&(sbp>=180||dbp>=120)) alerts.push('血壓 ≥180/120：先確認有沒有急性器官損傷的症狀（胸痛、喘、神經學症狀、視力變化）；這一則是一般臨床提醒，不是指引條文。');
+  const drug=[];
+  if(s.dm) drug.push('糖尿病：ACEI、ARB、SGLT2 抑制劑。');
+  if(s.ckd) drug.push('慢性腎臟病：RAS 抑制劑是首選，不論有無糖尿病（I, A）；eGFR <30 用 loop 利尿劑；3b 期開始 ACEI／ARB 後 2 週內查 eGFR 與鉀；鉀 >5.0 或 eGFR <30 時加 MRA 是相對禁忌。');
+  if(s.cad) drug.push('冠狀動脈疾病：β-blocker、ACEI／ARB、長效 CCB。');
+  if(s.hf) drug.push('心衰竭：ACEI、ARB、ARNI、β-blocker、MRA、thiazide、loop 利尿劑、SGLT2 抑制劑。');
+  if(s.stroke) drug.push('中風次級預防：ACEI、ARB、利尿劑或 CCB 為第一線（IIa, B）。');
+  if(s.hmod) drug.push('左心室肥厚：ACEI、ARB、ARNI、CCB、thiazide。');
+  if(s.preg) drug.push('懷孕：methyldopa、labetalol、nifedipine（I, C）；ACEI、ARB、DRI、ARNI、MRA 避免。');
+  if(!drug.length) drug.push('沒有特定共病：五大類第一線藥都可以用。');
+  const gl=[{id:'tw22', name:'台灣心臟學會／高血壓學會', year:'2022', head:(G?G.zh+'；':'')+'目標 '+tgtTxt, basis: G ? '血壓 '+sbp+'/'+dbp+'；'+(thrWhy.length?thrWhy.join('、'):'低風險') : '尚未填血壓', list:[
+      '居家血壓平均 ≥130/80 就診斷高血壓（COR I, LOE B）；診斷、分級、治療門檻與目標都以居家血壓為基礎（I, B）。',
+      '722 量法：連續 7 天（至少 4 天）、每天早晚 2 個時段、每次量 2 下、間隔 1 分鐘，心房顫動量 3 下（I, B）。',
+      '起始藥物：低風險（沒有 ASCVD、HMOD，危險因子 <3 項）≥140/90；其他人 ≥130/80（I, A）。',
+      '目標：所有高血壓病人 <130/80（I, A）；已有 ASCVD 或高心血管風險、耐受得了可考慮 SBP <120（IIa, B）。',
+      '五大類第一線藥：ACEI、ARB、β-blocker、CCB、thiazide 類利尿劑（I, B）。比目標高 ≥20/10 mmHg 就起始合併治療，最好用單錠複方（I, B）。',
+      'Direct renin inhibitor 不可與 ACEI 或 ARB 併用（COR III, LOE A）；ACEI 不與 ARB 併用。'],
+    notes:['生活型態 S-ABCDE：鈉 2–4 g/天、限酒、BMI 20–24.9、戒菸（含電子菸）、DASH 飲食、每週 5–7 天各 ≥30 分鐘中等強度有氧運動。','阻抗性高血壓：3 類藥最佳劑量仍 ≥130/80，或需要 4 類以上；5 種以上（含利尿劑）仍未控制叫 refractory。處理：先調利尿劑，再加 MRA（I, B）；腎動脈交感神經阻斷術是合理選項（IIa, B）。','追蹤：開始或調藥後 2 週量一輪 722；未達標每月、達標每 3 個月。','這張卡由擷取工具讀 PMC 全文前 40 萬字元（正文）後整理，未逐字核對。'], src:H_SRC.tw22},
+    {id:'tw22d', name:'台灣心臟學會／高血壓學會：用藥選擇', year:'2022', head: drug.length===1 ? drug[0].split('：')[0]+'的用藥' : '依共病選藥（'+drug.length+' 項）', basis:'依勾選的共病', list:drug,
+    notes:['β-blocker 適合冠心病、心肌梗塞後、靜止心跳 ≥80、甲狀腺亢進、主動脈剝離；選長效的。','Spironolactone 是第二線，常用 25–50 mg/天；eplerenone 選擇性較高、抗雄性素副作用較少。','α-blocker 是第二線，可用於阻抗性高血壓；NYHA III–IV 的 HFrEF 不適合。','Thiazide 與 thiazide-like 都是第一線，沒有直接比較的試驗；用低劑量減少電解質問題。'], src:H_SRC.tw22}];
+  if(old) gl.push({id:'ths26', name:'台灣高血壓學會：高齡高血壓', year:'2026，只讀到摘要', head: age>=80 ? '≥80 歲：SBP <130 是 conditional 建議' : '65–79 歲：SBP <130 是 strong 建議', basis:age+' 歲', list:[
+      '65–79 歲一般高齡者：SBP <130（strong recommendation）。',
+      '≥80 歲：SBP <130（conditional recommendation）。',
+      '高風險的高齡者可考慮更積極的 SBP <120（conditional recommendation）；適用條件要看全文。',
+      '量測用驗證過的示波式血壓計與 7-2-2 居家血壓；生活型態用 SP-ABCDE。',
+      '用藥個別化、避免過度治療，衰弱的高齡者尤其要注意；有明確的減藥考量，並有姿勢性低血壓、心房顫動、認知功能與阻抗性高血壓專章。'],
+    notes:['共 63 條建議，用 GRADE 分級。這裡只依摘要整理，沒有讀到全文與各條文。'], src:H_SRC.ths26});
+  gl.push({id:'intl', name:'AHA/ACC 2025、ESC 2024、ESH 2023', year:'經評論文章轉述', head:'三份指引的共同目標：<130/80', basis:'國際指引對照', list:[
+      'AHA/ACC 2025：≥130/80 就是高血壓。心血管高風險（已有 CVD、CKD、糖尿病，或 PREVENT 10 年風險 ≥7.5%）建議用藥；非高風險者生活型態調整後仍未改善，用藥也合理。目標至少 SBP <130，鼓勵做到 <120。',
+      'AHA/ACC 2025：第 1 級（130–139／80–89）可以從單一第一線藥開始並密切追蹤；有 CKD 或第 2 型糖尿病時用 ACEI 或 ARB。',
+      'ESC 2024：≥140/90 診斷後開始用藥；130–139／80–89 的高風險病人（CKD、CVD、HMOD、糖尿病、家族性高膽固醇血症，或 SCORE2 10 年風險 >10%）也開始用藥。',
+      'ESH 2023：目標一般 <130/80，較年輕（<65 歲）尤其如此；不主動追求診間 SBP <120 或 DBP <70。',
+      '三份都建議起始用每日一次的單錠複方，衰弱或有症狀的姿勢性低血壓除外；鈉 <2300 mg/天，理想 <1500 mg/天。'],
+    notes:['阻抗性高血壓的做法一致：先處理順從性與假性阻抗，真的阻抗就加 MRA。','這張卡的內容來自一篇公開取用的評論文章，不是三份指引的原文。'], src:H_SRC.intl});
+  /* 健保 */
+  const nhi=[
+    {id:'first', name:'五大類第一線降壓藥', sec:'第 2 節', st:'info', tag:'沒有另訂條件', why:'給付規定沒有對 ACEI、ARB、CCB、thiazide 類利尿劑、β-blocker 用於高血壓另訂條件，依藥品許可證適應症處方。', rules:[
+      '全文檢索「高血壓」，心血管藥物只出現在下面幾個品項；一般降壓藥與單錠複方沒有專屬條文。',
+      'Atorvastatin＋amlodipine 複方（Caduet、Dualpress）屬降血脂藥，適用降膽固醇藥物給付規定表二。',
+      '腎動脈交感神經阻斷術屬處置與特材，不在藥品給付規定內，這裡沒有收錄。']},
+    {id:'epl', name:'Eplerenone', sec:'2.9.1', st: s.hf ? 'chk' : 'no', why: s.hf ? '限 spironolactone 無法耐受的心衰竭病人，請確認符合下列條件之一。' : '只給付心衰竭；用在阻抗性高血壓不在給付範圍。', rules:[
+      '限對 spironolactone 無法耐受的個案：心肌梗塞後的心衰竭；或 NYHA 第 II 級以上的慢性心衰竭合併左心室收縮功能不全（LVEF ≤30%）的成人。']},
+    {id:'ami', name:'Amiloride 單方口服', sec:'2.9.2', st:'no', why:'限 Liddle\'s syndrome，要事前審查。', rules:[
+      '限 Liddle\'s syndrome 病人，經事前審查核准後使用。',
+      '送審要附高血壓、高血鈉、低血鉀、偏鹼（如 serum bicarbonate 偏高）、aldosterone 偏低或正常、renin activity 偏低的病歷資料。']},
+    {id:'meto', name:'Metoprolol succinate 23.75 mg', sec:'2.7', st: s.hf ? 'ok' : 'no', why: s.hf ? '限慢性心衰竭；這位病人有心衰竭。' : '這個劑量（如 Betaloc ZOK 25 mg）限慢性心衰竭。', rules:['限用於慢性心衰竭病患。']},
+    {id:'arni', name:'Sacubitril＋valsartan', sec:'2.14', st: s.hf ? 'chk' : 'no', why: s.hf ? '限慢性收縮性心衰竭，請確認 LVEF 與先前用藥條件。' : '只給付慢性收縮性心衰竭，高血壓不在給付範圍。', rules:[
+      'NYHA II–IV，LVEF ≤35%；或 LVEF 36–40% 且對 SGLT2 抑制劑不耐受。',
+      '已用 ACEI 或 ARB 穩定劑量，加 β-blocker 最大耐受劑量 4 週以上（或 β-blocker 有禁忌），再併用 SGLT2 抑制劑 12 週後 LVEF 仍 ≤35%，或對 SGLT2 抑制劑無法耐受，仍有心衰竭症狀。',
+      '不與 ACEI 或 ARB 併用，與 ACEI 至少間隔 36 小時；有血管性水腫病史禁用；每日最多 2 粒。']}
+  ];
+  if(s.hf||s.ckd) nhi.push({id:'sglt2', name:'Dapagliflozin、empagliflozin', sec:'2.16 心衰竭與慢性腎臟病', st:'chk', why:(s.hf?'心衰竭':'')+(s.hf&&s.ckd?'、':'')+(s.ckd?'慢性腎臟病':'')+'另有給付途徑，請確認下列條件。', rules:[
+      '慢性收縮性心衰竭 LVEF ≤40%：NYHA II–IV；已用 ACEI 或 ARB 穩定劑量，加 β-blocker 最大耐受劑量 4 週以上（或有禁忌），仍有症狀。',
+      'LVEF 41–49%：同上，另須曾因心衰竭住院或經心臟專科醫師診斷為心衰竭。',
+      '慢性腎臟病：參加初期慢性腎臟病照護整合方案或 Pre-ESRD 計畫；已用最大耐受劑量 ACEI 或 ARB 至少 4 週；起始 eGFR 25–60；UACR 200–5000 mg/g；排除第 1 型糖尿病、多囊腎、狼瘡腎炎、ANCA 血管炎等。eGFR 降到 <15 要停藥。',
+      '每日最多 1 粒。']});
+  nhi.push({id:'ped', name:'兒童用內服液劑', sec:'2.18 captopril、2.20 propranolol', st:'info', tag:'兒童', why:'Captopril 內服液劑給付兒童高血壓；propranolol 內服液劑不給付高血壓。', rules:[
+      'Captopril 內服液劑：限未滿 12 歲兒童的高血壓、心衰竭、心肌梗塞後左心室功能不全、第 1 型糖尿病腎病變；12 歲到未滿 18 歲需調整劑量或吞嚥障礙者也可用。',
+      'Propranolol 內服液劑：限 6 歲以下的嬰幼兒心律不整、發紺性先天性心臟病右心室出口狹窄；限兒科或心臟專科醫師處方。']});
+  const main={title:'血壓分級', sub:'台灣 2022 指引', big: G?G.zh:'—', rows};
+  const cards=[{h:'目標', sub:s.preg?'懷孕':'依共病', big:tgtTxt, rows:tRows}];
+  return {main, cards, dir:{short,long,alerts}, tiles:[['分級', G?G.s:'—'], ['目標', tgtTxt], ['下一步', short]], gl, nhi, G, thr, tgt, resistant, above:!!above, atT:!!atT, combo:!!combo};
+}
+const APP_HTN = {
+  name:'高血壓', secA:'血壓 <span class="hint">mmHg</span>', secB:'共病與風險 <span class="hint">Risk</span>', secC:'目前治療 <span class="hint">Treatment</span>',
+  demoNote:'範例：62 歲，糖尿病合併慢性腎臟病，居家血壓平均 152/94，還沒用藥。改任何一欄就換成你的病人。',
+  demo:{bpm:'home', sbp:'152', dbp:'94', age:'62', dm:true, ckd:true, nd:'0'},
+  nhiVer:H_VER, nhiHead:'依'+H_VER+'第 2 節；一般降壓藥沒有專屬給付條文，下面是相關品項。',
+  fields:[
+    {sec:'a', k:'bpm', t:'seg', l:'血壓來源', o:[['home','居家血壓','722 平均'],['office','診間血壓','標準測量']]},
+    {sec:'a', k:'sbp', t:'num', l:'收縮壓 SBP', step:'1', ph:'152', half:true, vals:['','105','119','120','129','130','139','140','149','150','151','160','185']},
+    {sec:'a', k:'dbp', t:'num', l:'舒張壓 DBP', step:'1', ph:'94', half:true, vals:['','65','69','79','80','89','90','99','111']},
+    {sec:'a', k:'age', t:'num', l:'年齡', step:'1', ph:'62', vals:['','25','50','64','65','79','80','90']},
+    {sec:'b', id:'cm', t:'chks', l:'共病', sm:'有就勾', items:[
+      ['cad','冠狀動脈疾病 <small>Coronary artery disease</small>'],['stroke','中風（恢復期或慢性期）'],['pad','周邊動脈疾病 <small>PAD</small>'],['dm','糖尿病'],['ckd','慢性腎臟病，未透析'],['hf','心衰竭 <small>Heart failure</small>'],
+      ['hmod','高血壓引起的器官損傷 <small>HMOD：左心室肥厚、白蛋白尿、視網膜病變等</small>'],['rf3','其他心血管危險因子 ≥3 項'],['anti','使用抗血栓藥 <small>抗血小板或抗凝血劑</small>'],['preg','懷孕']]},
+    {sec:'c', k:'nd', t:'seg', l:'目前用幾類降壓藥', o:[['0','0'],['1','1'],['2','2'],['3','3'],['4','≥4']]},
+    {sec:'c', id:'rx', t:'chks', l:'用藥狀況', items:[['diu','含利尿劑'],['opt','已是最佳劑量，並排除假性阻抗 <small>白袍效應、量測方式、服藥順從性</small>']], show:s=>s.nd==='3'||s.nd==='4'}
+  ],
+  calc:htnCalc,
+  folds:[
+    ['居家血壓 722 與追蹤頻率','台灣 2022',[
+      ['722','連續 7 天（至少 4 天）、每天早晚 2 個時段、每次量 2 下間隔 1 分鐘；心房顫動量 3 下。'],
+      ['對應值','居家 130/80 約等於 ABPM 清醒 130/80、睡眠 110/65、24 小時 125/75（對照值，不是正式門檻）。'],
+      ['什麼時候做 ABPM','血壓偏高、診間與居家數值不穩、懷疑白袍或隱匿性高血壓、器官損傷持續進展（IIa, B）。'],
+      ['追蹤','正常每年、偏高每 6 個月；新診斷量一輪 722 確認；開始或調藥後 2 週，之後未達標每月、達標每 3 個月。']]],
+    ['生活型態 S-ABCDE','台灣 2022',[
+      ['S 鈉','每天 2–4 g 鈉（5–10 g 鹽）（I, A）。'],
+      ['A 酒','不喝酒的人不要開始喝。沒有 ALDH2*2：男 <100 g/週、女 <50 g/週（I, A）；有 ALDH2*2：男 <64 g/週、女 <28 g/週（IIa, B）。禁止暴飲（III, C）。'],
+      ['B 體重','BMI 20–24.9（I, A）。'],
+      ['C 菸','完全戒菸，含電子菸（I, A）。'],
+      ['D 飲食','DASH 飲食（I, A）；綠茶或紅茶（IIa, B）。'],
+      ['E 運動','每週 5–7 天、每天至少 30 分鐘中等強度有氧運動（I, A）；SBP >160 時避免高強度運動（III, C）；太極、瑜伽或冥想（I, B）。']]],
+    ['次發性高血壓與原發性醛固酮症','台灣 2022',[
+      ['誰要篩檢 PA','血壓持續 >150/110、阻抗性高血壓、自發或利尿劑引起的低血鉀、腎上腺腫塊、30 歲前發病或有早發家族史、40 歲前中風、一等親有 PA。'],
+      ['ARR','Aldosterone-to-renin ratio 常用切點 30（或 35）ng/dL per ng/mL/h，而且 aldosterone 要 >10 ng/dL；部分降壓藥與低血鉀會影響判讀。'],
+      ['其他原因','腎實質與腎血管疾病、睡眠呼吸中止、藥物或酒精、內分泌疾病。']]],
+    ['器官損傷 (HMOD) 評估','台灣 2022',[
+      ['基本檢查','第一次就診都做基本 HMOD 篩檢，需要時再細查。'],
+      ['項目','心電圖（左心室肥厚、心律）、心臟超音波、eGFR 與尿液白蛋白／肌酸酐比、眼底檢查、頸動脈與腹部超音波、ABI、PWV；有神經症狀做腦部影像，不建議常規 MRI。']]],
+    ['腎動脈交感神經阻斷術','Renal denervation，台灣 2022',[
+      ['可以考慮的對象','阻抗性或隱匿性未控制高血壓、已有 ASCVD、對藥物不耐受或不順從、有神經性高血壓特徵（IIa, B）。指引用 RDNi2 幫忙挑選病人。'],
+      ['健保','屬處置與特材，不在藥品給付規定內；這個工具沒有收錄。']]],
+    ['懷孕與急性中風','台灣 2022',[
+      ['懷孕','原有高血壓目標 <140/90（I, A）；妊娠高血壓 ≥140/90 用藥（I, C）；SBP >170 或 DBP >110 住院（I, C）。藥物用 methyldopa、labetalol、nifedipine。中高風險者第 12 週起到 36–37 週用 aspirin 75–150 mg 預防子癲前症（I, A）。'],
+      ['急性缺血性中風','血壓未達 220/120 不常規積極降壓（III, A）；靜脈溶栓或取栓前 <185/110（I, C），之後 24 小時內 <180/105（IIa, B）。'],
+      ['腦出血','發病 6 小時內 SBP >160：1 小時內降 ≥20 mmHg，之後 1–24 小時維持 <140（IIa, A）。']]]
+  ],
+  foot:[
+    '台灣 2022 高血壓指引：經 PubMed 取得 PMC 全文，由擷取工具分段整理（正文約 40 萬字元），未逐字核對；COR／LOE 依擷取結果標示。',
+    '2026 台灣高齡高血壓指引只讀到摘要；AHA/ACC 2025、ESC 2024、ESH 2023 沒有讀到原文，內容轉述自一篇公開取用的評論文章。',
+    '起始門檻：冠心病、中風、周邊動脈疾病、慢性腎臟病、HMOD、危險因子 ≥3 項、心衰竭、≥65 歲用 130/80；糖尿病單獨存在時沒有自動降門檻，因為讀到的段落沒有單獨列出。',
+    '健保部分依使用者提供的'+H_VER+'全文第 2 節整理；一般降壓藥沒有專屬條文是全文檢索的結果。',
+    '這是查詢輔助，不取代臨床判斷與健保署公告。'
+  ]
+};
+if(typeof module!=='undefined') module.exports = Object.assign(module.exports||{}, {APP_HTN, htnGrade, htnCalc});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_HTN;
+</script>
+
+<script>
+/* ---------- 慢性病版畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('nhiHead').textContent=P.nhiHead;
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>依台灣指引與健保規定</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  $('results').innerHTML=h;
+  $('nhiOut').innerHTML=nhiHtml(r.nhi, open);
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')];
+  r.cards.forEach(c=>{ if(c.big) L.push(c.h+'：'+c.big); });
+  L.push('下一步：'+r.dir.long);
+  L.push('健保給付（'+P.nhiVer+'）：');
+  r.nhi.forEach(n=>L.push('- '+n.name+'（'+n.sec+'）：'+(n.tag||PILL[n.st][1])+'。'+n.why));
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

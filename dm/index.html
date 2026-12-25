@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糖尿病：目標、選藥與健保給付</title>
+<meta name="description" content="糖尿病：診斷切點、HbA1c 目標、依心腎共病選藥，與健保降血糖藥物給付檢核。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/dm-180.png">
+<link rel="icon" href="../icons/dm-192.png">
+<meta name="theme-color" content="#1f5f6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>糖尿病：目標、選藥與健保給付</h1>
+  <p>診斷切點、HbA1c 目標、依心腎共病選藥；SGLT2 抑制劑、DPP-4 抑制劑、GLP-1 受體促效劑的健保檢核</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:.85fr 1.05fr 1.3fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-nhi">
+  <h2 id="h-nhi"><span class="hn"></span>健保給付 <span class="hint">NHI reimbursement</span></h2>
+  <p class="hint" id="nhiHead"></p>
+  <div id="nhiOut" class="sec"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引建議 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 糖尿病：診斷、A1C 目標、依共病選藥、健保給付 ---------- */
+const D_VER = '藥品給付規定 115/12/23 版';
+const D_SRC = {
+  t21:'2021 Consensus Pathway of the Taiwan Society of Cardiology on Novel Therapy for Type 2 Diabetes. JACC Asia 2021. doi:10.1016/j.jacasi.2021.08.003',
+  t20:'2020 Consensus of Taiwan Society of Cardiology on the pharmacological management of patients with type 2 diabetes and cardiovascular diseases. J Chin Med Assoc 2020. doi:10.1097/JCMA.0000000000000359',
+  dm24:'中華民國糖尿病學會、中華民國糖尿病衛教學會. Optimizing lipid control in Taiwanese diabetic patients. J Diabetes Investig 2024. doi:10.1111/jdi.14222'
+};
+function dmDx(s){
+  const a=num(s.a1c), f=num(s.fpg), o=num(s.ogtt), r=num(s.rnd);
+  const hit=[], pre=[];
+  if(a!==null&&a>=6.5) hit.push('HbA1c '+a+'% ≥6.5'); else if(a!==null&&a>=5.7) pre.push('HbA1c '+a+'%（5.7–6.4）');
+  if(f!==null&&f>=126) hit.push('空腹血糖 '+f+' ≥126'); else if(f!==null&&f>=100) pre.push('空腹血糖 '+f+'（100–125，IFG）');
+  if(o!==null&&o>=200) hit.push('OGTT 2 小時 '+o+' ≥200'); else if(o!==null&&o>=140) pre.push('OGTT 2 小時 '+o+'（140–199，IGT）');
+  const rs = r!==null&&r>=200&&!!s.sym; if(rs) hit.push('隨機血糖 '+r+' ≥200 且有典型症狀');
+  const any = a!==null||f!==null||o!==null||r!==null;
+  let k, zh, sh;
+  if(!any){ k='na'; zh='—'; sh='—'; }
+  else if(rs||hit.length>=2){ k='dm'; zh='符合糖尿病診斷'; sh='糖尿病'; }
+  else if(hit.length===1){ k='one'; zh='一項異常，要再驗確認'; sh='待確認'; }
+  else if(pre.length){ k='pre'; zh='糖尿病前期'; sh='前期'; }
+  else { k='nl'; zh='未達診斷標準'; sh='正常'; }
+  return {k, zh, sh, hit, pre, rs, r};
+}
+function dmTarget(s){
+  if(s.frail) return {v:8.0, t:'<8.0%', why:'高齡、病程長、共病多或預期餘命有限，可放寬（TSOC 2020）'};
+  if(s.hf!=='n') return {v:7.5, t:'<7.5%', why:'心衰竭（TSOC 2020）'};
+  if(s.young) return {v:6.5, t:'<6.5%', why:'較年輕、病程短，不發生低血糖的前提下可更嚴格（TSOC 2020、2021）'};
+  return {v:7.0, t:'<7.0%', why:'多數成人（TSOC 2020、2021）'};
+}
+function dmStep(s){
+  const e=num(s.egfr);
+  if(s.hf==='r') return {n:1, ref:'TSOC 2021 第 1 步', first:'SGLT2i', zh:'HFrEF：SGLT2 抑制劑優先，GLP-1 RA 次之', basis:'HFrEF（LVEF <40%）'};
+  if(s.hf==='m') return {n:1, ref:'TSOC 2020 心衰竭流程；2021 路徑只寫 HFrEF', first:'SGLT2i', zh:'心衰竭 LVEF 41–49%：SGLT2 抑制劑第一線', basis:'心衰竭，LVEF 41–49%（2021 路徑的第 1 步只寫 HFrEF，這裡比照 2020 共識）'};
+  if(e!==null&&e<=60) return e<20 ? {n:2, ref:'TSOC 2021 第 2 步', first:'GLP-1 RA', zh:'eGFR <20：SGLT2 抑制劑禁用，選 GLP-1 RA', basis:'慢性腎臟病，eGFR '+e}
+                                   : {n:2, ref:'TSOC 2021 第 2 步', first:'SGLT2i', zh:'慢性腎臟病：SGLT2 抑制劑優先，GLP-1 RA 次之', basis:'慢性腎臟病，eGFR '+e+' ≤60'};
+  if(s.stroke) return {n:3, ref:'TSOC 2021 第 3 步', first:'GLP-1 RA', zh:'中風病史：GLP-1 RA 優先', basis:'中風病史'};
+  if(s.ascvd) return {n:4, ref:'TSOC 2021 第 4 步', first:'兩類皆可', zh:'其他 ASCVD：SGLT2 抑制劑或 GLP-1 RA 都可以', basis:'ASCVD（中風以外）'};
+  if(s.mrf) return {n:5, ref:'TSOC 2021 第 5 步', first:'算風險', zh:'多重危險因子：比較 10 年心衰竭與 ASCVD 風險', basis:'多重危險因子，沒有心腎共病'};
+  return {n:0, ref:'TSOC 2020', first:'Metformin', zh:'沒有心腎共病：metformin 第一線', basis:'沒有心衰竭、慢性腎臟病、ASCVD 或多重危險因子'};
+}
+function dmNhi(s, T){
+  const a=num(s.a1c), e=num(s.egfr), u=num(s.uacr), out=[];
+  const metMax=s.met==='max', metCI=s.met==='ci';
+  const base = metMax || s.su;
+  const partner = s.sglt2||s.dpp4||s.basal;
+  const atGoal = a!==null && a<T.v;
+  out.push({id:'gen', name:'通則', sec:'5.1 使用條件', st:'info', tag:'通則', why:'第 2 型糖尿病原則上優先用 metformin，或考慮早期用胰島素；過敏、禁忌、不能耐受或仍控制不佳時，才用其他口服降血糖藥。', rules:[
+    'TZD、DPP-4 抑制劑、SGLT2 抑制劑與含這三類的複方：限已用最大耐受劑量 metformin 仍無法理想控制血糖的第 2 型糖尿病。',
+    'SGLT2 抑制劑與 DPP-4 抑制劑（含複方）宜二種擇一。',
+    '三種口服降血糖藥仍無法理想控制，宜考慮胰島素。',
+    'Acarbose、miglitol 限非胰島素依賴型糖尿病；guar gum 限糖尿病治療。']});
+  const oral=(name,id,sec,both)=>{
+    let st, why;
+    if(metMax){ st = atGoal ? 'chk' : 'ok'; why = atGoal ? 'Metformin 已到最大耐受劑量，但 HbA1c '+a+'% 已達目標；條文要求「仍無法理想控制血糖」。' : '已用最大耐受劑量 metformin'+(a!==null?'，HbA1c '+a+'% 未達目標':'')+'，可加用。'; }
+    else if(metCI){ st='chk'; why='Metformin 有禁忌或不耐受：通則允許改用其他口服藥，但這一類的條文寫的是「已用最大耐受劑量 metformin」，請在病歷註明原因。'; }
+    else { st='no'; why= s.met==='sub' ? 'Metformin 還沒到最大耐受劑量。' : '還沒用 metformin。'; }
+    if(both && st!=='no' && s.sglt2 && s.dpp4){ st='chk'; why+='目前 SGLT2 抑制劑與 DPP-4 抑制劑同時在用，規定宜二種擇一。'; }
+    out.push({id, name, sec, st, why, rules: id==='sglt2' ? [
+      '限已用最大耐受劑量 metformin 仍無法理想控制血糖的第 2 型糖尿病；與 DPP-4 抑制劑宜二種擇一。',
+      'Dapagliflozin、empagliflozin、canagliflozin、ertugliflozin 每日最多 1 粒；empagliflozin／metformin 複方每日最多 2 粒；dapagliflozin／metformin 複方每日最多 1 粒。',
+      '心衰竭與慢性腎臟病另有 2.16 的給付途徑，不需要先用 metformin（見下一項）。'
+    ] : id==='dpp4' ? ['限已用最大耐受劑量 metformin 仍無法理想控制血糖的第 2 型糖尿病；與 SGLT2 抑制劑宜二種擇一。'] : ['限已用最大耐受劑量 metformin 仍無法理想控制血糖的第 2 型糖尿病。']});
+  };
+  oral('SGLT2 抑制劑','sglt2','5.1 使用條件、5.1.5',true);
+  /* 2.16 */
+  const hfOk=s.hf!=='n', ckdNum = e!==null&&u!==null, ckdOk = ckdNum && e>=25&&e<=60 && u>=200&&u<=5000;
+  { let st, why;
+    if(hfOk){ st='chk'; why = (s.hf==='r'?'LVEF ≤40%':'LVEF 41–49%')+'的心衰竭：請確認 NYHA II–IV、ACEI／ARB 與 β-blocker 已用 4 週以上仍有症狀'+(s.hf==='m'?'，並曾因心衰竭住院或經心臟專科診斷':'')+'。'+(ckdOk?'另外 eGFR 與 UACR 也在慢性腎臟病的給付範圍內。':''); }
+    else if(ckdOk){ st='chk'; why='eGFR '+e+'、UACR '+u+' 在範圍內：還要參加初期慢性腎臟病或 Pre-ESRD 計畫、已用最大耐受劑量 ACEI／ARB 至少 4 週，並排除條文列的情形。'; }
+    else if(ckdNum){ st='no'; why='沒有心衰竭；慢性腎臟病途徑要 eGFR 25–60 且 UACR 200–5000 mg/g（目前 eGFR '+e+'、UACR '+u+'）。'; }
+    else { st='no'; why='沒有心衰竭；要看慢性腎臟病途徑請填 eGFR 與 UACR。'; }
+    out.push({id:'s216', name:'Dapagliflozin、empagliflozin：心衰竭與慢性腎臟病', sec:'2.16', st, why, rules:[
+      '慢性收縮性心衰竭 LVEF ≤40%：NYHA II–IV；已用 ACEI 或 ARB 穩定劑量，加 β-blocker 最大耐受劑量 4 週以上（或有禁忌），仍有心衰竭症狀。初次使用附一年內的 LVEF 檢查結果。',
+      'LVEF 41–49%：條件同上，另須曾因心衰竭住院或經心臟專科醫師診斷為心衰竭。',
+      '慢性腎臟病：限參加初期慢性腎臟病照護整合方案或 Pre-ESRD 計畫；已穩定用最大耐受劑量 ACEI 或 ARB 至少 4 週；起始 eGFR 25–60 mL/min/1.73m²；UACR 200–5000 mg/g。',
+      '慢性腎臟病途徑排除：第 1 型糖尿病、多囊腎、狼瘡腎炎、ANCA 血管炎、6 個月內接受化療或免疫抑制治療、器官移植、12 週內急性心肌梗塞／不穩定型心絞痛／中風／TIA 或冠狀動脈血運重建。',
+      'eGFR 降到 <15 應停藥；每日最多 1 粒。Empagliflozin 這一條指 10 mg。']});
+  }
+  oral('DPP-4 抑制劑','dpp4','5.1 使用條件',true);
+  oral('TZD（pioglitazone 等）','tzd','5.1 使用條件',false);
+  /* GLP-1 RA */
+  { const miss=[]; let st, why, tag;
+    if(!base) miss.push('要先用到最大耐受劑量的 metformin 及／或 sulfonylurea');
+    const pathB = s.mace && metMax && a!==null && !atGoal;
+    if(!partner) miss.push('要併用 SGLT2 抑制劑、DPP-4 抑制劑或胰島素其中之一');
+    else if(!s.m6) miss.push('併用要持續滿 6 個月');
+    if(a===null) miss.push('要填 HbA1c'); else if(!(a>8.0)) miss.push('HbA1c 要仍高於 8.5%（Ozempic 是 8.0%），目前 '+a+'%');
+    const ozOnly = !miss.length && a<=8.5;
+    if(!miss.length){ st='ok'; tag = ozOnly ? '限 Ozempic' : undefined; why = ozOnly ? 'HbA1c '+a+'% 在 8.0–8.5% 之間：只有 semaglutide (Ozempic) 的門檻是 >8.0%，其餘品項要 >8.5%。' : '已用最大耐受劑量 metformin／sulfonylurea，併用'+(s.basal?'胰島素':s.sglt2?' SGLT2 抑制劑':' DPP-4 抑制劑')+'滿 6 個月，HbA1c '+a+'% 仍 >8.5%。'; }
+    else if(pathB){ st='ok'; tag='心血管事件途徑'; why='有重大心血管事件，最大耐受劑量 metformin 後仍無法理想控制：可不經其他口服藥，直接考慮 liraglutide、dulaglutide 或 semaglutide。'; }
+    else { st='no'; why='還缺：'+miss.join('；')+'。'+(s.mace?'心血管事件途徑要 metformin 已到最大耐受劑量且血糖仍未達標。':''); }
+    if(st==='ok' && (s.sglt2||s.dpp4)) why+='開始後不得與 DPP-4 抑制劑、SGLT2 抑制劑併用，原本的要停。';
+    out.push({id:'glp1', name:'GLP-1 受體促效劑', sec:'5.1.3.2 liraglutide、dulaglutide、lixisenatide、semaglutide', st, tag, why, rules:[
+      '限已用最大耐受劑量的 metformin 及／或 sulfonylurea，並併用下列之一持續 6 個月後，HbA1c 仍 >8.5% 的第 2 型糖尿病：SGLT2 抑制劑、DPP-4 抑制劑、SGLT2＋DPP-4 抑制劑複方、胰島素。Semaglutide (Ozempic) 的門檻是 HbA1c >8.0%。',
+      '可與口服降血糖藥及／或基礎胰島素併用，但不包含 DPP-4 抑制劑與 SGLT2 抑制劑。',
+      '發生重大心血管事件的病人，用過最大耐受劑量 metformin 仍無法理想控制時，可不需其他口服降血糖藥，考慮 liraglutide、dulaglutide 或 semaglutide。',
+      '重大心血管事件：心肌梗塞或急性冠心症病史；冠狀動脈疾病做過 PCI 或 CABG；動脈粥狀硬化相關血管疾病做過再通術（如頸動脈、周邊動脈）；動脈粥狀硬化相關缺血性腦中風或 TIA；有症狀的周邊動脈疾病，並有臨床診斷、影像、ABI 或手術紀錄。',
+      '這一條標註 116/1/1 修訂（含 Ozempic 的 8.0% 門檻）；116/1/1 以前的處方請對照當時生效的條文。',
+      'Exenatide (5.1.3.1)：限已用最大耐受劑量 metformin 及／或 sulfonylurea 仍無法理想控制；不得與胰島素、DPP-4 抑制劑、SGLT2 抑制劑併用。']});
+  }
+  /* 複方 */
+  { const m=[]; if(!base) m.push('要先用到最大耐受劑量的 metformin 及／或 sulfonylurea'); if(!partner) m.push('要併用 SGLT2 抑制劑、DPP-4 抑制劑或胰島素其中之一'); else if(!s.m6) m.push('併用要滿 6 個月'); if(a===null) m.push('要填 HbA1c'); else if(!(a>8.0)) m.push('HbA1c 要仍 >8.0%，目前 '+a+'%');
+    out.push({id:'soliqua', name:'Lixisenatide＋insulin glargine 複方', sec:'5.1.3.3 Soliqua', st:m.length?'no':'ok', why:m.length?'還缺：'+m.join('；')+'。':'符合：併用滿 6 個月後 HbA1c '+a+'% 仍 >8.0%。併用胰島素者每日劑量要少於 60 單位。', rules:[
+      '限已用最大耐受劑量的 metformin 及／或 sulfonylurea，並併用下列之一持續 6 個月後，HbA1c 仍 >8.0% 的第 2 型糖尿病成人：SGLT2 抑制劑、DPP-4 抑制劑、兩者複方、胰島素（每日劑量少於 60 單位）。',
+      '不得與 DPP-4 抑制劑、SGLT2 抑制劑併用。']}); }
+  { const m=[]; if(!metMax) m.push('要先用到最大耐受劑量 metformin'); if(!(s.sglt2||s.dpp4)) m.push('要先併用其中一個成分（SGLT2 抑制劑或 DPP-4 抑制劑）'); else if(!s.m6) m.push('併用要滿 6 個月'); if(a===null) m.push('要填 HbA1c'); else if(!(a>7.5)) m.push('HbA1c 要仍 >7.5%，目前 '+a+'%');
+    out.push({id:'sd', name:'SGLT2＋DPP-4 抑制劑複方', sec:'5.1.6–5.1.8 Glyxambi、Qtern、Steglujan', st:m.length?'no':'ok', why:m.length?'還缺：'+m.join('；')+'。':'符合：最大耐受劑量 metformin 加其中一個成分滿 6 個月，HbA1c '+a+'% 仍 >7.5%。要用對應成分的複方。', rules:[
+      '限已用最大耐受劑量 metformin，並併用該複方的其中一個成分至少 6 個月，HbA1c 仍 >7.5%。',
+      'Glyxambi：empagliflozin 或 linagliptin；Qtern：dapagliflozin 或 saxagliptin；Steglujan：ertugliflozin 或 sitagliptin。',
+      '每日限 1 粒。']}); }
+  const nOral=(s.met==='sub'||s.met==='max'?1:0)+(s.su?1:0)+(s.dpp4?1:0)+(s.sglt2?1:0)+(s.tzd?1:0);
+  out.push({id:'ins', name:'胰島素', sec:'5.1 使用條件', st: 'info', tag: nOral>=3&&a!==null&&!atGoal ? '宜考慮' : '說明', why: nOral>=3&&a!==null&&!atGoal ? '已用 '+nOral+' 種口服降血糖藥，HbA1c '+a+'% 仍未達標：規定寫明宜考慮胰島素。' : '各廠牌短效、中效、長效、速效與預混型胰島素都在給付範圍；規定鼓勵早期使用。', rules:[
+    '第 2 型糖尿病治療應優先使用 metformin，或考慮早期開始使用胰島素。',
+    '三種口服降血糖藥仍無法理想控制血糖，宜考慮給予胰島素。']});
+  return out;
+}
+function dmCalc(s){
+  const a=num(s.a1c), e=num(s.egfr);
+  const X=dmDx(s), T=dmTarget(s), S=dmStep(s), nhi=dmNhi(s,T);
+  const dx = s.mode==='dx';
+  const g=id=>nhi.find(x=>x.id===id);
+  const PL={ok:'符合', no:'不符合', chk:'需確認'};
+  let main, cards=[], short, long; const alerts=[];
+  if(dx){
+    main={title:'診斷', sub:'通用診斷切點', big:X.zh, rows:[
+      ['符合的項目', X.hit.length?X.hit:'沒有'], ['前期範圍', X.pre.length?X.pre:'沒有'],
+      ['判讀', X.k==='dm' ? (X.rs?'有典型症狀加隨機血糖 ≥200，一次就能診斷。':'兩項檢查都異常，可以診斷。') : X.k==='one' ? '沒有明確高血糖症狀時，要兩次異常才能診斷：同一項再驗一次，或加驗另一項。' : X.k==='pre' ? '屬糖尿病前期：生活型態介入，每年追蹤。' : X.k==='nl' ? '未達診斷標準；有危險因子者定期篩檢。' : '填入至少一項檢查值。']]};
+    if(X.k==='dm'){ short='確診，定目標'; long='符合糖尿病診斷。把上面切到「已確診第 2 型」，填共病與目前用藥，就會給 A1C 目標、指引的選藥順序與健保檢核。'; }
+    else if(X.k==='one'){ short='再驗一次'; long='只有一項異常：擇日再驗同一項，或加驗另一項（HbA1c、空腹血糖、OGTT），兩次異常才診斷。'; }
+    else if(X.k==='pre'){ short='生活型態'; long='糖尿病前期：飲食、運動、減重，每年追蹤血糖與 HbA1c，同時處理血壓與血脂。'; }
+    else if(X.k==='nl'){ short='定期篩檢'; long='未達診斷標準。有過重、家族史、高血壓、血脂異常等危險因子的人定期篩檢。'; }
+    else { short='先填檢查值'; long='填入 HbA1c、空腹血糖、OGTT 2 小時或隨機血糖。'; }
+    if(X.r!==null&&X.r>=200&&!s.sym) alerts.push('隨機血糖 ≥200 要合併典型高血糖症狀（多吃、多喝、多尿、體重減輕）才算一項。');
+    alerts.push('貧血、血紅素變異、洗腎、懷孕、近期輸血時 HbA1c 不可靠，改用血糖值診斷。');
+  } else {
+    const rows=[['HbA1c 目標', T.t+'；'+T.why], ['目前', a===null?'尚未填 HbA1c':'HbA1c '+a+'%'+(a<T.v?'，已達標':'，未達標，差 '+(Math.round((a-T.v)*10)/10)+' 個百分點')]];
+    rows.push(['指引優先藥物', S.zh]);
+    main={title:'HbA1c 目標', sub:'台灣心臟學會 2020、2021 共識', big:T.t, rows};
+    cards=[{h:'其他風險因子目標', sub:'高心血管風險：已有 ASCVD 或 10 年 ASCVD 風險 ≥15%', big:'', rows:[['血壓','<130/80 mmHg；ACEI／ARB、CCB、thiazide，必要時合併'],['LDL-C','<70 mg/dL；高強度 statin，必要時加 ezetimibe、PCSK9 抑制劑'],['抗血小板','Aspirin；不耐受時用 clopidogrel']]}];
+    const sg=g('sglt2'), gp=g('glp1'), s2=g('s216');
+    if(S.n===1||(S.n===2&&S.first==='SGLT2i')){
+      const viaDm = sg.st==='ok', via216 = s2.st==='chk';
+      short = 'SGLT2 抑制劑'; long = S.zh+'（'+S.ref+'），用有實證的 empagliflozin、canagliflozin、dapagliflozin；HbA1c 未達標再加 metformin。健保：'+(s.sglt2?'已在使用。':viaDm?'糖尿病適應症已符合。':via216?'糖尿病適應症'+PL[sg.st]+'，但可走 2.16 的心衰竭／慢性腎臟病途徑（dapagliflozin、empagliflozin），要確認條件。':'糖尿病適應症'+PL[sg.st]+'（'+sg.why+'）');
+    } else if(S.first==='GLP-1 RA'){
+      short='GLP-1 RA'; long = S.zh+'（'+S.ref+'），用有實證的 liraglutide、semaglutide、dulaglutide。健保：'+(s.glp1?'已在使用。':gp.st==='ok'?'已符合'+(gp.tag?'（'+gp.tag+'）':'')+'。':'目前不符合，'+gp.why);
+    } else if(S.n===4){
+      short='兩類擇一'; long = S.zh+'（TSOC 2021 第 4 步），兩者降低 MACE 的效果相當。健保：SGLT2 抑制劑'+PL[sg.st]+'；GLP-1 RA '+PL[gp.st]+(gp.tag?'（'+gp.tag+'）':'')+'。';
+    } else if(S.n===5){
+      short='算 10 年風險'; long = '多重危險因子：用 Pooled Cohort Equations 算 10 年心衰竭與 ASCVD 風險。心衰竭風險 ≥ ASCVD 風險選 SGLT2 抑制劑；反之選 GLP-1 RA（TSOC 2021 第 5 步）。健保：SGLT2 抑制劑'+PL[sg.st]+'；GLP-1 RA '+PL[gp.st]+'。';
+    } else {
+      if(a!==null&&a<T.v){ short='達標，續用'; long='HbA1c '+a+'% 已達目標 '+T.t+'：維持目前治療。'; }
+      else if(s.met==='none'){ short='Metformin'; long='沒有心腎共病：metformin 第一線（TSOC 2020），健保也以 metformin 優先。'; }
+      else if(s.met==='sub'){ short='調 metformin'; long='先把 metformin 調到最大耐受劑量；健保的 SGLT2 抑制劑、DPP-4 抑制劑、TZD 都要求這一步。'; }
+      else if(!s.sglt2&&!s.dpp4&&!s.tzd&&!s.glp1){ short='加 SGLT2i'; long='Metformin 之後的第二種藥：TSOC 2020 建議 metformin 加 SGLT2 抑制劑，其次 GLP-1 RA、pioglitazone、DPP-4 抑制劑，SU、glinide、AGI 排最後。健保：SGLT2 抑制劑'+PL[sg.st]+'。'; }
+      else { short = gp.st==='ok' ? '可用 GLP-1 RA' : '加第三種藥'; long='已是雙重治療仍未達標：TSOC 2020 的第三線首選 GLP-1 RA，其次 pioglitazone、DPP-4 抑制劑。健保：GLP-1 RA '+PL[gp.st]+(gp.st==='no'?'（'+gp.why+'）':'。')+'三種口服藥仍未達標宜考慮胰島素。'; }
+    }
+    if(S.n>=1&&S.n<=4&&s.met!=='max'&&!s.sglt2&&!s.glp1) alerts.push('指引與健保的落差：TSOC 2021 對心腎共病直接建議 SGLT2 抑制劑或 GLP-1 RA，不以 metformin 為前提；健保的糖尿病適應症仍要求先用到最大耐受劑量 metformin。');
+    if(s.sglt2&&s.dpp4) alerts.push('SGLT2 抑制劑與 DPP-4 抑制劑同時在用：健保規定宜二種擇一。');
+    if(s.glp1&&(s.sglt2||s.dpp4)) alerts.push('GLP-1 RA 不得與 DPP-4 抑制劑、SGLT2 抑制劑併用（健保 5.1.3.2）。');
+    if(s.hf!=='n') alerts.push('心衰竭：saxagliptin、alogliptin、vildagliptin 應避免；sitagliptin、linagliptin 可以安全使用。急性心衰竭、休克或敗血症時停用 metformin（TSOC 2020）。');
+    if(e!==null&&e<20&&s.sglt2) alerts.push('eGFR <20：TSOC 2021 寫 SGLT2 抑制劑禁用；健保 2.16 則是 eGFR <15 停藥。');
+  }
+  const cm = s.hf!=='n' ? 'hf' : (e!==null&&e<=60) ? 'ckd' : s.stroke ? 'stroke' : s.ascvd ? 'chd' : 'rf';
+  const A20 = {
+    hf:['心衰竭：SGLT2 抑制劑第一線，目標 <7.5%', ['SGLT2 抑制劑是第一線。','雙重治療：SGLT2 抑制劑加 metformin。','第三種藥：GLP-1 RA；DPP-4 抑制劑排在其後，可用 sitagliptin、linagliptin，避免 saxagliptin、alogliptin、vildagliptin。','SU、acarbose、glinide 排在 DPP-4 抑制劑之後。','急性心衰竭、休克、敗血症等缺氧狀況不用或停用 metformin。']],
+    ckd:['第 3 期慢性腎臟病：SGLT2 抑制劑或 metformin 第一線，目標 <7%', ['SGLT2 抑制劑或 metformin 是第一線，SGLT2 抑制劑優先。','雙重治療：SGLT2 抑制劑加 metformin。','三重治療依序：GLP-1 RA、TZD、DPP-4 抑制劑。','SU 與 glinide 在第 3 期慢性腎臟病有低血糖風險。']],
+    stroke:['中風病史：metformin 或 pioglitazone 第一線，目標 <7%', ['Metformin 或 pioglitazone 是第一線。','雙重治療：metformin 加 pioglitazone。','三重治療：再加 GLP-1 RA，其次 SGLT2 抑制劑。','第四種藥：DPP-4 抑制劑。']],
+    chd:['冠心病：metformin 第一線，目標 <7%', ['Metformin 是第一線。','雙重治療依序：metformin 加 SGLT2 抑制劑、加 GLP-1 RA、加 pioglitazone。','SGLT2 抑制劑排在 GLP-1 RA 前面，因為口服方便，而且冠心病病人心衰竭風險較高。','GLP-1 RA 只選有實證的品項。']],
+    rf:['危險因子而無心血管疾病：metformin 第一線，目標 <7%', ['Metformin 是第一線。','雙重治療：metformin 加 SGLT2 抑制劑。','第三線首選 GLP-1 RA（只選有實證的品項），其次 pioglitazone、DPP-4 抑制劑。','SU、glinide、α-glucosidase 抑制劑排最後。']]
+  }[cm];
+  const gl=[{id:'t21', name:'台灣心臟學會 新型降血糖藥共識路徑', year:'2021', head:S.zh, basis:S.basis, list:[
+      '第 1 步：HFrEF（LVEF <40%）用 SGLT2 抑制劑優先，GLP-1 RA 次之。',
+      '第 2 步：慢性腎臟病 eGFR ≤60 用 SGLT2 抑制劑優先，GLP-1 RA 次之；eGFR <20 時 SGLT2 抑制劑禁用，選 GLP-1 RA。',
+      '第 3 步：有中風病史用 GLP-1 RA，只有這一類能減少中風。',
+      '第 4 步：中風以外的 ASCVD，SGLT2 抑制劑或 GLP-1 RA 都可以。',
+      '第 5 步：多重危險因子，用 Pooled Cohort Equations 比較 10 年心衰竭與 ASCVD 風險；心衰竭風險較高或相等選 SGLT2 抑制劑，ASCVD 風險較高選 GLP-1 RA。'],
+    notes:['有實證的品項：SGLT2 抑制劑是 empagliflozin、canagliflozin、dapagliflozin；GLP-1 RA 是 liraglutide、semaglutide、dulaglutide。','HbA1c 目標多數成人 <7.0%，不發生明顯低血糖時可考慮 <6.5%；用了 SGLT2 抑制劑或 GLP-1 RA 仍未達標再加 metformin，之後視情況加 pioglitazone、DPP-4 抑制劑、sulfonylurea。','這份路徑在 2021 年完成，之後的試驗（例如 HFpEF、semaglutide 的腎臟試驗）沒有納入。'], src:D_SRC.t21},
+    {id:'t20', name:'台灣心臟學會 糖尿病合併心血管疾病用藥共識', year:'2020', head:A20[0], basis:{hf:'心衰竭',ckd:'慢性腎臟病',stroke:'中風病史',chd:'ASCVD（2020 共識寫的是冠心病）',rf:'沒有心血管疾病'}[cm], list:A20[1],
+    notes:['HbA1c 目標：危險因子、冠心病、第 2–3 期慢性腎臟病、中風都是 <7.0%；心衰竭 <7.5%。較年輕、病程短可 <6.5%；高齡、病程長、已有心血管疾病、共病多、預期餘命有限可放寬（例如 <8.0%）。','同時有多種共病、各自建議不同時，安全優先：某一個共病禁用的藥就不用。'], src:D_SRC.t20},
+    {id:'dm24', name:'糖尿病學會／衛教學會 糖尿病血脂共識', year:'2024', head: s.ascvd||s.stroke ? '合併 ASCVD：LDL-C <55 且降 50%' : 'LDL-C <100；多項危險因子或特定共病 <70', basis: s.ascvd||s.stroke ? '糖尿病，已有 ASCVD' : '糖尿病，初級預防', list:[
+      '糖尿病 40–75 歲：LDL-C <100 mg/dL 或降 30–40%。',
+      '≥2 項 ASCVD 危險因子與特定共病（白蛋白尿、eGFR ≤60、視網膜病變、神經病變、ABI <0.9）：LDL-C <70 或降 50%。',
+      '合併 ASCVD：LDL-C <55 且降 50%。',
+      'TG 目標 <150 mg/dL；non-HDL-C 目標是 LDL-C 目標加 30。'],
+    notes:['健保的降膽固醇給付把糖尿病列為高風險（LDL-C ≥100 起始、目標 <100）；細節見高血脂工具。'], src:D_SRC.dm24}];
+  const tiles = dx ? [['診斷', X.sh], ['符合項目', X.hit.length+' 項'], ['下一步', short]] : [['A1C 目標', T.t], ['指引優先', S.first], ['下一步', short]];
+  return {main, cards, dir:{short,long,alerts}, tiles, gl, nhi, X, T, S};
+}
+const APP_DM = {
+  name:'糖尿病', secA:'血糖 <span class="hint">Glycemia</span>', secB:'共病 <span class="hint">Comorbidity</span>', secC:'目前用藥 <span class="hint">健保檢核用</span>',
+  demoNote:'範例：第 2 型糖尿病，HbA1c 8.9%，eGFR 48、UACR 420，metformin 最大耐受劑量加 DPP-4 抑制劑已 6 個月。改任何一欄就換成你的病人。',
+  demo:{mode:'t2', a1c:'8.9', egfr:'48', uacr:'420', met:'max', dpp4:true, m6:true, mrf:true},
+  nhiVer:D_VER, nhiHead:'依'+D_VER+'第 5.1 節與 2.16；點開看條文。處方前請以健保署最新公告為準。',
+  fields:[
+    {sec:'a', k:'mode', t:'seg', l:'用途', o:[['t2','已確診第 2 型','目標、選藥、健保'],['dx','篩檢與診斷','判讀檢查值']]},
+    {sec:'a', k:'a1c', t:'num', l:'HbA1c（%）', step:'0.1', ph:'8.9', half:true, vals:['','5.4','5.7','6.4','6.5','6.9','7.0','7.4','7.6','8.0','8.1','8.5','8.6','10.5']},
+    {sec:'a', k:'fpg', t:'num', l:'空腹血糖（mg/dL）', step:'1', ph:'132', half:true, vals:['','92','100','125','126','180'], show:s=>s.mode==='dx'},
+    {sec:'a', k:'ogtt', t:'num', l:'OGTT 2 小時（mg/dL）', step:'1', ph:'', half:true, vals:['','130','140','199','200','260'], show:s=>s.mode==='dx'},
+    {sec:'a', k:'rnd', t:'num', l:'隨機血糖（mg/dL）', step:'1', ph:'', half:true, vals:['','150','199','200','320'], show:s=>s.mode==='dx'},
+    {sec:'a', id:'symb', t:'chks', l:'症狀', items:[['sym','有典型高血糖症狀 <small>多吃、多喝、多尿、體重減輕</small>']], show:s=>s.mode==='dx'},
+    {sec:'b', k:'hf', t:'seg', l:'心衰竭 <small class="hint">Heart failure</small>', o:[['n','沒有'],['r','LVEF ≤40%'],['m','LVEF 41–49%']], show:s=>s.mode==='t2'},
+    {sec:'b', k:'egfr', t:'num', l:'eGFR', step:'1', ph:'48', half:true, vals:['','12','19','20','24','25','45','60','61','95'], show:s=>s.mode==='t2'},
+    {sec:'b', k:'uacr', t:'num', l:'UACR（mg/g）', step:'1', ph:'420', half:true, vals:['','20','199','200','800','5000','5200'], show:s=>s.mode==='t2'},
+    {sec:'b', id:'cv', t:'chks', l:'心血管', items:[['stroke','中風病史'],['ascvd','其他 ASCVD <small>心肌梗塞、冠心病、周邊動脈疾病</small>'],['mace','符合健保的「重大心血管事件」 <small>MI 或 ACS 病史、PCI／CABG、動脈再通術、缺血性中風或 TIA、有症狀的周邊動脈疾病</small>'],['mrf','多重心血管危險因子，沒有上述疾病']], show:s=>s.mode==='t2'},
+    {sec:'b', id:'tg', t:'chks', l:'調整目標的條件', items:[['young','較年輕、病程短'],['frail','高齡、病程長、共病多或預期餘命有限']], show:s=>s.mode==='t2'},
+    {sec:'c', k:'met', t:'seg', wrap:true, l:'Metformin', o:[['none','沒用'],['sub','有用，未到最大劑量'],['max','最大耐受劑量'],['ci','禁忌或不耐受']], show:s=>s.mode==='t2'},
+    {sec:'c', id:'rx', t:'chks', l:'其他正在用的藥', items:[['su','Sulfonylurea，最大耐受劑量'],['dpp4','DPP-4 抑制劑'],['sglt2','SGLT2 抑制劑'],['tzd','TZD <small>pioglitazone</small>'],['glp1','GLP-1 受體促效劑'],['basal','胰島素'],['m6','SGLT2i／DPP-4i／胰島素已併用滿 6 個月']], show:s=>s.mode==='t2'}
+  ],
+  calc:dmCalc,
+  folds:[
+    ['診斷切點','通用標準',[
+      ['糖尿病','HbA1c ≥6.5%；空腹（至少 8 小時）血糖 ≥126 mg/dL；75 g OGTT 2 小時血糖 ≥200 mg/dL；典型高血糖症狀加隨機血糖 ≥200 mg/dL。前三項沒有明確高血糖時要兩次異常。'],
+      ['糖尿病前期','空腹血糖 100–125（IFG）；OGTT 2 小時 140–199（IGT）；HbA1c 5.7–6.4%。'],
+      ['來源','這組切點是台灣與多數國際學會共用的數值，憑通用標準列出，沒有對照中華民國糖尿病學會指引原文；WHO 的 IFG 下限是 110 mg/dL。']]],
+    ['健保的降血糖藥分類','5.1',[
+      ['十類','胰島素；biguanide (metformin)；sulfonylurea；meglitinide；α-glucosidase 抑制劑；TZD；DPP-4 抑制劑；GLP-1 受體促效劑；SGLT2 抑制劑；各成分的口服複方。'],
+      ['每日粒數上限','SGLT2 抑制劑單方 1 粒；empagliflozin／metformin 複方 2 粒；dapagliflozin／metformin 複方 1 粒；SGLT2＋DPP-4 抑制劑複方 1 粒。']]],
+    ['新型降血糖藥的實證','台灣心臟學會 2021',[
+      ['MACE','初級預防只有 GLP-1 RA 顯著降低；次級預防 GLP-1 RA 與 SGLT2 抑制劑都降低。'],
+      ['中風','只有 GLP-1 RA 降低。'],
+      ['心衰竭住院','SGLT2 抑制劑不論有無心衰竭病史都降低；GLP-1 RA 只有邊緣效果。'],
+      ['腎臟','SGLT2 抑制劑降低所有複合腎臟終點；GLP-1 RA 主要是減少白蛋白尿。'],
+      ['DPP-4 抑制劑','對心血管與腎臟終點大致中性；saxagliptin、alogliptin 增加心衰竭風險。']]],
+    ['其他相關給付條文','這個工具沒有收錄內容',[
+      ['糖尿病周邊神經病變疼痛','1.1.7 pregabalin、1.1.8 duloxetine。'],
+      ['糖尿病黃斑部水腫','14.9.2 新生血管抑制劑、14.9.4 dexamethasone 眼內植入劑。'],
+      ['降血脂','2.6：糖尿病列為高風險，見高血脂工具。']]]
+  ],
+  foot:[
+    '健保條文依使用者提供的'+D_VER+'全文第 5.1 節與 2.16 整理；GLP-1 受體促效劑條文標註 116/1/1 修訂。',
+    '台灣心臟學會 2020、2021 共識與糖尿病血脂共識 2024：經 PubMed 取得全文。2020 共識的流程表是圖片，這裡依內文敘述整理。',
+    '沒有收錄：中華民國糖尿病學會的糖尿病臨床照護指引（沒有取得原文）；ADA Standards of Care 2026（授權條款不允許這類用途）。診斷切點是通用數值。',
+    '「仍無法理想控制血糖」在給付規定沒有數值定義，這裡用上面的 HbA1c 目標判斷，達標時標為需確認。',
+    '第 1 型糖尿病、妊娠糖尿病、兒童不在這個工具的範圍。這是查詢輔助，不取代臨床判斷與健保署公告。'
+  ]
+};
+if(typeof module!=='undefined') module.exports = Object.assign(module.exports||{}, {APP_DM, dmDx, dmTarget, dmStep, dmNhi, dmCalc});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_DM;
+</script>
+
+<script>
+/* ---------- 慢性病版畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('nhiHead').textContent=P.nhiHead;
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>依台灣指引與健保規定</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  $('results').innerHTML=h;
+  $('nhiOut').innerHTML=nhiHtml(r.nhi, open);
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')];
+  r.cards.forEach(c=>{ if(c.big) L.push(c.h+'：'+c.big); });
+  L.push('下一步：'+r.dir.long);
+  L.push('健保給付（'+P.nhiVer+'）：');
+  r.nhi.forEach(n=>L.push('- '+n.name+'（'+n.sec+'）：'+(n.tag||PILL[n.st][1])+'。'+n.why));
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "name": "泌尿上皮癌分期與療效",
+ "short_name": "泌尿上皮分期",
+ "description": "泌尿上皮癌：膀胱與上泌尿道的 AJCC 第 8 版分期、NMIBC 風險、診斷檢查、英文報告摘要、RECIST 1.1。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#2f6b5a",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/uc-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/uc-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
