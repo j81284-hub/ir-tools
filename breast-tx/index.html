@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乳癌治療路徑</title>
+<meta name="description" content="乳癌：依分期與病人條件的各指引治療建議。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/breast-tx-180.png">
+<link rel="icon" href="../icons/breast-tx-192.png">
+<meta name="theme-color" content="#b03a6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+section[aria-labelledby="h-rs"],section[aria-labelledby="h-tb"]{display:none!important}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+</style>
+<style>
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+#scnSeg button{padding:10px 6px 10px 12px;text-align:left}
+#xBox .fsec{display:flex;flex-direction:column;gap:12px}
+.alert{margin:0;padding:10px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:6px;font-size:.9375rem;line-height:1.55}
+body.xs main>section:not(#xScn):not(#xBox){display:none!important}
+body.xs .sum:not(#xSum){display:none}
+body:not(.xs) #xSum{display:none}
+#xSum>div{grid-template-columns:1fr 1.7fr}
+#xSum #xvD{white-space:normal;font-size:1rem;line-height:1.35}
+#xBox h3.xh{font-size:1.0625rem;margin-top:8px}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>乳癌治療路徑</h1>
+  <p>先選情境：初次治療、術後、復發與各線，再列出各指引的條文；分期表與療效判讀在「乳癌分期與療效」</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small>AJCC 第 8 版</small><b id="vStage">—</b></div>
+  <div class="tile"><small>TNM</small><b id="vTnm">—</b></div>
+  <div class="tile" id="tSub"><small>亞型</small><b id="vSub">—</b></div>
+</div></div>
+
+<div class="sum" id="xSum" aria-live="polite"><div>
+  <div class="tile"><small>情境</small><b id="xvS">—</b></div>
+  <div class="tile diff"><small>方向</small><b id="xvD">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-s" id="xScn">
+  <h2 id="h-s">0　現在的情境 <span class="hint">Where the patient is</span></h2>
+  <div class="seg wrap" role="radiogroup" aria-label="情境" id="scnSeg"></div>
+</section>
+<section class="sec" aria-labelledby="h-x" id="xBox" hidden>
+  <h2 id="h-x">0　這個情境的條件 <span class="hint" id="xHint"></span></h2>
+  <div class="fsec" id="xFields"></div>
+  <div id="xRes" class="sec"></div>
+  <div class="actions"><button type="button" class="btn" id="xCopy">複製摘要</button><span class="hint" id="xMsg" role="status"></span></div>
+  <h3 class="xh">各指引怎麼寫 <span class="hint">By guideline</span></h3>
+  <p class="hint">粗體是該指引對這個情境的主要建議，點開看條文與出處。括號內是各指引自己的證據與建議等級。</p>
+  <div id="xGl" class="sec"></div>
+</section>
+
+
+<section class="sec" aria-labelledby="h-t">
+  <h2 id="h-t">1　腫瘤 <span class="hint">Tumor</span></h2>
+  <p class="hint" id="demoNote">目前填的是範例（左側 2.8 cm，腋下淋巴結轉移，HR 陽性／HER2 陰性，停經前），可直接改，或按下方的「全部清空」。</p>
+  <div class="row">
+    <div class="field">側別
+      <div class="seg" role="radiogroup" aria-label="側別" data-k="side">
+        <button type="button" role="radio" data-v="r">右</button>
+        <button type="button" role="radio" data-v="l">左</button>
+      </div>
+    </div>
+    <label class="field">侵襲癌最大徑（cm）
+      <input data-k="size" type="number" inputmode="decimal" min="0" step="0.1" placeholder="2.8">
+    </label>
+  </div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="tis"><span>只有原位癌，沒有侵襲癌 <small>DCIS → Tis</small></span></label>
+    <label class="check"><input type="checkbox" data-k="t0"><span>乳房內找不到原發腫瘤 <small>occult primary → T0</small></span></label>
+  </div>
+  <div class="field">T4 的條件
+    <div class="card">
+      <label class="check"><input type="checkbox" data-k="t4a"><span>侵犯胸壁 <small>chest wall；只侵犯胸大肌不算 → T4a</small></span></label>
+      <label class="check"><input type="checkbox" data-k="t4b"><span>皮膚潰瘍、衛星結節或水腫 <small>ulceration, satellite nodules, peau d’orange → T4b</small></span></label>
+      <label class="check"><input type="checkbox" data-k="t4d"><span>發炎性乳癌 <small>inflammatory carcinoma → T4d</small></span></label>
+    </div>
+  </div>
+  <p class="hint">多發腫瘤用最大的一顆定 T。T1mi ≤0.1 cm、T1a ≤0.5、T1b ≤1、T1c ≤2、T2 ≤5、T3 &gt;5 cm。</p>
+</section>
+
+<section class="sec" aria-labelledby="h-n">
+  <h2 id="h-n">2　淋巴結與遠端轉移 <span class="hint">Nodes &amp; metastasis</span></h2>
+  <label class="field">區域淋巴結 (clinical N)
+    <select data-k="node" id="nodeSel"></select>
+  </label>
+  <div class="field">遠端轉移 (distant metastasis)
+    <div class="card" id="metsBox"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-p">
+  <h2 id="h-p">3　亞型與病人條件 <span class="hint">Subtype &amp; patient</span></h2>
+  <div class="field">荷爾蒙受體 HR（ER／PgR）
+    <div class="seg" role="radiogroup" aria-label="HR" data-k="hr">
+      <button type="button" role="radio" data-v="unk">未知</button>
+      <button type="button" role="radio" data-v="pos">陽性<small>≥10%</small></button>
+      <button type="button" role="radio" data-v="low">低<small>1–9%</small></button>
+      <button type="button" role="radio" data-v="neg">陰性</button>
+    </div>
+  </div>
+  <div class="field">HER2 <small class="hint">low＝IHC 1+，或 2+ 且 ISH 陰性</small>
+    <div class="seg" role="radiogroup" aria-label="HER2" data-k="her2">
+      <button type="button" role="radio" data-v="unk">未知</button>
+      <button type="button" role="radio" data-v="pos">陽性<small>3+ 或 ISH+</small></button>
+      <button type="button" role="radio" data-v="low">low<small>1+／2+</small></button>
+      <button type="button" role="radio" data-v="neg">陰性<small>IHC 0</small></button>
+    </div>
+  </div>
+  <div class="field" id="lumBox">Luminal 分型（依 grade、Ki-67 等）
+    <div class="seg" role="radiogroup" aria-label="Luminal" data-k="lum">
+      <button type="button" role="radio" data-v="A">A-like<small>低增生</small></button>
+      <button type="button" role="radio" data-v="B">B-like<small>高增生</small></button>
+    </div>
+  </div>
+  <div class="field">停經狀態
+    <div class="seg" role="radiogroup" aria-label="停經狀態" data-k="meno">
+      <button type="button" role="radio" data-v="pre">停經前</button>
+      <button type="button" role="radio" data-v="post">停經後</button>
+    </div>
+  </div>
+  <div class="field">gBRCA1/2
+    <div class="seg" role="radiogroup" aria-label="gBRCA" data-k="brca">
+      <button type="button" role="radio" data-v="unk">未知</button>
+      <button type="button" role="radio" data-v="yes">有突變</button>
+      <button type="button" role="radio" data-v="no">沒有</button>
+    </div>
+  </div>
+  <div class="field" id="pdl1Box">PD-L1（轉移性三陰性用）
+    <div class="seg" role="radiogroup" aria-label="PD-L1" data-k="pdl1">
+      <button type="button" role="radio" data-v="unk">未知</button>
+      <button type="button" role="radio" data-v="pos">陽性</button>
+      <button type="button" role="radio" data-v="neg">陰性</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res">4　分期結果 <span class="hint">Staging</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+  <p class="hint">這裡算的是影像與理學檢查推估的臨床解剖分期 (clinical anatomic stage)。</p>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl">5　各指引的治療建議 <span class="hint">Treatment by guideline</span></h2>
+  <p class="hint">依期別、亞型、停經狀態與 gBRCA 套進各指引。粗體是該指引的主要建議，點開看完整內容與出處。只涵蓋新診斷的乳癌。</p>
+  <div id="glOut" class="sec" style="gap:8px"></div>
+  <a class="card lk" href="../breast/"><b>乳癌分期與療效 ›</b><span>分期表、英文報告摘要、療效判讀</span></a>
+</section>
+
+<section class="sec" aria-labelledby="h-rs">
+  <h2 id="h-rs">6　療效 <span class="hint">RECIST 1.1</span></h2>
+  <p class="hint">目標病灶 (target lesions) 最長徑加總，淋巴結量短徑。</p>
+  <div class="row">
+    <label class="field">治療前總和（mm）<input data-k="rb" type="number" inputmode="decimal" min="0" step="1" placeholder="60"></label>
+    <label class="field">歷次最小總和（mm，選填）<input data-k="rn" type="number" inputmode="decimal" min="0" step="1"></label>
+    <label class="field">本次總和（mm）<input data-k="rc" type="number" inputmode="decimal" min="0" step="1" placeholder="40"></label>
+  </div>
+  <label class="field">非目標病灶 (non-target lesions)
+    <select data-k="rnt"><option value="none">沒有非目標病灶</option><option value="cr">全部消失 (CR)</option><option value="non">還在，沒有明確惡化 (non-CR/non-PD)</option><option value="pd">明確惡化 (PD)</option></select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="rnew"><span>出現新病灶 (new lesion)</span></label>
+  <div id="rsOut"></div>
+  <details class="card fold">
+    <summary>判讀重點</summary>
+    <ul>
+      <li>RECIST 1.1：PR 是總和比治療前減少 ≥30%；PD 是比歷次最小總和增加 ≥20%，而且絕對值增加 ≥5 mm；CR 是目標病灶全部消失，淋巴結短徑都 &lt;10 mm。</li>
+      <li>ESMO（轉移性）：通常每 2–4 個月評估一次 [V, B]；追蹤用和基準相同的影像工具 [III, B]。</li>
+      <li>骨轉移為主時以骨掃描追蹤，但治療頭幾個月可能有 flare，判讀要小心 [III, C]；PET-CT 可能更早看出反應 [III, C]。</li>
+      <li>評估骨折風險用 CT 或 X 光；懷疑脊髓壓迫時首選 MRI [I, A]。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+.tb thead th:first-child{white-space:nowrap}
+[hidden]{display:none!important}
+.seg[data-k="hr"] button,.seg[data-k="her2"] button{padding-left:4px;padding-right:4px}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb">7　分期表 <span class="hint">AJCC 第 8 版解剖分期</span></h2>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>期別</th><th>TNM</th></tr></thead>
+    <tbody id="stTable"></tbody>
+  </table></div>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>cN</th><th>定義</th></tr></thead>
+    <tbody id="nTable"></tbody>
+  </table></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul>
+    <li>分期：AJCC Cancer Staging Manual 第 8 版的解剖分期 (anatomic stage group)。原始手冊沒有取得，T、N 的定義與期別組合是依公開的對照資料（Merck Manual、Radiopaedia 等）核對。</li>
+    <li>AJCC 第 8 版另有納入 grade、ER、PgR、HER2 的 prognostic stage，本工具沒有計算。</li>
+    <li>治療建議的出處列在每一張卡裡。ESMO 的早期與轉移性乳癌依 Pan-Asian adapted 版的全文整理；JBCS 2022 依英文版全文，只整理藥物治療。</li>
+    <li>Pan-Asian 轉移性乳癌指引是 2023 年的版本，JBCS 是 2022 年，較新的藥物與適應症可能沒有涵蓋。</li>
+    <li>沒有收錄 NCCN、ASCO 與 St. Gallen 共識。</li>
+    <li>健保給付條件沒有納入。</li>
+    <li>療效：Eisenhauer EA, et al. Eur J Cancer 2009;45:228–247（RECIST 1.1）。</li>
+    <li>不含男性乳癌、懷孕期乳癌、葉狀腫瘤 (phyllodes tumor) 與局部復發。</li>
+    <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 療效：RECIST 1.1 ---------- */
+const RS_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function recist(s){
+  const b=num(s.rb), c=num(s.rc), n0=num(s.rn); if(b===null||c===null||b<=0) return null;
+  const ref = n0!==null ? Math.min(n0,b) : b;
+  let target;
+  if(c===0) target='CR';
+  else if(c>=ref*1.2 && c-ref>=5) target='PD';
+  else if(c<=b*0.7) target='PR';
+  else target='SD';
+  let overall=target;
+  if(s.rnew || s.rnt==='pd') overall='PD';
+  else if(target==='CR' && s.rnt==='non') overall='PR';
+  return {target, overall, vsBase:(c-b)/b*100, vsNadir: ref>0?(c-ref)/ref*100:null, ref, abs:c-ref};
+}
+
+/* ---------- 乳癌：AJCC 第 8 版解剖分期 (anatomic stage) ---------- */
+const SIDE = {r:['右側','right'], l:['左側','left']};
+const METS = [['mBone','骨轉移','bone metastases'],['mLung','肺或肋膜轉移','lung or pleural metastases'],['mLiver','肝轉移','liver metastases'],['mBrain','腦轉移','brain metastases'],['mNode','遠端淋巴結（對側腋下、頸部等）','distant nodal metastases'],['mOther','其他遠端轉移','other distant metastases']];
+const NODE = {
+  n0:['N0','沒有區域淋巴結轉移',''],
+  n1mi:['N1mi','微轉移（病理，>0.2 mm 且 ≤2 mm）','axillary nodal micrometastasis'],
+  n1:['N1','同側腋下 level I–II，可移動','ipsilateral axillary (level I-II) nodal metastasis'],
+  n2a:['N2a','同側腋下 level I–II，固定或互相沾黏','fixed or matted ipsilateral axillary nodal metastasis'],
+  n2b:['N2b','只有同側內乳淋巴結，腋下沒有','ipsilateral internal mammary nodal metastasis without axillary involvement'],
+  n3a:['N3a','同側鎖骨下（level III）淋巴結','ipsilateral infraclavicular (level III) nodal metastasis'],
+  n3b:['N3b','同側內乳加腋下淋巴結','ipsilateral internal mammary and axillary nodal metastasis'],
+  n3c:['N3c','同側鎖骨上淋巴結','ipsilateral supraclavicular nodal metastasis']
+};
+const STAGE_ROWS = [['0','Tis N0 M0'],['IA','T1 N0 M0'],['IB','T0–1 N1mi M0'],['IIA','T0–1 N1 M0；T2 N0 M0'],['IIB','T2 N1 M0；T3 N0 M0'],['IIIA','T0–2 N2 M0；T3 N1–2 M0'],['IIIB','T4 N0–2 M0'],['IIIC','任何 T，N3 M0'],['IV','任何 T、任何 N，M1']];
+const SUB = {lumA:['HR 陽性／HER2 陰性，luminal A-like','HR-positive, HER2-negative'], lumB:['HR 陽性／HER2 陰性，luminal B-like','HR-positive, HER2-negative'], her2hr:['HER2 陽性／HR 陽性','HER2-positive, HR-positive'], her2:['HER2 陽性／HR 陰性','HER2-positive, HR-negative'], tn:['三陰性 (TNBC)','triple-negative'], low:['ER／PgR 低表現（1–9%），HER2 陰性','ER-low, HER2-negative'], unk:['亞型未知','']};
+
+function subtype(s){
+  if(s.hr==='unk'||s.her2==='unk') return 'unk';
+  if(s.her2==='pos') return s.hr==='neg' ? 'her2' : 'her2hr';
+  if(s.hr==='neg') return 'tn';
+  if(s.hr==='low') return 'low';
+  return s.lum==='B' ? 'lumB' : 'lumA';
+}
+
+function staging(s){
+  const size=num(s.size), why=[], notes=[];
+  let T;
+  if(s.t4d){ T='T4d'; why.push('發炎性乳癌 (inflammatory carcinoma)'); }
+  else if(s.t4a&&s.t4b){ T='T4c'; why.push('同時侵犯胸壁與皮膚'); }
+  else if(s.t4b){ T='T4b'; why.push('皮膚潰瘍、同側衛星結節或水腫（含 peau d’orange）'); }
+  else if(s.t4a){ T='T4a'; why.push('侵犯胸壁（只侵犯胸大肌不算）'); }
+  else if(s.tis){ T='Tis'; why.push('原位癌 (DCIS)，沒有侵襲癌'); }
+  else if(s.t0){ T='T0'; why.push('乳房內找不到原發腫瘤'); }
+  else if(size===null){ T='TX'; }
+  else { T = size<=0.1?'T1mi':size<=0.5?'T1a':size<=1?'T1b':size<=2?'T1c':size<=5?'T2':'T3'; why.push('侵襲癌最大徑 '+size+' cm'); }
+  const N=NODE[s.node][0], n0=N[1];
+  if(N!=='N0') why.push(NODE[s.node][1]+'（c'+N+'）');
+  const mets=METS.filter(a=>s[a[0]]);
+  const M=mets.length?'M1':'M0';
+  if(mets.length) why.push('遠端轉移：'+mets.map(a=>a[1]).join('、'));
+  const t0=T.slice(0,2);
+  let stage;
+  if(M==='M1') stage='IV';
+  else if(T==='TX') stage='—';
+  else if(n0==='3') stage='IIIC';
+  else if(t0==='T4') stage='IIIB';
+  else if(n0==='2') stage='IIIA';
+  else if(T==='Tis') stage = N==='N0'?'0':'—';
+  else if(T==='T3') stage = N==='N0'?'IIB':'IIIA';
+  else if(T==='T2') stage = N==='N0'?'IIA':'IIB';
+  else if(N==='N1mi') stage='IB';
+  else if(N==='N1') stage='IIA';
+  else stage = T==='T0'?'—':'IA';
+  if(T==='TX') notes.push('沒有填腫瘤大小，無法決定 T');
+  if(T==='T0'&&N==='N0'&&M==='M0') notes.push('T0 N0 M0 不成立，請確認輸入');
+  if(T==='Tis'&&N!=='N0') notes.push('原位癌不應有淋巴結轉移，請確認有沒有侵襲癌');
+  if(N==='N2b'||N==='N3b') notes.push('內乳淋巴結要影像上明確可見（不含 lymphoscintigraphy）才算臨床 N');
+  if(N==='N3c') notes.push('同側鎖骨上淋巴結是區域淋巴結（N3c）；對側腋下、頸部淋巴結算遠端轉移');
+  if(s.t4d) notes.push('發炎性乳癌是臨床診斷：皮膚紅腫、水腫範圍達乳房三分之一以上');
+  if(t0==='T4'&&!s.t4d) notes.push('只有真皮侵犯 (dermal invasion) 不算 T4');
+  notes.push('多發腫瘤用最大的一顆定 T，不相加；這裡算的是解剖分期，AJCC 第 8 版另有納入 grade、ER、PgR、HER2 的 prognostic stage，本工具沒有計算');
+  const early = stage!=='IV' && stage!=='—';
+  return {T, N, M, stage, why, notes, size, early, sub:subtype(s)};
+}
+
+function guidelines(s, st){
+  const out=[], sub=st.sub, stg=st.stage;
+  if(stg==='—') return out;
+  const pre = s.meno==='pre', brca = s.brca==='yes';
+  const basis='AJCC 第 8 版解剖分期 '+stg+' 期（c'+st.T+' '+st.N+' '+st.M+'）；'+SUB[sub][0];
+  const nPos = st.N!=='N0', t = st.T, big = ['T2','T3','T4a','T4b','T4c','T4d'].includes(t), s23 = /^II/.test(stg);
+  const hrPos = sub==='lumA'||sub==='lumB'||sub==='her2hr';
+
+  /* ---------- ESMO（Pan-Asian） ---------- */
+  { const E = stg!=='IV';
+    const g={id:'esmo', name: E?'ESMO 早期乳癌':'ESMO 轉移性乳癌', year: E?'2023／Pan-Asian 2024':'2021／Pan-Asian 2023', list:[], notes:[], basis,
+      src: E ? 'Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment and follow-up of patients with early breast cancer. ESMO Open 2024。doi:10.1016/j.esmoop.2024.102974。括號內是證據等級與建議強度。'
+             : 'Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, staging and treatment of patients with metastatic breast cancer. ESMO Open 2023。doi:10.1016/j.esmoop.2023.101541。括號內是證據等級與建議強度。'};
+    const L=g.list;
+    if(stg==='0'){ g.head='乳房保留手術加全乳放療，或乳房切除';
+      L.push('DCIS 以乳房保留手術 (BCS) 加全乳放療為主；範圍廣或多中心時做乳房切除 [I, A]');
+      L.push('保留手術後可用 tamoxifen 或 AI 預防局部復發與對側新發乳癌 [I, B]');
+    } else if(E && sub==='unk'){ g.head='先確認 ER、PgR、HER2';
+      L.push('治療前要有完整病理：組織型態、grade、ER、PgR、HER2 與 Ki-67，並分成 luminal A-like、luminal B-like、HER2 陽性、三陰性 [I, A]');
+    } else if(E && (sub==='lumA'||sub==='lumB')){
+      g.head = sub==='lumA' ? '手術；內分泌治療，多數不需要化療' : '手術；化療後接內分泌治療';
+      L.push('所有 luminal-like 乳癌都要內分泌治療 (ET) [I, A]');
+      L.push(sub==='lumA' ? 'Luminal A-like 多數不需要化療，腫瘤負荷大時例外 [I, A]' : 'Luminal B-like：化療後接 ET；多顆淋巴結陽性、停經前淋巴結陽性、局部晚期等高臨床風險要考慮化療 [I, A]');
+      L.push('要不要化療拿不定時，可用基因表現檢測 (gene expression assay) 或術前內分泌反應來輔助 [I, B]');
+      L.push(pre ? '停經前：低風險（luminal A-like、I 期）單用 tamoxifen [I, A]；復發風險高時加卵巢功能抑制，OFS ＋ tamoxifen 或 OFS ＋ AI [I, A]' : '停經後：AI，或 tamoxifen 之後換 AI [I, A]；低風險或不能耐受 AI 時用 tamoxifen [I, A]');
+      if(/^III/.test(stg)||stg==='IIA'||stg==='IIB') L.push('III 期或高風險的 II 期：局部治療後 ET 加 abemaciclib 2 年 [I, A]');
+      L.push('高風險者 ET 延長到 5 年以上，7–8 年對多數人足夠 [I, A]');
+      if(brca||s.brca==='unk') L.push('gBRCA1/2 突變、多顆淋巴結陽性或術前化療後仍有高風險殘存病灶：olaparib 1 年，與 ET 併用 [I, A]');
+      L.push((pre?'接受 OFS 時':'停經後')+'建議 bisphosphonate，尤其復發風險高時 [I, B]');
+    } else if(E && (sub==='her2'||sub==='her2hr')){
+      const small = (t==='T1mi'||t==='T1a'||t==='T1b') && !nPos;
+      g.head = (big||nPos) ? '術前化療併 trastuzumab–pertuzumab' : small ? '先手術；術後 paclitaxel 12 週併 trastuzumab 1 年' : '手術或術前治療；抗 HER2 治療共 12 個月';
+      if(big||nPos) L.push('臨床 II–III 期（腫瘤 >2 cm 或淋巴結陽性）：首選術前化療併 trastuzumab–pertuzumab [I, A]');
+      if(small) L.push('T1a–b N0：可以先手術 [III, B]；病理確認後 paclitaxel 12 週併 trastuzumab 1 年 [III, B]');
+      if(!big&&!nPos&&!small) L.push('T1c N0 沒有單獨的建議：>2 cm 或淋巴結陽性才列為術前治療的首選，T1a–b N0 則先手術');
+      L.push('抗 HER2 治療（起初併用化療）共 12 個月，涵蓋術前與術後 [I, A]');
+      L.push('化療骨幹用 anthracycline–taxane 或 taxane–carboplatin [I, A]');
+      L.push('術前治療後仍有侵襲性殘存病灶（non-pCR）：術後改 T-DM1，最多 14 個療程 [I, A]');
+      L.push('先手術的病理 II–III 期：輔助化療併 12 個月抗 HER2 治療 [I, A]；淋巴結陽性時強烈考慮加 pertuzumab [I, A]');
+      if(sub==='her2hr') L.push('HR 陽性：加內分泌治療；高風險者 trastuzumab 滿 1 年後可考慮 neratinib 1 年 [I, B]');
+    } else if(E){ /* 三陰性與 ER-low */
+      const vlow = (t==='T1mi'||t==='T1a') && !nPos;
+      g.head = (s23 && (nPos || ['T2','T3','T4a','T4b','T4c','T4d'].includes(t))) ? '術前化療併 pembrolizumab' : (t==='T1c'&&!nPos) ? '術前化療為首選' : '手術；化療依風險決定';
+      if(sub==='low') L.push('ER／PgR 1–9% 且 HER2 陰性是異質的一群，有些行為像三陰性：化療反應可能較好、內分泌治療效果較差，治療要個別調整 [II, B]');
+      L.push('三陰性乳癌用化療 ± pembrolizumab [I, A]；極低風險（pT1a pN0）或某些淋巴結陰性的特殊組織型態例外 [II, B]');
+      L.push('cT1c–4 N0 或任何淋巴結陽性：首選術前治療 [I, A]');
+      L.push('cT2–4 N0 或任何淋巴結陽性（II–III 期）：術前化療併 pembrolizumab，除非免疫毒性風險過高 [I, A]');
+      L.push('Pembrolizumab 術前每 3 週一次，術後再 9 個療程，不論有沒有 pCR [I, A]；不建議只在術後才加免疫治療 [V, D]');
+      L.push('化療 12–24 週（4–8 個療程）[I, A]');
+      L.push('沒用免疫治療而有殘存病灶：術後 capecitabine 6–8 個療程 [I, A]');
+      if(brca||s.brca==='unk') L.push('gBRCA1/2 突變的高風險三陰性（non-pCR 或病理 II–III 期）：olaparib 1 年 [I, A]');
+      if(vlow) g.notes.push('T1a N0 屬極低風險，是否化療個別決定');
+    }
+    if(E && stg!=='0' && sub!=='unk'){
+      L.push('局部治療：多數人做乳房保留手術加術後放療 [I, A]；cN0 做前哨淋巴結切片 (SLNB) [I, A]');
+      if(nPos || t==='T3' || t.slice(0,2)==='T4') L.push('乳房切除後放療 (PMRT)：切緣陽性、腋下淋巴結 ≥4 顆、T3–T4 建議做 [I, A]；1–3 顆陽性要考慮 [I, A]；淋巴結陽性建議照射淋巴區域 [I, B]');
+      if(s.t4d) g.notes.push('原發性發炎性乳癌不建議立即重建，以免延後全身性與放射治療');
+      g.notes.push((stg==='IIB'||/^III/.test(stg)) ? '遠端轉移的評估（胸部 CT、腹部影像、骨掃描）建議用在 IIB 期以上、高復發風險或有症狀的病人 [III, A]；高風險或常規影像不明確時可用 FDG PET-CT [II, B]' : '沒有症狀的早期病人不需要常規做遠端轉移的影像；IIB 期以上、高復發風險或有症狀才建議 [III, A]');
+      g.notes.push('乳房 MRI 用在常規影像無法確定，以及 lobular cancer、懷疑多發或多中心、有植入物、gBRCA 家族性乳癌等情況 [I, A]');
+    }
+    if(!E){
+      if(sub==='unk'){ g.head='先確認 ER、PgR、HER2'; L.push('治療選擇取決於 HR 與 HER2；請先填第 3 節'); }
+      else if(sub==='lumA'||sub==='lumB'||sub==='low'){ g.head='CDK4/6 抑制劑併內分泌治療';
+        L.push('ER 陽性／HER2 陰性：第一線標準是 CDK4/6 inhibitor 併 ET [I, A]；ET 單用只留給共病或體能不允許的少數人 [V, A]');
+        if(pre) L.push('停經前與圍停經期：所有內分泌治療都要加卵巢功能抑制或去除 [I, A]');
+        L.push('第二線：PIK3CA 突變用 alpelisib–fulvestrant [I, B]；everolimus–exemestane [I, B]');
+        if(brca||s.brca==='unk') L.push('gBRCA1/2 突變：考慮 PARP inhibitor（olaparib 或 talazoparib）單用 [I, A]');
+        L.push('沒有內分泌抗性或迫近的器官衰竭時，先用至少兩線內分泌治療再換化療 [V, A]；即將器官衰竭時直接化療');
+        L.push('化療以單藥依序使用為主 [II, A]');
+        if(s.her2==='low') L.push('HER2-low：化療一到兩線後考慮 trastuzumab deruxtecan [I, A]');
+        if(sub==='low') g.notes.push('指引的建議寫的是 ER 陽性；ER 只有 1–9% 時內分泌治療效果可能較差');
+      } else if(sub==='her2'||sub==='her2hr'){ g.head='Pertuzumab–trastuzumab–docetaxel';
+        L.push('第一線：pertuzumab–trastuzumab–docetaxel，不論 HR [I, A]；docetaxel 至少 6 個療程，之後 pertuzumab–trastuzumab 維持到惡化 [I, A]');
+        L.push('Docetaxel 可換成 paclitaxel 或 nab-paclitaxel [II, A]');
+        if(sub==='her2hr') L.push('HR 陽性：化療結束後的維持期可加 ET'+(pre?'，並加卵巢功能抑制':''));
+        L.push('第二線：trastuzumab deruxtecan 為首選 [I, A]；拿不到時用 T-DM1 [I, A]');
+        L.push('第三線：tucatinib–capecitabine–trastuzumab [I, A]、trastuzumab deruxtecan [III, A]、T-DM1 [I, A]');
+        if(s.mBrain) L.push('有腦轉移：第二線可選 tucatinib–capecitabine–trastuzumab 或 trastuzumab deruxtecan [II, A]');
+        g.notes.push('輔助 trastuzumab–pertuzumab 結束後 12 個月內復發：直接照第二線的建議 [II, B]');
+      } else { g.head = s.pdl1==='pos' ? '化療併免疫檢查點抑制劑' : s.pdl1==='neg' ? (brca?'PARP inhibitor 或含鉑化療':'Taxane 單藥化療') : '先驗 PD-L1 與 gBRCA';
+        L.push('PD-L1 陽性：首選化療併免疫檢查點抑制劑。CPS ≥10 用 pembrolizumab 併 paclitaxel、nab-paclitaxel 或 carboplatin–gemcitabine [I, A]；SP142 免疫細胞陽性用 atezolizumab 併 nab-paclitaxel [II, A]');
+        L.push('PD-L1 陰性且 gBRCA 突變：olaparib 或 talazoparib [I, A]，或含鉑化療 [II, A]');
+        L.push('PD-L1 陰性且 gBRCA wild-type：最常用 taxane 單藥；沒用過或可再挑戰時 anthracycline 也是選項');
+        L.push('Taxane 之後：sacituzumab govitecan 為首選 [I, A]；其餘比照 HER2 陰性的化療（eribulin、capecitabine、vinorelbine）');
+        if(s.her2==='low') L.push('HER2-low：化療一到兩線後考慮 trastuzumab deruxtecan [I, A]');
+      }
+      if(sub!=='unk'){
+        g.notes.push('分期影像至少包括胸腹 CT 與骨掃描 [II, A]，可用 FDG PET-CT 取代 [II, B]；追蹤用和基準相同的影像工具 [III, B]');
+        g.notes.push('通常每 2–4 個月評估一次療效 [V, B]');
+        g.notes.push((sub==='her2'||sub==='her2hr'||sub==='tn') ? 'HER2 陽性與三陰性的腦轉移比例較高，若會改變全身性治療的選擇，沒有症狀也可以做腦部影像 [V, C]' : '沒有症狀時不常規做腦部影像；有症狀一定要做，以 MRI 為佳 [II, B]');
+      }
+    }
+    out.push(g);
+  }
+
+  /* ---------- JBCS 2022 ---------- */
+  { const E = stg!=='IV';
+    const g={id:'jbcs', name:'JBCS 日本乳癌學會', year:'2022', list:[], notes:[], basis,
+      src:'The Japanese Breast Cancer Society Clinical Practice Guidelines for systemic treatment of breast cancer, 2022 edition. Breast Cancer (Tokyo)。doi:10.1007/s12282-023-01505-x。只整理藥物治療的部分。'};
+    const L=g.list;
+    if(sub==='unk' && stg!=='0'){ g.head='先確認 ER、PgR、HER2'; L.push('藥物治療的建議依亞型分列；請先填第 3 節'); }
+    else if(stg==='0'){ g.head='保留手術後可考慮 tamoxifen'; L.push('HR 陽性的非侵襲性乳管癌、保留治療後：tamoxifen 為弱建議，不論停經與否；停經後 AI 也是弱建議（CQ1）'); }
+    else if(E && (sub==='lumA'||sub==='lumB'||sub==='low')){ g.head = pre ? '內分泌治療：tamoxifen ± LH-RH agonist' : '內分泌治療：aromatase inhibitor';
+      L.push(pre ? '停經前：tamoxifen、LH-RH agonist ＋ tamoxifen、LH-RH agonist ＋ AI 都是強建議的選項（CQ2）' : '停經後：AI 為強建議，tamoxifen 為弱建議（CQ3）');
+      L.push('復發風險高：ET 併 abemaciclib 2 年（強建議，CQ6）；ET 併 S-1 1 年（強建議，CQ5）');
+      L.push('ET 滿 5 年後：tamoxifen 再 5 年，或 AI 再 2–5 年（CQ4）');
+      L.push('淋巴結陰性、Oncotype DX RS ≤25：強烈建議省略輔助化療（CQ11）');
+      L.push('高風險的 HER2 陰性乳癌做化療時：anthracycline 之後接 taxane（強建議，CQ7）；dose-dense 為強建議（CQ9）；TC 為弱建議（CQ8）');
+      L.push('術前化療後沒有 pCR 的 HER2 陰性乳癌：capecitabine 6–8 個療程（強建議，CQ10）');
+      if(brca||s.brca==='unk') L.push('gBRCA1/2 病原性變異、HER2 陰性、復發風險高：圍手術期化療後 olaparib 1 年（強建議，CQ33）');
+      if(sub==='low') g.notes.push('JBCS 的建議以 HR 陽性分類，沒有另外處理 ER 低表現');
+    } else if(E && (sub==='her2'||sub==='her2hr')){ g.head='化療併 trastuzumab ＋ pertuzumab';
+      L.push('術前化療：trastuzumab 加上 pertuzumab（強建議，CQ12）');
+      L.push('術前化療後沒有 pCR：trastuzumab emtansine 14 個療程（強建議，CQ13）');
+      L.push('術後化療：高風險者 trastuzumab 加上 pertuzumab（強建議，CQ14）');
+      L.push('難以接受化療的年長病人：trastuzumab 單用（弱建議，CQ15）');
+    } else if(E){ g.head='含鉑的化療；pembrolizumab 為弱建議';
+      L.push('三陰性早期乳癌：含鉑化療為強建議（CQ17）');
+      L.push('術前、術後加 pembrolizumab：弱建議（CQ16）');
+      L.push('術前化療後沒有 pCR：capecitabine 6–8 個療程（強建議，CQ10）');
+      if(brca||s.brca==='unk') L.push('gBRCA1/2 病原性變異、復發風險高：olaparib 1 年（強建議，CQ33）');
+    } else if(sub==='lumA'||sub==='lumB'||sub==='low'){ g.head = pre ? '卵巢功能抑制 ＋ CDK4/6 抑制劑 ＋ 非類固醇 AI' : '非類固醇 AI ＋ CDK4/6 抑制劑';
+      L.push(pre ? '停經前第一線：OFS 併 CDK4/6 inhibitor 與 nonsteroidal AI（CQ18）；OFS 併 tamoxifen 或 AI 為弱建議' : '停經後：nonsteroidal AI 併 CDK4/6 inhibitor（強建議，CQ20）；fulvestrant 或 AI 單用為弱建議');
+      L.push(pre ? '第二線以後：fulvestrant ＋ CDK4/6 inhibitor ＋ LH-RH agonist（強建議，CQ19）' : '第一線用 AI 之後：fulvestrant 併 CDK4/6 inhibitor（強建議，CQ21）；第三線以後 exemestane 併 everolimus（弱建議，CQ22）');
+      L.push('化療：沒用過的話 anthracycline 是標準（BQ6）；taxane 是第一、二線的標準（BQ7）');
+      L.push('弱建議的選項：化療併 bevacizumab（CQ23）、S-1 或 capecitabine（CQ24）、anthracycline 與 taxane 之後用 eribulin（CQ25）');
+      if(brca||s.brca==='unk') L.push('gBRCA1/2 病原性變異、用過 anthracycline 與 taxane：PARP inhibitor 單用（強建議，CQ32）');
+    } else if(sub==='her2'||sub==='her2hr'){ g.head='Trastuzumab ＋ pertuzumab ＋ docetaxel';
+      L.push('第一線：trastuzumab ＋ pertuzumab ＋ docetaxel（強建議）；換成 paclitaxel 為弱建議（CQ26）');
+      L.push('第一線不建議用 trastuzumab emtansine（CQ27）');
+      L.push('Trastuzumab、pertuzumab 併化療後惡化：trastuzumab deruxtecan 為第二線（強建議，CQ28）');
+      if(sub==='her2hr') L.push('HR 陽性而不適合化療：抗 HER2 治療併 ET（弱建議）；不建議 ET 單用（CQ29）');
+    } else { g.head = s.pdl1==='pos' ? 'Atezolizumab 或 pembrolizumab 併化療' : 'Anthracycline 或 taxane 化療';
+      L.push('PD-L1 陽性的三陰性：atezolizumab 併 nab-paclitaxel，或 pembrolizumab 併化療（nab-paclitaxel、paclitaxel、carboplatin ＋ gemcitabine），都是強建議（CQ31）');
+      L.push('化療：沒用過的話 anthracycline 是標準（BQ6）；taxane 是第一、二線的標準（BQ7）；含鉑化療為弱建議（CQ30）');
+      if(brca||s.brca==='unk') L.push('gBRCA1/2 病原性變異、用過 anthracycline 與 taxane：PARP inhibitor 單用（強建議，CQ32）');
+    }
+    if(stg==='IV' && sub!=='unk' && METS.some(a=>a[0]==='mBone'&&s[a[0]])) L.push('骨轉移：建議 bone-modifying agent（denosumab、zoledronic acid）（BQ8）');
+    g.notes.push('這一版（2022）早於 HER2-low 的 trastuzumab deruxtecan 與 sacituzumab govitecan 等較新的適應症');
+    out.push(g);
+  }
+  return out;
+}
+
+/* ---------- 英文影像報告摘要：一句；只用 ASCII 字元 ---------- */
+function enSummary(s, st){
+  const join = a => a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  const f=[]; if(s.t4a) f.push('chest wall invasion'); if(s.t4b) f.push('skin involvement'); if(s.t4d) f.push('clinical features of inflammatory carcinoma');
+  let t = (s.tis&&st.T==='Tis' ? 'Ductal carcinoma in situ of the '+SIDE[s.side][1]+' breast' : SIDE[s.side][1][0].toUpperCase()+SIDE[s.side][1].slice(1)+' breast cancer') + (st.size!==null&&st.T!=='Tis'&&st.T!=='T0'?', '+st.size+' cm':'');
+  if(st.T==='T0') t+=', with no identifiable primary tumor in the breast';
+  if(f.length) t+=', with '+join(f);
+  const nd=NODE[s.node][2];
+  const m=METS.filter(a=>s[a[0]]).map(a=>a[2]);
+  if(nd && !m.length) t+=', with '+nd+', without distant metastasis';
+  else if(!nd && !m.length) t+=', without nodal or distant metastasis';
+  else t+=', with '+join((nd?[nd]:[]).concat(m))+(nd?'':', without regional nodal metastasis');
+  t+='; c'+st.T+' '+st.N+' '+st.M+', '+(st.stage==='—'?'anatomic stage not assignable':'anatomic stage '+st.stage)+' (AJCC 8th edition).';
+  return t;
+}
+
+if(typeof module!=='undefined') module.exports={staging,subtype,guidelines,recist,enSummary,SIDE,METS,NODE,STAGE_ROWS,SUB};
+
+/* ---------- 治療路徑：初次治療以外的情境（條文依各指引原文整理） ---------- */
+const xCard = (id,name,year,src) => (head,basis,list,notes) => ({id,name,year,src,head,basis,list,notes:notes||[]});
+const BR_E = xCard('x_ebc','ESMO Pan-Asian：早期乳癌','2024','Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment and follow-up of patients with early breast cancer. ESMO Open 2024。doi:10.1016/j.esmoop.2024.102974。括號內是證據等級與建議強度。');
+const BR_M = xCard('x_mbc','ESMO Pan-Asian：轉移性乳癌','2023','Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, staging and treatment of patients with metastatic breast cancer. ESMO Open 2023。doi:10.1016/j.esmoop.2023.101541。括號內是證據等級與建議強度；沒有括號的是共識敘述。');
+const BR_SUB = {hr:'HR 陽性、HER2 陰性', her2:'HER2 陽性', tn:'三陰性 (TNBC)'};
+const TXX = {
+  name:'乳癌治療路徑', first:['初次治療','依分期與亞型','初次治療'],
+  SCN:{post:['術前治療與手術後','殘存病灶、加強輔助治療','術後輔助'], m1:['轉移性，第一線','依亞型','轉移第一線'], m2:['轉移性，第二線以後','惡化後的選擇','轉移後線'], loc:['轉移病灶的局部治療','原發腫瘤、寡轉移、骨轉移','局部治療']},
+  fields:[
+    {k:'xsub', t:'seg', l:'亞型', o:[['hr','HR+／HER2−'],['her2','HER2+'],['tn','三陰性']], show:s=>s.scn!=='loc'},
+    {k:'xpcr', t:'seg', l:'術前治療後的病理反應', o:[['res','有殘存侵襲癌','non-pCR'],['pcr','pCR'],['none','沒做術前治療']], show:s=>s.scn==='post'},
+    {id:'xpost', t:'chks', l:'其他', items:[['xbrca','Germline BRCA1／2 突變'],['xhigh','高復發風險 <small>第 III 期或高風險第 II 期、多顆淋巴結陽性</small>'],['xio','術前已用 pembrolizumab'],['xpost_m','停經後或使用卵巢抑制']], show:s=>s.scn==='post'},
+    {k:'xpdl1', t:'seg', l:'PD-L1', o:[['unk','未驗'],['pos','陽性','CPS ≥10 或 IC 陽性'],['neg','陰性']], show:s=>s.scn==='m1'&&s.xsub==='tn'},
+    {id:'xm', t:'chks', l:'其他', items:[['xbrca2','Germline BRCA1／2 突變'],['xvisc','即將器官衰竭 <small>imminent organ failure</small>'],['xnochemo','不適合化療'],['xhrpos','HER2 陽性且 HR 陽性'],['xearly','輔助 trastuzumab＋pertuzumab 後 12 個月內轉移']], show:s=>s.scn==='m1'},
+    {id:'xm2', t:'chks', l:'狀況', items:[['xbrca3','Germline BRCA1／2 突變'],['xpik','PIK3CA 突變 <small>exon 7、9 或 20</small>'],['xlow','HER2-low，已用過 1–2 線化療'],['xbrain','有腦轉移'],['xendo','仍對荷爾蒙治療敏感'],['xtdxd','已用過 trastuzumab deruxtecan']], show:s=>s.scn==='m2'},
+    {k:'xloc', t:'sel', l:'情況', o:[['prim','初診第 IV 期，原發腫瘤還在'],['oligo','寡轉移 (oligometastatic disease)'],['bone','骨轉移'],['sym','原發或轉移病灶造成局部症狀']], show:s=>s.scn==='loc'}
+  ],
+  pathway(s){
+    const out={alerts:[], cards:[], rows:[]}, sub=s.xsub, sn=BR_SUB[sub];
+    if(s.scn==='post'){
+      const res=s.xpcr==='res', b=sn+'；'+({res:'術前治療後有殘存侵襲癌',pcr:'術前治療後 pCR',none:'沒做術前治療，直接手術'})[s.xpcr]+(s.xbrca?'；gBRCA 突變':'')+(s.xhigh?'；高復發風險':'');
+      let L, head;
+      if(sub==='her2'){
+        head = res ? 'T-DM1 最多 14 個週期 [I, A]' : '完成 1 年抗 HER2 治療';
+        out.short = res ? 'T-DM1 14 個週期' : '完成抗 HER2 治療'; out.head = res ? 'HER2 陽性、術前化療加抗 HER2 治療後仍有殘存侵襲癌：輔助 T-DM1，最多 14 個週期。' : 'HER2 陽性、沒有殘存病灶的條文：完成原訂的抗 HER2 治療；高風險的 HR 陽性病人可考慮再加 1 年 neratinib。';
+        L=['術前化療加抗 HER2 治療後仍有殘存侵襲癌（non-pCR）：輔助 T-DM1，最多 14 個週期 [I, A]。','術前治療建議 trastuzumab＋pertuzumab 雙標靶合併化療，pCR 率比單用 trastuzumab 高 [I, A]。','高風險的 HR 陽性病人，完成 1 年 trastuzumab 為主的治療後，可考慮再用 neratinib 1 年（與荷爾蒙治療併用）[I, B]。'];
+      } else if(sub==='tn'){
+        head = s.xbrca&&(res||s.xhigh) ? 'Olaparib 1 年 [I, A]' : s.xio ? '續 pembrolizumab 9 個週期 [I, A]' : res ? 'Capecitabine 6–8 個週期 [I, A]' : '依原計畫完成治療';
+        out.short = s.xbrca&&(res||s.xhigh) ? 'Olaparib 1 年' : s.xio ? '續 pembrolizumab' : res ? 'Capecitabine' : '完成原計畫';
+        out.head = (s.xio?'術前用過 pembrolizumab：術後不論有沒有 pCR，續用 9 個週期（每 3 週）。':'')+(res&&!s.xio?'有殘存病灶、沒用過免疫治療：輔助 capecitabine 6–8 個週期。':'')+(s.xbrca&&(res||s.xhigh)?'gBRCA 突變的高風險 TNBC（non-pCR 或病理 II–III 期）：輔助 olaparib 1 年。':'')||'TNBC：依原訂計畫完成治療。';
+        L=['TNBC 要用化療，合併或不合併 pembrolizumab [I, A]；淋巴結陰性的特殊組織型態或極低風險（pT1a pN0）除外 [II, B]。','Pembrolizumab 在術前階段每 3 週一次 [I, A]，術後再給 9 個週期，不論有沒有 pCR [I, A]。','有殘存病灶、沒用過免疫檢查點抑制劑的病人：輔助 capecitabine 6–8 個週期 [I, A]。','gBRCA1／2 突變的高風險 TNBC（non-pCR 或病理第 II–III 期）：輔助 olaparib 1 年 [I, A]。','用 pembrolizumab 的病人要密切監測免疫相關不良事件 [V, A]。'];
+      } else {
+        head = s.xbrca&&(res||s.xhigh) ? 'Olaparib 1 年，併荷爾蒙治療 [I, A]' : s.xhigh ? '荷爾蒙治療＋abemaciclib 2 年 [I, A]' : '荷爾蒙治療';
+        out.short = s.xbrca&&(res||s.xhigh) ? 'Olaparib＋荷爾蒙治療' : s.xhigh ? '荷爾蒙治療＋abemaciclib' : '荷爾蒙治療';
+        out.head = 'HR 陽性、HER2 陰性：荷爾蒙治療是主軸。'+(s.xhigh?'第 III 期或高風險第 II 期：加 abemaciclib 2 年；高風險者荷爾蒙治療延長到 5 年以上，多數 7–8 年足夠。':'')+(s.xbrca&&(res||s.xhigh)?'gBRCA 突變、多顆淋巴結陽性或術前化療後殘存高風險病灶：olaparib 1 年並同時用荷爾蒙治療；和 abemaciclib 不併用，要用的話 olaparib 先。':'');
+        L=['局部治療完成後，第 III 期或高風險第 II 期在荷爾蒙治療之外考慮 abemaciclib 2 年 [I, A]。','高風險病人考慮把荷爾蒙治療延長到 5 年以上 [I, A]；多數高風險病人 7–8 年似乎足夠 [I, A]。','gBRCA1／2 突變、HER2 陰性 HR 陽性：直接手術後多顆淋巴結陽性，或術前化療後殘存高風險病灶，建議輔助 olaparib 1 年 [I, A]；同時給荷爾蒙治療 [I, A]。','Olaparib 與 abemaciclib 毒性重疊，不要併用；可以先 olaparib 再接著用 [V, A]。','沒有卵巢功能的女性（停經後或使用卵巢抑制）建議 bisphosphonate，尤其復發風險高 [I, B] 或有治療相關骨質流失 [I, A]。'];
+      }
+      out.cards=[BR_E(head, b, L, ['適合輔助 olaparib 的病人要做 germline BRCA1／2 檢測與遺傳諮詢 [I, A]。'])];
+      if(s.xbrca&&sub==='her2') out.alerts.push('輔助 olaparib 的條文針對 HER2 陰性病人。');
+      if(s.xpost_m) out.alerts.push('停經後或使用卵巢抑制：建議 bisphosphonate，尤其高復發風險或有骨質流失。');
+      return out;
+    }
+    if(s.scn==='m1'){
+      const b=sn+'，轉移性第一線'+(sub==='tn'?'；PD-L1 '+({unk:'未驗',pos:'陽性',neg:'陰性'})[s.xpdl1]:'')+(s.xbrca2?'；gBRCA 突變':'')+(s.xvisc?'；即將器官衰竭':'');
+      let L, head;
+      if(sub==='hr'){
+        head = s.xvisc ? '化療（合併化療較佳）' : s.xnochemo ? '荷爾蒙治療單用 [V, A]' : 'CDK4/6 抑制劑＋荷爾蒙治療 [I, A]';
+        out.short = s.xvisc ? '化療' : 'CDK4/6 抑制劑＋荷爾蒙治療'; out.head = s.xvisc ? '即將器官衰竭：化療優先，需要快速反應時用合併化療。' : 'HR 陽性、HER2 陰性第一線：CDK4/6 抑制劑合併荷爾蒙治療；停經前要加卵巢抑制。';
+        L=['CDK4/6 抑制劑合併荷爾蒙治療是 ER 陽性、HER2 陰性轉移性乳癌的標準第一線，PFS 與 OS 都有明顯好處 [I, A]。','第一線單用荷爾蒙治療只留給共病或體能不適合 CDK4/6 抑制劑的少數病人 [V, A]。','停經前與停經前後的女性，所有以荷爾蒙為基礎的治療都要加卵巢功能抑制或卵巢去除 [I, A]。','即將器官衰竭的病人，化療是優先選項；需要快速反應時用合併化療 [II, A]。','gBRCA1／2 突變應考慮 PARP 抑制劑單藥（olaparib 或 talazoparib）[I, A]。'];
+      } else if(sub==='her2'){
+        head = s.xearly ? '照第二線建議 [II, B]' : s.xnochemo ? '抗 HER2 治療'+(s.xhrpos?'＋荷爾蒙治療 [II, B]':'，不加化療') : 'Pertuzumab＋trastuzumab＋docetaxel [I, A]';
+        out.short = s.xearly ? '照第二線（T-DXd）' : s.xnochemo ? '抗 HER2 ± 荷爾蒙治療' : 'THP（雙標靶＋docetaxel）';
+        out.head = s.xearly ? '輔助 trastuzumab＋pertuzumab 後 12 個月內就轉移：建議照第二線的建議處理。' : 'HER2 陽性第一線：pertuzumab＋trastuzumab＋docetaxel，不論 HR；docetaxel 至少 6 個週期，之後雙標靶維持到惡化。'+(s.xnochemo?'不適合化療時可單用抗 HER2 治療，HR 陽性可併荷爾蒙治療。':'');
+        L=['HER2 陽性轉移性乳癌的標準第一線是 pertuzumab＋trastuzumab＋docetaxel，不論 HR 狀態 [I, A]。','Docetaxel 耐受的話至少給 6 個週期，之後用 pertuzumab＋trastuzumab 維持到惡化 [I, A]；可用 paclitaxel 或 nab-paclitaxel 取代 docetaxel [II, A]。','HER2 陽性、HR 陰性而化療有禁忌：可用不含化療的抗 HER2 治療；taxane 有禁忌時改用毒性較低的化療搭配（如 capecitabine 或 vinorelbine）。','HER2 陽性、HR 陽性而不適合第一線化療的特定病人：荷爾蒙治療（如 AI）合併抗 HER2 治療 [II, B]；不建議常規單用荷爾蒙治療而不加抗 HER2 治療 [III, C]。','輔助 trastuzumab＋pertuzumab 後 12 個月內轉移復發的病人，建議照第二線的建議 [II, B]。'];
+      } else {
+        const pos=s.xpdl1==='pos';
+        head = pos ? '化療＋免疫檢查點抑制劑' : s.xbrca2 ? 'Olaparib 或 talazoparib [I, A]；或含鉑化療 [II, A]' : s.xvisc ? 'Taxane／anthracycline 合併化療' : 'Taxane 單藥';
+        out.short = pos ? '化療＋免疫治療' : s.xbrca2 ? 'PARP 抑制劑或含鉑化療' : s.xvisc ? '合併化療' : 'Taxane 單藥';
+        out.head = pos ? 'PD-L1 陽性 TNBC：化療合併免疫檢查點抑制劑。CPS ≥10 用 pembrolizumab 加化療（無病間隔 ≥6 個月）；SP142 IC 陽性用 atezolizumab＋nab-paclitaxel（無病間隔 ≥12 個月）。' : s.xbrca2 ? 'PD-L1 陰性、gBRCA 突變：olaparib 或 talazoparib，或含鉑化療。' : 'PD-L1 陰性、gBRCA 野生型：依先前用藥與無病間隔選擇，最常用 taxane 單藥；即將器官衰竭時用合併化療。'+(s.xpdl1==='unk'?'請先驗 PD-L1。':'');
+        L=['PD-L1 陽性：首選化療合併免疫檢查點抑制劑。','CPS ≥10：pembrolizumab 加 paclitaxel、nab-paclitaxel 或 carboplatin–gemcitabine，條件是無病間隔 ≥6 個月 [I, A]。','SP142 免疫細胞 PD-L1 陽性：atezolizumab＋nab-paclitaxel，條件是無病間隔 ≥12 個月，且該國有核准 [II, A]。','gBRCA 突變且 PD-L1 陰性：首選 olaparib 或 talazoparib [I, A]，或含鉑化療 [II, A]。','PD-L1 陰性、gBRCA 野生型：最常用 taxane 單藥；沒用過或可再挑戰時 anthracycline 是選項；即將器官衰竭時用 taxane 及／或 anthracycline 的合併化療，第一線可加 bevacizumab。'];
+      }
+      out.cards=[BR_M(head, b, L, ['最佳的治療順序還沒有定論，要和病人討論可用的選項 [I, A]。','療效評估一般每 2–4 個月一次，依疾病變化、部位與治療種類調整 [V, B]。'])];
+      if(s.xbrca2&&sub==='her2') out.alerts.push('PARP 抑制劑的條文針對 HER2 陰性轉移性乳癌。');
+      out.alerts.push('台灣健保給付條件沒有納入。');
+      return out;
+    }
+    if(s.scn==='m2'){
+      const b=sn+'，轉移性第二線以後'+(s.xbrca3?'；gBRCA 突變':'')+(s.xpik?'；PIK3CA 突變':'')+(s.xlow?'；HER2-low':'')+(s.xbrain?'；腦轉移':'');
+      let L, head;
+      if(sub==='hr'){
+        const op=[]; if(s.xpik) op.push('alpelisib＋fulvestrant'); if(s.xbrca3) op.push('PARP 抑制劑'); if(s.xendo) op.push('換另一種荷爾蒙治療'); if(s.xlow) op.push('trastuzumab deruxtecan');
+        head = op.length ? op.slice(0,2).join('；') : 'Everolimus＋exemestane [I, B]；或化療';
+        out.short = s.xpik ? 'Alpelisib＋fulvestrant' : s.xbrca3 ? 'PARP 抑制劑' : s.xlow ? 'Trastuzumab deruxtecan' : s.xendo ? '續用荷爾蒙類治療' : 'Everolimus 組合或化療';
+        out.head = 'HR 陽性、HER2 陰性：沒有荷爾蒙抗性或即將器官衰竭時，化療之前最好先用至少兩線荷爾蒙類治療。'+(s.xpik?'PIK3CA 突變、用過 AI：alpelisib＋fulvestrant。':'')+(s.xbrca3?'gBRCA 突變：olaparib 或 talazoparib。':'')+(s.xlow?'HER2-low、已用過 1–2 線化療：trastuzumab deruxtecan。':'')+'其他選項：everolimus＋exemestane；荷爾蒙抗性時改化療，一般採單藥依序使用。';
+        L=['第二線要選化療還是繼續荷爾蒙類治療，依疾病侵襲性、範圍、器官功能與毒性決定。','PIK3CA 突變（exon 7、9 或 20）、用過 AI（± CDK4/6 抑制劑）、HbA1c 合適：alpelisib＋fulvestrant 是選項 [I, B]。','Everolimus＋exemestane 明顯延長 PFS，是選項 [I, B]；everolimus 也可併 tamoxifen 或 fulvestrant [II, B]，要預防口腔炎。','gBRCA1／2 突變應考慮 PARP 抑制劑單藥（olaparib 或 talazoparib）[I, A]。','沒有荷爾蒙抗性或即將器官衰竭時，化療之前最好先用至少兩線荷爾蒙類治療 [V, A]；對荷爾蒙仍敏感者可換用沒用過的藥 [III, B]；荷爾蒙抗性者考慮化療 [V, B]。','化療一般採單藥依序使用；即將器官衰竭、需要快速反應時用合併化療 [II, A]。可用的單藥：anthracycline、taxane、capecitabine、eribulin、vinorelbine、鉑類等。','HER2-low、已用過 1–2 線化療：可得的話考慮 trastuzumab deruxtecan [I, A]。'];
+      } else if(sub==='her2'){
+        head = s.xtdxd ? 'T-DM1、tucatinib 組合或 lapatinib 組合' : s.xbrain ? 'Tucatinib＋capecitabine＋trastuzumab 或 T-DXd [II, A]' : 'Trastuzumab deruxtecan [I, A]';
+        out.short = s.xtdxd ? '後線抗 HER2 組合' : s.xbrain ? 'Tucatinib 組合或 T-DXd' : 'Trastuzumab deruxtecan';
+        out.head = s.xtdxd ? '已用過 trastuzumab deruxtecan：繼續以抗 HER2 為基礎的治療，選項有 T-DM1、tucatinib 組合、lapatinib 組合、neratinib、margetuximab；都用完時考慮 trastuzumab 跨線續用。' : 'Taxane 與 trastuzumab 後惡化：首選 trastuzumab deruxtecan；拿不到時用 T-DM1。'+(s.xbrain?'有腦轉移的特定病人可用 tucatinib＋capecitabine＋trastuzumab 或 trastuzumab deruxtecan。':'');
+        L=['Taxane 與 trastuzumab 後惡化：首選第二線是 trastuzumab deruxtecan [I, A]。','拿不到 trastuzumab deruxtecan 時，T-DM1 是第二線選項 [I, A]。','有腦轉移的特定病人，第二線可用 tucatinib＋capecitabine＋trastuzumab 或 trastuzumab deruxtecan [II, A]。','更後線：lapatinib 有實證，最好合併使用（如併 capecitabine、trastuzumab 或荷爾蒙治療）[I, C]；neratinib [I, C] 與 margetuximab [I, B] 可用在標準治療都用完之後。','HER2 陽性腫瘤的臨床標準是持續以抗 HER2 為基礎的治療；其他抗 HER2 藥物用完、不適合或拿不到時，考慮 trastuzumab 跨線續用 [III, A]。'];
+      } else {
+        head = s.xbrca3 ? 'Olaparib 或 talazoparib [I, A]' : 'Sacituzumab govitecan [I, A]';
+        out.short = s.xbrca3 ? 'PARP 抑制劑或 SG' : 'Sacituzumab govitecan';
+        out.head = 'TNBC、taxane 之後：可得的話首選 sacituzumab govitecan。'+(s.xbrca3?'gBRCA 突變可用 olaparib 或 talazoparib，不論之前是否用過 anthracycline 與 taxane。':'')+(s.xlow?'HER2-low、已用過 1–2 線化療：trastuzumab deruxtecan 也是選項。':'')+'之後的化療選擇同 HER2 陰性疾病：eribulin、capecitabine、vinorelbine。';
+        L=['Taxane 之後，可得的話 sacituzumab govitecan 是首選 [I, A]。','惡化後，HER2 陰性疾病的化療建議也適用於 TNBC，例如 eribulin、capecitabine、vinorelbine。','HER2 陰性、gBRCA1／2 致病變異：給 PARP 抑制劑（olaparib 或 talazoparib）取代化療，不論 HR [I, A]，也不論之前是否用過 anthracycline–taxane [II, B]。','HER2-low、已用過 1–2 線化療：可得的話考慮 trastuzumab deruxtecan [I, A]。','沒有資料支持在晚期 TNBC 常規使用抗雄性素，或 PI3K、HER2、AKT 抑制劑，臨床試驗除外。'];
+      }
+      out.cards=[BR_M(head, b, L, ['考慮用 PARP 抑制劑的病人，不論年齡、家族史或亞型都應做 BRCA1／2 基因檢測 [I, A]。','PARP 抑制劑與其他有效治療的最佳先後順序，證據還不足 [I, A]。'])];
+      if(sub==='hr'&&s.xlow&&!s.xpik&&!s.xbrca3) out.alerts.push('Trastuzumab deruxtecan 的條件是 HER2-low 而且已用過 1–2 線化療。');
+      out.alerts.push('這份 Pan-Asian 指引是 2023 年版，之後上市的藥沒有納入；台灣健保給付條件也沒有納入。');
+      return out;
+    }
+    const k=s.xloc, b={prim:'初診第 IV 期，原發腫瘤還在',oligo:'寡轉移',bone:'骨轉移',sym:'原發或轉移病灶造成局部症狀'}[k];
+    const H={prim:['原發腫瘤不常規手術','沒有局部症狀時，處理原發腫瘤不會改善整體存活，不建議常規做 [II, D]；特定病人（只有骨轉移、對全身治療反應好、HR 陽性、HER2 陰性、<55 歲、寡轉移）可考慮手術 [II, B]。'],
+      oligo:['全身治療＋局部治療','寡轉移：全身治療合併局部治療（高順形放療、影像導引消融 (image-guided ablation)、選擇性體內放療 (SIRT) 及／或手術），依個別情況決定；先用全身治療確認有反應再做局部治療較合理。'],
+      bone:['骨骼保護藥物；單次 8 Gy 止痛','骨轉移：不論有無症狀都用 bisphosphonate 或 denosumab [I, A]；沒有併發症的疼痛性骨轉移，單次 8 Gy 放療和分次照射一樣有效 [I, A]。'],
+      sym:['評估局部治療','原發或轉移病灶造成局部症狀：應評估局部治療 [II, A]。']}[k];
+    out.short=H[0]; out.head=H[1];
+    out.cards=[BR_M(H[0], b, [
+      '初診第 IV 期、原發腫瘤還在：治療決定最好在多專科會議討論 [II, B]。',
+      '沒有局部症狀時，對原發腫瘤做局部治療不會改善整體存活，不建議常規做 [II, D]。',
+      '可能受益於手術的病人可考慮切除原發腫瘤：只有骨轉移、對起始全身治療反應好、HR 陽性、HER2 陰性、<55 歲、寡轉移 [II, B]。',
+      '原發或轉移病灶造成局部症狀時，應評估局部治療 [II, A]。',
+      '寡轉移：建議全身治療合併局部治療的多模式做法，局部治療包括高順形放療、影像導引消融、選擇性體內放療及／或手術，依個別病情調整。',
+      '經多專科討論後，可個別對所有轉移病灶做局部消融治療 [II, C]；是否改善整體存活還不知道。',
+      '骨轉移：不論有無症狀都建議骨骼保護藥物（bisphosphonate 或 denosumab）[I, A]；沒有併發症的骨轉移，單次 8 Gy 和分次照射一樣有效 [I, A]；長骨或脊椎的明顯病灶與脊髓壓迫要骨科評估 [IV, A]。'],
+      ['局部治療與全身治療的理想順序沒有定論；先用全身治療確認腫瘤有反應，再建議局部治療似乎合理 [V, C]。','有骨折風險時用 CT 或 X 光評估；懷疑脊髓壓迫時 MRI 是首選 [I, A]。'])];
+    return out;
+  },
+  foot:['「術前治療與手術後」依 Pan-Asian adapted ESMO 2024（早期乳癌）；「轉移性」各情境與「轉移病灶的局部治療」依 Pan-Asian adapted ESMO 2023（轉移性乳癌）的全文整理。','轉移性指引是 2023 年版，之後上市的藥（例如新的口服 SERD、AKT 抑制劑）沒有納入；新情境沒有 JBCS 的卡，也沒有納入台灣健保給付條件。']
+};
+if(typeof module!=='undefined') module.exports.TXX = TXX;
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const BLANK = {side:'l',size:'',tis:false,t0:false,t4a:false,t4b:false,t4d:false,node:'n0',hr:'unk',her2:'unk',lum:'A',meno:'post',brca:'unk',pdl1:'unk',rb:'',rn:'',rc:'',rnt:'none',rnew:false};
+METS.forEach(a=>{ BLANK[a[0]]=false; });
+const DEMO = Object.assign({}, BLANK, {size:'2.8',node:'n1',hr:'pos',her2:'neg',lum:'B',meno:'pre'});
+const state = Object.assign({demo:true}, DEMO);
+const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const SHORT = {lumA:'Lum A', lumB:'Lum B', her2hr:'HER2+', her2:'HER2+', tn:'TNBC', low:'ER-low', unk:'—'};
+
+function build(){
+  $('metsBox').innerHTML = METS.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+' <small>'+a[2]+' → M1</small></span></label>').join('');
+  $('nodeSel').innerHTML = Object.keys(NODE).map(k=>'<option value="'+k+'">'+NODE[k][1]+' ('+NODE[k][0]+')</option>').join('');
+}
+function calc(){ const st=staging(state); return {st, gl:guidelines(state,st), rr:recist(state)}; }
+
+function render(){
+  const r=calc(), st=r.st;
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+  $('demoNote').hidden = !state.demo;
+  $('lumBox').hidden = !(state.hr==='pos' && (state.her2==='neg'||state.her2==='low'));
+  $('pdl1Box').hidden = !(st.sub==='tn' && st.stage==='IV');
+  $('vStage').textContent=st.stage; $('vTnm').textContent=st.T+' '+st.N+' '+st.M; $('vSub').textContent=SHORT[st.sub];
+  $('tSub').classList.toggle('diff', st.sub==='tn'||st.sub==='her2'||st.sub==='her2hr');
+  /* 分期 */
+  let h='<article class="card res"><header><h3>AJCC 第 8 版<span>解剖分期；'+SIDE[state.side][0]+'乳房</span></h3><span class="big">'+(st.stage==='—'?'無法判定':'Stage '+st.stage)+'</span></header><dl class="rules">'
+    +'<dt>TNM</dt><dd>c'+st.T+' '+st.N+' '+st.M+'</dd><dt>亞型</dt><dd>'+esc(SUB[st.sub][0])+(state.her2==='low'&&st.sub!=='unk'?'；HER2-low':'')+'</dd>'
+    +(st.why.length?'<dt>依據</dt><dd>'+li(st.why.map(esc))+'</dd>':'')+'<dt>提醒</dt><dd>'+li(st.notes.map(esc))+'</dd></dl></article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(enSummary(state,st))+'</p></article>';
+  $('results').innerHTML=h;
+  /* 各指引 */
+  const open = new Set([...document.querySelectorAll('#glOut details[open]')].map(d=>d.dataset.g));
+  $('glOut').innerHTML = r.gl.map(g=>
+    '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+    +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>建議</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+    +(g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+  if(!r.gl.length) $('glOut').innerHTML='<p class="hint">填入腫瘤大小後，會列出各指引的建議。</p>';
+  /* 表 */
+  $('stTable').innerHTML = STAGE_ROWS.map(x=>'<tr'+(x[0]===st.stage?' class="on"':'')+'><th>'+x[0]+'</th><td>'+x[1]+'</td></tr>').join('');
+  $('nTable').innerHTML = Object.keys(NODE).filter(k=>k!=='n0').map(k=>'<tr'+(k===state.node?' class="on"':'')+'><th>'+NODE[k][0]+'</th><td>'+NODE[k][1]+'</td></tr>').join('');
+  /* RECIST */
+  const m=r.rr;
+  $('rsOut').innerHTML = !m ? '<p class="hint">填入治療前與本次的直徑總和即可判讀。</p>'
+    : '<article class="card res"><header><h3>RECIST 1.1 整體反應<span>'+RS_ZH[m.overall]+'</span></h3><span class="big">'+m.overall+'</span></header><dl class="rules">'
+      +'<dt>目標病灶</dt><dd><b>'+m.target+'</b>　與治療前比 '+fmtPct(m.vsBase)+(m.ref!==Number(state.rb)?'；與最小總和（'+m.ref+' mm）比 '+fmtPct(m.vsNadir)+'，絕對值 '+(m.abs>0?'+':'')+m.abs+' mm':'')+'</dd>'
+      +'<dt>判定</dt><dd>'+(state.rnew?'出現新病灶，整體為 PD':state.rnt==='pd'&&m.target!=='PD'?'非目標病灶明確惡化，整體為 PD':m.target==='CR'&&state.rnt==='non'?'目標病灶 CR，但非目標病灶仍在，整體為 PR':'依目標病灶反應判定')+'</dd></dl></article>';
+}
+
+function summaryText(){
+  const r=calc(), st=r.st;
+  const L=[SIDE[state.side][0]+'乳癌'+(st.size!==null?' '+st.size+' cm':'')+'：AJCC 第 8 版解剖分期 '+(st.stage==='—'?'無法判定':'Stage '+st.stage)+'，c'+st.T+' '+st.N+' '+st.M+'；'+SUB[st.sub][0]];
+  if(st.why.length) L.push('依據：'+st.why.join('；'));
+  if(r.gl.length){ L.push('各指引主要建議：'); r.gl.forEach(g=>L.push('- '+g.name+' '+g.year+'：'+g.head)); }
+  if(r.rr) L.push('RECIST 1.1：'+r.rr.overall+'（目標病灶 '+r.rr.target+'，與治療前比 '+fmtPct(r.rr.vsBase)+'）');
+  return L.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyEnBtn') copy(enSummary(state, staging(state)), '已複製英文摘要');
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+<script>window.__renum=function(){var i=0;document.querySelectorAll('main h2').forEach(function(h){var s=h.closest('section');if(s&&getComputedStyle(s).display==='none')return;i++;var n=h.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*\d+\u3000/,i+'\u3000');});};window.__renum();</script>
+<script>
+(function(){
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+  const T=TXX, F=T.fields, X=blankOf(F,{scn:'first'}), open=new Set();
+  const keys=['first'].concat(Object.keys(T.SCN)), lab=k=> k==='first' ? T.first : T.SCN[k];
+  $('scnSeg').innerHTML=keys.map(k=>'<button type="button" role="radio" data-v="'+k+'">'+lab(k)[0]+'<small>'+lab(k)[1]+'</small></button>').join('');
+  $('xFields').innerHTML=F.map(fieldHtml).join('');
+  const ft=document.querySelector('.foot ul'); if(ft) ft.insertAdjacentHTML('beforeend', T.foot.map(x=>'<li>'+esc(x)+'</li>').join(''));
+  function text(){ const r=T.pathway(X), L=[T.name+'｜'+lab(X.scn)[0]+'：'+r.head]; (r.rows||[]).forEach(x=>L.push(x[0]+'：'+x[1])); L.push('各指引：'); r.cards.forEach(g=>L.push('- '+g.name+' '+g.year+'：'+g.head)); r.alerts.forEach(x=>L.push('※ '+x)); return L.join('\n'); }
+  function draw(){
+    const sub=X.scn!=='first';
+    document.body.classList.toggle('xs', sub); $('xBox').hidden=!sub;
+    $('scnSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===X.scn)));
+    if(sub){
+      F.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(X) : false; });
+      $('xBox').querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(X[g.dataset.k])))));
+      const r=T.pathway(X);
+      $('xHint').textContent=lab(X.scn)[0]; $('xvS').textContent=lab(X.scn)[2]||lab(X.scn)[0]; $('xvD').textContent=r.short;
+      $('xRes').innerHTML='<article class="card res"><header><h3>'+esc(lab(X.scn)[0])+'<span>'+esc(lab(X.scn)[1])+'</span></h3></header><dl class="rules"><dt>方向</dt><dd>'+esc(r.head)+'</dd>'
+        +(r.rows||[]).map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></article>'+r.alerts.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
+      $('xGl').innerHTML=glHtml(r.cards, open);
+    }
+    if(window.__renum) window.__renum();
+  }
+  $('xScn').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; e.stopPropagation(); X.scn=b.dataset.v; $('xMsg').textContent=''; draw(); if(X.scn==='first' && typeof render==='function') render(); window.scrollTo(0,0); });
+  $('xBox').addEventListener('click', e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b) return; const g=b.closest('.seg[data-k]');
+    if(g){ X[g.dataset.k]=b.dataset.v; $('xMsg').textContent=''; draw(); }
+    else if(b.id==='xCopy'){ const m=$('xMsg'); try{ navigator.clipboard.writeText(text()).then(()=>{m.textContent='已複製';},()=>{m.textContent='無法複製，請手動選取文字';}); }catch(err){ m.textContent='無法複製，請手動選取文字'; } } });
+  $('xBox').addEventListener('input', e=>{ e.stopPropagation(); const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return; X[k]= el.type==='checkbox' ? el.checked : el.value; $('xMsg').textContent=''; draw(); });
+  $('xBox').addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -55,9 +55,12 @@ test('診斷標準：影像即可或需要切片', () => {
   r = S('cir', 'ge1', 'atyp'); assert.equal(r.aasld, 'mdt'); assert.equal(r.easl, 'bx'); assert.equal(r.klca, 'mdt');
   r = S('cir', 'lt1', 'typ'); assert.equal(r.aasld, 'fu'); assert.equal(r.tlca, 'fu'); assert.equal(r.klca, 'fu'); assert.equal(r.apasl, 'img');
   r = S('prior', 'lt1', 'typ'); assert.equal(r.klca, 'img');
+  // JSH 2021：對象是肝硬化與慢性 B、C 肝；典型表現直接依 HCC 治療
+  assert.equal(S('cir', 'ge1', 'typ').jsh, 'img'); assert.equal(S('hbv', 'lt1', 'typ').jsh, 'img'); assert.equal(S('none', 'ge1', 'typ').jsh, 'mdt');
+  assert.equal(S('cir', 'lt1', 'atyp').jsh, 'fu'); assert.equal(S('cir', 'ge1', 'atyp').jsh, 'mdt'); assert.equal(S('cir', 'ge1', 'm').jsh, 'mdt'); assert.equal(S('prior', 'ge1', 'typ').jsh, 'mdt');
   for (const bg of ['cir', 'hbv', 'hcv', 'prior', 'none']) for (const sz of ['ge1', 'lt1']) for (const im of ['typ', 'atyp', 'm', 'tiv']) {
     const L = M.dxcrit({dxBg: bg, dxSize: sz, dxImg: im});
-    assert.equal(L.length, 5);
+    assert.equal(L.length, 6);
     for (const g of L) { assert.ok(['img', 'bx', 'mdt', 'fu'].includes(g.st)); assert.ok(g.head && g.src && g.pts.length >= 1, g.id); }
   }
 });

@@ -1,7 +1,7 @@
 {
- "name": "卵巢癌分期與治療",
+ "name": "卵巢癌分期與療效",
  "short_name": "卵巢癌分期",
- "description": "卵巢癌 FIGO 2014 分期、各指引初始治療、RECIST 1.1 與 CA-125",
+ "description": "卵巢癌：FIGO 2014、AJCC 第 8 版 TNM、分期表、RECIST 1.1 與 GCIG CA-125",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

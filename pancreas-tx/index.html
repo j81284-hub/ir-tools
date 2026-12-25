@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胰臟癌治療路徑</title>
+<meta name="description" content="胰臟癌：依分期與病人條件的各指引治療建議。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/pancreas-tx-180.png">
+<link rel="icon" href="../icons/pancreas-tx-192.png">
+<meta name="theme-color" content="#9a4a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+section[aria-labelledby="h-rs"],section[aria-labelledby="h-tb"]{display:none!important}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+</style>
+<style>
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+#scnSeg button{padding:10px 6px 10px 12px;text-align:left}
+#xBox .fsec{display:flex;flex-direction:column;gap:12px}
+.alert{margin:0;padding:10px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:6px;font-size:.9375rem;line-height:1.55}
+body.xs main>section:not(#xScn):not(#xBox){display:none!important}
+body.xs .sum:not(#xSum){display:none}
+body:not(.xs) #xSum{display:none}
+#xSum>div{grid-template-columns:1fr 1.7fr}
+#xSum #xvD{white-space:normal;font-size:1rem;line-height:1.35}
+#xBox h3.xh{font-size:1.0625rem;margin-top:8px}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>胰臟癌治療路徑</h1>
+  <p>先選情境：初次治療、術後、復發與各線，再列出各指引的條文；分期表與療效判讀在「胰臟癌分期與療效」</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small>AJCC 第 8 版</small><b id="vStage">—</b></div>
+  <div class="tile"><small>TNM</small><b id="vTnm">—</b></div>
+  <div class="tile" id="tRes"><small>可切除性</small><b id="vRes">—</b></div>
+</div></div>
+
+<div class="sum" id="xSum" aria-live="polite"><div>
+  <div class="tile"><small>情境</small><b id="xvS">—</b></div>
+  <div class="tile diff"><small>方向</small><b id="xvD">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-s" id="xScn">
+  <h2 id="h-s">0　現在的情境 <span class="hint">Where the patient is</span></h2>
+  <div class="seg wrap" role="radiogroup" aria-label="情境" id="scnSeg"></div>
+</section>
+<section class="sec" aria-labelledby="h-x" id="xBox" hidden>
+  <h2 id="h-x">0　這個情境的條件 <span class="hint" id="xHint"></span></h2>
+  <div class="fsec" id="xFields"></div>
+  <div id="xRes" class="sec"></div>
+  <div class="actions"><button type="button" class="btn" id="xCopy">複製摘要</button><span class="hint" id="xMsg" role="status"></span></div>
+  <h3 class="xh">各指引怎麼寫 <span class="hint">By guideline</span></h3>
+  <p class="hint">粗體是該指引對這個情境的主要建議，點開看條文與出處。括號內是各指引自己的證據與建議等級。</p>
+  <div id="xGl" class="sec"></div>
+</section>
+
+
+<section class="sec" aria-labelledby="h-t">
+  <h2 id="h-t">1　腫瘤 <span class="hint">Tumor</span></h2>
+  <p class="hint" id="demoNote">目前填的是範例（頭部 3.2 cm，SMA 接觸 &lt;180°，SMV／PV 接觸 ≥180°），可直接改，或按下方的「全部清空」。</p>
+  <div class="field">位置 (location)
+    <div class="seg" role="radiogroup" aria-label="腫瘤位置" data-k="loc">
+      <button type="button" role="radio" data-v="head">頭部<small>head / uncinate</small></button>
+      <button type="button" role="radio" data-v="body">體部<small>body</small></button>
+      <button type="button" role="radio" data-v="tail">尾部<small>tail</small></button>
+    </div>
+  </div>
+  <label class="field">腫瘤最大徑（cm）
+    <input data-k="size" type="number" inputmode="decimal" min="0" step="0.1" placeholder="3.2">
+  </label>
+</section>
+
+<section class="sec" aria-labelledby="h-v">
+  <h2 id="h-v">2　血管 <span class="hint">Vessels</span></h2>
+  <p class="hint">依 CT 判定，要看 coronal 與 sagittal 切面。接觸 (contact) 的角度以血管的圓周計算；動脈的變異 (variant arterial anatomy) 不列入考慮。</p>
+  <label class="field">SMA (superior mesenteric artery)
+    <select data-k="sma">
+      <option value="none">沒有接觸</option>
+      <option value="lt">接觸 &lt;180°，沒有變形或狹窄</option>
+      <option value="ltd">接觸 &lt;180°，但有變形或狹窄</option>
+      <option value="ge">接觸 ≥180°</option>
+    </select>
+  </label>
+  <label class="field">Celiac axis (CA)
+    <select data-k="ca">
+      <option value="none">沒有接觸</option>
+      <option value="lt">接觸 &lt;180°，沒有變形或狹窄</option>
+      <option value="ltd">接觸 &lt;180°，但有變形或狹窄</option>
+      <option value="ge">接觸 ≥180°</option>
+    </select>
+  </label>
+  <label class="field">CHA (common hepatic artery)
+    <select data-k="cha">
+      <option value="none">沒有接觸</option>
+      <option value="c">有接觸，沒有延伸到 PHA 或 celiac axis</option>
+      <option value="ext">有接觸，並延伸到 PHA (proper hepatic artery) 或 celiac axis</option>
+    </select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="ao"><span>主動脈接觸或侵犯 <small>aortic contact or invasion</small></span></label>
+  <label class="field">SMV／PV (superior mesenteric vein / portal vein)
+    <select data-k="pv">
+      <option value="none">沒有接觸</option>
+      <option value="lt">接觸 &lt;180°，沒有狹窄</option>
+      <option value="uni">單側狹窄 (unilateral narrowing)</option>
+      <option value="ge">接觸 ≥180°</option>
+      <option value="bi">兩側狹窄或阻塞，沒有超過十二指腸下緣</option>
+      <option value="beyond">兩側狹窄或阻塞，超過十二指腸下緣</option>
+    </select>
+  </label>
+  <details class="card fold">
+    <summary>AJCC T4 的認定</summary>
+    <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+      <p class="hint" style="margin:0">AJCC 第 8 版的 T4 是「侵犯 celiac axis、SMA 或 common hepatic artery」，沒有規定接觸角度。&lt;180° 的接觸算不算 T4，各院做法不一，可以在這裡選。</p>
+      <div class="seg" role="radiogroup" aria-label="T4 認定" data-k="t4rule">
+        <button type="button" role="radio" data-v="any">有接觸就算<small>any contact</small></button>
+        <button type="button" role="radio" data-v="ge">≥180° 或有變形才算<small>encasement only</small></button>
+      </div>
+      <p class="hint" style="margin:0">選右邊時，CHA 要延伸到 PHA 或 celiac axis 才算 T4。</p>
+    </div>
+  </details>
+</section>
+
+<section class="sec" aria-labelledby="h-n">
+  <h2 id="h-n">3　淋巴結與遠端轉移 <span class="hint">Nodes &amp; metastasis</span></h2>
+  <label class="field">區域淋巴結轉移 (regional lymph nodes)
+    <select data-k="node">
+      <option value="n0">沒有 (N0)</option>
+      <option value="n1">1–3 顆 (N1)</option>
+      <option value="n2">4 顆以上 (N2)</option>
+    </select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="lnp"><span>區域淋巴結轉移已由切片或 PET-CT 證實 <small>biological criterion</small></span></label>
+  <div class="field">遠端轉移 (distant metastasis)
+    <div class="card" id="metsBox"></div>
+  </div>
+  <label class="card check"><input type="checkbox" data-k="msus"><span>影像懷疑但未證實的遠端轉移 <small>suspicious but unproven, biological criterion</small></span></label>
+  <p class="hint">主動脈旁 (para-aortic) 與腹腔外的淋巴結，CT 上短徑 &gt;10 mm 就算遠端轉移，不算區域淋巴結。</p>
+</section>
+
+<section class="sec" aria-labelledby="h-p">
+  <h2 id="h-p">4　生物學與病人條件 <span class="hint">Biology &amp; condition</span></h2>
+  <label class="field">CA 19-9（U/mL，選填）
+    <input data-k="ca199" type="number" inputmode="decimal" min="0" step="1" placeholder="120">
+  </label>
+  <div class="field">體能 ECOG performance status
+    <div class="seg" role="radiogroup" aria-label="ECOG" data-k="ps">
+      <button type="button" role="radio" data-v="01">0–1</button>
+      <button type="button" role="radio" data-v="2">2</button>
+      <button type="button" role="radio" data-v="34">3–4</button>
+    </div>
+  </div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-k="bili"><span>膽紅素 &gt;1.5 倍正常上限 <small>bilirubin &gt;1.5 × ULN</small></span></label>
+    <label class="check"><input type="checkbox" data-k="brca"><span>Germline BRCA1/2 突變 <small>gBRCA1/2 mutation</small></span></label>
+    <label class="check"><input type="checkbox" data-k="msi"><span>MSI-H 或 dMMR</span></label>
+    <label class="check"><input type="checkbox" data-k="ntrk"><span>NTRK fusion</span></label>
+  </div>
+  <p class="hint">CA 19-9 &gt;500 U/mL、淋巴結轉移經證實、有懷疑但未證實的遠端轉移，或 ECOG ≥2，即使解剖學上可切除，也歸為 borderline resectable。膽道阻塞會讓 CA 19-9 偏高，要在膽紅素正常時判讀。</p>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res">5　分期與可切除性 <span class="hint">Staging &amp; resectability</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+  <p class="hint">這裡算的是影像推估的臨床分期。可切除性依 2017 年 IAP 國際共識，實際能不能切由多專科團隊 (MDT) 決定。</p>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl">6　各指引的治療建議 <span class="hint">Treatment by guideline</span></h2>
+  <p class="hint">依可切除性、體能與分子標記套進各指引。粗體是該指引的主要建議，點開看完整內容與出處。只涵蓋新診斷的胰管腺癌。</p>
+  <div id="glOut" class="sec" style="gap:8px"></div>
+  <a class="card lk" href="../pancreas/"><b>胰臟癌分期與療效 ›</b><span>分期表、英文報告摘要、療效判讀</span></a>
+</section>
+
+<section class="sec" aria-labelledby="h-rs">
+  <h2 id="h-rs">7　療效 <span class="hint">RECIST 1.1 與 CA 19-9</span></h2>
+  <p class="hint">RECIST 1.1：目標病灶 (target lesions) 最長徑加總，淋巴結量短徑。</p>
+  <div class="row">
+    <label class="field">治療前總和（mm）<input data-k="rb" type="number" inputmode="decimal" min="0" step="1" placeholder="60"></label>
+    <label class="field">歷次最小總和（mm，選填）<input data-k="rn" type="number" inputmode="decimal" min="0" step="1"></label>
+    <label class="field">本次總和（mm）<input data-k="rc" type="number" inputmode="decimal" min="0" step="1" placeholder="40"></label>
+  </div>
+  <label class="field">非目標病灶 (non-target lesions)
+    <select data-k="rnt"><option value="none">沒有非目標病灶</option><option value="cr">全部消失 (CR)</option><option value="non">還在，沒有明確惡化 (non-CR/non-PD)</option><option value="pd">明確惡化 (PD)</option></select>
+  </label>
+  <label class="card check"><input type="checkbox" data-k="rnew"><span>出現新病灶 (new lesion)</span></label>
+  <div id="rsOut"></div>
+  <p class="hint">CA 19-9：只算變化幅度，沒有公認的反應標準。</p>
+  <div class="row">
+    <label class="field">正常上限 ULN（U/mL）<input data-k="uln" type="number" inputmode="decimal" min="0" step="1" placeholder="37"></label>
+    <label class="field">治療前<input data-k="cp" type="number" inputmode="decimal" min="0" step="1" placeholder="800"></label>
+    <label class="field">本次<input data-k="cc" type="number" inputmode="decimal" min="0" step="1" placeholder="120"></label>
+  </div>
+  <div id="caOut"></div>
+  <details class="card fold">
+    <summary>判讀重點</summary>
+    <ul>
+      <li>RECIST 1.1：PR 是總和比治療前減少 ≥30%；PD 是比歷次最小總和增加 ≥20%，而且絕對值增加 ≥5 mm；CR 是目標病灶全部消失，淋巴結短徑都 &lt;10 mm。</li>
+      <li>做過 neoadjuvant 化療或放射治療後，用腫瘤與血管接觸的角度來預測血管侵犯並不可靠；殘留的軟組織可能只是纖維化。這時候不要單靠第 2 節的角度判定不可切除。</li>
+      <li>ESMO：induction therapy 後沒有惡化、CA 19-9 下降、體能許可的人應手術探查；轉移性疾病每 8–12 週評估一次，看臨床狀況、CA 19-9 趨勢與影像。</li>
+      <li>ASCO：CA 19-9 不能取代影像來評估治療反應。</li>
+      <li>膽道阻塞時 CA 19-9 會偏高，要在膽紅素正常後判讀。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<style>
+.tb table.wrap td:last-child{white-space:normal;color:inherit}
+.tb table.wrap td{width:44%}
+.tb thead th:first-child{white-space:nowrap}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb">8　分期表與可切除性定義</h2>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>期別</th><th>AJCC 第 8 版定義</th><th>TNM</th></tr></thead>
+    <tbody id="ajccTable"></tbody>
+  </table></div>
+  <div class="card" style="overflow-x:auto"><table class="wrap">
+    <thead><tr><th>分類</th><th>SMV／PV</th><th>動脈（IAP 2017）</th></tr></thead>
+    <tbody id="iapTable"></tbody>
+  </table></div>
+  <p class="hint">Borderline resectable 分三個面向：解剖學 (A) 是上表的 BR-PV 與 BR-A；生物學 (B) 是解剖學上可切除，但有懷疑而未證實的遠端轉移、CA 19-9 &gt;500 U/mL，或區域淋巴結轉移經切片或 PET-CT 證實；體能 (C) 是 ECOG ≥2。符合任何一個面向就算，寫成 type A、B、C、AB、AC、BC 或 ABC。同時侵犯靜脈與動脈時歸 BR-A。原文把不可切除分成 LA 與 M，這裡沿用 JPS 的寫法 UR-LA、UR-M。</p>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul>
+    <li>分期：AJCC Cancer Staging Manual 第 8 版（2017），exocrine pancreas。T4 的認定方式見第 2 節。</li>
+    <li>可切除性：Isaji S, et al. International consensus on definition and criteria of borderline resectable pancreatic ductal adenocarcinoma 2017. Pancreatology 2018;18:2–11。依原文全文（Table 2 與 Table 5）整理。</li>
+    <li>治療建議的出處列在每一張卡裡。ESMO（Pan-Asian adapted 版）、JPS 2025（英文摘要）、TPS 2024、ASCO potentially curable 2019 與 ASCO metastatic 2020 依全文整理；ASCO locally advanced 2016 沒有取得全文，依 ASCO 官網摘要整理。</li>
+    <li>沒有收錄 NCCN。NCCN 的可切除性條件在靜脈與腫瘤部位的界線上和 IAP 不完全相同，院內以 NCCN 為準時請另外對照原文。</li>
+    <li>健保給付條件沒有納入。</li>
+    <li>療效：Eisenhauer EA, et al. Eur J Cancer 2009;45:228–247（RECIST 1.1）。治療後影像的限制見 Zins M, et al. Radiology 2018;287:374–390。</li>
+    <li>只涵蓋胰管腺癌，不含神經內分泌腫瘤 (neuroendocrine tumor)、IPMN 等囊性腫瘤與壺腹癌。</li>
+    <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
+  </ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)) ? null : n; };
+const LOC = {head:['頭部','head'], body:['體部','body'], tail:['尾部','tail']};
+/* [中文, 英文] */
+const ART = {
+  sma:{lt:['SMA 接觸 <180°，沒有變形或狹窄','SMA contact of less than 180 degrees'], ltd:['SMA 接觸 <180°，但有變形或狹窄','SMA contact of less than 180 degrees with deformity or stenosis'], ge:['SMA 接觸 ≥180°','SMA contact of 180 degrees or more']},
+  ca:{lt:['Celiac axis 接觸 <180°，沒有變形或狹窄','celiac axis contact of less than 180 degrees'], ltd:['Celiac axis 接觸 <180°，但有變形或狹窄','celiac axis contact of less than 180 degrees with deformity or stenosis'], ge:['Celiac axis 接觸 ≥180°','celiac axis contact of 180 degrees or more']}
+};
+const CHA = {c:['CHA 接觸，沒有延伸到 PHA 或 celiac axis','common hepatic artery contact without extension to the proper hepatic artery or celiac axis'], ext:['CHA 接觸並延伸到 PHA 或 celiac axis','common hepatic artery contact extending to the proper hepatic artery or celiac axis']};
+const PV = {
+  lt:['SMV／PV 接觸 <180°，沒有狹窄','SMV/portal vein contact of less than 180 degrees'],
+  uni:['SMV／PV 單側狹窄','unilateral narrowing of the SMV/portal vein'],
+  ge:['SMV／PV 接觸 ≥180°','SMV/portal vein contact of 180 degrees or more'],
+  bi:['SMV／PV 兩側狹窄或阻塞，沒有超過十二指腸下緣','bilateral narrowing or occlusion of the SMV/portal vein not extending beyond the inferior border of the duodenum'],
+  beyond:['SMV／PV 兩側狹窄或阻塞，超過十二指腸下緣','bilateral narrowing or occlusion of the SMV/portal vein extending beyond the inferior border of the duodenum']
+};
+/* [狀態鍵, 中文, 英文] */
+const METS = [
+  ['mLiver','肝轉移','liver metastases'],
+  ['mPeri','腹膜轉移','peritoneal metastases'],
+  ['mLung','肺轉移','lung metastases'],
+  ['mNode','遠處淋巴結轉移，如主動脈旁 (para-aortic) 或腹腔外','distant lymph node metastases'],
+  ['mOther','其他遠端轉移，如骨','other distant metastases']
+];
+const CLS = {
+  'R':['可切除','Resectable','p-ok'],
+  'BR':['邊緣可切除','Borderline resectable','p-warn'],
+  'UR-LA':['局部晚期，不可切除','Unresectable, locally advanced','p-bad'],
+  'UR-M':['有遠端轉移，不可切除','Unresectable, metastatic','p-bad']
+};
+const AJCC_ROWS = [
+  ['IA','腫瘤 ≤2 cm（T1a ≤0.5 cm；T1b &gt;0.5 且 &lt;1 cm；T1c 1–2 cm）','T1 N0 M0'],
+  ['IB','腫瘤 &gt;2 cm 且 ≤4 cm','T2 N0 M0'],
+  ['IIA','腫瘤 &gt;4 cm','T3 N0 M0'],
+  ['IIB','區域淋巴結轉移 1–3 顆','T1–3 N1 M0'],
+  ['III','區域淋巴結轉移 ≥4 顆；或腫瘤侵犯 celiac axis、SMA、common hepatic artery（不論大小）','T1–3 N2 M0<br>T4 任何 N M0'],
+  ['IV','遠端轉移','任何 T、N，M1']
+];
+const IAP_ROWS = [
+  ['R','SMV／PV 沒有接觸，或只有單側狹窄','SMA、celiac axis、CHA 都沒有接觸'],
+  ['BR-PV','接觸 ≥180°，或兩側狹窄／阻塞，沒有超過十二指腸下緣','SMA、celiac axis、CHA 都沒有接觸或侵犯'],
+  ['BR-A','不論','SMA 或 celiac axis 接觸 &lt;180°，沒有變形或狹窄；CHA 接觸但沒有延伸到 PHA 或 celiac axis'],
+  ['UR-LA','兩側狹窄／阻塞，超過十二指腸下緣','SMA 或 celiac axis 接觸／侵犯 ≥180°；CHA 接觸／侵犯並延伸到 PHA 或 celiac axis；主動脈接觸或侵犯'],
+  ['UR-M','—','有遠端轉移，含肉眼可見的主動脈旁與腹腔外淋巴結轉移']
+];
+
+function staging(s){
+  const why=[], notes=[];
+  const size=num(s.size);
+  const artAny = s.sma!=='none'||s.ca!=='none'||s.cha!=='none';
+  const artAdv = s.sma==='ltd'||s.sma==='ge'||s.ca==='ltd'||s.ca==='ge'||s.cha==='ext';
+  const t4 = s.t4rule==='ge' ? artAdv : artAny;
+  let T;
+  if(t4){ T='T4'; why.push('腫瘤侵犯 celiac axis、SMA 或 common hepatic artery（T4，不論大小）'); }
+  else if(size===null||size<=0){ T='TX'; notes.push('沒有填腫瘤大小，T 分類無法判定'); }
+  else { T = size<=0.5?'T1a':size<1?'T1b':size<=2?'T1c':size<=4?'T2':'T3'; why.push('腫瘤最大徑 '+size+' cm（'+T+'）'); }
+  const N = s.node==='n2'?'N2':s.node==='n1'?'N1':'N0';
+  if(N==='N1') why.push('區域淋巴結轉移 1–3 顆（N1）');
+  if(N==='N2') why.push('區域淋巴結轉移 ≥4 顆（N2）');
+  const mets = METS.filter(a=>s[a[0]]);
+  const M = mets.length?'M1':'M0';
+  if(mets.length) why.push('遠端轉移：'+mets.map(a=>a[1].split('，')[0]).join('、')+'（M1）');
+  let stage;
+  if(M==='M1') stage='IV';
+  else if(T==='T4'||N==='N2') stage='III';
+  else if(N==='N1') stage='IIB';
+  else if(T==='TX') stage='—';
+  else stage = T==='T3'?'IIA':T==='T2'?'IB':'IA';
+  if(!why.length) why.push('資料不足');
+  if(artAny && !artAdv) notes.push(t4
+    ? 'AJCC 第 8 版的 T4 只寫「侵犯」(involves)，沒有規定接觸角度；這裡把 <180° 的動脈接觸也算 T4，可在第 2 節底下改設定'
+    : '動脈有接觸，但依目前設定 <180° 的接觸不算 T4，T 依腫瘤大小判定');
+  if(s.node!=='n0') notes.push('N1 與 N2 依陽性淋巴結的顆數區分，影像上很難數準，通常以病理為準');
+  return {stage,T,N,M,why,notes,t4,size};
+}
+
+/* ---------- 可切除性：IAP 2017 國際共識（解剖學 A、生物學 B、體能 C） ---------- */
+function resect(s){
+  const why=[], notes=[];
+  const mets=METS.filter(a=>s[a[0]]);
+  let anat;
+  if(mets.length){ anat='UR-M'; why.push('有遠端轉移：'+mets.map(a=>a[1].split('，')[0]).join('、')); }
+  else {
+    const la=[], bra=[], brpv=[];
+    ['sma','ca'].forEach(k=>{ if(s[k]==='ge'||s[k]==='ltd') la.push(ART[k][s[k]][0]); else if(s[k]==='lt') bra.push(ART[k].lt[0]); });
+    if(s.cha==='ext') la.push(CHA.ext[0]); else if(s.cha==='c') bra.push(CHA.c[0]);
+    if(s.ao) la.push('主動脈接觸或侵犯');
+    if(s.pv==='beyond') la.push(PV.beyond[0]); else if(s.pv==='ge'||s.pv==='bi') brpv.push(PV[s.pv][0]);
+    if(la.length){
+      anat='UR-LA'; la.forEach(x=>why.push(x));
+      if(s.sma==='ltd'||s.ca==='ltd') notes.push('IAP 的 BR-A 限定「接觸 <180° 而且沒有變形或狹窄」；<180° 但已有變形或狹窄的情形，定義裡沒有明列，本工具視為侵犯、歸在 UR-LA，請由 MDT 判斷');
+    }
+    else if(bra.length){ anat='BR-A'; bra.concat(brpv).forEach(x=>why.push(x)); }
+    else if(brpv.length){ anat='BR-PV'; brpv.forEach(x=>why.push(x)); why.push('SMA、celiac axis、CHA 都沒有接觸'); }
+    else { anat='R'; why.push(s.pv==='none' ? 'SMV／PV 與主要動脈都沒有接觸' : PV[s.pv][0]+'；主要動脈沒有接觸');
+      if(s.pv==='lt') notes.push('IAP 的表把 R 寫成「SMV／PV 沒有接觸或單側狹窄」；接觸 <180° 而沒有狹窄的情形沒有明列，這裡比照 JPS 第 7 版（接觸 <180° 且沒有阻塞）歸為 R'); }
+    if(s.ca==='ge' && !s.ao && s.sma!=='ge' && s.sma!=='ltd' && s.pv!=='beyond') notes.push('Celiac axis 接觸 ≥180°，但主動脈沒有受侵犯、GDA 完好而可以做 DP-CAR (distal pancreatectomy with en bloc celiac axis resection) 時，部分共識成員傾向歸為 BR-A');
+  }
+  const c=num(s.ca199), bio=[], cond=[];
+  if(c!==null && c>500) bio.push(['CA 19-9 >500 U/mL（'+c+'）','CA 19-9 >500 U/mL']);
+  if(s.lnp) bio.push(['區域淋巴結轉移經切片或 PET-CT 證實','regional lymph node metastasis shown by biopsy or PET-CT']);
+  if(s.msus && !mets.length) bio.push(['影像懷疑但未證實的遠端轉移','findings suspicious for but not diagnostic of distant metastasis']);
+  if(s.ps!=='01') cond.push(['ECOG PS '+(s.ps==='2'?'2':'3–4'),'ECOG performance status of 2 or more']);
+  let cls, label, types='';
+  if(anat==='UR-M'||anat==='UR-LA'){ cls=anat; label=anat; }
+  else {
+    types=(anat!=='R'?'A':'')+(bio.length?'B':'')+(cond.length?'C':'');
+    if(!types){ cls='R'; label='R'; }
+    else { cls='BR'; label = anat==='R' ? 'BR type '+types : anat+(types.length>1?' type '+types:''); }
+  }
+  if(s.lnp && s.node==='n0') notes.push('勾了「淋巴結轉移已證實」，但區域淋巴結選的是「沒有」，請確認');
+  if(cls==='BR' && cond.length) notes.push(s.ps==='34' ? '共識原文：PS 3–4 的病人不論期別都不適合手術' : '共識原文：PS 2 仍可以是手術的候選人；體能可能靠內科會診、營養支持與 prehabilitation 改善，改善後要重新評估');
+  return {anat, cls, label, types, why, bio, cond, notes, mets};
+}
+
+/* ---------- 各指引 ---------- */
+function guidelines(s, st, rs){
+  const out=[];
+  const cls=rs.cls, ps=s.ps, body = s.loc!=='head';
+  const BASIS = {R:'可切除 (resectable)', BR:'邊緣可切除 (borderline resectable)', 'UR-LA':'局部晚期，不可切除 (locally advanced)', 'UR-M':'轉移性 (metastatic)'};
+  const bc = rs.bio.concat(rs.cond).map(a=>a[0]).join('、');
+
+  /* ESMO 2023，依 Pan-Asian adapted 版（2025） */
+  { const g={id:'esmo', name:'ESMO 歐洲腫瘤內科學會', year:'2023／Pan-Asian 2025', list:[], notes:[], basis:BASIS[cls], src:'Conroy T, et al. Pancreatic cancer: ESMO Clinical Practice Guideline. Ann Oncol 2023;34:987–1002。本卡依 Pan-Asian adapted ESMO Clinical Practice Guidelines（ESMO Open 2025，doi:10.1016/j.esmoop.2025.105826）的建議表整理，括號內是證據等級與建議強度。'};
+    if(cls==='R'){
+      g.head='直接手術 ＋ 術後輔助化療 6 個月（mFOLFIRINOX 或 S-1）';
+      g.list.push('可切除者不建議常規做 neoadjuvant therapy，臨床試驗除外 [II, D]');
+      g.list.push('切除後建議完成 6 個月輔助化療 [I, A]；ECOG 0–1 用 mFOLFIRINOX 或 S-1 [I, A]');
+      g.list.push('不適合 mFOLFIRINOX：gemcitabine–capecitabine 或 S-1 [II, B]；不適合 S-1 或合併化療：gemcitabine 或 5-FU–LV [IV, B]');
+      g.list.push('術後不建議輔助 chemoradiotherapy，臨床試驗除外 [I, E]');
+      g.notes.push('術前建議做肝臟 MRI，排除小的肝轉移 [III, B]。');
+      g.notes.push('膽紅素 >250 μmol/L 的人，有膽管炎或手術要延後超過 2 週時，建議術前內視鏡引流 [I, B]。');
+      if(body) g.notes.push('體部或尾部腫瘤建議 radical antegrade modular pancreatosplenectomy (RAMPS) [IV, A]。');
+      g.notes.push('S-1 是 Pan-Asian 版加入的；ESMO 2023 原版的首選是 mFOLFIRINOX。');
+    } else if(cls==='BR'){
+      g.head='Induction chemotherapy（FOLFIRINOX／mFOLFIRINOX 或 gemcitabine–nab-paclitaxel）後手術';
+      g.list.push('R1 切除的機率高，應先做 induction treatment [III, A]；盡量進臨床試驗，不行時 induction therapy 優於直接手術 [II, A]');
+      g.list.push('Induction chemotherapy 用 FOLFIRINOX／mFOLFIRINOX 或 gemcitabine–nab-paclitaxel (GN)，之後手術 [II, B]；S-1 併 chemoradiotherapy 可作為選項 [II, C]');
+      g.list.push('上述處方不可行時，可考慮 gemcitabine 併 S-1 [II, C]、oxaliplatin [IV, C] 或 capecitabine [IV, C]');
+      g.list.push('Induction therapy 後沒有惡化、CA 19-9 下降、體能許可者，應手術探查 [III, A]');
+      g.notes.push('ESMO 以解剖學條件加上 IAP 的生物學與體能條件來判定可切除性 [III, B]。'+(rs.anat==='R'?'本例解剖學上可切除，因為 '+bc+' 而歸為 borderline。':''));
+      if(rs.cond.length) g.notes.push('ESMO 在轉移性疾病把 FOLFIRINOX 限定在 ECOG 0–1，體能較差時處方要另外斟酌。');
+    } else if(cls==='UR-LA'){
+      g.head='合併化療最多 6 個月（FOLFIRINOX／mFOLFIRINOX 或 GN），每 2–3 個月重新評估可否切除';
+      g.list.push('每 2–3 個月由 MDT 重新評估可切除性 [III, A]；盡量進臨床試驗 [III, A]');
+      g.list.push('Conversion surgery 策略：標準合併化療（FOLFIRINOX／mFOLFIRINOX 或 GN）最多 6 個月 [IV, B]');
+      g.list.push('CA 19-9 明顯下降、臨床改善而且腫瘤 downstaging 時，可討論手術探查 [IV, B]');
+      g.list.push('Induction therapy 後的動脈切除不建議，只在有經驗的中心個案考慮 [IV, D]');
+      if(s.brca) g.list.push('BRCA 突變者用含鉑化療 [III, A]');
+    } else {
+      if(ps==='34'){ g.head='症狀治療 (symptom-directed care)'; g.list.push('ECOG 3–4：化療的風險多半大於好處，以症狀治療為主 [IV, A]'); }
+      else if(ps==='2'){
+        g.head = s.bili ? 'Gemcitabine 或 S-1 單藥' : 'Gemcitabine–nab-paclitaxel（KPS ≥70）或單藥';
+        g.list.push('ECOG 2、KPS ≥70 而且膽紅素 ≤1.5 倍正常上限：可考慮 GN [II, A]');
+        g.list.push('ECOG 2、KPS <70 或膽紅素 >1.5 倍正常上限：可考慮 gemcitabine 或 S-1 單藥 [IV, B]');
+      } else {
+        g.head = s.bili ? '合併化療以膽紅素 <1.5 倍正常上限為條件，先處理膽道阻塞' : 'FOLFIRINOX、NALIRIFOX 或 gemcitabine–nab-paclitaxel';
+        g.list.push('ECOG 0–1 而且膽紅素 <1.5 倍正常上限：FOLFIRINOX [I, A]、NALIRIFOX [I, A]、GN [I, A] 或 mFOLFIRINOX [III, B]');
+        if(s.bili) g.list.push('膽道阻塞建議內視鏡放置 fully covered self-expandable metallic stent [II, B]');
+      }
+      if(ps!=='34'){
+        if(s.brca) g.list.push('BRCA 突變者用含鉑化療 [III, A]；gBRCA1/2 而且含鉑化療後穩定或有反應者，可用 olaparib 維持 [I, B]');
+        g.list.push('第二線：FOLFIRINOX 之後用 gemcitabine，可併 paclitaxel 或 nab-paclitaxel [III, B]；gemcitabine 類之後用 liposomal irinotecan–5-FU–LV [I, B] 或 mFOLFIRINOX [II, B]');
+        if(s.msi) g.list.push('MSI-H／dMMR：第二線以後可用 pembrolizumab [II, B]');
+        if(s.ntrk) g.list.push('NTRK fusion：larotrectinib、entrectinib 或 repotrectinib [III, A]');
+        g.list.push('每 8–12 週評估療效，依臨床狀況、CA 19-9 趨勢與影像 [III, A]');
+      }
+      g.notes.push('所有轉移性病人都應做 BRCA 檢測 [I, B]；KRAS wild-type 者再查 MSI、NTRK 與其他少見 fusion [III, B]。');
+    }
+    out.push(g);
+  }
+
+  /* ASCO：potentially curable 2019、locally advanced 2016、metastatic 2020 */
+  { const g={id:'asco', name:'ASCO 美國臨床腫瘤學會', year:'2016–2020', list:[], notes:[], src:'Khorana AA, et al. Potentially curable pancreatic adenocarcinoma: ASCO guideline update. J Clin Oncol 2019;37:2082–2088；Balaban EP, et al. Locally advanced, unresectable pancreatic cancer. J Clin Oncol 2016;34:2654–2668；Sohal DPS, et al. Metastatic pancreatic cancer: ASCO guideline update. J Clin Oncol 2020;38:3217–3230。'};
+    const contact = s.sma!=='none'||s.ca!=='none'||s.cha!=='none'||s.pv!=='none'||s.ao;
+    const c=num(s.ca199);
+    if(cls==='UR-M'){
+      g.basis='轉移性 (metastatic)';
+      if(ps==='34'){ g.head='以支持性照護為主，抗癌治療個案考慮'; g.list.push('ECOG 3，或共病控制不佳：抗癌治療只在個案考慮，重點放在支持性照護（Recommendation 2.4，強度 moderate）'); }
+      else if(ps==='2'){ g.head='Gemcitabine 單藥'; g.list.push('ECOG 2 或共病不適合較強處方：gemcitabine 單藥；可加 nab-paclitaxel、capecitabine 或 erlotinib，並主動調整劑量與時程（Recommendation 2.3，強度 moderate）'); }
+      else { g.head='FOLFIRINOX 或 gemcitabine ＋ nab-paclitaxel';
+        g.list.push('FOLFIRINOX：ECOG 0–1、共病少、有意願與支持系統，並能處理 port 與 infusion pump（Recommendation 2.1，強度 strong）');
+        g.list.push('Gemcitabine ＋ nab-paclitaxel：ECOG 0–1、共病相對少（Recommendation 2.2，強度 strong）'); }
+      g.list.push('盡早做 germline 與 somatic 檢測：MSI／MMR、BRCA、NTRK fusion（Recommendation 1.5）');
+      if(s.brca) g.list.push('Germline BRCA1/2 突變、第一線含鉑化療至少 16 週沒有惡化：可繼續化療或改用 olaparib 維持（Recommendation 3.3；POLO 試驗沒有看到整體存活的好處）');
+      if(s.msi) g.list.push('dMMR／MSI-H：第二線用 pembrolizumab（Recommendation 3.2，強度 strong）');
+      if(s.ntrk) g.list.push('NTRK fusion：larotrectinib 或 entrectinib（Recommendation 3.1）');
+      if(ps==='01') g.list.push('第二線：FOLFIRINOX 之後可用 gemcitabine ＋ nab-paclitaxel；gemcitabine 類之後首選 fluorouracil ＋ nanoliposomal irinotecan（Recommendation 3.4、3.5）');
+      g.notes.push('開始治療後 2–3 個月做第一次影像評估，首選有顯影劑的 CT；CA 19-9 不能取代影像（Recommendation 6.1）。');
+    } else if(cls==='UR-LA'){
+      g.basis='局部晚期，不可切除 (locally advanced)';
+      g.head='先做合併處方的全身性化療約 6 個月，之後可考慮 CRT 或 SBRT';
+      g.list.push('ECOG 0–1、共病少的多數病人：先做合併處方的全身性化療，約 6 個月；沒有證據顯示哪一個處方較好');
+      g.list.push('部分病人可以一開始就做放射治療');
+      g.list.push('Induction chemotherapy 後只有局部惡化、沒有遠端轉移：可做 chemoradiotherapy 或 SBRT（ECOG ≤2、共病許可）');
+      g.list.push('化療 6 個月後病情穩定但副作用難以耐受：可改做放射治療');
+      g.list.push('每 3–4 個月追蹤；惡化後依 metastatic 的指引治療');
+      g.notes.push('這份指引發表於 2016 年，當時 FOLFIRINOX 與 gemcitabine ＋ nab-paclitaxel 還沒有局部晚期的隨機試驗。');
+    } else {
+      const reasons=[];
+      if(contact) reasons.push('腫瘤與腸繫膜血管有接觸 (radiographic interface)');
+      if(s.msus) reasons.push('影像有懷疑但未確定的胰臟外病灶');
+      if(c!==null && c>500) reasons.push('CA 19-9 偏高（'+c+' U/mL），要考慮已有擴散');
+      if(ps!=='01') reasons.push('體能目前不適合大手術（ECOG '+(ps==='2'?'2':'3–4')+'）');
+      g.basis='Potentially curable';
+      if(!reasons.length){
+        g.head='直接手術 ＋ 術後輔助化療 6 個月（首選 mFOLFIRINOX）';
+        g.list.push('直接手術（切除原發腫瘤與區域淋巴結）的條件要全部符合：沒有轉移的臨床證據、體能與共病適合大手術、高解析斷層影像上腫瘤與腸繫膜血管沒有接觸、CA 19-9（沒有黃疸時）看起來是可治癒的疾病（Recommendation 2.1，強度 strong）');
+        g.list.push('符合上述條件的人，也可以改走術前治療 (preoperative therapy) 再手術（Recommendation 3.2，強度 strong，證據 low）');
+      } else {
+        g.head='術前治療 (preoperative therapy) 後再評估手術';
+        g.list.push('有下列任何一項就建議先做術前治療（Recommendation 3.1，強度 strong，證據 low）：影像懷疑但未確定的胰臟外病灶、體能或共病目前不適合大手術（但可改善）、腫瘤與腸繫膜血管有接觸而不符合直接切除的條件、CA 19-9（沒有黃疸時）像是已擴散');
+        g.list.push('本例符合：'+reasons.join('；'));
+        g.list.push('術前治療結束後、決定手術方式前，要重新做一次完整的分期評估（Recommendation 3.3）');
+      }
+      g.list.push('沒有做術前治療的人，術後給 6 個月輔助化療；首選 mFOLFIRINOX，其次是 gemcitabine ＋ capecitabine、gemcitabine 單藥或 fluorouracil ＋ folinic acid（Recommendation 4.1，強度 strong，證據 high）');
+      g.list.push('做過術前治療的人，術前加術後合計給滿 6 個月（Recommendation 4.3，證據 low）');
+      g.list.push('沒有做術前治療、切緣 R1 或淋巴結陽性者，完成 4–6 個月輔助化療後可考慮輔助 chemoradiation；有沒有好處目前仍未定（Recommendation 4.2，強度 moderate）');
+      g.notes.push('治療結束、沒有疾病證據的人，可每 3–6 個月追蹤一次；影像追蹤的角色與要追蹤多久都沒有定論（Recommendation 6.1）。');
+      g.notes.push('ASCO 沒有用 resectable／borderline 的名稱分組，而是看是否符合直接手術的條件；CA 19-9 也沒有訂數值，這裡借用 IAP 的 500 U/mL 當提醒。');
+    }
+    out.push(g);
+  }
+
+  /* JPS 2025：只看解剖學分類 */
+  { const a=rs.anat, g={id:'jps', name:'JPS 日本膵臓學會', year:'2025', list:[], notes:[], src:'Abe T, Nakamura M, Morizane C, et al. Clinical Practice Guidelines for Pancreatic Cancer 2025 from the Japan Pancreas Society: a synopsis. Pancreas 2026;55:e120–e133。括號內是 clinical question 編號與建議強度。'};
+    const art='合併動脈切除（BO2，weak）：distal pancreatectomy with celiac artery resection 與合併肝動脈切除列為建議；合併 SMA 切除不建議';
+    const brca='Germline BRCA 病原性變異（LC1(P)／MC1(P)，weak）：建議含鉑處方；含鉑處方下一段時間沒有惡化者，olaparib 維持是選項之一';
+    if(a==='R'){
+      g.basis='Resectable（解剖學）';
+      g.head='術前 gemcitabine ＋ S-1，手術，術後 S-1';
+      g.list.push('可切除者建議術前化療 gemcitabine ＋ S-1（RA1，weak，證據等級 D）');
+      g.list.push('肉眼根治切除後做輔助化療（RA2，strong）：S-1 單藥；無法耐受 S-1 時用 gemcitabine 單藥');
+      g.list.push('Gemcitabine ＋ capecitabine 與 mFOLFIRINOX 依國外第三期試驗也列入（RA2，weak；日本健保未給付）');
+      g.list.push('預定根治切除的病人建議做 staging laparoscopy，找肝表面與腹膜的小轉移，並做腹腔細胞學（D14，weak）');
+      g.list.push('腹腔細胞學陽性者不建議手術（RO2，weak）');
+      g.notes.push('分期時建議加做有顯影劑的 MRI（偵測肝轉移較好，D11）與 FDG-PET（偵測遠端轉移，D13）。');
+      g.notes.push('預防性的區域淋巴結廓清，2025 年版沒有給建議（RO4）。');
+    } else if(a==='BR-PV'||a==='BR-A'){
+      g.basis='Borderline resectable（'+a+'）';
+      g.head='術前治療（chemoradiotherapy 或化療）後重新評估，再手術';
+      g.list.push('術前治療後要重新評估能否根治切除，再決定手術（BO1，weak）');
+      g.list.push('術前治療：chemoradiotherapy（weak，證據等級 B）或單獨化療（weak，證據等級 C）都列為建議（BA1）');
+      g.list.push('術後建議輔助化療（BA2，weak）');
+      g.list.push(art);
+    } else if(a==='UR-LA'){
+      g.basis='Unresectable, locally advanced (UR-LA)';
+      g.head='Chemoradiotherapy 或化療（FOLFIRINOX 或 gemcitabine ＋ nab-paclitaxel）';
+      g.list.push('第一線：chemoradiotherapy 或單獨化療（L1，weak）');
+      g.list.push('化療（LC1，weak）：FOLFIRINOX 或 gemcitabine ＋ nab-paclitaxel；不可行時用 gemcitabine 單藥或 S-1 單藥');
+      g.list.push('Chemoradiotherapy 併用 fluoropyrimidine 或 gemcitabine（LR1）；不建議先用 gemcitabine 單藥做 induction（LR3）；建議用高精度放射治療（IMRT、SBRT、particle beam）提高劑量（LR5）');
+      g.list.push('治療有效而轉為可切除時，切除原發灶是選項之一（LO1，weak）；切除後建議輔助化療（LA1）');
+      g.list.push(art);
+      g.list.push('第二線（LC2）：gemcitabine 類之後用 fluorouracil ＋ calcium folinate ＋ nanoliposomal irinotecan（strong）');
+      if(s.brca) g.list.push(brca);
+    } else {
+      g.basis='Unresectable, metastatic (UR-M)';
+      g.head = ps==='01' ? 'Gemcitabine ＋ nab-paclitaxel 或 FOLFIRINOX' : 'Gemcitabine 單藥或 S-1 單藥';
+      g.list.push('第一線（MC1）：gemcitabine ＋ nab-paclitaxel 或 FOLFIRINOX（strong，證據等級 A）；NALIRIFOX 也列入（weak；日本未核准）');
+      g.list.push('全身狀況差或高齡而不適合上述處方時：gemcitabine 單藥或 S-1 單藥（MC1，weak）');
+      g.list.push('高齡者依體能與共病，選 gemcitabine ＋ nab-paclitaxel、gemcitabine 單藥或 S-1 單藥（MC3，weak）');
+      g.list.push('第二線（MC2）：gemcitabine 類之後用 fluorouracil ＋ calcium folinate ＋ nanoliposomal irinotecan（strong），或其他含 fluorouracil 的處方（含 FOLFIRINOX，weak）；fluorouracil 類之後用含 gemcitabine 的處方（weak）');
+      if(s.brca) g.list.push(brca);
+      if(s.msi) g.list.push('MSI-high：化療後惡化、標準治療無效時用 pembrolizumab（MC2(P)，weak）');
+      if(s.ntrk) g.list.push('NTRK fusion：entrectinib 或 larotrectinib（MC2(P)，weak）');
+      g.list.push('不可切除者建議做 germline BRCA 檢測（D1(P)，weak）');
+      g.notes.push('其他列入的標靶治療（MC2(P)，weak）：BRAF V600E 用 trametinib ＋ dabrafenib，RET fusion 用 selpercatinib，TMB-high 用 pembrolizumab。');
+      g.notes.push('有症狀的原發灶可做放射治療或 chemoradiotherapy（LR4）；疼痛的骨轉移建議放射治療（MR1，strong）。');
+      g.notes.push('初診時不可切除的遠端轉移，治療有反應後要不要手術，沒有給建議（MO2）。');
+    }
+    if(rs.types && rs.types!=='A' && a!=='UR-LA' && a!=='UR-M') g.notes.push('JPS 的可切除性分類只看解剖學條件，CA 19-9 與體能不在分類裡；本例的 '+bc+' 不改變 JPS 的分組。');
+    g.notes.push('分期與可切除性依膵癌取扱い規約第 7 版增補版，解剖學分類和 IAP 2017 幾乎相同。');
+    out.push(g);
+  }
+
+  /* TPS 2024：全身性治療 */
+  { const a=rs.anat, g={id:'tps', name:'TPS 台灣胰臟醫學會', year:'2024', list:[], notes:[], basis:BASIS[cls==='BR'&&a==='R'?'R':cls], src:'Su YY, et al. Systemic treatments in pancreatic cancer: Taiwan Pancreas Society recommendation. Biomed J 2024;47:100696。'};
+    const adj='術後輔助：體能好的人用 mFOLFIRINOX、S-1 或 gemcitabine ＋ capecitabine；體能較差的人用 gemcitabine 單藥或 5-FU/LV';
+    if(a==='R'){
+      g.head = rs.types ? '手術 ＋ 輔助化療；有高風險特徵時可考慮先做 neoadjuvant' : '手術 ＋ 術後輔助化療';
+      g.list.push('可切除者有高風險特徵 (high-risk features) 時，可考慮 neoadjuvant therapy；開始前要有 MDT 討論與確定的診斷');
+      g.list.push('可切除者的 neoadjuvant 沒有標準處方，建議參加臨床試驗');
+      g.list.push(adj);
+      g.list.push('術後不建議常規 chemoradiation，臨床試驗除外');
+      if(rs.types) g.notes.push('本例解剖學上可切除，但有 '+bc+'，是否算高風險特徵由 MDT 判斷。');
+    } else if(a==='BR-PV'||a==='BR-A'){
+      g.head='短療程 neoadjuvant（化療優先）後手術';
+      g.list.push('Borderline resectable 建議短療程的 neoadjuvant therapy：單獨化療，或 gemcitabine-based chemoradiotherapy；依現有證據，化療較優先');
+      g.list.push('處方沒有明確偏好，FOLFIRINOX 或 gemcitabine ＋ nab-paclitaxel 都是合理選擇（gemcitabine 單藥的反應率只有 9%）');
+      g.list.push(adj);
+    } else if(a==='UR-LA'){
+      g.head='Induction chemotherapy 4–6 個月，併 chemoradiotherapy';
+      g.list.push('局部晚期建議最多 4–6 個月的 induction chemotherapy，併用 chemoradiotherapy');
+      g.list.push('Induction therapy 後病情控制住，應考慮手術探查');
+      g.list.push('FOLFIRINOX、gemcitabine ＋ nab-paclitaxel 或兩者接續使用都安全可行，沒有偏好');
+    } else {
+      g.head = ps==='01' ? '合併化療（gemcitabine 類或 fluorouracil 類）' : '單藥化療';
+      g.list.push('體能好的人用 gemcitabine 類或 fluorouracil 類的合併化療，體弱的人用單藥');
+      g.list.push('FOLFIRINOX 只建議用在 ECOG 0–1');
+      g.list.push('台灣經驗的替代第一線處方（如 GOFL、SLOG、gemcitabine ＋ S-1）可依醫師判斷、病人意願、給付與毒性選用');
+      g.list.push('第二線（ECOG 0–1）：依第一線用藥，改用 5-FU 類或 gemcitabine 類的處方');
+      g.list.push('第二線以後沒有標準治療，建議臨床試驗；可考慮 NGS；除了 MSI-H，不建議常規使用免疫檢查點抑制劑');
+    }
+    g.notes.push('這份建議只談全身性治療，可切除性沿用國際分類，沒有另訂影像條件。');
+    out.push(g);
+  }
+  return out;
+}
+
+/* ---------- 療效 ---------- */
+const RS_ZH = {CR:'完全反應 Complete response', PR:'部分反應 Partial response', SD:'穩定 Stable disease', PD:'惡化 Progressive disease'};
+function recist(s){
+  const b=num(s.rb), c=num(s.rc), n0=num(s.rn); if(b===null||c===null||b<=0) return null;
+  const ref = n0!==null ? Math.min(n0,b) : b;
+  let target;
+  if(c===0) target='CR';
+  else if(c>=ref*1.2 && c-ref>=5) target='PD';
+  else if(c<=b*0.7) target='PR';
+  else target='SD';
+  let overall=target;
+  if(s.rnew || s.rnt==='pd') overall='PD';
+  else if(target==='CR' && s.rnt==='non') overall='PR';
+  return {target, overall, vsBase:(c-b)/b*100, vsNadir: ref>0?(c-ref)/ref*100:null, ref, abs:c-ref};
+}
+/* CA 19-9 沒有公認的反應標準，只算變化幅度與是否回到正常範圍 */
+function ca199change(s){
+  const uln=num(s.uln)||37, p=num(s.cp), c=num(s.cc); if(p===null||c===null||p<=0) return null;
+  return {uln, change:(c-p)/p*100, normal:c<=uln, baseNormal:p<=uln};
+}
+
+/* ---------- 英文影像報告摘要：一句；只用 ASCII 字元 ---------- */
+function enSummary(s, st, rs){
+  const and=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+  const V=[];
+  ['sma','ca'].forEach(k=>{ if(s[k]!=='none') V.push(ART[k][s[k]][1]); });
+  if(s.cha!=='none') V.push(CHA[s.cha][1]);
+  if(s.ao) V.push('aortic contact');
+  if(s.pv!=='none') V.push(PV[s.pv][1]);
+  const F=V.slice();
+  if(s.node==='n1') F.push('regional lymph node metastasis (1-3 nodes)');
+  if(s.node==='n2') F.push('regional lymph node metastases (4 or more nodes)');
+  const mets=METS.filter(a=>s[a[0]]).map(a=>a[2]);
+  mets.forEach(x=>F.push(x));
+  const neg=[]; if(!V.length) neg.push('major vessel contact'); if(!mets.length) neg.push(s.msus?'definite distant metastasis':'distant metastasis');
+  let t='Pancreatic '+LOC[s.loc||'head'][1]+' cancer'+(st.size?', '+st.size+' cm':'');
+  if(F.length) t+=', with '+and(F);
+  if(neg.length) t+=', without '+neg.join(' or ');
+  const IC='2017 international consensus';
+  let r;
+  if(rs.cls==='R') r='resectable ('+IC+')';
+  else if(rs.cls==='UR-LA') r='locally advanced, unresectable (UR-LA, '+IC+')';
+  else if(rs.cls==='UR-M') r='metastatic, unresectable (UR-M, '+IC+')';
+  else {
+    const extra=and(rs.bio.concat(rs.cond).map(a=>a[1]));
+    const kind = rs.bio.length&&rs.cond.length ? 'biological and conditional' : rs.bio.length ? 'biological' : 'conditional';
+    if(rs.anat==='R') r='anatomically resectable but borderline resectable on '+kind+' grounds ('+extra+'; '+IC+')';
+    else r='borderline resectable ('+rs.anat+(extra?', also with '+extra+'; ':', ')+IC+')';
+  }
+  t+='; '+r+', AJCC 8th edition '+st.T+' '+st.N+' '+st.M+(st.stage==='—'?' (stage not assignable without tumor size).':' (stage '+st.stage+').');
+  return t;
+}
+
+if(typeof module!=='undefined') module.exports={staging,resect,guidelines,recist,ca199change,enSummary,METS,AJCC_ROWS,IAP_ROWS,CLS};
+
+/* ---------- 治療路徑：初次治療以外的情境（條文依各指引原文整理） ---------- */
+const xCard = (id,name,year,src) => (head,basis,list,notes) => ({id,name,year,src,head,basis,list,notes:notes||[]});
+const PA_E = xCard('x_esmo','ESMO Pan-Asian','2025','Pan-Asian adapted ESMO Clinical Practice Guidelines for the diagnosis, treatment and follow-up of patients with pancreatic cancer. ESMO Open 2025。doi:10.1016/j.esmoop.2025.105826。括號內是證據等級與建議強度。');
+const PA_A = xCard('x_asco','ASCO 美國臨床腫瘤學會','2019–2020','Khorana AA, et al. Potentially curable pancreatic adenocarcinoma: ASCO guideline update. J Clin Oncol 2019;37:2082–2088；Sohal DPS, et al. Metastatic pancreatic cancer: ASCO guideline update. J Clin Oncol 2020。doi:10.1200/JCO.20.01364。括號內是建議編號。');
+const PA_J = xCard('x_jps','JPS 日本膵臓學會','2025','Abe T, Nakamura M, Morizane C, et al. Clinical Practice Guidelines for Pancreatic Cancer 2025 from the Japan Pancreas Society: a synopsis. Pancreas 2026;55:e120–e133。括號內是 clinical question 編號與建議強度。');
+const PA_J22 = xCard('x_jps22','JPS 日本膵臓學會','2022','Clinical Practice Guidelines for Pancreatic Cancer 2022 from the Japan Pancreas Society: a synopsis. Int J Clin Oncol 2023。doi:10.1007/s10147-023-02317-x。術後轉移與復發的條文取自 2022 年版；括號內是建議強度與證據等級。');
+const PA_T = xCard('x_tps','TPS 台灣胰臟醫學會','2024','Su YY, et al. Systemic treatments in pancreatic cancer: Taiwan Pancreas Society recommendation. Biomed J 2024;47:100696。doi:10.1016/j.bj.2023.100696');
+const PA_REC = {rem:'殘餘胰臟復發', loc:'局部復發或區域淋巴結', lung:'肺轉移', liver:'肝轉移', multi:'多處轉移'};
+const TXX = {
+  name:'胰臟癌治療路徑', first:['初次治療','依可切除性與體能','初次治療'],
+  SCN:{adj:['切除後','術後輔助化療','術後輔助'], l2:['第一線之後','維持治療、第二線、第三線','後線治療'], rec:['術後復發','殘胰、局部、肺、肝','術後復發']},
+  fields:[
+    {k:'xps', t:'seg', l:'體能 ECOG PS', o:[['01','0–1'],['2','2'],['34','3–4']], show:s=>s.scn==='adj'||s.scn==='l2'},
+    {id:'xadj', t:'chks', l:'其他', items:[['xneo','做過術前治療'],['xr1','切緣 R1 或淋巴結陽性']], show:s=>s.scn==='adj'},
+    {k:'xstat', t:'seg', wrap:true, l:'目前狀況', o:[['pd1','第一線後惡化','選第二線'],['stable','含鉑化療 ≥16 週未惡化','考慮維持治療'],['pd2','第二線後惡化','第三線']], show:s=>s.scn==='l2'},
+    {k:'xprev', t:'seg', l:'第一線用的是', o:[['ffx','FOLFIRINOX 類','含 5-FU'],['gem','Gemcitabine 類']], show:s=>s.scn==='l2'&&s.xstat==='pd1'},
+    {id:'xbio', t:'chks', l:'生物標記', items:[['xbrca','Germline BRCA1／2 突變'],['xmsi','MSI-H 或 dMMR'],['xntrk','NTRK fusion']], show:s=>s.scn==='l2'},
+    {k:'xsite', t:'sel', l:'復發位置', o:Object.keys(PA_REC).map(k=>[k,PA_REC[k]]), show:s=>s.scn==='rec'}
+  ],
+  pathway(s){
+    const out={alerts:[], cards:[], rows:[]};
+    if(s.scn==='adj'){
+      const fit=s.xps==='01', b='ECOG PS '+({'01':'0–1','2':'2','34':'3–4'})[s.xps]+(s.xneo?'；做過術前治療':'；沒做過術前治療')+(s.xr1?'；R1 或淋巴結陽性':'');
+      out.short = s.xps==='34' ? '支持療法為主' : fit ? 'mFOLFIRINOX 或 S-1' : 'Gemcitabine 或 S-1';
+      out.head = s.xps==='34' ? '體能 ECOG 3–4：各指引的輔助化療條文針對體能足夠的病人，化療的風險可能大於好處。' : fit ? '切除後完成 6 個月輔助化療：mFOLFIRINOX 或 S-1（ESMO Pan-Asian [I, A]）；日本首選 S-1，ASCO 首選 mFOLFIRINOX。' : '切除後完成 6 個月輔助化療；不適合合併化療或 S-1 的病人用 gemcitabine 或 5-FU／LV（ESMO Pan-Asian [IV, B]）。';
+      out.cards=[
+        PA_E(fit?'mFOLFIRINOX 或 S-1 [I, A]':'Gemcitabine 或 5-FU–LV [IV, B]', b, [
+          '切除後強烈建議完成 6 個月的輔助化療 [I, A]。',
+          'ECOG PS 0–1：建議輔助 mFOLFIRINOX 或 S-1 [I, A]。',
+          '不適合 S-1 或合併化療的病人，可考慮 gemcitabine 或 5-FU–LV [IV, B]。',
+          '術後不建議輔助 chemoradiotherapy，臨床試驗除外 [I, E]。',
+          '切除後建議定期追蹤 [III, B]。'],
+          ['可切除的胰臟癌一般不建議術前治療，臨床試驗除外 [II, D]。']),
+        PA_A(s.xneo?'條文針對沒做過術前治療的病人':'6 個月輔助化療，首選 mFOLFIRINOX（4.1）', b, [
+          '沒有做術前治療的人，術後給 6 個月輔助化療；首選 mFOLFIRINOX，其次是 gemcitabine＋capecitabine、gemcitabine 單藥或 fluorouracil＋folinic acid（Recommendation 4.1）。',
+          '沒有做術前治療、切緣 R1 或淋巴結陽性者，完成 4–6 個月輔助化療後可考慮輔助 chemoradiation；有沒有好處目前仍未定（Recommendation 4.2）。'],
+          ['ASCO 與 ESMO 對術後化放療的立場不同：ASCO 在 R1 或淋巴結陽性時列為可考慮，ESMO 不建議。']),
+        PA_J('S-1 單藥；不能耐受時 gemcitabine（RA2，strong）', b, [
+          '肉眼根治切除後做輔助化療（RA2，strong）：S-1 單藥；無法耐受 S-1 時用 gemcitabine 單藥。',
+          'Borderline resectable 切除後建議輔助化療（BA2，weak）。']),
+        PA_T(fit?'mFOLFIRINOX、S-1 或 gemcitabine＋capecitabine':'Gemcitabine 單藥或 5-FU／LV', b, [
+          '術後輔助：體能好的人用 mFOLFIRINOX、S-1 或 gemcitabine＋capecitabine；體能較差的人用 gemcitabine 單藥或 5-FU／LV。'])];
+      if(s.xr1) out.alerts.push('R1 或淋巴結陽性：ASCO 說完成 4–6 個月化療後可考慮化放療，好處未定；ESMO Pan-Asian 不建議術後化放療 [I, E]。');
+      if(s.xneo) out.alerts.push('做過術前治療的病人，術後要不要再化療、用多久，ASCO 4.1 沒有涵蓋；JPS 對 borderline resectable 術後建議輔助化療（weak）。');
+      return out;
+    }
+    if(s.scn==='l2'){
+      const st=s.xstat, b=({pd1:'第一線後惡化',stable:'含鉑化療 ≥16 週未惡化',pd2:'第二線後惡化'})[st]+(st==='pd1'?'；第一線 '+(s.xprev==='ffx'?'FOLFIRINOX 類':'gemcitabine 類'):'')+'；ECOG PS '+({'01':'0–1','2':'2','34':'3–4'})[s.xps]+(s.xbrca?'；gBRCA 突變':'')+(s.xmsi?'；MSI-H／dMMR':'')+(s.xntrk?'；NTRK fusion':'');
+      const poor=s.xps==='34';
+      if(poor){ out.short='支持療法'; out.head='ECOG PS 3–4：以症狀治療為主，化療的風險多半大於好處（ESMO Pan-Asian [IV, A]）。'; }
+      else if(st==='stable'){ out.short = s.xbrca ? 'Olaparib 維持或續化療' : '繼續化療'; out.head = s.xbrca ? 'Germline BRCA1／2 突變、含鉑化療後穩定或有反應：可改用 olaparib 維持，或繼續化療。POLO 試驗延長 PFS，沒有看到整體存活的好處。' : '沒有 gBRCA 突變：olaparib 維持不適用，繼續原處方或依耐受度調整。'; }
+      else if(st==='pd1'){
+        if(s.xprev==='ffx'){ out.short='Gemcitabine ± nab-paclitaxel'; out.head='FOLFIRINOX 之後：gemcitabine 單藥，或合併 nab-paclitaxel（ESMO Pan-Asian [III, B]）。'; }
+        else if(s.xps==='01'){ out.short='Nal-IRI＋5-FU／LV'; out.head='Gemcitabine 類之後、ECOG 0–1：liposomal irinotecan＋5-FU／LV（ESMO Pan-Asian [I, B]；JPS strong），或 mFOLFIRINOX [II, B]。'; }
+        else { out.short='含 5-FU 處方或支持療法'; out.head='Gemcitabine 類之後、ECOG 2：ESMO 的 liposomal irinotecan 條文限 ECOG 0–1；可考慮含 oxaliplatin 的 mFOLFOX6 或 OFF（[II, C]，仍有爭議）。'; }
+        if(s.xmsi) out.head+='MSI-H／dMMR：第二線以後可用 pembrolizumab。';
+        if(s.xntrk) out.head+='NTRK fusion：larotrectinib、entrectinib 或 repotrectinib。';
+      } else { out.short = s.xmsi ? 'Pembrolizumab 或試驗' : s.xntrk ? 'NTRK 抑制劑' : '臨床試驗或支持療法'; out.head='第三線沒有標準處方：多數病人因營養與體能不適合再治療，以最佳支持療法為主；體能好的優先參加臨床試驗。'+(s.xmsi?'MSI-H／dMMR 可用 pembrolizumab。':'')+(s.xntrk?'NTRK fusion 用 larotrectinib、entrectinib 或 repotrectinib。':''); }
+      out.cards=[
+        PA_E(poor?'症狀治療 [IV, A]':st==='stable'?(s.xbrca?'Olaparib 維持 [I, B]':'Olaparib 限 gBRCA1／2'):st==='pd2'?'沒有標準處方；臨床試驗或支持療法':s.xprev==='ffx'?'Gemcitabine ± (nab-)paclitaxel [III, B]':'Liposomal irinotecan–5-FU–LV [I, B] 或 mFOLFIRINOX [II, B]', b, [
+          'FOLFIRINOX 或 mFOLFIRINOX 之後：ECOG PS 0–2 可給 gemcitabine 單藥，或合併 paclitaxel 或 nab-paclitaxel [III, B]。',
+          'Gemcitabine 類之後、ECOG PS 0–1（或恢復到 0–1）：可考慮 liposomal irinotecan–5-FU–LV [I, B] 或 mFOLFIRINOX [II, B]。',
+          '含 oxaliplatin 的第二線（mFOLFOX6 或 OFF）仍有爭議，之前沒用過、ECOG PS 0–2 時可當替代選項 [II, C]。',
+          'ECOG PS 3–4：建議以症狀為導向的照護，任何化療的風險都可能大於好處 [IV, A]。',
+          '第三線：多數病人因營養狀況或體能不適合；沒有標準處方，最佳支持療法是合適的選擇；體能好的病人優先參加臨床試驗。',
+          '所有轉移性胰臟癌都應做 BRCA 基因檢測；gBRCA1／2 變異、含鉑化療後穩定或有反應者，olaparib 維持是選項 [I, B]。',
+          'MSI-H／dMMR：第二線以後可用 pembrolizumab [II, B]。NTRK fusion：建議 larotrectinib、entrectinib 或 repotrectinib [III, A]。']),
+        PA_A(st==='stable'?(s.xbrca?'續化療或 olaparib 維持（3.3）':'Olaparib 限 gBRCA1／2'):st==='pd2'?'條文到第二線為止':s.xmsi?'Pembrolizumab（3.2）':s.xprev==='ffx'?'Gemcitabine＋nab-paclitaxel（3.4）':'Fluorouracil＋nanoliposomal irinotecan（3.5）', b, [
+          'dMMR／MSI-H：第二線用 pembrolizumab（Recommendation 3.2，強度 strong）。',
+          'Germline BRCA1／2 突變、第一線含鉑化療至少 16 週沒有惡化：可繼續化療或改用 olaparib 維持（Recommendation 3.3）；POLO 試驗沒有看到整體存活的好處。',
+          '第二線：FOLFIRINOX 之後可用 gemcitabine＋nab-paclitaxel；gemcitabine 類之後首選 fluorouracil＋nanoliposomal irinotecan（Recommendation 3.4、3.5）。']),
+        PA_J(st==='stable'?'維持治療不在摘要的條文內':st==='pd2'?'條文到第二線為止':s.xprev==='ffx'?'含 gemcitabine 的處方（weak）':'5-FU＋LV＋nanoliposomal irinotecan（strong）', b, [
+          '第二線（MC2）：gemcitabine 類之後用 fluorouracil＋calcium folinate＋nanoliposomal irinotecan（strong），或其他含 fluorouracil 的處方（含 FOLFIRINOX，weak）；fluorouracil 類之後用含 gemcitabine 的處方（weak）。',
+          '局部晚期的第二線（LC2）：gemcitabine 類之後用 fluorouracil＋calcium folinate＋nanoliposomal irinotecan（strong）。']),
+        PA_T(st==='stable'?(s.xbrca?'Olaparib 維持是選項':'Olaparib 限 gBRCA1／2'):st==='pd2'?'沒有標準治療；臨床試驗':'依第一線改用另一類處方', b, [
+          '第二線（ECOG 0–1）：依第一線用藥，改用 5-FU 類或 gemcitabine 類的處方。',
+          'Germline BRCA1／2 突變可用 olaparib 維持，尤其是想暫停化療的病人。',
+          '第二線以後沒有標準治療，建議臨床試驗；可考慮 NGS；除了 MSI-H，不建議常規使用免疫檢查點抑制劑。'])];
+      if(st==='stable'&&!s.xbrca) out.alerts.push('Olaparib 維持的條件是 germline BRCA1／2 突變；還沒驗的話，所有轉移性胰臟癌都建議做 BRCA 檢測。');
+      out.alerts.push('台灣健保給付條件沒有納入。');
+      return out;
+    }
+    const k=s.xsite, b=PA_REC[k];
+    const H={rem:['切除殘餘胰臟','殘餘胰臟的復發：JPS 2022 建議手術切除殘胰（weak，證據 D）。'], loc:['放療；全身化療','局部復發或區域淋巴結轉移：JPS 2022 建議放療（weak，證據 D）；全身化療比照轉移性疾病。'],
+      lung:['慎選後切除或放療','肺轉移：JPS 2022 說仔細確認適應症後可手術切除，也可放療（都是 weak，證據 D）。'], liver:['全身化療','肝轉移：JPS 2022 不建議手術切除，也不建議放療（weak，證據 D）；以全身化療為主。'], multi:['全身化療','多處轉移：比照轉移性胰臟癌做全身化療，請回「初次治療」選轉移性，或用「第一線之後」。']}[k];
+    out.short=H[0]; out.head=H[1];
+    out.cards=[
+      PA_J22(k==='rem'?'切除殘餘胰臟（weak，D）':k==='loc'?'放療（weak，D）':k==='lung'?'慎選後切除（weak，D）；放療（weak，D）':k==='liver'?'不建議切除或放療（weak，D）':'條文只談單一部位', b, [
+        'MO1：術後轉移或復發在殘餘胰臟時，建議手術切除殘胰（強度 weak，證據 D）。',
+        'MO1：肺轉移在仔細確認手術適應症後，建議手術切除（weak，證據 D）。',
+        'MO1：肺以外的轉移（例如肝轉移）不建議手術切除（weak，證據 D）。',
+        'MR2：局部復發與區域淋巴結轉移建議放療（weak，證據 D）。',
+        'MR2：肺轉移建議放療（weak，證據 D）；肝轉移不建議放療（weak，證據 D）。'],
+        ['這些條文的證據等級都是 D，建議強度都是 weak。','MR1：疼痛的骨轉移建議放療（strong，證據 B）。','MO2：初診時無法切除的遠端轉移，即使多專科治療後有反應，要不要手術沒有定論（no recommendation）。']),
+      PA_E('切除後定期追蹤 [III, B]', b, [
+        '切除後的病人建議定期追蹤 [III, B]。',
+        '復發後的全身治療，Pan-Asian ESMO 沒有另列條文；轉移性疾病的各線用藥見「初次治療」與「第一線之後」。'])];
+    out.alerts.push('術後復發的局部治療只有 JPS 2022 有條文，而且證據等級低；ESMO、ASCO、TPS 沒有對應條文。');
+    return out;
+  },
+  foot:['「切除後」「第一線之後」「術後復發」三個情境：ESMO Pan-Asian 2025、ASCO、JPS 2025、TPS 的條文沿用原工具已整理的內容，並補上 ESMO Pan-Asian 的第三線、精準醫療與追蹤條文；術後復發的局部治療取自 JPS 2022 年版摘要。','新情境沒有納入台灣健保給付條件。']
+};
+if(typeof module!=='undefined') module.exports.TXX = TXX;
+</script>
+
+<script>
+/* ---------- 畫面 ---------- */
+const $ = id => document.getElementById(id);
+const BLANK = {loc:'head',size:'',sma:'none',ca:'none',cha:'none',ao:false,pv:'none',t4rule:'any',node:'n0',lnp:false,msus:false,ca199:'',ps:'01',bili:false,brca:false,msi:false,ntrk:false,rb:'',rn:'',rc:'',rnt:'none',rnew:false,uln:'37',cp:'',cc:''};
+METS.forEach(a=>{ BLANK[a[0]]=false; });
+const DEMO = Object.assign({}, BLANK, {size:'3.2',sma:'lt',pv:'ge'});
+const state = Object.assign({demo:true}, DEMO);
+const fmtPct = v => (v>0?'+':'')+(Math.round(v*10)/10)+'%';
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function build(){
+  $('metsBox').innerHTML = METS.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+' <small>'+a[2]+' → M1</small></span></label>').join('');
+}
+function calc(){ const st=staging(state), rs=resect(state); return {st, rs, gl:guidelines(state,st,rs), rr:recist(state), ca:ca199change(state)}; }
+
+function render(){
+  const r=calc(), st=r.st, rs=r.rs;
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+  $('demoNote').hidden = !state.demo;
+  $('vStage').textContent=st.stage; $('vTnm').textContent=st.T+' '+st.N+' '+st.M;
+  $('vRes').textContent=rs.label;
+  $('tRes').classList.toggle('diff', rs.cls!=='R');
+  /* 分期與可切除性 */
+  let h='<article class="card res"><header><h3>AJCC 第 8 版<span>'+LOC[state.loc][0]+'；臨床分期 clinical stage</span></h3><span class="big">'+(st.stage==='—'?'無法判定':'Stage '+st.stage)+'</span></header><dl class="rules">'
+    +'<dt>TNM</dt><dd>'+st.T+' '+st.N+' '+st.M+'</dd><dt>依據</dt><dd>'+li(st.why.map(esc))+'</dd>'
+    +(st.notes.length?'<dt>提醒</dt><dd>'+li(st.notes.map(esc))+'</dd>':'')+'</dl></article>';
+  const A = rs.anat==='R' ? CLS.R : rs.anat==='UR-LA'||rs.anat==='UR-M' ? CLS[rs.anat] : CLS.BR;
+  h+='<article class="card res"><header><h3>可切除性<span>'+CLS[rs.cls][0]+' '+CLS[rs.cls][1]+'</span></h3><span class="pill '+CLS[rs.cls][2]+'" style="margin-top:2px">'+rs.label+'</span></header><dl class="rules">'
+    +'<dt>解剖學 A</dt><dd><b>'+rs.anat+'</b>　'+A[0]+'<br>'+li(rs.why.map(esc))+'</dd>'
+    +'<dt>生物學 B</dt><dd>'+(rs.bio.length?li(rs.bio.map(a=>esc(a[0]))):'沒有符合的項目')+'</dd>'
+    +'<dt>體能 C</dt><dd>'+(rs.cond.length?li(rs.cond.map(a=>esc(a[0]))):'ECOG 0–1')+'</dd>'
+    +(rs.notes.length?'<dt>提醒</dt><dd>'+li(rs.notes.map(esc))+'</dd>':'')+'</dl></article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(enSummary(state,st,rs))+'</p></article>';
+  $('results').innerHTML=h;
+  /* 各指引 */
+  const open = new Set([...document.querySelectorAll('#glOut details[open]')].map(d=>d.dataset.g));
+  $('glOut').innerHTML = r.gl.map(g=>
+    '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+    +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>建議</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+    +(g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+  /* 表 */
+  $('ajccTable').innerHTML = AJCC_ROWS.map(x=>'<tr'+(x[0]===st.stage?' class="on"':'')+'><th>'+x[0]+'</th><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join('');
+  $('iapTable').innerHTML = IAP_ROWS.map(x=>'<tr'+(x[0]===rs.anat?' class="on"':'')+'><th>'+x[0]+'</th><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join('');
+  /* RECIST */
+  const m=r.rr;
+  $('rsOut').innerHTML = !m ? '<p class="hint">填入治療前與本次的直徑總和即可判讀。</p>'
+    : '<article class="card res"><header><h3>RECIST 1.1 整體反應<span>'+RS_ZH[m.overall]+'</span></h3><span class="big">'+m.overall+'</span></header><dl class="rules">'
+      +'<dt>目標病灶</dt><dd><b>'+m.target+'</b>　與治療前比 '+fmtPct(m.vsBase)+(m.ref!==Number(state.rb)?'；與最小總和（'+m.ref+' mm）比 '+fmtPct(m.vsNadir)+'，絕對值 '+(m.abs>0?'+':'')+m.abs+' mm':'')+'</dd>'
+      +'<dt>判定</dt><dd>'+(state.rnew?'出現新病灶，整體為 PD':state.rnt==='pd'&&m.target!=='PD'?'非目標病灶明確惡化，整體為 PD':m.target==='CR'&&state.rnt==='non'?'目標病灶 CR，但非目標病灶仍在，整體為 PR':'依目標病灶反應判定')+'</dd></dl></article>';
+  /* CA 19-9 */
+  const c=r.ca;
+  if(!c) $('caOut').innerHTML='<p class="hint">填入治療前與本次的 CA 19-9 即可計算。</p>';
+  else {
+    const lab = c.baseNormal ? ['治療前就在正常範圍','p-na'] : c.normal ? ['已降到正常範圍','p-ok'] : c.change<0 ? ['下降，尚未正常','p-na'] : c.change>0 ? ['上升','p-warn'] : ['沒有變化','p-na'];
+    const lines=['與治療前比 '+fmtPct(c.change)+'；正常上限 '+c.uln+' U/mL'];
+    if(c.baseNormal) lines.push('治療前的數值不高，CA 19-9 不適合用來追蹤這位病人');
+    $('caOut').innerHTML='<article class="card res"><header><h3>CA 19-9<span>與治療前比 '+fmtPct(c.change)+'</span></h3><span class="pill '+lab[1]+'" style="margin-top:2px">'+lab[0]+'</span></header><dl class="rules"><dt>說明</dt><dd>'+li(lines)+'</dd></dl></article>';
+  }
+}
+
+function summaryText(){
+  const r=calc(), st=r.st, rs=r.rs;
+  const L=['胰臟癌（'+LOC[state.loc][0]+(st.size?'，'+st.size+' cm':'')+'）：AJCC 第 8 版 '+(st.stage==='—'?'期別無法判定':'Stage '+st.stage)+'，'+st.T+' '+st.N+' '+st.M,
+    '可切除性（IAP 2017）：'+rs.label+'，'+CLS[rs.cls][0]+'（'+rs.why.join('；')+(rs.bio.concat(rs.cond).length?'；'+rs.bio.concat(rs.cond).map(a=>a[0]).join('；'):'')+'）'];
+  L.push('各指引主要建議：');
+  r.gl.forEach(g=>L.push('- '+g.name.split(' ')[0]+' '+g.year+'：'+g.head));
+  if(r.rr) L.push('RECIST 1.1：'+r.rr.overall+'（目標病灶 '+r.rr.target+'，與治療前比 '+fmtPct(r.rr.vsBase)+'）');
+  if(r.ca) L.push('CA 19-9：與治療前比 '+fmtPct(r.ca.change)+(r.ca.normal&&!r.ca.baseNormal?'，已降到正常範圍':''));
+  return L.join('\n');
+}
+
+function syncInputs(){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyEnBtn') copy(enSummary(state, staging(state), resect(state)), '已複製英文摘要');
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+});
+
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+<script>window.__renum=function(){var i=0;document.querySelectorAll('main h2').forEach(function(h){var s=h.closest('section');if(s&&getComputedStyle(s).display==='none')return;i++;var n=h.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*\d+\u3000/,i+'\u3000');});};window.__renum();</script>
+<script>
+(function(){
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+  const T=TXX, F=T.fields, X=blankOf(F,{scn:'first'}), open=new Set();
+  const keys=['first'].concat(Object.keys(T.SCN)), lab=k=> k==='first' ? T.first : T.SCN[k];
+  $('scnSeg').innerHTML=keys.map(k=>'<button type="button" role="radio" data-v="'+k+'">'+lab(k)[0]+'<small>'+lab(k)[1]+'</small></button>').join('');
+  $('xFields').innerHTML=F.map(fieldHtml).join('');
+  const ft=document.querySelector('.foot ul'); if(ft) ft.insertAdjacentHTML('beforeend', T.foot.map(x=>'<li>'+esc(x)+'</li>').join(''));
+  function text(){ const r=T.pathway(X), L=[T.name+'｜'+lab(X.scn)[0]+'：'+r.head]; (r.rows||[]).forEach(x=>L.push(x[0]+'：'+x[1])); L.push('各指引：'); r.cards.forEach(g=>L.push('- '+g.name+' '+g.year+'：'+g.head)); r.alerts.forEach(x=>L.push('※ '+x)); return L.join('\n'); }
+  function draw(){
+    const sub=X.scn!=='first';
+    document.body.classList.toggle('xs', sub); $('xBox').hidden=!sub;
+    $('scnSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===X.scn)));
+    if(sub){
+      F.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(X) : false; });
+      $('xBox').querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(X[g.dataset.k])))));
+      const r=T.pathway(X);
+      $('xHint').textContent=lab(X.scn)[0]; $('xvS').textContent=lab(X.scn)[2]||lab(X.scn)[0]; $('xvD').textContent=r.short;
+      $('xRes').innerHTML='<article class="card res"><header><h3>'+esc(lab(X.scn)[0])+'<span>'+esc(lab(X.scn)[1])+'</span></h3></header><dl class="rules"><dt>方向</dt><dd>'+esc(r.head)+'</dd>'
+        +(r.rows||[]).map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></article>'+r.alerts.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
+      $('xGl').innerHTML=glHtml(r.cards, open);
+    }
+    if(window.__renum) window.__renum();
+  }
+  $('xScn').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; e.stopPropagation(); X.scn=b.dataset.v; $('xMsg').textContent=''; draw(); if(X.scn==='first' && typeof render==='function') render(); window.scrollTo(0,0); });
+  $('xBox').addEventListener('click', e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b) return; const g=b.closest('.seg[data-k]');
+    if(g){ X[g.dataset.k]=b.dataset.v; $('xMsg').textContent=''; draw(); }
+    else if(b.id==='xCopy'){ const m=$('xMsg'); try{ navigator.clipboard.writeText(text()).then(()=>{m.textContent='已複製';},()=>{m.textContent='無法複製，請手動選取文字';}); }catch(err){ m.textContent='無法複製，請手動選取文字'; } } });
+  $('xBox').addEventListener('input', e=>{ e.stopPropagation(); const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return; X[k]= el.type==='checkbox' ? el.checked : el.value; $('xMsg').textContent=''; draw(); });
+  $('xBox').addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+  draw();
+})();
+</script>
+</body>
+</html>

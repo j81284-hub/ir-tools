@@ -1,0 +1,25 @@
+{
+ "name": "胰臟癌治療路徑",
+ "short_name": "胰臟癌治療",
+ "description": "胰臟癌：初次治療、切除後、第一線之後（維持、第二、三線）、術後復發；ESMO、ASCO、JPS、台灣胰臟醫學會的條文",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#9a4a12",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/pancreas-tx-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/pancreas-tx-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

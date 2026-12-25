@@ -1,7 +1,7 @@
 {
- "name": "子宮頸癌分期與治療",
- "short_name": "子宮頸癌",
- "description": "子宮頸癌：FIGO 2018 分期、AJCC 第 9 版 TNM、各指引治療建議、RECIST 1.1。",
+ "name": "子宮頸癌分期與療效",
+ "short_name": "子宮頸癌分期",
+ "description": "子宮頸癌：FIGO 2018、AJCC 第 9 版 TNM、分期表、RECIST 1.1",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

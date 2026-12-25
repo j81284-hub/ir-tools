@@ -1,0 +1,25 @@
+{
+ "name": "肺癌治療路徑",
+ "short_name": "肺癌治療",
+ "description": "肺癌：NSCLC 的初次治療、完全切除後、第 III 期化放療後、標靶治療後惡化、第一線後惡化；ESMO 與 ESMO Pan-Asian 的條文",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#1f5f8b",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/lung-tx-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/lung-tx-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

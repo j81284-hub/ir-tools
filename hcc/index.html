@@ -295,7 +295,7 @@ button,input,select{font:inherit;color:inherit}
     <li>AJCC：Cancer Staging Manual 第 8 版，肝臟章節。肝臟目前還沒有 Version 9。</li>
     <li>ALBI：Johnson PJ, et al. J Clin Oncol 2015;33:550–558。mALBI 以 −2.27 把 grade 2 分成 2a、2b。</li>
     <li>mRECIST：Lencioni R, Llovet JM. Semin Liver Dis 2010;30:52–60；Llovet JM, Lencioni R. J Hepatol 2020;72:288–306。</li>
-    <li>診斷標準：依 AASLD 2023、EASL 2025、TLCA 2023、APASL 2017、KLCA-NCC 2022 的建議條文整理，出處列在每一項裡。日本 JSH 的全文沒有取得，沒有列入。「典型」「不典型」是簡化的分法，實際分類請用 LI-RADS。</li>
+    <li>診斷標準：依 AASLD 2023、EASL 2025、TLCA 2023、APASL 2017、KLCA-NCC 2022、JSH 2021 的建議條文整理，出處列在每一項裡。JSH 用的是 2021 年版（第 5 版）英文版的第 1 章；治療建議那張 JSH 卡是另一個版本。「典型」「不典型」是簡化的分法，實際分類請用 LI-RADS。</li>
     <li>本工具用來輔助計算，分期與治療決定仍以多專科團隊討論為準。</li>
   </ul>
 </footer>
@@ -725,6 +725,21 @@ function dxcrit(d){
     else { st='mdt'; head='靠輔助特徵歸為 probable HCC：3 個月內追蹤影像或切片；indeterminate：6 個月內追蹤影像或切片'; pts.push('沒有 APHE：要有一項偏惡性、一項偏 HCC 的輔助特徵；有 APHE 沒有 washout：一項輔助特徵即可'); }
     pts.push('血管性疾病造成的肝硬化（Budd-Chiari、Fontan 相關肝病）常有類似 HCC 的良性增生結節，影像診斷要小心');
     P('klca','KLCA-NCC 韓國','2022',st,head,pts,'2022 KLCA-NCC Korea Practice Guidelines. Clin Mol Hepatol 2022;28:583–705');
+  }
+  { let st,head; const pts=[];
+    const jp = bg==='cir'||bg==='hbv'||bg==='hcv';
+    if(bg==='prior'){ st='mdt'; head='演算法的對象是肝硬化與慢性 B、C 型肝炎，沒有另外寫曾有 HCC 的病人'; pts.push('有肝硬化或慢性 B、C 肝時，請改選那個背景'); }
+    else if(!jp){ st='mdt'; head='不在監測與診斷演算法的對象內'; pts.push('演算法從高危險群（肝硬化、慢性 B 肝、慢性 C 肝）的超音波監測開始，沒有寫其他背景的診斷條件'); }
+    else if(im==='m'||im==='tiv'){ st='mdt'; head='演算法沒有 LR-M、LR-TIV 的分類；影像無法判定良惡性時做 CEUS 或切片'; pts.push('EOB-MRI 與其他影像都無法判定結節的良惡性時，可能需要 CEUS 或肝切片'); }
+    else if(im==='typ'){ st='img'; head='動脈期顯影加門脈期或平衡期 washout：直接依 HCC 治療';
+      pts.push('原文對這個典型表現沒有另設大小下限','Dynamic CT、dynamic MRI、CEUS 都可以；都做得到時建議 EOB-MRI（CQ5，Strong，A）','EOB-MRI：門脈期低訊號算 washout；1 cm 以上、只在過渡期或肝膽期低訊號時，要先排除血管瘤 (cavernous hemangioma)'); }
+    else if(small){ st='fu'; head='小於 1 cm、沒有 washout：每 3 個月超音波追蹤';
+      pts.push('超音波看不到的病灶，改用 dynamic CT／MRI 每 3 個月追蹤','變大或腫瘤指標上升時，重做 dynamic CT／MRI'); }
+    else { st='mdt'; head='1 cm 以上、有顯影但沒有 washout：先做 EOB-MRI；仍無法判定時做 CEUS 或切片';
+      pts.push('CT 上富血管但沒有 washout：建議 EOB-MRI（CQ6，Weak，B）','動脈期不顯影的病灶：小於 1.5 cm 每 3 個月超音波追蹤；1.5 cm 以上做 EOB-MRI，肝膽期低訊號時考慮 CEUS、切片等（CQ7）');
+ }
+    pts.push('腫瘤指標 AFP、PIVKA-II、AFP-L3 是輔助診斷；小型 HCC 建議測兩種以上（CQ2，Strong，A）');
+    P('jsh','JSH 日本肝臟學會','2021',st,head,pts,'Clinical Practice Guidelines for Hepatocellular Carcinoma 2021 Version（第 5 版英文版），Japan Society of Hepatology；Chapter 1 Surveillance and Diagnosis');
   }
   return out;
 }

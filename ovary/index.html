@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>卵巢癌分期與治療</title>
-<meta name="description" content="卵巢癌、輸卵管癌、原發性腹膜癌：FIGO 2014 分期、AJCC 第 8 版 TNM、ESGO 可切除性條件、各指引初始治療建議、RECIST 1.1 與 GCIG CA-125 療效判讀。">
+<title>卵巢癌分期與療效</title>
+<meta name="description" content="卵巢癌：分期、分期表與療效判讀。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/ovary-180.png">
 <link rel="icon" href="../icons/ovary-192.png">
@@ -54,6 +54,10 @@ button,input,select{font:inherit;color:inherit}
 .fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+section[aria-labelledby="h-gl"]{display:none!important}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+</style>
 </head>
 <body>
 
@@ -64,8 +68,8 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <header class="top">
   <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
-  <h1>卵巢癌分期與治療</h1>
-  <p>卵巢、輸卵管、原發性腹膜癌：FIGO 2014、AJCC 第 8 版 TNM、各指引初始治療、RECIST 1.1 與 CA-125</p>
+  <h1>卵巢癌分期與療效</h1>
+  <p>分期、分期表、英文報告摘要與療效判讀；各指引的治療建議在「卵巢癌治療路徑」</p>
 </header>
 
 <style>
@@ -196,6 +200,7 @@ button,input,select{font:inherit;color:inherit}
     <span class="hint" id="copyMsg" role="status"></span>
   </div>
   <p class="hint">FIGO 是手術與病理分期。只憑影像時，顯微鏡下的腹膜轉移 (IIIA2)、術中破裂 (IC1) 看不出來，淋巴結與肋膜積液也要有細胞學或病理證實才算數，結果請當成影像推估的期別。</p>
+  <a class="card lk" href="../ovary-tx/"><b>卵巢癌治療路徑 ›</b><span>依分期與病人條件的各指引治療建議</span></a>
 </section>
 
 <style>
@@ -734,5 +739,6 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 <script>
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
 </script>
+<script>window.__renum=function(){var i=0;document.querySelectorAll('main h2').forEach(function(h){var s=h.closest('section');if(s&&getComputedStyle(s).display==='none')return;i++;var n=h.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*\d+\u3000/,i+'\u3000');});};window.__renum();</script>
 </body>
 </html>

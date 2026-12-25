@@ -1,7 +1,7 @@
 {
- "name": "子宮內膜癌分期與治療",
- "short_name": "子宮內膜癌",
- "description": "子宮內膜癌：FIGO 2023 與 2009 分期、分子分型、ESGO 2025 風險分組、各指引治療建議、RECIST 1.1。",
+ "name": "子宮內膜癌分期與療效",
+ "short_name": "內膜癌分期",
+ "description": "子宮內膜癌：FIGO 2023 與 2009、分子分型、分期表、RECIST 1.1",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

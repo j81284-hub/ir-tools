@@ -1,7 +1,7 @@
 {
- "name": "肺癌分期與治療",
- "short_name": "肺癌",
- "description": "肺癌：TNM 第 9 版分期（並列第 8 版）、NSCLC 各指引治療建議、RECIST 1.1。",
+ "name": "肺癌分期與療效",
+ "short_name": "肺癌分期",
+ "description": "肺癌：TNM 第 9 版（並列第 8 版）、分期表、RECIST 1.1",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
