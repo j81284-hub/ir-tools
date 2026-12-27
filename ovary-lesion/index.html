@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卵巢腫瘤 CT／MRI 判讀</title>
+<meta name="description" content="卵巢與附件腫瘤的 CT／MRI 判讀：O-RADS MRI 計分、CT 偶發附件病灶流程、各指引建議與英文報告摘要。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/orads-180.png">
+<link rel="icon" href="../icons/orads-192.png">
+<meta name="theme-color" content="#3f4a8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>卵巢腫瘤 CT／MRI 判讀</h1>
+  <p>O-RADS MRI 計分、CT 偶發附件病灶的處理流程（ACR 2020）、ESUR、ESGO 共識與 ESMO 的建議、英文報告摘要</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:1fr 1fr 1.15fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>判讀結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼說 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 卵巢腫瘤 CT／MRI 判讀：O-RADS MRI 計分、CT 偶發附件病灶流程（ACR 2020） ---------- */
+const OR_PPV  = {2:'<0.5%', 3:'約 5%', 4:'約 50%', 5:'約 90%'};
+const OR_RISK = {0:'檢查不完整', 1:'正常或生理性', 2:'幾乎確定良性', 3:'低風險', 4:'中等風險', 5:'高風險'};
+const OR_EN   = {0:'incomplete evaluation', 1:'normal ovaries or physiologic finding', 2:'almost certainly benign', 3:'low risk', 4:'intermediate risk', 5:'high risk'};
+const OR_SRC  = 'Nougaret S, et al. O-RADS MRI risk stratification system: pearls and pitfalls. Insights Imaging 2024（doi:10.1186/s13244-023-01577-5）；正式版本：Sadowski EA, et al. Radiology 2022;303:35–47（ACR O-RADS MRI）';
+
+/* O-RADS MRI 各分數的條件（參考表與指引卡共用） */
+const OR_CRIT = {
+  0: ['病灶沒有掃完整', '沒有打顯影劑，或沒有照建議的掃描條件做'],
+  1: ['正常卵巢', '停經前、≤3 cm 的濾泡 (follicle)、黃體 (corpus luteum)、出血性囊腫 (hemorrhagic cyst)'],
+  2: ['單房囊腫、囊壁不顯影：任何種類的囊液都算', '單房囊腫、囊壁平滑顯影：囊液是單純液體或內膜異位性 (endometriotic)', '含脂肪的病灶：沒有會顯影的實質組織，或只有一小塊 Rokitansky nodule', '實質組織在 T2 與高 b 值 DWI 都均勻低訊號 (dark T2/dark DWI)，不論顯影', '擴張的輸卵管：單純液體，壁與皺褶薄而平滑（可顯影），沒有實質組織', '卵巢旁囊腫 (para-ovarian cyst)：任何囊液，壁薄而平滑，沒有實質組織'],
+  3: ['單房囊腫、囊壁平滑顯影：囊液是蛋白質性、出血性或黏液性', '多房囊腫：任何囊液，沒有實質組織、沒有脂肪；隔膜與囊壁平滑，可顯影', '有實質組織（dark T2/dark DWI 除外），顯影曲線為低風險 (low-risk TIC)', '擴張的輸卵管，沒有實質組織：非單純液體且壁薄；或單純液體但壁與皺褶厚而平滑'],
+  4: ['有實質組織（dark T2/dark DWI 除外），顯影曲線為中等風險 (intermediate-risk TIC)', '沒有 DCE 時：注射後 30–40 秒的顯影 ≤ 子宮肌層外層', '含脂肪的病灶，且有大量會顯影的實質組織'],
+  5: ['有實質組織（dark T2/dark DWI 除外），顯影曲線為高風險 (high-risk TIC)', '沒有 DCE 時：注射後 30–40 秒的顯影 > 子宮肌層外層', '腹膜、腸繫膜或網膜有結節或不規則增厚，不論有沒有腹水']
+};
+
+/* 回傳 {score:0–5 或 null, na:不計分的原因, why:[依據], crit:[分數, 第幾條], warn:[]} */
+function oradsMri(s){
+  const sz = num(s.size), warn = [];
+  const R = (score, why, crit, na) => ({score, why, crit: crit||null, na: na||null, warn});
+  if (s.q === 'inc') return R(0, ['檢查不完整，無法計分'], [0, s.qwhy === 'cov' ? 0 : 1]);
+  if (s.origin === 'non') return R(null, ['病灶不是來自卵巢、輸卵管或卵巢旁組織，O-RADS MRI 不適用；請依來源器官另行評估'], null, '非附件來源');
+  if (s.perit) return R(5, ['腹膜、腸繫膜或網膜有結節或不規則增厚：不論附件病灶本身的樣子，都是 5 分'], [5, 2]);
+  switch (s.mtype) {
+    case 'phys':
+      if (s.pk === 'norm') return R(1, ['正常卵巢，沒有病灶'], [1, 0]);
+      if (s.meno !== 'pre') return R(null, ['濾泡、黃體、出血性囊腫這些生理性表現只適用於停經前；停經後請改選「單房囊腫」計分'], null, '請改選類型');
+      if (sz !== null && sz > 3) return R(null, ['生理性表現的上限是 3 cm；大於 3 cm 請改選「單房囊腫」計分'], null, '請改選類型');
+      if (sz === null) warn.push('沒有填大小：生理性表現要 ≤3 cm 才算 1 分');
+      return R(1, ['停經前、≤3 cm 的濾泡、黃體或出血性囊腫，屬生理性表現，不算病灶'], [1, 1]);
+    case 'uni':
+      if (s.wall === 'none') return R(2, ['單房囊腫，囊壁不顯影，沒有實質組織：任何種類的囊液都是 2 分'], [2, 0]);
+      if (s.fluid === 'simple' || s.fluid === 'endo') return R(2, ['單房囊腫，囊壁平滑顯影，囊液是' + (s.fluid === 'simple' ? '單純液體' : '內膜異位性液體') + '，沒有實質組織'], [2, 1]);
+      return R(3, ['單房囊腫，囊壁平滑顯影，囊液是蛋白質性、出血性或黏液性，沒有實質組織'], [3, 0]);
+    case 'multi':
+      return R(3, ['多房囊腫，沒有實質組織、沒有脂肪；隔膜與囊壁平滑'], [3, 1]);
+    case 'lipid':
+      if (s.lsolid === 'large') return R(4, ['含脂肪的病灶，且有大量會顯影的實質組織'], [4, 2]);
+      return R(2, ['含脂肪的病灶，沒有會顯影的實質組織，或只有 Rokitansky nodule'], [2, 2]);
+    case 'tube':
+      if (s.tfluid === 'simple' && s.twall === 'thin') return R(2, ['擴張的輸卵管，單純液體，壁與皺褶薄而平滑，沒有實質組織'], [2, 4]);
+      if (s.tfluid === 'nons' && s.twall === 'thin') return R(3, ['擴張的輸卵管，非單純液體，壁與皺褶薄，沒有實質組織'], [3, 3]);
+      if (s.tfluid === 'simple' && s.twall === 'thick') return R(3, ['擴張的輸卵管，單純液體，壁與皺褶厚而平滑，沒有實質組織'], [3, 3]);
+      return R(null, ['擴張的輸卵管、非單純液體且壁厚：計分表沒有列這個組合。這種樣子多見於輸卵管發炎或積膿 (pyosalpinx)，請配合臨床判斷；若有真正的實質組織，改選「有實質組織的病灶」'], null, '計分表未列');
+    case 'para':
+      return R(2, ['卵巢旁囊腫，壁薄而平滑，沒有實質組織'], [2, 5]);
+    case 'solid':
+      if (s.dark) return R(2, ['實質組織在 T2 與高 b 值 DWI 都均勻低訊號 (dark T2/dark DWI)：不論顯影如何都是 2 分'], [2, 3]);
+      if (s.dce === 'yes') {
+        if (s.tic === 'low') return R(3, ['有實質組織，顯影曲線為低風險：緩慢漸進上升，沒有肩部或平台'], [3, 2]);
+        if (s.tic === 'int') return R(4, ['有實質組織，顯影曲線為中等風險：起始斜率不比子宮肌層陡，之後出現肩部與平台'], [4, 0]);
+        return R(5, ['有實質組織，顯影曲線為高風險：起始斜率比子宮肌層陡，之後出現肩部與平台'], [5, 0]);
+      }
+      warn.push('沒有 DCE 時，有實質組織的病灶只能分到 4 或 5 分，分不出 3 分；30–40 秒 ≤ 肌層這一條的特異度比曲線分析差');
+      if (s.nd === 'le') return R(4, ['有實質組織，沒有 DCE：注射後 30–40 秒的顯影 ≤ 子宮肌層外層'], [4, 1]);
+      return R(5, ['有實質組織，沒有 DCE：注射後 30–40 秒的顯影 > 子宮肌層外層'], [5, 1]);
+  }
+  return R(null, ['請選病灶類型'], null, '未選類型');
+}
+
+/* CT 偶發附件病灶（ACR Incidental Findings Committee 2020）。act：none／fu612／fu23／char／gyn／clin／na／need */
+const IFC_EX = [['xsym','有可能和病灶相關的症狀','有症狀就不走這個流程：懷疑出血、破裂或扭轉時要立即安排影像'],
+  ['xprior','已經由超音波或 MRI 判讀過','已有判讀結果，依原本的診斷處理'],
+  ['xstable','外觀 2 年以上沒有變化','穩定 2 年以上，實務上已可排除惡性，不需要再依這個流程追蹤'],
+  ['xgen','卵巢癌高遺傳風險','高遺傳風險的病人不適用，門檻可能要更低，請交婦科或婦癌科決定'],
+  ['xmen','初經前','流程只適用於初經後的女性']];
+const IFC_CDX = {
+  hem:  ['出血性囊腫', 'hemorrhagic cyst'],
+  endo: ['子宮內膜異位瘤', 'endometrioma'],
+  derm: ['皮樣囊腫', 'dermoid'],
+  para: ['卵巢旁囊腫', 'paraovarian cyst'],
+  pic:  ['腹膜包涵囊腫', 'peritoneal inclusion cyst'],
+  hydro:['單純輸卵管水腫', 'simple hydrosalpinx'],
+  fib:  ['卵巢纖維瘤', 'ovarian fibroma'],
+  myoma:['子宮肌瘤', 'uterine leiomyoma']
+};
+const IFC_ACT = {
+  none:  ['不需追蹤', '不需要進一步影像檢查或追蹤', 'No further imaging is necessary.'],
+  fu612: ['6–12 月追蹤', '6–12 個月後做超音波追蹤', 'Follow-up pelvic ultrasound in 6–12 months is recommended.'],
+  fu23:  ['2–3 月追蹤', '2–3 個月後做超音波追蹤', 'Follow-up pelvic ultrasound in 2–3 months is recommended.'],
+  char:  ['盡快判讀', '盡快用超音波（或 MRI）判讀，不是排追蹤', 'Further evaluation with pelvic ultrasound (or MRI) is recommended.'],
+  gyn:   ['婦科處理', '通常由婦科處理，可能需要定期影像追蹤', 'Gynecologic referral is suggested; periodic imaging may be needed.'],
+  clin:  ['臨床處理', '通常不需要進一步影像，依臨床處理', 'Further imaging is usually unnecessary; clinical management.'],
+  na:    ['不適用', '不在這個流程的適用範圍', ''],
+  need:  ['先填大小', '請先填病灶最大徑', '']
+};
+function ifcCt(s){
+  const sz = num(s.size), pre = s.meno === 'pre', who = pre ? '停經前' : '停經後';
+  const R = (act, why, thr) => ({act, why, thr: thr||null});
+  const ex = IFC_EX.filter(e => s[e[0]]);
+  if (ex.length) return R('na', ex.map(e => e[2]));
+  if (sz !== null && sz <= 1) return R('na', ['≤1 cm 的病灶不在流程內']);
+  if (s.ctype === 'simple') {
+    const d = pre ? 5 : 3, m = pre ? 7 : 5;
+    if (sz === null) return R('need', ['單純外觀囊腫要依大小與停經狀態決定'], d);
+    if (sz >= 10) return R('char', ['單純外觀囊腫 ≥10 cm：盡快用超音波或 MRI 判讀；病灶太大、超音波看不完整時，顯影 MRI 可能更合適']);
+    if (sz <= d) return R('none', [who + '、單純外觀囊腫 ≤' + d + ' cm：即使這次評估受限，也不需要超音波判讀或追蹤'], d);
+    if (s.assess === 'lim') return R('char', [who + '、>' + d + ' cm，而且這次評估受限（雜訊、假影、沒打顯影劑或沒掃完整）：盡快用超音波判讀'], d);
+    if (s.assess === 'adq') return R('fu612', [who + '、>' + d + ' cm，這次影像評估足夠：延後 6–12 個月再做超音波，看囊腫是消掉還是長大'], d);
+    if (sz <= m) return R('none', [who + '、已由 MRI 完整判讀的單純外觀囊腫，不追蹤的門檻放寬到 ≤' + m + ' cm'], m);
+    return R('fu612', [who + '、已由 MRI 完整判讀但 >' + m + ' cm：6–12 個月後超音波追蹤，目的是看長大的速度'], m);
+  }
+  if (s.ctype === 'char') {
+    const n = IFC_CDX[s.cdx][0];
+    if (s.cdx === 'hem') {
+      if (!pre) return R('char', ['停經後的出血性囊腫：盡快用超音波或 MRI 判讀']);
+      if (sz === null) return R('need', ['出血性囊腫要依大小決定'], 5);
+      return sz <= 5 ? R('none', ['停經前、出血性囊腫 ≤5 cm：不需要進一步影像'], 5) : R('fu23', ['停經前、出血性囊腫 >5 cm：2–3 個月後超音波追蹤'], 5);
+    }
+    if (s.cdx === 'endo' || s.cdx === 'derm') return R('gyn', [n + '：通常由婦科處理，可能需要定期影像追蹤']);
+    return R('clin', [n + '：通常不需要進一步影像，依臨床處理']);
+  }
+  if (s.ctype === 'mal') return R('char', ['影像懷疑惡性：盡快用超音波或 MRI 判讀，不是排追蹤']);
+  return R('char', ['無法確定診斷：通常先做超音波（盡快）；很大的病灶（例如 ≥10 cm）超音波看不完整，可以直接做顯影 MRI']);
+}
+
+/* ---------- 各指引卡 ---------- */
+function orGuidelines(s, mri, ct){
+  const G = [], isMri = s.mode === 'mri';
+  const sus = isMri ? (mri.score !== null && mri.score >= 4) : (s.ctype === 'mal' && ct.act !== 'na');
+  if (isMri) {
+    const sc = mri.score;
+    G.push({id:'orads', name:'O-RADS MRI（ACR）', year:'2022', head: sc === null ? '不計分：' + mri.na : 'O-RADS MRI ' + sc + '：' + OR_RISK[sc] + (OR_PPV[sc] ? '，惡性機率' + OR_PPV[sc] : ''),
+      basis: mri.why[0],
+      list: sc === null ? ['O-RADS MRI 只用在附件（卵巢、輸卵管、卵巢旁）的病灶；先確認來源，再選病灶類型'] : OR_CRIT[sc].map(x => 'O-RADS MRI ' + sc + '：' + x),
+      notes: ['惡性機率是各分數的陽性預測值 (PPV)：2 分 <0.5%、3 分約 5%、4 分約 50%、5 分約 90%', '計分有先後順序：先看腹膜病灶，再看有沒有脂肪、有沒有實質組織，最後才看顯影曲線'].concat(mri.warn),
+      src: OR_SRC});
+    const t = s.mtype;
+    let eh, el, eb;
+    if (mri.score === 0 || mri.na === '非附件來源') { eb = 'MRI 的適應症'; eh = '來源不明或超音波判不出來的腫塊，用 MRI 補充'; el = ['MRI 最有幫助的四種情況：惡性特徵不明確的複雜附件腫塊、來源不明的大型骨盆腫塊、緊鄰子宮而來源不明的腫塊、實質的附件腫塊', '基本序列：骨盆矢狀面 T2，加上一組通過腫塊、同一切面的 T1 與 T2', '判斷來源：卵巢來源看 beak sign；子宮肌瘤看 claw sign 與 bridging vessels']; }
+    else if (t === 'lipid' || (t === 'uni' && s.fluid !== 'simple') ) { eb = 'T1 亮的腫塊 (T1 bright mass)'; eh = '加做脂肪抑制 T1，分出脂肪與血液'; el = ['脂肪抑制 T1 要和 T1 同一切面，直接比較', '有實質結節疑慮時，改照複雜囊性或囊實質腫塊評估，打顯影劑並看減影影像', '內膜異位瘤裡出現會顯影的結節，要懷疑內膜異位相關的癌', '畸胎瘤很少惡性轉化，但要找包膜破出或大塊不均勻的實質成分', 'DWI 與 DCE 在這類腫塊容易誤導：良性畸胎瘤的表皮樣成分會擴散受限，也可能快速顯影']; }
+    else if (t === 'solid' && s.dark) { eb = 'T2 低訊號的實質腫塊 (T2 dark solid mass)'; eh = '高 b 值 DWI 也是低訊號，可視為良性，不必打顯影劑'; el = ['這類腫塊幾乎都是卵巢纖維瘤 (fibroma)、Brenner tumor 或子宮肌瘤', '先確定來源是卵巢還是子宮：肌瘤有 claw sign 或 bridging vessels', '整個腫塊在高 b 值 DWI 都是低訊號，才可以當良性', '纖維瘤顯影慢而弱，是第 1 型曲線；帶蒂肌瘤的顯影和子宮肌層同步']; }
+    else if (t === 'solid') { eb = '實質或囊實質腫塊'; eh = '做 DWI 與顯影 T1，最好有 DCE；第 3 型曲線強烈提示惡性'; el = ['T2 中等訊號的實質腫塊，或 T2 暗但 DWI 不是低訊號的，都要打顯影劑', '除了腹膜種植，第 3 型顯影曲線是惡性最好的預測因子', '第 1 型曲線（弱而漸進的顯影）預測良性，對 DWI 會亮的良性基質腫瘤與 cystadenofibroma 特別有用', '高 b 值 DWI 低訊號高度預測良性；DWI 高訊號則良惡性都有，ADC 值重疊太多，不能單獨判斷']; }
+    else { eb = '複雜囊性腫塊 (complex cystic mass)'; eh = 'DWI 與顯影 T1 並用，找隔膜或囊壁的結節與不規則增厚'; el = ['顯影 T1 仍是找惡性特徵的基準，DWI 與 DCE 是輔助', '輸卵管卵巢發炎常造成複雜囊性腫塊，皺褶與壁的變化會像腫瘤；DWI 的高訊號多半來自膿液而不是實質成分', '高 b 值 DWI 低訊號高度預測良性']; }
+    G.push({id:'esur', name:'ESUR 歐洲泌尿生殖放射學會', year:'2017', head:eh, basis:eb, list:el, notes:['ESUR 把超音波判不出來的附件腫塊分三類：T1 亮的腫塊、T2 實質腫塊、複雜囊性或囊實質腫塊'], src:'Forstner R, et al. ESUR recommendations for MR imaging of the sonographically indeterminate adnexal mass: an update. Eur Radiol 2017;27:2248–2257'});
+  } else {
+    const a = IFC_ACT[ct.act];
+    G.push({id:'ifc', name:'ACR 偶發病灶委員會', year:'2020', head: a[1], basis: ct.why[0],
+      list: ['單純外觀囊腫 <10 cm：停經前 ≤5 cm、停經後 ≤3 cm 不需追蹤，即使評估受限', '超過門檻：評估受限就盡快超音波判讀；評估足夠就 6–12 個月後超音波追蹤', '已由 MRI 完整判讀：門檻放寬到停經前 ≤7 cm、停經後 ≤5 cm；再大的 6–12 個月後超音波追蹤', '單純外觀囊腫 ≥10 cm、無法確定診斷、懷疑惡性：盡快用超音波或 MRI 判讀', '出血性囊腫：停經前 ≤5 cm 不需影像，>5 cm 在 2–3 個月後超音波追蹤；停經後要盡快判讀', '內膜異位瘤、皮樣囊腫：通常由婦科處理；卵巢旁囊腫、腹膜包涵囊腫、單純輸卵管水腫、卵巢纖維瘤、子宮肌瘤：通常不需進一步影像'],
+      notes: ['適用對象：初經後、CT 或 MRI 偶然發現、>1 cm 的附件腫塊；有症狀、已判讀過、穩定 2 年以上、高遺傳風險都不適用', '停經狀態不明時以 50 歲為界：未滿 50 歲當停經前', '報告要寫四件事：病灶特徵、大小、技術上的限制、停經狀態'],
+      src:'Patel MD, et al. Management of Incidental Adnexal Findings on CT and MRI: A White Paper of the ACR Incidental Findings Committee. J Am Coll Radiol 2020;17:248–254'});
+    if (ct.act === 'char' || ct.act === 'need') G.push({id:'esur', name:'ESUR 歐洲泌尿生殖放射學會', year:'2017', head:'超音波仍判不出來時，MRI 最有幫助的四種情況', basis:'CT 上無法確定的附件腫塊，下一步若超音波仍不確定',
+      list:['惡性特徵不明確的複雜附件腫塊', '來源不明的大型骨盆腫塊', '緊鄰子宮而來源不明的腫塊', '實質的附件腫塊'], notes:['MRI 判讀可以切到本工具的「MRI 判讀」用 O-RADS MRI 計分'], src:'Forstner R, et al. Eur Radiol 2017;27:2248–2257'});
+  }
+  G.push({id:'cons', name:'ESGO／ISUOG／IOTA／ESGE 共識', year:'2021', head: sus ? '懷疑惡性的腫塊轉到婦癌中心；MRI 是超音波之後的第二線' : 'MRI 是超音波之後的第二線工具',
+    basis: '術前診斷卵巢腫瘤的共識聲明',
+    list: ['含 DCE 與 DWI 的 MRI 不是第一線，但可以在超音波之後用來進一步區分良性、惡性與交界性腫瘤', '初步檢查懷疑是轉移到卵巢的腫瘤時，PET-CT 或全身擴散 MRI 可以幫忙找卵巢以外的原發灶', 'PET-CT 無法可靠地區分交界性與良性腫瘤', 'CA-125 是術前評估最好的單一腫瘤標記，但不能拿來篩檢；HE4 與 ROMA 沒有比單用 CA-125 好', 'CEA 與 CA 19-9 可以幫忙區分原發卵巢癌與轉移到卵巢的腫瘤'],
+    notes: ['懷疑惡性的病人應轉到婦癌中心，接受專科照護'],
+    src: 'Timmerman D, et al. ESGO/ISUOG/IOTA/ESGE Consensus Statement on pre-operative diagnosis of ovarian tumors. Int J Gynecol Cancer 2021;31:961–982'});
+  if (sus) G.push({id:'esmo', name:'ESMO 歐洲腫瘤內科學會', year:'2023', head:'懷疑上皮性卵巢癌：CA-125、專家做的骨盆超音波、胸腹骨盆 CT',
+    basis:'懷疑上皮性卵巢癌 (epithelial ovarian cancer) 的診斷檢查',
+    list:['檢查應包括血清 CA-125、由專家執行的骨盆超音波，以及胸、腹、骨盆 CT，用來完成臨床分期與規劃手術 [III, A]', '懷疑黏液性癌時加驗 CEA 與 CA 19-9；CA-125／CEA 比值 ≤25 時特別要考慮做內視鏡，排除腸胃道來源', '確定診斷要靠病理：切片檢體，或更理想的是手術檢體', '可以完全切除的，建議先做減積手術；無法完全切除的，要取得足夠的切片組織做病理與分子檢測 [III, A]'],
+    notes:['CA-125 在第 I 期只有大約一半會升高，良性病況（內膜異位症、卵巢囊腫）也會升高'],
+    src:'González-Martín A, et al. Newly diagnosed and relapsed epithelial ovarian cancer: ESMO Clinical Practice Guideline. Ann Oncol 2023;34:833–848'});
+  return G;
+}
+
+/* ---------- 英文報告摘要 ---------- */
+function orEn(s, mri, ct){
+  const sz = num(s.size), side = {r:'Right', l:'Left', b:'Bilateral'}[s.side], sztxt = sz !== null ? ', ' + sz + ' cm' : '';
+  if (s.mode === 'mri') {
+    if (mri.score === 0) return 'Incomplete MRI evaluation of the ' + side.toLowerCase() + ' adnexal lesion' + sztxt + '; O-RADS MRI 0.';
+    if (mri.na === '非附件來源') return side + ' pelvic lesion' + sztxt + ' of non-adnexal origin; O-RADS MRI is not applicable.';
+    if (mri.score === null) return side + ' adnexal lesion' + sztxt + '; O-RADS MRI score not assigned.';
+    if (s.perit) return side + ' adnexal lesion' + sztxt + ' with peritoneal, mesenteric or omental nodularity or irregular thickening; O-RADS MRI 5 (' + OR_EN[5] + ').';
+    let d;
+    switch (s.mtype) {
+      case 'phys': d = s.pk === 'norm' ? null : 'physiologic finding (follicle, corpus luteum or hemorrhagic cyst, 3 cm or smaller)'; break;
+      case 'uni': d = 'unilocular cyst with ' + ({simple:'simple', endo:'endometriotic', other:'proteinaceous, hemorrhagic or mucinous'}[s.fluid]) + ' fluid, ' + (s.wall === 'none' ? 'no wall enhancement' : 'smooth wall enhancement') + ' and no enhancing solid tissue'; break;
+      case 'multi': d = 'multilocular cyst with smooth septa and wall, without enhancing solid tissue or lipid content'; break;
+      case 'lipid': d = s.lsolid === 'large' ? 'lipid-containing lesion with a large volume of enhancing solid tissue' : 'lipid-containing lesion without enhancing solid tissue'; break;
+      case 'tube': d = 'dilated fallopian tube with ' + (s.tfluid === 'simple' ? 'simple' : 'non-simple') + ' fluid and ' + (s.twall === 'thin' ? 'thin, smooth' : 'thick, smooth') + ' wall and folds, without enhancing solid tissue'; break;
+      case 'para': d = 'para-ovarian cyst with thin, smooth wall and no enhancing solid tissue'; break;
+      default: d = s.dark ? 'solid tissue that is homogeneously dark on T2-weighted and high-b-value diffusion-weighted images' : 'enhancing solid tissue with ' + (s.dce === 'yes' ? ({low:'a low-risk', int:'an intermediate-risk', high:'a high-risk'}[s.tic]) + ' time-intensity curve' : 'enhancement ' + (s.nd === 'le' ? 'less than or equal to' : 'greater than') + ' that of the outer myometrium at 30-40 seconds (no DCE)');
+    }
+    if (d === null) return 'Normal ovaries; O-RADS MRI 1.';
+    return side + ' adnexal lesion' + sztxt + ': ' + d + '. O-RADS MRI ' + mri.score + ' (' + OR_EN[mri.score] + ').';
+  }
+  const who = s.meno === 'pre' ? 'premenopausal' : 'postmenopausal';
+  if (ct.act === 'na' || ct.act === 'need') return side + ' adnexal lesion' + sztxt + ' in a ' + who + ' woman.';
+  const what = s.ctype === 'simple' ? 'simple-appearing ' + side.toLowerCase() + ' adnexal cyst' : s.ctype === 'char' ? side.toLowerCase() + ' adnexal lesion with features of ' + IFC_CDX[s.cdx][1] : s.ctype === 'mal' ? side.toLowerCase() + ' adnexal mass with features suspicious for malignancy' : 'indeterminate ' + side.toLowerCase() + ' adnexal mass';
+  return 'Incidentally detected ' + (sz !== null ? sz + ' cm ' : '') + what + ' in a ' + who + ' woman. ' + IFC_ACT[ct.act][2];
+}
+
+/* ---------- APP 定義 ---------- */
+const isM = s => s.mode === 'mri', isC = s => s.mode === 'ct';
+const mOk = s => isM(s) && s.q === 'ok' && s.origin === 'adx';
+const cOk = s => isC(s);
+const APP_ORADS = {
+  name: '卵巢腫瘤 CT／MRI 判讀',
+  secA: '檢查與病人 <span class="hint">Exam &amp; patient</span>',
+  secB: '影像表現 <span class="hint">Imaging findings</span>',
+  secC: '',
+  demoNote: '目前填的是範例（停經後、左側 6.5 cm 囊實質病灶，實質組織的顯影曲線為中等風險），可直接改，或按下方的「全部清空」。',
+  demo: {mode:'mri', meno:'post', side:'l', size:'6.5', mtype:'solid', dce:'yes', tic:'int'},
+  fields: [
+    {sec:'a', k:'mode', t:'seg', l:'要判讀的是', o:[['mri','MRI 判讀','O-RADS MRI 計分'],['ct','CT 偶發病灶','ACR 2020 流程']]},
+    {sec:'a', k:'meno', t:'seg', l:'停經狀態', o:[['pre','停經前'],['post','停經後']]},
+    {sec:'a', id:'menoh', t:'hint', l:'停經狀態不明時，ACR 的流程以 50 歲為界：未滿 50 歲當停經前。', show:isC},
+    {sec:'a', k:'side', t:'seg', l:'側別', o:[['r','右'],['l','左'],['b','雙側']]},
+    {sec:'a', k:'size', t:'num', l:'病灶最大徑（cm）', ph:'例如 6.5'},
+    /* MRI */
+    {sec:'b', k:'q', t:'seg', l:'檢查是否完整', sm:'含顯影前後 T1、T2、DWI，病灶掃完整', o:[['ok','完整'],['inc','不完整']], show:isM},
+    {sec:'b', k:'qwhy', t:'seg', l:'不完整的原因', o:[['cov','沒有掃完整'],['gd','沒打顯影劑或條件不符']], show:s=>isM(s)&&s.q==='inc'},
+    {sec:'b', k:'origin', t:'seg', l:'病灶來源', sm:'卵巢、輸卵管、卵巢旁都算附件', o:[['adx','附件','adnexal'],['non','不是附件','子宮、腸道等']], show:s=>isM(s)&&s.q==='ok'},
+    {sec:'b', id:'pe', t:'chks', l:'卵巢外', items:[['perit','腹膜、腸繫膜或網膜有結節或不規則增厚 <small>不論有沒有腹水 → 5 分</small>']], show:mOk},
+    {sec:'b', k:'mtype', t:'sel', l:'病灶類型', o:[['phys','正常卵巢或生理性表現'],['uni','單房囊腫，沒有實質組織 (unilocular cyst)'],['multi','多房囊腫，沒有實質組織 (multilocular cyst)'],['lipid','含脂肪的病灶 (lipid content)'],['tube','擴張的輸卵管 (dilated fallopian tube)'],['para','卵巢旁囊腫 (para-ovarian cyst)'],['solid','有實質組織的病灶 (solid tissue)']], d:'uni', show:s=>mOk(s)&&!s.perit},
+    {sec:'b', k:'pk', t:'seg', l:'是哪一種', o:[['norm','正常卵巢'],['cyst','濾泡、黃體或出血性囊腫','停經前、≤3 cm']], show:s=>mOk(s)&&!s.perit&&s.mtype==='phys'},
+    {sec:'b', k:'fluid', t:'sel', l:'囊液 (fluid content)', o:[['simple','單純液體：各序列都和腦脊髓液一樣'],['endo','內膜異位性：T1 均勻高訊號、T2 shading'],['other','蛋白質性、出血性或黏液性']], show:s=>mOk(s)&&!s.perit&&s.mtype==='uni'},
+    {sec:'b', k:'wall', t:'seg', l:'囊壁顯影 (wall enhancement)', o:[['none','不顯影'],['smooth','平滑顯影']], show:s=>mOk(s)&&!s.perit&&s.mtype==='uni'},
+    {sec:'b', k:'lsolid', t:'seg', l:'會顯影的實質組織', wrap:true, o:[['none','沒有，或只有 Rokitansky nodule'],['large','大量']], show:s=>mOk(s)&&!s.perit&&s.mtype==='lipid'},
+    {sec:'b', k:'tfluid', t:'seg', l:'管內液體', o:[['simple','單純液體'],['nons','非單純液體']], show:s=>mOk(s)&&!s.perit&&s.mtype==='tube'},
+    {sec:'b', k:'twall', t:'seg', l:'管壁與皺褶 (endosalpingeal folds)', o:[['thin','薄而平滑'],['thick','厚而平滑']], show:s=>mOk(s)&&!s.perit&&s.mtype==='tube'},
+    {sec:'b', id:'sd', t:'chks', l:'實質組織的訊號', items:[['dark','T2 與高 b 值 DWI 都均勻低訊號 <small>dark T2/dark DWI → 2 分</small>']], show:s=>mOk(s)&&!s.perit&&s.mtype==='solid'},
+    {sec:'b', k:'dce', t:'seg', l:'有沒有動態顯影 (DCE)', o:[['yes','有 DCE'],['no','沒有','只有 30–40 秒影像']], show:s=>mOk(s)&&!s.perit&&s.mtype==='solid'&&!s.dark},
+    {sec:'b', k:'tic', t:'seg', l:'實質組織的顯影曲線 (TIC)', sm:'和子宮肌層外層比', wrap:true, o:[['low','低風險','漸進上升，沒有平台'],['int','中等風險','有平台，起始斜率 ≤ 肌層'],['high','高風險','有平台，起始斜率 > 肌層']], d:'int', show:s=>mOk(s)&&!s.perit&&s.mtype==='solid'&&!s.dark&&s.dce==='yes'},
+    {sec:'b', k:'nd', t:'seg', l:'注射後 30–40 秒的顯影', o:[['le','≤ 子宮肌層'],['gt','> 子宮肌層']], show:s=>mOk(s)&&!s.perit&&s.mtype==='solid'&&!s.dark&&s.dce==='no'},
+    {sec:'b', id:'solh', t:'hint', l:'實質組織指會顯影的乳突狀突起、壁結節、不規則的隔膜或囊壁、較大的實質部分。平滑的囊壁與隔膜、血塊、Rokitansky nodule、輸卵管皺褶都不算。', show:s=>mOk(s)&&!s.perit&&s.mtype==='solid'},
+    /* CT */
+    {sec:'b', id:'ex', t:'chks', l:'先確認流程適不適用', sm:'有任何一項就不走這個流程', items: IFC_EX.map(e=>[e[0], e[1]]), show:cOk},
+    {sec:'b', k:'ctype', t:'sel', l:'病灶特徵', o:[['simple','單純外觀囊腫 (simple-appearing cyst)'],['char','有特徵，可以下特定診斷'],['unc','無法確定診斷'],['mal','懷疑惡性']], show:cOk},
+    {sec:'b', id:'simh', t:'hint', l:'單純外觀囊腫：圓形或橢圓形、水樣密度（CT 多點量測，上限 20 HU）或水樣訊號，壁平滑而薄或看不到，沒有實質成分。', show:s=>cOk(s)&&s.ctype==='simple'},
+    {sec:'b', k:'assess', t:'seg', l:'這次影像的評估程度', wrap:true, o:[['lim','評估受限','雜訊、假影、沒顯影、沒掃完整'],['adq','評估足夠','CT 或一般 MRI'],['mr','MRI 完整判讀','T2、顯影前後 T1、兩個切面']], d:'adq', show:s=>cOk(s)&&s.ctype==='simple'},
+    {sec:'b', k:'cdx', t:'sel', l:'特定診斷', o:Object.keys(IFC_CDX).map(k=>[k, IFC_CDX[k][0]+' ('+IFC_CDX[k][1]+')']), show:s=>cOk(s)&&s.ctype==='char'}
+  ],
+  calc(s){
+    const mri = oradsMri(s), ct = ifcCt(s), isMri = s.mode === 'mri', sz = num(s.size);
+    const sideT = {r:'右側', l:'左側', b:'雙側'}[s.side], menoT = s.meno === 'pre' ? '停經前' : '停經後';
+    let main, tiles, dir; const cards = [];
+    if (isMri) {
+      const sc = mri.score;
+      main = {title:'O-RADS MRI', sub: sc === null ? mri.na : OR_RISK[sc], big: sc === null ? '—' : String(sc),
+        rows: [['病人', menoT + '；' + sideT + (sz !== null ? '，' + sz + ' cm' : '')], ['依據', mri.why]].concat(sc !== null && OR_PPV[sc] ? [['惡性機率', OR_PPV[sc] + '（陽性預測值）']] : []).concat(mri.warn.length ? [['提醒', mri.warn]] : [])};
+      const D = {
+        0: ['補做檢查', '補做完整的 MRI：病灶要掃完整，並打顯影劑；有實質組織時最好加 DCE。'],
+        1: ['不需處理', '正常或生理性表現，不算病灶，不需要因為這個發現追蹤。'],
+        2: ['婦科門診', '幾乎確定良性。要不要追蹤或手術，由婦科依症狀、病灶種類與大小決定。'],
+        3: ['婦科評估', '低風險。由婦科評估，追蹤或保守手術由臨床決定；影像報告可寫出最可能的診斷。'],
+        4: ['轉婦癌科', '中等風險，約一半是惡性。建議轉婦癌專科，驗 CA-125 等腫瘤標記，並評估是否做胸腹骨盆 CT。'],
+        5: ['轉婦癌科', '高風險。轉婦癌專科，驗 CA-125，做胸腹骨盆 CT 分期並評估可切除性。']
+      };
+      const d = sc === null ? ['另行評估', mri.why[0]] : D[sc];
+      const alerts = [];
+      if (sc !== null && sc >= 4) alerts.push('侷限在卵巢、看起來切得掉的腫瘤，一般不做經皮切片或抽吸，以免囊液外漏；切片留給無法先手術、需要組織診斷的晚期病人。這是一般原則，不是上列指引的條文。');
+      if (sc !== null && sc >= 4 && s.side === 'b') alerts.push('雙側病灶要想到轉移（腸胃道、乳房）：加驗 CEA、CA 19-9，必要時做內視鏡。');
+      if (sc === 2 && s.mtype === 'uni' && sz !== null && sz >= 10) alerts.push('計分不看大小，但很大的囊腫要把整顆看完，確認沒有漏掉實質組織。');
+      dir = {short:d[0], long:d[1], alerts, sub:'依 ESGO 共識與 ESMO，不是 O-RADS 的內容'};
+      tiles = [['O-RADS MRI', sc === null ? '—' : String(sc)], ['惡性機率', sc === null ? '—' : (OR_PPV[sc] || OR_RISK[sc])], ['下一步', d[0]]];
+    } else {
+      const a = IFC_ACT[ct.act];
+      main = {title:'ACR 2020 流程', sub:'CT 或 MRI 偶然發現的附件病灶', big:a[0],
+        rows: [['病人', menoT + '；' + sideT + (sz !== null ? '，' + sz + ' cm' : '')], ['建議', a[1]], ['依據', ct.why]]};
+      const alerts = [];
+      if (ct.act === 'char' && s.ctype === 'mal') alerts.push('影像已有腹水、腹膜結節或明顯實質腫瘤時，不必等超音波：直接交婦癌科，驗 CA-125，並完成胸腹骨盆 CT 分期。');
+      if (ct.act === 'fu612') alerts.push('延後追蹤的用意是讓功能性囊腫有時間消掉；追蹤期間出現症狀就提早檢查。');
+      if (ct.act === 'none' && s.ctype === 'simple') alerts.push('不需追蹤指的是不必為這顆囊腫再安排影像；報告仍要寫出大小與判斷依據。');
+      const tool = ct.act === 'char' ? (s.ctype === 'simple' && sz !== null && sz < 10 ? '超音波' : '超音波或 MRI') : (ct.act === 'fu612' || ct.act === 'fu23') ? '超音波' : '—';
+      dir = {short:a[0], long:ct.why.join('；') + '。', alerts, sub:'依 ACR 偶發病灶委員會 2020 白皮書'};
+      tiles = [['ACR 2020', a[0]], ['不追蹤門檻', ct.thr ? '≤' + ct.thr + ' cm' : '—'], ['檢查工具', tool]];
+    }
+    return {main, cards, dir, tiles, gl: orGuidelines(s, mri, ct), en: orEn(s, mri, ct), mri, ct, sus: isMri ? (mri.score !== null && mri.score >= 4) : (s.ctype === 'mal' && ct.act !== 'na')};
+  },
+  folds: [
+    ['O-RADS MRI 各分數的條件', '0 到 5 分', [0,1,2,3,4,5].map(k => [k + ' 分：' + OR_RISK[k] + (OR_PPV[k] ? '（惡性機率' + OR_PPV[k] + '）' : ''), OR_CRIT[k].join('；') + '。'])],
+    ['什麼才算實質組織', 'solid tissue', [
+      ['定義', '會顯影，而且形態是下列之一：乳突狀突起 (papillary projection)、壁結節 (mural nodule，>3 mm)、不規則的隔膜或囊壁、較大的實質部分。'],
+      ['不算實質組織', '平滑的囊壁與隔膜（不論厚薄）、脂肪、血塊、碎屑、毛髮、鈣化、正常卵巢組織、Rokitansky nodule、輸卵管皺褶 (endosalpingeal folds)、輸卵管繖部。'],
+      ['為什麼重要', '驗證研究裡最常見的誤判，就是把不算實質組織的東西拿去畫顯影曲線，結果高估成 4 或 5 分。']]],
+    ['顯影曲線怎麼分', 'time-intensity curve', [
+      ['做法', 'ROI 放在實質組織最早顯影的地方，另一個放在子宮肌層外層當參考（避開弓狀血管）；用相對顯影百分比比較。'],
+      ['低風險（第 1 型）', '緩慢、漸進上升，沒有肩部也沒有平台，即使斜率看起來陡也算。'],
+      ['中等風險（第 2 型）', '有肩部與平台，起始斜率不比肌層陡。'],
+      ['高風險（第 3 型）', '起始斜率比肌層陡，之後出現肩部與平台；最大顯影可以比肌層高或低。'],
+      ['沒有 DCE', '只看注射後 30–40 秒：顯影 ≤ 肌層算 4 分，> 肌層算 5 分。'],
+      ['子宮已切除', '沒有肌層可以比，改看 30–40 秒的影像有沒有早期顯影。']]],
+    ['囊液怎麼認', 'fluid content', [
+      ['單純液體', '所有序列都和腦脊髓液一樣。'],
+      ['出血性', '訊號隨出血時間改變，常不均勻；亞急性晚期在 T1、T2 都亮。'],
+      ['內膜異位性', 'T1 均勻高訊號、T2 變暗 (shading)；多發與 T2 dark spot 支持內膜異位瘤。'],
+      ['蛋白質性', '黏液、膠質或膿，T1 訊號高低不一。'],
+      ['含脂肪', 'T1、T2 都亮，脂肪抑制後訊號消失；只有 opposed-phase 掉訊號的體素內脂肪也算。']]],
+    ['來源是不是附件', 'origin', [
+      ['找同側正常卵巢', '同側看得到正常卵巢，病灶就不太可能是卵巢來的；DWI 上停經前的卵巢略亮，有助辨認。'],
+      ['沿性腺血管找', '性腺血管走在腰大肌前方，一路通到病灶，就支持附件來源。'],
+      ['Beak sign', '卵巢被病灶撐出尖角，支持卵巢來源。'],
+      ['Claw sign、bridging vessels', '子宮組織包住病灶，或有血管從子宮跨到病灶，支持子宮肌瘤。'],
+      ['容易看錯的情況', '大於 5 cm 的病灶最容易判錯來源。']]],
+    ['常見誤判', 'pitfalls', [
+      ['Rokitansky nodule', '畸胎瘤裡的結節可以顯影，甚至出現中、高風險曲線，但不算實質組織，不要拿去畫曲線。'],
+      ['輸卵管皺褶', '骨盆腔發炎時輸卵管壁與皺褶會增厚、明顯顯影，容易被當成乳突狀突起；膿液在高 b 值 DWI 很亮、ADC 低。'],
+      ['Dark T2/dark DWI', '要整個實質部分都均勻低訊號才算；裡面有 T2 中等訊號或擴散受限的區域就不能給 2 分。'],
+      ['黃體', '壁厚、鋸齒狀、強烈顯影，DWI 也亮，≤3 cm 的在停經前是生理性表現。'],
+      ['ADC 值', '擴散受限在良惡性之間重疊很多，不要用 ADC 數值來計分。'],
+      ['卵巢旁囊腫', '不是生理性表現，算 2 分，不是 1 分。']]],
+    ['建議的 MRI 掃描條件', 'protocol', [
+      ['T2', '矢狀面（≤4 mm）與橫切面（≤3 mm），不做脂肪抑制。'],
+      ['T1', '橫切面，in-phase、opposed-phase、脂肪與水影像。'],
+      ['DWI', '高 b 值 1000–1200，確認膀胱尿液在高 b 值已變暗。'],
+      ['顯影', '顯影前後的 3D 脂肪抑制 T1；有實質組織時加 DCE，時間解析度 15 秒以內，從注射前開始、持續至少 3 分鐘。'],
+      ['準備', '禁食 3 小時並給抑制腸蠕動的藥，可減少假影；不必配合月經週期。']]]
+  ],
+  foot: [
+    'O-RADS MRI 的計分規則，是依 Nougaret S, et al. Insights Imaging 2024（開放取用，CC BY 4.0）對 ACR O-RADS MRI 的整理改寫成中文。ACR 的正式文件是 Sadowski EA, et al. Radiology 2022;303:35–47（更正見 Radiology 2023;308:e239017），這篇沒有取得全文。',
+    '惡性機率是各分數的陽性預測值。驗證研究：Thomassin-Naggara I, et al. JAMA Netw Open 2020;3:e1919896，1,340 位超音波無法確定的病人，敏感度 0.93、特異度 0.91。',
+    'O-RADS 是美國放射線醫學會 (ACR) 的商標，ACR 的 RADS 文件採 CC BY-ND 4.0 授權。本工具不是 ACR 的產品，沒有重製 ACR 的圖表；正式判讀請以 ACR 的原始文件為準。',
+    'O-RADS MRI 目前沒有附處理建議。「下一步」是依 ESGO／ISUOG／IOTA／ESGE 2021 共識與 ESMO 2023 整理的，不是 O-RADS 的內容；切片的提醒是一般原則。',
+    'CT 流程：Patel MD, et al. J Am Coll Radiol 2020;17:248–254。全文是用擷取工具讀的，流程圖與表 1 另用兩家醫院的整理頁核對；出血性囊腫 >5 cm 的處理，三個來源寫法不一致，這裡採原文擷取到的「2–3 個月後超音波追蹤」。',
+    'ESUR：Forstner R, et al. Eur Radiol 2017;27:2248–2257。共識：Timmerman D, et al. Int J Gynecol Cancer 2021;31:961–982。ESMO：González-Martín A, et al. Ann Oncol 2023;34:833–848。',
+    '沒有收錄：超音波的 O-RADS US 與 IOTA 模型（依需求不含超音波）、ACR Appropriateness Criteria（使用條款不允許改作）、NCCN。沒有查台灣本地的影像指引。',
+    '不處理懷孕與初經前的病人。卵巢癌的分期在「卵巢癌分期與療效」。',
+    '本工具用來輔助判讀，診斷與處置仍以臨床判斷與多專科團隊討論為準。'
+  ]
+};
+
+if (typeof module !== 'undefined') module.exports = {oradsMri, ifcCt, orGuidelines, orEn, APP_ORADS, OR_CRIT, OR_PPV, OR_RISK, IFC_ACT, IFC_EX, IFC_CDX, num};
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_ORADS;
+</script>
+
+<script>
+/* ---------- 判讀工具畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>'+esc(r.dir.sub)+'</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(r.en)+'</p></article>';
+  if(r.sus) h+='<a class="card lk" href="../ovary/"><b>卵巢癌分期與療效 ›</b><span>FIGO 2014 分期、可切除性、英文報告摘要、RECIST 1.1 與 CA-125</span></a>';
+  $('results').innerHTML=h;
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')+'（'+r.main.sub+'）'];
+  r.main.rows.forEach(x=>L.push(x[0]+'：'+(Array.isArray(x[1])?x[1].join('；'):x[1])));
+  L.push('下一步：'+r.dir.long);
+  r.dir.alerts.forEach(a=>L.push('提醒：'+a));
+  L.push('English: '+r.en);
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+  else if(b.id==='copyEnBtn') copy(P.calc(state).en, '已複製英文摘要');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

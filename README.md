@@ -39,6 +39,7 @@
 - `pancreas-lesion/`：胰臟腫瘤 CT／MRI 判讀
 - `biliary/`：膽道 CT／MRI 判讀
 - `endometrium-mr/`：子宮內膜 CT／MRI 判讀
+- `ovary-lesion/`：卵巢腫瘤 CT／MRI 判讀
 - `sw.js`：離線快取。**每次更新內容後，請把檔案裡的 `VERSION` 改成新的字串**，使用者才會清掉舊快取
 - `icons/`、`*.webmanifest`：主畫面圖示與安裝設定
 
