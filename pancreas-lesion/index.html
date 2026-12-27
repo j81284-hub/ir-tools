@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胰臟腫瘤 CT／MRI 判讀</title>
+<meta name="description" content="胰臟囊性病灶：Kyoto 2024、European 2018 與 ACR 2017 的風險分層、追蹤間隔與手術適應症，附英文報告摘要。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/panclesion-180.png">
+<link rel="icon" href="../icons/panclesion-192.png">
+<meta name="theme-color" content="#8a5a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>胰臟腫瘤 CT／MRI 判讀</h1>
+  <p>胰臟囊性病灶：Kyoto 2024 的高風險徵象與 worrisome features、European 2018 的手術適應症、ACR 2017 偶發囊腫流程、英文報告摘要</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:1fr 1fr 1.15fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>判讀結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼說 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 胰臟腫瘤 CT／MRI 判讀：囊性病灶（Kyoto 2024、European 2018、ACR 2017） ---------- */
+const PC_KIND = {
+  ipmn:  ['疑似 IPMN 或無法分類的囊腫', 'presumed IPMN / undetermined cyst'],
+  mcn:   ['疑似 MCN', 'suspected mucinous cystic neoplasm'],
+  scn:   ['典型 SCA', 'serous cystadenoma'],
+  spn:   ['疑似 SPN', 'suspected solid pseudopapillary neoplasm'],
+  cnet:  ['囊性神經內分泌腫瘤', 'cystic neuroendocrine tumor'],
+  pseudo:['假性囊腫', 'pseudocyst'],
+  solid: ['實質腫塊', 'solid mass']
+};
+/* Kyoto 2024：高風險徵象與 worrisome features */
+function pcKyoto(s){
+  const sz = num(s.size), hrs = [], wf = [];
+  if (s.jau) hrs.push('胰頭囊性病灶合併阻塞性黃疸');
+  if (s.mn5) hrs.push('會顯影的壁結節 ≥5 mm 或實質成分');
+  if (s.mpd === 'ge10') hrs.push('主胰管 ≥10 mm');
+  if (s.cyto) hrs.push('細胞學可疑或陽性');
+  if (s.ap) wf.push('急性胰臟炎');
+  if (s.ca199) wf.push('血清 CA 19-9 升高');
+  if (s.dm) wf.push('一年內新發或惡化的糖尿病');
+  if (sz !== null && sz >= 3) wf.push('囊腫 ≥30 mm');
+  if (s.mnlt5) wf.push('會顯影的壁結節 <5 mm');
+  if (s.wall) wf.push('囊壁增厚或顯影');
+  if (s.mpd === '5to9') wf.push('主胰管 5–9 mm');
+  if (s.abrupt) wf.push('主胰管口徑突然改變，合併遠端胰臟萎縮');
+  if (s.ln) wf.push('淋巴結腫大');
+  if (s.grow === 'g25' || s.grow === 'g5') wf.push('生長速度 ≥2.5 mm/年');
+  let act, why, fu = null;
+  if (hrs.length) { act = 'surg'; why = '有高風險徵象：臨床狀況適合的話，考慮手術'; }
+  else if (wf.length) { act = 'eus'; why = '有 ' + wf.length + ' 項 worrisome features：做 EUS 進一步評估（壁結節 ≥5 mm、主胰管侵犯、細胞學）' + (wf.length >= 2 ? '；多項同時存在時風險明顯升高，年輕、適合手術的病人可以考慮手術' : ''); }
+  else if (sz === null) { act = 'need'; why = '沒有風險特徵時，追蹤間隔依最大囊腫的大小決定'; }
+  else { act = 'fu';
+    if (sz < 2) { fu = '6 個月後一次，穩定的話之後每 18 個月'; why = '沒有風險特徵、<20 mm：' + fu; }
+    else { fu = '每 6 個月共兩次，穩定的話之後每 12 個月'; why = '沒有風險特徵、20–29 mm：' + fu; } }
+  return {hrs, wf, act, why, fu};
+}
+/* European 2018：IPMN 的絕對與相對手術適應症 */
+function pcEuro(s){
+  const sz = num(s.size), abs = [], rel = [];
+  if (s.jau) abs.push('黃疸');
+  if (s.cyto) abs.push('細胞學為高度異生或癌');
+  if (s.mn5) abs.push('會顯影的壁結節 ≥5 mm 或實質腫塊');
+  if (s.mpd === 'ge10') abs.push('主胰管 ≥10 mm');
+  if (s.grow === 'g5') rel.push('生長速度 ≥5 mm/年');
+  if (s.ca199) rel.push('CA 19-9 >37 U/mL（沒有黃疸時）');
+  if (s.mpd === '5to9') rel.push('主胰管 5–9.9 mm');
+  if (sz !== null && sz >= 4) rel.push('囊腫 ≥40 mm');
+  if (s.dm) rel.push('新發糖尿病');
+  if (s.ap) rel.push('急性胰臟炎');
+  if (s.mnlt5) rel.push('會顯影的壁結節 <5 mm');
+  const act = abs.length ? 'surg' : rel.length ? 'rel' : 'fu';
+  return {abs, rel, act};
+}
+const PC_FIT = s => s.fit === 'yes';
+/* European 2018：IPMN 以外的囊性腫瘤。st：surg／fu／ben／ind */
+function pcOther(s){
+  const sz = num(s.size), k = s.kind, symptomatic = s.jau || s.ap;
+  if (k === 'mcn') {
+    if (sz !== null && sz >= 4) return {st:'surg', head:'MCN ≥40 mm：手術切除'};
+    if (s.mn5 || s.mnlt5 || symptomatic) return {st:'surg', head:'有症狀或有壁結節：不論大小都建議切除'};
+    return {st:'fu', head:'MCN <40 mm、沒有壁結節或症狀：第一年每 6 個月追蹤，之後每年'};
+  }
+  if (k === 'scn') return {st:'ben', head:'良性：追蹤 1 年，之後依症狀'};
+  if (k === 'spn') return {st:'surg', head:'所有 SPN 都應根除性切除'};
+  if (k === 'cnet') return sz !== null && sz <= 2 && !symptomatic ? {st:'fu', head:'≤2 cm、沒有症狀也沒有惡性跡象：追蹤'} : {st:'ind', head: sz === null ? '≤2 cm 且沒有症狀的可以追蹤；請填大小' : '>2 cm 或有症狀：不在追蹤建議的範圍，交多專科團隊'};
+  return {st:'ind', head:''};
+}
+
+function pcGuidelines(s, K, E){
+  const G = [], sz = num(s.size), age = num(s.age), fit = PC_FIT(s), k = s.kind;
+  const symptomatic = s.jau || s.ap;
+  if (k === 'ipmn') {
+    G.push({id:'kyoto', name:'IAP Kyoto 國際共識', year:'2024', head: K.act === 'surg' ? '高風險徵象：考慮手術' : K.act === 'eus' ? 'Worrisome features ' + K.wf.length + ' 項：EUS 進一步評估' : K.act === 'need' ? '沒有風險特徵：依大小追蹤' : '沒有風險特徵：' + K.fu,
+      basis: K.hrs.length ? '高風險徵象：' + K.hrs.join('、') : K.wf.length ? 'Worrisome features：' + K.wf.join('、') : '沒有高風險徵象，也沒有 worrisome features',
+      list: ['高風險徵象（任一項）：胰頭囊性病灶合併阻塞性黃疸、會顯影的壁結節 ≥5 mm 或實質成分、主胰管 ≥10 mm、細胞學可疑或陽性', 'Worrisome features：急性胰臟炎、CA 19-9 升高、一年內新發或惡化的糖尿病、囊腫 ≥30 mm、會顯影的壁結節 <5 mm、囊壁增厚或顯影、主胰管 5–9 mm、主胰管口徑突然改變合併遠端萎縮、淋巴結腫大、生長 ≥2.5 mm/年', '有高風險徵象：臨床適合就考慮手術', '有 worrisome features：EUS 進一步評估；多項並存時風險更高', '都沒有：<20 mm 在 6 個月後追蹤一次，之後每 18 個月；20–29 mm 每 6 個月共兩次，之後每 12 個月；≥30 mm 每 6 個月', '<20 mm 而且追蹤 5 年都沒有變化：可以選擇停止追蹤，或為了同時發生的胰管腺癌繼續追蹤'],
+      notes: ['這一版把 EUS 的影像與 EUS-FNA 的細胞學結果正式納入高風險徵象與 worrisome features 的評估', '追蹤以 MRI／MRCP 為主，影像有變化時再考慮 CT 或 EUS', '驗證研究：有高風險徵象的 IPMN 在 6 個月內診斷出胰臟癌的比例是 49%，只有 worrisome features 的是 1.3%'].concat(fit ? [] : ['不適合手術的病人，追蹤的意義有限，可以停止']),
+      src: 'Ohtsuka T, et al. International evidence-based Kyoto guidelines for the management of intraductal papillary mucinous neoplasm of the pancreas. Pancreatology 2024;24:255–270'});
+  }
+  let h, b, l, n = [];
+  if (k === 'ipmn') {
+    b = E.abs.length ? '絕對適應症：' + E.abs.join('、') : E.rel.length ? '相對適應症：' + E.rel.join('、') : '沒有手術適應症';
+    h = s.duct === 'md' && fit ? '主胰管型或混合型 IPMN：適合手術者建議切除' : E.act === 'surg' ? '有絕對適應症：建議手術' : E.act === 'rel' ? (fit ? '有相對適應症：可考慮手術' : '有相對適應症但不適合手術：每 6 個月追蹤') : '第一年 6 個月追蹤一次，之後每年';
+    l = ['絕對適應症：黃疸、細胞學為高度異生或癌、會顯影的壁結節 ≥5 mm 或實質腫塊；主胰管 ≥10 mm 也高度預測惡性', '相對適應症：生長 ≥5 mm/年、CA 19-9 >37 U/mL、主胰管 5–9.9 mm、囊腫 ≥40 mm、新發糖尿病或急性胰臟炎、會顯影的壁結節 <5 mm', '主胰管型與混合型 IPMN，適合手術者應切除', '沒有手術適應症：第一年每 6 個月追蹤，之後每年；有相對適應症、年長或有嚴重共病者每 6 個月追蹤', '只要還適合手術就持續追蹤，沒有停止的年限', '追蹤首選 MRI；EUS 用在有臨床或影像疑慮的時候'];
+    n = ['多發的分支型 IPMN 要每一顆分開評估'];
+  } else if (k === 'mcn') {
+    b = '黏液性囊性腫瘤 (mucinous cystic neoplasm)'; h = pcOther(s).head;
+    l = ['MCN ≥40 mm 應手術切除；有症狀或有危險因子（如壁結節）者不論大小都建議切除', '<40 mm、沒有可疑壁結節或症狀：可以用 MRI、EUS 或兩者追蹤', '追蹤間隔：第一年每 6 個月，沒有變化之後每年', '只要還適合手術就終身追蹤'];
+  } else if (k === 'scn') {
+    b = '漿液性囊腺瘤 (serous cystic neoplasm)'; h = pcOther(s).head;
+    l = ['SCN 是良性的，幾乎沒有因為它擴散而死亡的病例', '影像診斷明確、沒有症狀：追蹤 1 年，之後依症狀決定', '診斷不確定時才需要持續追蹤，方式比照分支型 IPMN', '只有壓迫鄰近器官（膽管、胃、十二指腸、門靜脈）造成症狀時才建議手術'];
+  } else if (k === 'spn') {
+    b = '實質性假乳突狀腫瘤 (solid pseudopapillary neoplasm)'; h = pcOther(s).head;
+    l = ['所有 SPN 都應做根除性切除', '局部晚期、轉移或復發的 SPN，仍建議積極手術完全切除', '不建議常規做術前輔助治療'];
+  } else if (k === 'cnet') {
+    b = '囊性神經內分泌腫瘤 (cystic pancreatic neuroendocrine neoplasm)'; h = pcOther(s).head;
+    l = ['確定診斷要靠組織學；術前可由影像懷疑，再用 EUS 細胞學確認', '沒有症狀、≤2 cm、沒有惡性行為跡象的囊性神經內分泌腫瘤：建議追蹤'];
+  } else {
+    b = '無法分類的囊腫'; h = '依大小追蹤'; l = ['來源不明、沒有惡性危險因子、<15 mm：1 年後再檢查；穩定 3 年後可拉長到每 2 年', '≥15 mm：第一年每 6 個月，之後每年', '除非病人不願意或不適合胰臟手術，否則終身追蹤'];
+  }
+  if (k !== 'pseudo' && k !== 'solid') G.push({id:'euro', name:'European 歐洲胰臟囊性腫瘤研究群', year:'2018', head:h, basis:b, list:l, notes:n.concat(['EUS-FNA 只在結果會改變處置時才做；影像已能診斷或已有明確手術適應症時不必做']), src:'European Study Group on Cystic Tumours of the Pancreas. European evidence-based guidelines on pancreatic cystic neoplasms. Gut 2018;67:789–804'});
+  if (k !== 'solid') {
+    let ah, ab, al;
+    const featA = s.mn5 || s.mnlt5 || s.wall || s.mpd === 'ge10', big3 = sz !== null && sz >= 3;
+    if (k === 'pseudo') { ab = '假性囊腫'; ah = '假性囊腫不在這個流程內'; al = ['流程只處理沒有症狀、偶然發現的囊腫；假性囊腫要另外依胰臟炎的病程處理']; }
+    else if (symptomatic || s.dm || s.ca199) { ab = '有相關症狀或檢驗異常'; ah = '不算偶發病灶：停用流程，依臨床需要會診外科'; al = ['流程只適用於 18 歲以上、沒有症狀的病人；黃疸、體重減輕、摸得到腫塊、脂肪便或相關檢驗異常都排除在外', '追蹤中出現症狀就停用流程，依臨床需要會診外科']; }
+    else if (k !== 'scn' && (featA || big3)) { ab = featA ? '有 ACR 定義的風險特徵' : '≥3 cm，沒有其他風險特徵'; ah = featA ? 'EUS／FNA 並會診外科' : '只有 ≥3 cm、沒有其他特徵：可以追蹤，或做 EUS／FNA';
+      al = ['ACR 的 worrisome features：囊腫 ≥3 cm、囊壁增厚或顯影、不顯影的壁結節、主胰管 ≥7 mm', 'ACR 的高風險徵象：胰頭囊腫合併阻塞性黃疸、會顯影的實質成分、沒有其他原因的主胰管 ≥10 mm', '出現這些特徵：EUS／FNA 並會診外科；切除前建議先做 EUS／FNA', '只有 ≥3 cm、沒有其他特徵的囊腫也可以選擇追蹤']; }
+    else if (k === 'scn') { ab = '影像或抽吸已確定是良性（如 SCA）'; ah = sz !== null && sz > 4 ? 'SCA >4 cm：可能需要手術切除' : '依症狀決定'; al = ['已確定是良性組織型態的囊腫，追蹤與否看症狀', '有症狀或 >4 cm 的 SCA 可能需要手術切除']; }
+    else if (age !== null && age >= 80) { ab = '80 歲以上'; ah = '依 2.5 cm、整體健康與病人意願決定；不適合手術就不追蹤'; al = ['80 歲以上另有一張流程圖，以 2.5 cm 為界，並考慮整體健康與病人意願', '不適合手術的病人不追蹤囊腫', '一般病人的追蹤到 80 歲為止']; }
+    else if (sz === null) { ab = '沒有填大小'; ah = '依大小、年齡與有沒有和主胰管相通決定'; al = ['<1.5 cm、1.5–2.5 cm、>2.5 cm 各有一張流程圖']; }
+    else if (sz < 1.5) { ab = '<1.5 cm'; ah = age !== null && age >= 65 ? '65–79 歲：每 2 年追蹤一次' : '未滿 65 歲：每年追蹤一次，5 年後改每 2 年';
+      al = ['<1.5 cm：未滿 65 歲每年追蹤、之後拉長到每 2 年；65–79 歲每 2 年一次', '總追蹤 9–10 年，穩定就可以停止', 'T2 上 <5 mm 的小白點：2 年後追蹤一次，穩定就夠了']; }
+    else if (sz <= 2.5) { ab = '1.5–2.5 cm'; ah = s.comm === 'yes' ? (sz < 2 ? '和主胰管相通、1.5–1.9 cm：每年一次共 5 年，之後每 2 年共 4 年' : '和主胰管相通、2.0–2.5 cm：每 6 個月共 2 年，每年共 2 年，之後每 2 年共 6 年') : '沒有相通或無法確定：密集影像追蹤，或做 EUS／FNA';
+      al = ['和主胰管相通：1.5–1.9 cm 每年一次共 5 年，之後每 2 年共 4 年', '和主胰管相通：2.0–2.5 cm 每 6 個月共 2 年，每年共 2 年，之後每 2 年共 6 年；也可以一開始就做 EUS／FNA', '沒有相通或無法確定：密集影像追蹤，或做 EUS／FNA']; }
+    else { ab = '>2.5 cm、沒有風險特徵'; ah = '低風險的囊腫可以追蹤，或做 EUS／FNA'; al = ['>2.5 cm 而沒有 worrisome features 或高風險徵象：可以追蹤', '有這些特徵：盡快 EUS／FNA 並評估手術']; }
+    G.push({id:'acr', name:'ACR 偶發病灶委員會', year:'2017', head:ah, basis:ab, list:al,
+      notes:(s.mpd === '5to9' && k !== 'pseudo' ? ['主胰管的門檻 ACR 用 ≥7 mm：5–9 mm 這一格請依實際測量值判斷'] : []).concat(['五個原則：先假設是黏液性的、用大小決定追蹤、囊腫改變就換流程圖、有風險特徵就 EUS／FNA 並會診外科、和舊片比較', '長大的定義依原本大小：<0.5 cm 增加 100%、0.5–1.5 cm 增加 50%、≥1.5 cm 增加 20%', '報告要寫：形態與位置、大小、和主胰管有沒有相通、風險特徵、有沒有長大、是不是多發']),
+      src:'Megibow AJ, et al. Management of Incidental Pancreatic Cysts: A White Paper of the ACR Incidental Findings Committee. J Am Coll Radiol 2017;14:911–923'});
+  }
+  return G;
+}
+
+const pcCyst = s => s.kind !== 'solid' && s.kind !== 'pseudo';
+const APP_PANC = {
+  name: '胰臟腫瘤 CT／MRI 判讀',
+  secA: '病人 <span class="hint">Patient</span>',
+  secB: '影像表現 <span class="hint">Imaging findings</span>',
+  secC: '',
+  demoNote: '目前填的是範例（68 歲、適合手術，2.4 cm 分支型 IPMN，主胰管 6 mm），可直接改，或按下方的「全部清空」。',
+  demo: {age:'68', fit:'yes', size:'2.4', kind:'ipmn', duct:'bd', mpd:'5to9', comm:'yes'},
+  link: {t:'胰臟癌分期與療效', d:'實質腫塊：AJCC 第 8 版分期、IAP 可切除性分類、英文報告摘要'},
+  fields: [
+    {sec:'a', k:'age', t:'num', half:true, l:'年齡', ph:'例如 68', step:'1'},
+    {sec:'a', k:'size', t:'num', half:true, l:'最大徑（cm）', ph:'例如 2.4'},
+    {sec:'a', k:'fit', t:'seg', l:'適不適合胰臟手術', o:[['yes','適合'],['no','不適合']]},
+    {sec:'a', id:'cl', t:'chks', l:'臨床', items:[['jau','阻塞性黃疸（胰頭病灶）'],['ap','急性胰臟炎'],['dm','一年內新發或惡化的糖尿病'],['ca199','血清 CA 19-9 升高 <small>>37 U/mL</small>']], show:s=>s.kind!=='pseudo'},
+    {sec:'b', k:'kind', t:'sel', l:'病灶類型', o:[['ipmn','疑似 IPMN，或無法分類的囊腫'],['mcn','疑似 MCN：中年女性、體尾部、單房或少房、不和胰管相通'],['scn','典型 SCA：微囊蜂巢狀、中央疤痕或鈣化'],['spn','疑似 SPN：年輕女性、囊實質混合、出血'],['cnet','囊性神經內分泌腫瘤：囊壁富血管'],['pseudo','假性囊腫：有胰臟炎病史'],['solid','實質腫塊']]},
+    {sec:'b', k:'duct', t:'seg', l:'IPMN 的型態', o:[['bd','分支型','branch-duct'],['md','主胰管型或混合型','main-duct / mixed']], show:s=>s.kind==='ipmn'},
+    {sec:'b', k:'comm', t:'seg', l:'和主胰管相通', sm:'ACR 流程用', o:[['yes','有'],['no','沒有或不確定']], show:s=>s.kind==='ipmn'},
+    {sec:'b', k:'mpd', t:'seg', l:'主胰管直徑', o:[['lt5','<5 mm'],['5to9','5–9 mm'],['ge10','≥10 mm']], show:pcCyst},
+    {sec:'b', id:'im', t:'chks', l:'影像特徵', items:[['mn5','會顯影的壁結節 ≥5 mm，或實質成分'],['mnlt5','會顯影的壁結節 <5 mm'],['wall','囊壁增厚或顯影'],['abrupt','主胰管口徑突然改變，合併遠端胰臟萎縮'],['ln','淋巴結腫大'],['cyto','細胞學可疑或陽性 <small>有做 EUS-FNA 時</small>']], show:pcCyst},
+    {sec:'b', k:'grow', t:'seg', l:'和舊片比的生長速度', o:[['no','穩定或沒有舊片'],['g25','≥2.5 mm/年'],['g5','≥5 mm/年']], show:pcCyst}
+  ],
+  calc(s){
+    const K = pcKyoto(s), E = pcEuro(s), sz = num(s.size), age = num(s.age), fit = PC_FIT(s), k = s.kind, kn = PC_KIND[k];
+    const who = (age !== null ? age + ' 歲；' : '') + (fit ? '適合手術' : '不適合手術') + (sz !== null ? '；病灶 ' + sz + ' cm' : '');
+    let main, dir, tiles, en; const alerts = [];
+    const szE = sz !== null ? ', ' + sz + ' cm' : '';
+    if (k === 'solid') {
+      main = {title:'實質腫塊', sub:'不在囊性病灶流程內', big:'另行評估', rows:[['病人', who], ['說明', '胰臟實質腫塊在證明不是之前要先當胰管腺癌 (pancreatic ductal adenocarcinoma) 評估']]};
+      dir = {short:'胰臟癌評估', long:'做胰臟專用多相位 CT 評估可切除性，驗 CA 19-9，並以 EUS 取得組織。分期與可切除性請用「胰臟癌分期與療效」。', alerts:['富血管的實質腫塊要想到神經內分泌腫瘤；自體免疫性胰臟炎與局部胰臟炎也會像腫瘤。這是一般原則，不是下列指引的條文。'], sub:'一般原則'};
+      tiles = [['類型', '實質腫塊'], ['流程', '不適用'], ['下一步', '胰臟癌評估']];
+      en = 'Solid pancreatic mass' + szE + '; further evaluation with pancreas-protocol CT, CA 19-9 and EUS-guided tissue sampling is recommended.';
+    } else if (k === 'pseudo') {
+      main = {title:'假性囊腫', sub:'不在囊性腫瘤流程內', big:'另行處理', rows:[['病人', who], ['說明', '有胰臟炎病史、影像符合假性囊腫時，不適用囊性腫瘤的追蹤流程']]};
+      dir = {short:'依胰臟炎處理', long:'依胰臟炎的病程與症狀處理。沒有明確胰臟炎病史的「假性囊腫」要小心，可能是黏液性腫瘤。', alerts:[], sub:'一般原則'};
+      tiles = [['類型', '假性囊腫'], ['流程', '不適用'], ['下一步', '依胰臟炎處理']];
+      en = 'Pancreatic cystic lesion' + szE + ', most consistent with a pseudocyst in the setting of prior pancreatitis.';
+    } else if (k === 'ipmn') {
+      const big = K.act === 'surg' ? '高風險徵象' : K.act === 'eus' ? 'WF ' + K.wf.length + ' 項' : '無風險特徵';
+      main = {title:'Kyoto 2024', sub: s.duct === 'md' ? '主胰管型或混合型 IPMN' : '分支型 IPMN 或無法分類的囊腫', big, rows:[['病人', who]].concat(K.hrs.length ? [['高風險徵象', K.hrs]] : []).concat(K.wf.length ? [['Worrisome', K.wf]] : []).concat([['建議', K.why]])};
+      let short, longT;
+      if (!fit) { short = K.act === 'surg' || K.act === 'eus' ? '個別討論' : '可停止追蹤'; longT = '病人不適合手術：' + (K.act === 'surg' || K.act === 'eus' ? '雖然有風險特徵，處置要個別討論，追蹤的目的也要先講清楚。' : '沒有風險特徵，追蹤不會改變處置，Kyoto 與 European 都以適合手術為追蹤的前提。'); }
+      else if (K.act === 'surg') { short = '考慮手術'; longT = K.why + '。European 2018 的判定：' + (E.abs.length ? '有絕對適應症。' : E.rel.length ? '有相對適應症。' : '沒有列入適應症。'); }
+      else if (K.act === 'eus') { short = 'EUS 評估'; longT = K.why + '。'; }
+      else if (K.act === 'need') { short = '先填大小'; longT = K.why + '。'; }
+      else { short = sz < 2 ? '6 個月後 MRI' : '6 個月後 MRI'; longT = 'Kyoto 2024：' + K.fu + '。European 2018：第一年每 6 個月，之後每年。追蹤以 MRI／MRCP 為主。'; }
+      if (s.duct === 'md' && fit) alerts.push('主胰管型與混合型 IPMN 的惡性風險高，European 2018 建議適合手術者切除。');
+      if (K.act === 'fu' && sz !== null && sz < 2) alerts.push('<20 mm 而追蹤 5 年都沒有變化時，Kyoto 2024 允許停止追蹤；European 2018 則建議只要還適合手術就持續追蹤。');
+      if (K.act !== 'surg' && E.act === 'surg') alerts.push('兩份指引判定不同：European 2018 列為絕對適應症。');
+      if (s.grow === 'g25' && fit) alerts.push('生長速度的門檻不同：Kyoto 是 ≥2.5 mm/年，European 是 ≥5 mm/年。');
+      dir = {short, long:longT, alerts, sub:'依 Kyoto 2024，並對照 European 2018'};
+      tiles = [['Kyoto 2024', K.act === 'surg' ? '高風險徵象' : K.act === 'eus' ? 'WF ' + K.wf.length + ' 項' : '無風險特徵'], ['European 2018', E.act === 'surg' ? '絕對適應症' : E.act === 'rel' ? '相對適應症' : '追蹤'], ['下一步', short]];
+      en = 'Pancreatic cystic lesion' + szE + ', ' + (s.duct === 'md' ? 'suspicious for main-duct or mixed-type IPMN' : 'presumed branch-duct IPMN') + ', ' + (K.hrs.length ? 'with high-risk stigmata' : K.wf.length ? 'with ' + K.wf.length + ' worrisome feature' + (K.wf.length > 1 ? 's' : '') : 'without high-risk stigmata or worrisome features') + ' (Kyoto 2024). ' + (K.act === 'surg' ? 'Surgical consultation is recommended.' : K.act === 'eus' ? 'Endoscopic ultrasound is recommended for further evaluation.' : K.act === 'fu' ? 'Follow-up MRI/MRCP in 6 months is suggested.' : 'Surveillance interval depends on cyst size.');
+    } else {
+      const g = pcOther(s), sur = g.st === 'surg';
+      const bigT = {surg:'建議切除', fu:'追蹤', ben:'良性', ind:'個別討論'}[g.st];
+      main = {title:'European 2018', sub:kn[0], big:bigT, rows:[['病人', who], ['建議', g.head]]};
+      const short = g.st === 'ben' ? '1 年後追蹤' : sur ? (fit ? '外科評估' : '個別討論') : g.st === 'fu' ? '定期追蹤' : '團隊討論';
+      if (k === 'spn') alerts.push('SPN 雖然惡性度低，仍有轉移的可能，所以不論大小都建議切除。');
+      if (k === 'mcn' && !sur) alerts.push('MCN 的追蹤是終身的，只要還適合手術。');
+      if (k === 'scn' && sz !== null && sz > 4) alerts.push('ACR 2017 提到 >4 cm 的 SCA 可能需要手術；European 2018 只在有壓迫症狀時建議手術。');
+      dir = {short, long:g.head + '。' + (fit || !sur ? '' : '病人不適合手術時，處置要個別討論。'), alerts, sub:'依 European 2018'};
+      tiles = [['類型', k === 'cnet' ? '囊性 NET' : kn[0].replace('疑似 ', '').replace('典型 ', '')], ['European 2018', bigT], ['下一步', short]];
+      en = 'Pancreatic cystic lesion' + szE + ', ' + (k === 'scn' ? 'consistent with ' : 'suspicious for ') + kn[1] + '. ' + (k === 'scn' ? 'Benign; follow-up for 1 year and symptom-based thereafter is suggested.' : sur ? 'Surgical consultation is recommended.' : g.st === 'fu' ? 'Imaging surveillance is suggested.' : 'Multidisciplinary review is suggested.');
+    }
+    return {main, cards:[], dir, tiles, gl:pcGuidelines(s, K, E), en, K, E, link: k === 'solid' ? 'panc' : null};
+  },
+  folds: [
+    ['各種囊性病灶怎麼認', 'CT／MRI', [
+      ['IPMN', '和胰管相通是關鍵，MRCP 最容易看到。分支型像一串葡萄；主胰管型是主胰管瀰漫或節段性擴張。'],
+      ['MCN', '幾乎都是女性，好發在體尾部；單房或少房、壁較厚，不和胰管相通，周邊可有蛋殼樣鈣化。'],
+      ['SCA', '多個小囊（<2 cm）聚成蜂巢狀，中央疤痕可鈣化；寡囊型 (oligocystic) 會像 MCN。'],
+      ['SPN', '年輕女性，囊實質混合、有包膜、常見出血，T1 可見高訊號。'],
+      ['囊性神經內分泌腫瘤', '囊壁厚而富血管，動脈期顯影明顯。'],
+      ['假性囊腫', '要有胰臟炎的病史與影像證據；沒有的話先當黏液性腫瘤。']]],
+    ['三份指引差在哪', '對照', [
+      ['風險特徵的名稱', 'Kyoto 用高風險徵象與 worrisome features；European 用絕對與相對手術適應症；ACR 沿用前兩個名稱但門檻不同。'],
+      ['囊腫大小', 'Kyoto 與 ACR 以 3 cm 為 worrisome；European 以 4 cm 為相對適應症。'],
+      ['主胰管', 'Kyoto：5–9 mm worrisome、≥10 mm 高風險。European：5–9.9 mm 相對、≥10 mm 高度預測惡性。ACR：≥7 mm worrisome、≥10 mm 高風險。'],
+      ['生長速度', 'Kyoto ≥2.5 mm/年；European ≥5 mm/年；ACR 依原本大小用百分比定義。'],
+      ['停止追蹤', 'Kyoto：<20 mm 穩定 5 年可以停。European：只要適合手術就一直追。ACR：追蹤 9–10 年、到 80 歲為止。']]],
+    ['建議的掃描方式', 'protocol', [
+      ['MRI', '脂肪抑制 T2、MRCP（看和胰管有沒有相通）、顯影前後的 T1。European 與 Kyoto 都以 MRI 為追蹤首選。'],
+      ['CT', '胰臟專用多相位薄切：胰臟期約 50 秒、門脈期約 80 秒。要看鈣化、做分期或不能做 MRI 時用。'],
+      ['EUS', '評估壁結節最敏感，可以同時取囊液與細胞學；只在結果會改變處置時做。']]]
+  ],
+  foot: [
+    'Kyoto 2024：Ohtsuka T, et al. Pancreatology 2024;24:255–270。原文網頁抓不下來，高風險徵象、worrisome features 與追蹤間隔是由數個引用這份指引的來源互相核對的，沒有對照原文；多項 worrisome features 時的細部分流沒有收錄。',
+    'Kyoto 的驗證數據：Hamada T, et al. Clin Gastroenterol Hepatol 2024;22:2413–2423（摘要）。',
+    'European 2018：Gut 2018;67:789–804，依全文的建議條文整理。',
+    'ACR 2017：Megibow AJ, et al. J Am Coll Radiol 2017;14:911–923。全文是用擷取工具讀的，流程圖沒有擷取到；1.5–2.5 cm 且沒有和主胰管相通、>2.5 cm、80 歲以上這三種情況的確切追蹤間隔沒有取得，只寫出原則。',
+    '沒有收錄：ACG 2018、AGA 2015 的胰臟囊腫指引、NCCN、ENETS 的神經內分泌腫瘤指引。沒有查台灣本地的指引。',
+    '實質腫塊不在這個工具的範圍，只給一般原則並連到「胰臟癌分期與療效」。「各種囊性病灶怎麼認」是一般影像學常識的整理，不是指引條文。',
+    '本工具用來輔助判讀，診斷與處置仍以臨床判斷與多專科團隊討論為準。'
+  ]
+};
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, {pcKyoto, pcEuro, pcOther, pcGuidelines, APP_PANC, PC_KIND, num});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_PANC;
+</script>
+
+<script>
+/* ---------- 判讀工具畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const LINKS = {"lirads": ["../lirads/", ""], "panc": ["../pancreas/", ""]};
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>'+esc(r.dir.sub)+'</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(r.en)+'</p></article>';
+  if(r.link) h+='<a class="card lk" href="'+LINKS[r.link][0]+'"'+LINKS[r.link][1]+'><b>'+esc(P.link.t)+' ›</b><span>'+esc(P.link.d)+'</span></a>';
+  $('results').innerHTML=h;
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')+'（'+r.main.sub+'）'];
+  r.main.rows.forEach(x=>L.push(x[0]+'：'+(Array.isArray(x[1])?x[1].join('；'):x[1])));
+  L.push('下一步：'+r.dir.long);
+  r.dir.alerts.forEach(a=>L.push('提醒：'+a));
+  L.push('English: '+r.en);
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+  else if(b.id==='copyEnBtn') copy(P.calc(state).en, '已複製英文摘要');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

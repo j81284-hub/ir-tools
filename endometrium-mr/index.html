@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子宮內膜 CT／MRI 判讀</title>
+<meta name="description" content="內膜癌 MRI 分期（FIGO 2009／2023 影像期別、ESUR 2019）與偶然發現的內膜增厚（SOGC 2024），附英文報告摘要。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/endomri-180.png">
+<link rel="icon" href="../icons/endomri-192.png">
+<meta name="theme-color" content="#8c3a5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>子宮內膜 CT／MRI 判讀</h1>
+  <p>內膜癌的 MRI 分期（FIGO 2009 與 2023 影像期別、ESUR 2019 掃描與判讀重點）與偶然發現的內膜增厚（SOGC 2024、CT 厚度的研究）、英文報告摘要</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:1fr 1fr 1.15fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>判讀結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼說 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 子宮內膜 CT／MRI 判讀：偶然發現的內膜增厚（SOGC 451、CT 研究）與內膜癌 MRI 分期（ESUR 2019、FIGO 2009／2023、JSGO 2023、FIGO 2025） ---------- */
+const EN_SRC = {
+  sogc: 'Wolfman W, et al. Guideline No. 451: Asymptomatic Endometrial Thickening in Postmenopausal Women. J Obstet Gynaecol Can 2024;46:102591',
+  ct19: 'Franconeri A, et al. J Comput Assist Tomogr 2019;43:136–142',
+  ct14: 'Kang SK, et al. Clin Radiol 2014;69:1123–1128',
+  ct08: 'Efficacy of Contrast-Enhanced CT in Assessing the Endometrium. AJR Am J Roentgenol 2008;191:664–669',
+  esur: 'Nougaret S, et al. Endometrial Cancer MRI staging: Updated Guidelines of the European Society of Urogenital Radiology. Eur Radiol 2019;29:792–805',
+  jsgo: 'Japan Society of Gynecologic Oncology 2023 guidelines for treatment of uterine body neoplasm. J Gynecol Oncol 2025;36:e119',
+  figo25: 'Cancer of the corpus uteri: A 2025 update. FIGO Cancer Report 2025, Int J Gynecol Obstet. doi:10.1002/ijgo.70326',
+  figo23: 'Berek JS, et al. FIGO staging of endometrial cancer: 2023. Int J Gynecol Obstet 2023;162:383–394',
+  mrms: 'Causa Andrieu P, et al. Endometrial Cancer: A Daily Clinical Practice Guide for Radiologists. Magn Reson Med Sci 2025. doi:10.2463/mrms.rev.2025-0004'
+};
+const EN_ACT = {gyn:'轉婦科取樣', us:'超音波確認', cons:'個別評估', none:'不需侵入檢查', need:'先填厚度'};
+/* 偶然發現的內膜增厚 */
+function enInc(s){
+  const t = num(s.thick), post = s.meno === 'post', ct = s.mod === 'ct';
+  if (s.bleed) return {act:'gyn', why: post ? '停經後出血：不論影像上量到多厚都要評估，先做經陰道超音波，內膜 ≥5 mm 或持續出血就取樣' : '異常子宮出血：依婦科流程評估，影像上的厚度不能用來排除病灶'};
+  if (s.focal) return {act:'gyn', why:'內膜不均質、局部腫塊、異常顯影或積液裡有實質成分：不看厚度，建議內膜取樣或轉婦科'};
+  if (t === null) return {act:'need', why:'請填內膜厚度（矢狀面、雙層、不含宮腔積液）'};
+  if (post) {
+    if (t >= 11) return {act:'gyn', why:'停經後、沒有出血，內膜 ≥11 mm：建議內膜取樣或轉婦科'};
+    if (ct && t >= 8) return {act:'us', why:'停經後、沒有出血，CT 上內膜 8–10 mm：CT 量厚度不如超音波可靠，先用經陰道超音波確認，再依 11 mm 的門檻處理'};
+    if (s.rf) return {act:'cons', why:'停經後、沒有出血，內膜 <11 mm 但有內膜癌危險因子：依個別風險考慮取樣'};
+    return {act:'none', why:'停經後、沒有出血、沒有危險因子，內膜 <11 mm：不需要侵入性檢查'};
+  }
+  if (t > 16) return {act:'us', why:'停經前內膜 >16 mm，超過分泌期的正常上限：月經結束後用經陰道超音波複查'};
+  return {act:'none', why:'停經前內膜 ≤16 mm，在月經週期的正常範圍內：沒有出血就不需要處理'};
+}
+/* 影像分期：FIGO 2009 與 FIGO 2023（解剖部分） */
+function enStage(s){
+  const ag = s.hist === 'high', unk = s.hist === 'unk', why = [];
+  let f23;
+  if (s.dist) { f23 = 'IVC'; why.push('遠端轉移'); }
+  else if (s.aperit) { f23 = 'IVB'; why.push('骨盆外的腹膜轉移'); }
+  else if (s.mucosa) { f23 = 'IVA'; why.push('膀胱或腸黏膜侵犯'); }
+  else if (s.nodes === 'pa') { f23 = 'IIIC2'; why.push('主動脈旁淋巴結'); }
+  else if (s.nodes === 'pelvic') { f23 = 'IIIC1'; why.push('骨盆淋巴結'); }
+  else if (s.pperit) { f23 = 'IIIB2'; why.push('骨盆腹膜轉移'); }
+  else if (s.vagpar) { f23 = 'IIIB1'; why.push('陰道或子宮旁組織侵犯'); }
+  else if (s.serosa) { f23 = 'IIIA2'; why.push('漿膜侵犯'); }
+  else if (s.adnexa) { f23 = 'IIIA1'; why.push('卵巢或輸卵管侵犯'); }
+  else {
+    const low = s.cx ? 'IIA' : s.mi === 'ge50' ? 'IB' : s.mi === 'lt50' ? 'IA2' : 'IA1';
+    const high = (s.cx || s.mi !== 'none') ? 'IIC' : 'IC';
+    f23 = ag ? high : unk ? low + '／' + high : low;
+    why.push(s.cx ? '子宮頸基質侵犯' : s.mi === 'ge50' ? '肌層侵犯 ≥50%' : s.mi === 'lt50' ? '肌層侵犯 <50%' : '沒有肌層侵犯');
+  }
+  /* FIGO 2009：腹腔內轉移（含骨盆腹膜）屬 IVB */
+  const f09 = (s.dist || s.aperit || s.pperit) ? 'IVB' : s.mucosa ? 'IVA' : s.nodes === 'pa' ? 'IIIC2' : s.nodes === 'pelvic' ? 'IIIC1' : s.vagpar ? 'IIIB' : (s.serosa || s.adnexa) ? 'IIIA' : s.cx ? 'II' : s.mi === 'ge50' ? 'IB' : 'IA';
+  const early = /^I[ABC]|^II[ABC]/.test(f23) && !/^III/.test(f23);
+  return {f09, f23, why, early, ag, unk};
+}
+const EN_MI = {none:['沒有肌層侵犯','no myometrial invasion'], lt50:['肌層侵犯 <50%','<50% myometrial invasion'], ge50:['肌層侵犯 ≥50%','≥50% myometrial invasion']};
+const EN_EXT = [['cx','子宮頸基質侵犯','cervical stromal invasion'],['serosa','漿膜侵犯','uterine serosal involvement'],['adnexa','卵巢或輸卵管侵犯','adnexal involvement'],['vagpar','陰道或子宮旁組織侵犯','vaginal or parametrial involvement'],['pperit','骨盆腹膜轉移','pelvic peritoneal implants'],['mucosa','膀胱或腸黏膜侵犯','bladder or bowel mucosal invasion'],['aperit','骨盆外腹膜轉移','extrapelvic peritoneal metastasis'],['dist','遠端轉移','distant metastasis']];
+
+function enCalc(s){
+  const G = [], alerts = [];
+  let main, dir, tiles, en, link = null;
+  if (s.mode === 'inc') {
+    const R = enInc(s), t = num(s.thick), post = s.meno === 'post', ct = s.mod === 'ct';
+    main = {title:'內膜增厚', sub:(ct ? 'CT' : 'MRI') + ' 偶然發現', big: EN_ACT[R.act], rows:[['病人', (post ? '停經後' : '停經前') + (s.bleed ? '；有異常出血' : '；沒有出血') + (t !== null ? '；內膜 ' + t + ' mm' : '')], ['其他', [s.rf ? '有內膜癌危險因子' : null, s.focal ? '內膜不均質或有局部病灶' : null].filter(Boolean).join('；') || '沒有勾選'], ['建議', R.why]]};
+    if (ct) alerts.push('CT 偵測內膜增厚的敏感度只有約一半（53%），特異度 94%；看起來不厚不能排除病灶。厚度要在矢狀重組面量。');
+    if (post && !s.bleed && R.act !== 'need') alerts.push('有出血時用的 4–5 mm 門檻，不能套用在沒有出血的婦女。');
+    if (!post && R.act !== 'gyn') alerts.push('停經前的內膜厚度隨月經週期變化，沒有公認的切點；16 mm 是分泌期的正常上限。');
+    if (post && !s.bleed && !s.focal && t !== null && t === 11) alerts.push('SOGC 的條文寫的是 <11 mm 不需侵入性檢查、>11 mm 建議取樣，剛好 11 mm 沒有寫；這裡歸在建議取樣的一邊。');
+    dir = {short: {gyn:'內膜取樣', us:'陰道超音波', cons:'討論取樣', none:'不必處理', need:'先量厚度'}[R.act], long: R.why + '。', alerts, sub: post && !s.bleed ? '依 SOGC 451（2024）與 CT 的研究' : '依一般婦科流程與 CT 的研究'};
+    tiles = [['建議', {gyn:'婦科取樣', us:'超音波確認', cons:'個別評估', none:'不需取樣', need:'先填厚度'}[R.act]], ['門檻', post ? (s.bleed ? '5 mm' : ct ? '8、11 mm' : '11 mm') : '16 mm'], ['下一步', dir.short]];
+    en = (t !== null ? 'Endometrial thickness of ' + t + ' mm' : 'Endometrial thickening') + (s.focal ? ' with heterogeneous appearance' : '') + ' in a ' + (post ? 'postmenopausal' : 'premenopausal') + ' patient' + (s.bleed ? ' with abnormal bleeding' : '') + '. ' + ({gyn:'Gynecologic referral for endometrial sampling is suggested.', us:'Transvaginal ultrasound is suggested for confirmation.', cons:'Clinical correlation with risk factors is suggested; endometrial sampling may be considered.', none:'No further evaluation is needed in the absence of bleeding.', need:'Measurement on sagittal images is suggested.'}[R.act]);
+    if (post) G.push({id:'sogc', name:'SOGC 加拿大婦產科醫學會 451 號', year:'2024', head: s.bleed ? '這份指引只適用沒有出血的婦女；有出血請依停經後出血的流程' : R.act === 'us' ? '內膜 <11 mm、沒有危險因子不需侵入性檢查；>11 mm 建議取樣' : R.why, basis:'停經後、沒有出血的內膜增厚',
+      list:['沒有出血、沒有危險因子、整體內膜厚度 <11 mm：不需要侵入性檢查（強建議）', '內膜 >11 mm，或有其他異常（血流增加、內膜不均質、積液裡有顆粒）：內膜取樣或轉婦科', '停經後出血的取樣標準，不應該套用到沒有出血的婦女（強建議）', '>11 mm 而取樣量不足時：生理食鹽水灌注超音波、診斷性子宮鏡、擴刮術，或觀察'],
+      notes:['沒有出血、內膜 <11 mm 的婦女，內膜癌的發生率約 1%', '停經後沒有出血、內膜 >5 mm 的比例是 3%–15%', '這份指引是以超音波的厚度為準；條文取自摘要與搜尋結果，全文沒有取得'], src:EN_SRC.sogc});
+    G.push({id:'ct', name:'CT 量內膜厚度的研究', year:'2008–2019', head: ct ? 'CT 的敏感度低；停經後 ≥8 mm 值得用超音波確認' : '以下是 CT 的資料；MRI 的矢狀 T2 量厚度比 CT 可靠', basis:'CT 上的內膜厚度（不是指引）',
+      list:['停經後、沒有症狀：矢狀面顯影 CT 上內膜 ≥8 mm 預測內膜癌的敏感度 86%、特異度 91%（22 例癌症對 22 例對照）', 'CT 偵測內膜增厚：相對於經陰道超音波，敏感度 53.1%、特異度 93.5%（259 人）', '矢狀重組面、量低密度帶的內緣到內緣，可以用和超音波相同的數值標準；判定增厚的陰性預測值 99.5%–100%（79 人）', 'CT 漏掉的病灶：少量宮腔積液、息肉、被肌瘤扭曲的內膜'],
+      notes:['2008 年的研究用的正常標準：停經前 ≤16 mm、停經後 ≤5 mm', '這些是單一中心的回溯研究，病例數少'], src:EN_SRC.ct19 + '；' + EN_SRC.ct14 + '；' + EN_SRC.ct08});
+  } else {
+    const S = enStage(s), z = num(s.size);
+    const ext = EN_EXT.filter(a => s[a[0]]);
+    const nodeT = {none:'沒有可疑淋巴結', pelvic:'骨盆淋巴結可疑', pa:'主動脈旁淋巴結可疑'}[s.nodes];
+    main = {title:'內膜癌 MRI 分期', sub:'影像推估的期別', big:'FIGO 2023 ' + S.f23, rows:[['組織型態', {low:'非侵襲性（低惡性度 endometrioid）', high:'侵襲性（G3、serous、clear cell、carcinosarcoma 等）', unk:'還不知道'}[s.hist]], ['局部', [EN_MI[s.mi][0]].concat(ext.map(a => a[1]))], ['淋巴結', nodeT], ['FIGO 2009', S.f09], ['FIGO 2023', S.f23 + '（' + S.why.join('、') + '）']]};
+    if (S.unk && S.early) alerts.push('FIGO 2023 的 I、II 期要看組織型態：非侵襲性是 ' + S.f23.split('／')[0] + '，侵襲性是 ' + S.f23.split('／')[1] + '。請對照切片結果。');
+    if (S.early) alerts.push('FIGO 2023 的 I、II 期還會因為 LVSI（大量 LVSI 是 IIB）與分子分型（POLEmut、p53abn）改變，這些影像看不到；影像期別只是術前估計。');
+    if (s.pperit && !s.dist && !s.aperit) alerts.push('骨盆腹膜轉移在 FIGO 2023 是 IIIB2；FIGO 2023 的原文說明它在舊版屬於 IV 期，所以 FIGO 2009 這裡歸 IVB。');
+    if (s.adnexa && S.f23 === 'IIIA1') alerts.push('低惡性度 endometrioid、侷限在子宮與單側卵巢且符合特定條件時，FIGO 2023 歸 IA3 而不是 IIIA1；這要由病理決定。附件病灶的描述可以用 O-RADS MRI。');
+    if (s.nodes !== 'none') alerts.push('淋巴結只能靠大小判斷（骨盆短徑 >8 mm、主動脈旁 >10 mm），敏感度 44%–66%；懷疑時可加做 PET／CT。');
+    if (s.mi === 'ge50' || s.cx || S.ag) alerts.push('深層肌層侵犯、子宮頸基質侵犯或侵襲性組織型態，淋巴結轉移的風險較高：掃描範圍要從腎門到恥骨聯合，並用胸腹骨盆 CT 評估遠端轉移。');
+    if (s.fert) alerts.push((s.hist === 'low' && s.mi === 'none' && !ext.length && s.nodes === 'none') ? '保留生育：影像上沒有肌層侵犯與子宮外病灶，符合條件；JSGO 另外要求全面刮除術確認是 G1 endometrioid 或非典型增生。' : '保留生育：JSGO 只建議用在侷限於內膜的 G1 endometrioid 或非典型增生；目前的影像表現或組織型態不符合。');
+    alerts.push('容易高估肌層侵犯的情況：合併腺肌症、肌瘤壓迫、腫瘤把宮腔撐大使肌層變薄、子宮角本來就薄。');
+    const rec = S.f23.indexOf('IV') === 0 ? '分期影像完成後，由多專科團隊討論' : s.nodes !== 'none' ? '可加做 PET／CT 確認淋巴結' : (s.mi === 'ge50' || s.cx || S.ag) ? '加做胸腹骨盆 CT' : '依 MRI 結果規劃手術';
+    dir = {short: S.f23.indexOf('IV') === 0 ? '團隊討論' : s.nodes !== 'none' ? 'PET／CT' : (s.mi === 'ge50' || s.cx || S.ag) ? '胸腹骨盆 CT' : '規劃手術', long:'影像期別 FIGO 2009 ' + S.f09 + '、FIGO 2023 ' + S.f23 + '。' + rec + '。', alerts, sub:'依 ESUR 2019、JSGO 2023 與 FIGO Cancer Report 2025'};
+    tiles = [['FIGO 2009', S.f09], ['FIGO 2023', S.f23], ['下一步', dir.short]];
+    const parts = [EN_MI[s.mi][1]].concat(ext.map(a => a[2]));
+    en = 'Endometrial carcinoma' + (z !== null ? ', ' + z + ' cm,' : '') + ' with ' + parts.join(', ') + (ext.length ? '' : ' and no cervical stromal or extrauterine extension') + '; ' + ({none:'no suspicious lymph nodes', pelvic:'suspicious pelvic lymph nodes', pa:'suspicious para-aortic lymph nodes'}[s.nodes]) + '. Imaging stage: FIGO 2009 ' + S.f09 + (S.unk && S.early ? '' : ' (FIGO 2023 ' + S.f23 + ')') + '.';
+    link = 'endo';
+    G.push({id:'esur', name:'ESUR 歐洲泌尿生殖放射學會', year:'2019', head:'MRI 建議用於內膜癌的初始分期；肌層侵犯用斜軸位 T2、DWI 與顯影影像合併判讀', basis:'內膜癌的 MRI 分期',
+      list:['建議用 MRI 做內膜癌的初始分期', '掃描流程依淋巴結轉移的風險調整', '肌層侵犯的深度：合併斜軸位 T2、DWI 與顯影影像判讀最好', '建議使用標準化報告'],
+      notes:['以上是原文的重點；下面的細節取自引用這份指引的綜論', 'T2：矢狀面與垂直宮腔的斜軸位，層厚 <4 mm，不建議脂肪抑制', 'DWI：至少斜軸位一個方向，b 值 0 與 800–1000 s/mm²', '顯影：注射後約 2 分 30 秒的斜軸位 3D T1 脂肪抑制，看深層肌層侵犯；4–5 分鐘的延遲相看子宮頸基質', '淋巴結：T2 從腎門掃到恥骨聯合；G3 或非 endometrioid 加做同範圍的 DWI', '可疑淋巴結：骨盆短徑 >8 mm、主動脈旁 >10 mm'], src:EN_SRC.esur + '；細節取自 ' + EN_SRC.mrms});
+    G.push({id:'jsgo', name:'JSGO 日本婦人科腫瘍學會', year:'2023', head:'MRI 評估肌層與子宮頸基質侵犯；CT 與 MRI 評估淋巴結與遠端轉移', basis:'治療前的影像檢查（CQ09）',
+      list:['建議用 MRI 評估局部侵犯，如肌層侵犯與子宮頸基質侵犯（強建議，證據 A）', '建議用 CT 與 MRI 評估淋巴結與遠端轉移（強建議，證據 A）', 'CT 或 MRI 難以判斷淋巴結與遠端轉移時，可以用 PET／CT（弱建議，證據 C）', '懷疑復發時，建議用 CT、MRI、PET／CT 找病灶'],
+      notes:['保留生育的黃體素治療：建議對象是非典型增生，或侷限在內膜的 G1 endometrioid（弱建議）'], src:EN_SRC.jsgo});
+    G.push({id:'figo', name:'FIGO Cancer Report', year:'2025', head:'MRI 量肌層侵犯的深度；高風險病人加做胸腹骨盆 CT', basis:'治療計畫前的評估',
+      list:['MRI 用來量肌層侵犯的深度，決定能不能保留生育，以及手術的地點與方式', '高風險病人做胸腹骨盆 CT，評估腫瘤範圍與轉移', '子宮切除後才診斷的病人，依影像（MRI 或 PET／CT）與危險因子決定後續治療'],
+      notes:['FIGO 2023 分期把組織型態、LVSI 與分子分型納入，I、II 期無法單靠影像決定'], src:EN_SRC.figo25 + '；分期：' + EN_SRC.figo23});
+  }
+  return {main, cards:[], dir, tiles, gl:G, en, link};
+}
+
+const enI = s => s.mode === 'inc', enS = s => s.mode === 'stage';
+const APP_ENDO = {
+  name: '子宮內膜 CT／MRI 判讀',
+  secA: '情境 <span class="hint">Scenario</span>',
+  secB: '影像表現 <span class="hint">Imaging findings</span>',
+  secC: '',
+  demoNote: '目前填的是範例（已知內膜癌、低惡性度，MRI 肌層侵犯 ≥50%），可直接改，或按下方的「全部清空」。',
+  demo: {mode:'stage', hist:'low', mi:'ge50', size:'3.5'},
+  link: {t:'子宮內膜癌分期與療效', d:'手術病理分期、分子分型、風險分組與輔助治療'},
+  fields: [
+    {sec:'a', k:'mode', t:'seg', l:'要判讀的是', o:[['stage','內膜癌 MRI 分期','已知或高度懷疑'],['inc','偶然發現內膜增厚','CT 或 MRI']]},
+    {sec:'a', k:'hist', t:'seg', wrap:true, l:'切片的組織型態', o:[['low','非侵襲性','G1–2 endometrioid'],['high','侵襲性','G3、serous 等'],['unk','還不知道']], show:enS},
+    {sec:'a', id:'fs', t:'chks', l:'其他', items:[['fert','考慮保留生育']], show:enS},
+    {sec:'a', k:'meno', t:'seg', l:'停經狀態', o:[['post','停經後'],['pre','停經前']], show:enI},
+    {sec:'a', k:'mod', t:'seg', l:'影像', o:[['ct','CT'],['mri','MRI']], show:enI},
+    {sec:'a', id:'cl', t:'chks', l:'臨床', items:[['bleed','有異常出血 <small>停經後出血或異常子宮出血</small>'],['rf','內膜癌危險因子 <small>肥胖、高血壓、晚停經、單用雌激素等</small>']], show:enI},
+    {sec:'b', k:'thick', t:'num', l:'內膜厚度（mm）', sm:'矢狀面、雙層', ph:'例如 9', step:'1', show:enI},
+    {sec:'b', id:'fc', t:'chks', l:'型態', items:[['focal','內膜不均質、局部腫塊或異常顯影 <small>含積液裡有實質成分</small>']], show:enI},
+    {sec:'b', k:'size', t:'num', l:'腫瘤最大徑（cm）', ph:'例如 3.5', step:'0.1', show:enS},
+    {sec:'b', k:'mi', t:'seg', wrap:true, l:'肌層侵犯', o:[['none','沒有','侷限在內膜'],['lt50','<50%'],['ge50','≥50%']], show:enS},
+    {sec:'b', id:'ex', t:'chks', l:'子宮頸與子宮外', items:[['cx','子宮頸基質侵犯'],['serosa','漿膜侵犯'],['adnexa','卵巢或輸卵管'],['vagpar','陰道或子宮旁組織'],['pperit','骨盆腹膜'],['mucosa','膀胱或腸黏膜']], show:enS},
+    {sec:'b', k:'nodes', t:'seg', wrap:true, l:'可疑淋巴結', sm:'最高的一站', o:[['none','沒有'],['pelvic','骨盆','短徑 >8 mm'],['pa','主動脈旁','短徑 >10 mm']], show:enS},
+    {sec:'b', id:'mt', t:'chks', l:'遠端', items:[['aperit','骨盆外腹膜轉移'],['dist','遠端轉移 <small>肺、肝、骨、腎血管以上或鼠蹊淋巴結</small>']], show:enS}
+  ],
+  calc: enCalc,
+  folds: [
+    ['MRI 上怎麼判斷侵犯', '內膜癌分期', [
+      ['腫瘤的樣子', 'T2 中等訊號（比正常內膜暗、比肌層亮）、DWI 高訊號且 ADC 低、顯影比肌層弱；注射後 90–120 秒和肌層的對比最大。'],
+      ['肌層侵犯', '在垂直宮腔的斜軸位上，量腫瘤最深處占肌層厚度的比例。早期相（30–60 秒）內膜下的顯影帶完整，可以排除淺層侵犯。'],
+      ['子宮頸基質', 'T2 低訊號的基質被腫瘤中斷；延遲相（4–5 分鐘）基質的正常顯影消失。只有腫瘤突入子宮頸管、基質完整，不算侵犯。'],
+      ['漿膜', '子宮外緣的 T2 低訊號線中斷、外緣不規則，或外層肌層的顯影環消失。'],
+      ['膀胱與直腸', '要看到黏膜層的腫瘤結節才算 IVA；只有肌層受侵犯或泡狀水腫 (bullous edema) 不算黏膜侵犯。'],
+      ['腹膜', '>10 mm 的腹膜病灶 MRI 的敏感度約 90%–95%；5–10 mm 的病灶 MRI 比 CT 好。']]],
+    ['FIGO 2009 與 2023 的差別', '和影像有關的', [
+      ['I 期', '2009 只分 IA（<50%）與 IB（≥50%）。2023 的非侵襲性型態分 IA1（侷限內膜）、IA2（<50%）、IB（≥50%）；侵襲性型態侷限內膜是 IC，有肌層侵犯就是 IIC。'],
+      ['II 期', '2009 是子宮頸基質侵犯。2023 的 IIA 是基質侵犯、IIB 是大量 LVSI、IIC 是侵襲性型態合併肌層侵犯。'],
+      ['III 期', '2023 把附件（IIIA1）與漿膜（IIIA2）分開，陰道或子宮旁組織是 IIIB1，骨盆腹膜是 IIIB2（舊版屬 IV 期）；淋巴結依微轉移與巨轉移再細分。'],
+      ['IV 期', '2023 的 IVA 是膀胱或腸黏膜，IVB 是骨盆外的腹膜轉移，IVC 是遠端轉移，包含腎血管以上的淋巴結。'],
+      ['骨盆的界線', 'FIGO 2023 用兩側髂前上棘的連線，當作骨盆內外腹膜轉移的分界。']]],
+    ['內膜增厚的鑑別', 'CT／MRI', [
+      ['生理性', '停經前的分泌期可以到 16 mm；CT 上內膜是比肌層低密度的帶狀構造，不要當成積液。'],
+      ['息肉', '局部增厚，MRI 可見 T2 低訊號的纖維軸心與小囊，顯影比內膜癌明顯。'],
+      ['增生與內膜癌', '影像上無法區分增生與早期內膜癌，要靠組織診斷。ADC 低、junctional zone 中斷偏向癌。'],
+      ['Tamoxifen', '常見內膜增厚合併內膜下的小囊，息肉、增生與癌的機會都增加；厚度的門檻不適用。'],
+      ['宮腔積液', '停經後少量單純積液常見於子宮頸狹窄；量厚度時不要把積液算進去。積液裡有實質成分要當成病灶。']]]
+  ],
+  foot: [
+    'SOGC 451：Wolfman W, et al. J Obstet Gynaecol Can 2024;46:102591。全文沒有取得，條文來自摘要與搜尋結果裡的原文片段；關於 tamoxifen 與荷爾蒙治療的條文沒有讀到，所以沒有做進判斷。',
+    'CT 的厚度：Franconeri A, et al. J Comput Assist Tomogr 2019;43:136–142；Kang SK, et al. Clin Radiol 2014;69:1123–1128；AJR Am J Roentgenol 2008;191:664–669。都是小型回溯研究，只讀了摘要。「CT 8–10 mm 先做超音波」與停經前「>16 mm 複查」是依這些研究做的安排，不是指引條文。',
+    '停經後出血的 ≥5 mm 取樣門檻取自 Causa Andrieu P, et al. Magn Reson Med Sci 2025 的綜論；ACOG 用的是 ≤4 mm，原文沒有讀。停經前異常出血的處理沒有收錄指引條文。',
+    'ESUR：Nougaret S, et al. Eur Radiol 2019;29:792–805。只讀到摘要與重點，全文沒有取得；掃描流程與判讀標準取自引用它的兩篇綜論（Magn Reson Med Sci 2025；Cancers 2024;16:1869）與一篇期刊的轉載表格。ESUR 另有對應 FIGO 2023 的更新版，沒有取得。',
+    'JSGO 2023（J Gynecol Oncol 2025;36:e119）與 FIGO Cancer Report 2025 依全文整理；FIGO 2023 分期依 Berek JS, et al. Int J Gynecol Obstet 2023;162:383–394。',
+    '沒有收錄：ESGO–ESTRO–ESP 2025 的術前影像建議（沒有讀到）、NCCN、ACR Appropriateness Criteria、ACOG。沒有查台灣本地的指引。',
+    '影像期別只是術前估計，正式期別要等手術病理、LVSI 與分子分型。「MRI 上怎麼判斷侵犯」與「內膜增厚的鑑別」取自綜論與一般影像學常識。',
+    '本工具用來輔助判讀，診斷與處置仍以臨床判斷與多專科團隊討論為準。'
+  ]
+};
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, {enInc, enStage, enCalc, APP_ENDO, num});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_ENDO;
+</script>
+
+<script>
+/* ---------- 判讀工具畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const LINKS = {"lirads": ["../lirads/", ""], "panc": ["../pancreas/", ""], "endo": ["../endometrium/", ""]};
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>'+esc(r.dir.sub)+'</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(r.en)+'</p></article>';
+  if(r.link) h+='<a class="card lk" href="'+LINKS[r.link][0]+'"'+LINKS[r.link][1]+'><b>'+esc(P.link.t)+' ›</b><span>'+esc(P.link.d)+'</span></a>';
+  $('results').innerHTML=h;
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')+'（'+r.main.sub+'）'];
+  r.main.rows.forEach(x=>L.push(x[0]+'：'+(Array.isArray(x[1])?x[1].join('；'):x[1])));
+  L.push('下一步：'+r.dir.long);
+  r.dir.alerts.forEach(a=>L.push('提醒：'+a));
+  L.push('English: '+r.en);
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+  else if(b.id==='copyEnBtn') copy(P.calc(state).en, '已複製英文摘要');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

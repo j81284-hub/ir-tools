@@ -1,0 +1,25 @@
+{
+ "name": "子宮內膜 CT／MRI 判讀",
+ "short_name": "內膜判讀",
+ "description": "內膜癌 MRI 分期（FIGO 2009／2023 影像期別、ESUR 2019）與偶然發現的內膜增厚（SOGC 2024）",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#8c3a5e",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/endomri-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/endomri-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

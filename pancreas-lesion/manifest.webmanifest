@@ -1,0 +1,25 @@
+{
+ "name": "胰臟腫瘤 CT／MRI 判讀",
+ "short_name": "胰臟判讀",
+ "description": "胰臟囊性病灶：Kyoto 2024、European 2018 與 ACR 2017 的手術與追蹤建議",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#8a5a14",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/panclesion-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/panclesion-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

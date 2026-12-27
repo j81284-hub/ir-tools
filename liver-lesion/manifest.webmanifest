@@ -1,0 +1,25 @@
+{
+ "name": "不明肝腫瘤 CT／MRI 判讀",
+ "short_name": "肝腫瘤判讀",
+ "description": "偶然發現的肝臟病灶：ACR 2017 流程，ACG 2024 與 EASL 2016 對血管瘤、FNH、肝腺瘤、囊腫的建議",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#7a3b2e",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/liverlesion-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/liverlesion-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

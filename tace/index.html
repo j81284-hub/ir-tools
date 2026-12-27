@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TACE 規劃</title>
+<meta name="description" content="HCC 的 TACE 適合度與 cTACE、DEB-TACE 的劑量、器材、終點、排程與追蹤，依台灣三份共識整理。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tace-180.png">
+<link rel="icon" href="../icons/tace-192.png">
+<meta name="theme-color" content="#1f5f8b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>TACE 規劃</h1>
+  <p>HCC 的 TACE 適合度（TLCA 2025：up-to-7、up-to-11、影像型態）、cTACE 與 DEB-TACE 的劑量、器材、終點、排程與追蹤（台灣共識 2023、2018）、英文計畫摘要</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:1fr 1fr 1.15fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>判讀結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼說 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- TACE 規劃：適合度（TLCA 2025）、cTACE（台灣共識 2023）、DEB-TACE（台灣共識 2018）---------- */
+const TC_SRC = {
+  tlca: 'Lee IC, et al. Taiwan liver cancer association management consensus guidelines for intermediate-stage hepatocellular carcinoma. Clin Mol Hepatol 2025. doi:10.3350/cmh.2025.0724',
+  ct: 'Chang PY, et al. Multidisciplinary Taiwan consensus for the use of conventional TACE in hepatocellular carcinoma treatment. Front Oncol 2023;13:1186674',
+  deb: 'Chang PY, et al. Multidisciplinary Taiwan Consensus Recommendations for the Use of DEBDOX-TACE in Hepatocellular Carcinoma Treatment. Liver Cancer 2018;7:312–322',
+  klca: 'Cho Y, et al. Transarterial chemoembolization for hepatocellular carcinoma: 2023 Expert consensus-based practical recommendations of the Korean Liver Cancer Association. Clin Mol Hepatol 2023;29:521–541'
+};
+const TC_BRAND = {dc:['DC Bead', 'DC Bead'], hepa:['HepaSphere', 'HepaSphere'], life:['LifePearl', 'LifePearl'], tandem:['Tandem', 'Tandem'], other:['其他牌子', 'drug-eluting microspheres']};
+const TC_PAT = {enc:['有包膜的結節型', 'encapsulated nodular', '58%'], ext:['結節型合併結節外生長', 'nodular with extranodular growth', '45.8%'], conf:['融合多結節型', 'confluent multinodular', '29%'], inf:['浸潤型', 'infiltrative', '19.5%']};
+const TC_FIT = {ok:'適合', rel:'相對不適合', no:'不建議', need:'先填腫瘤'};
+const tcR = (x, d) => String(Math.round(x * Math.pow(10, d)) / Math.pow(10, d));
+
+/* 腫瘤負荷：最大徑（cm）＋顆數；Milan */
+function tcBurden(s){
+  const mx = num(s.nmax), n = num(s.nnum);
+  if (mx === null || n === null || mx <= 0 || n < 1) return null;
+  const sum = mx + n;
+  return {mx, n, sum, cat: sum <= 7 ? 'in7' : sum <= 11 ? 'mid' : 'out', milan: (n === 1 && mx <= 5) || (n <= 3 && mx <= 3)};
+}
+/* ALBI：0.66 × log10(bilirubin µmol/L) − 0.085 × albumin g/L */
+function tcAlbi(s){
+  const b = num(s.bil), a = num(s.alb);
+  if (b === null || a === null || b <= 0 || a <= 0) return null;
+  const sc = 0.66 * Math.log10(b * 17.1) - 0.085 * a * 10;
+  return {score: sc, grade: sc <= -2.60 ? 1 : sc <= -1.39 ? 2 : 3};
+}
+/* 體表面積（Mosteller） */
+function tcBsa(s){
+  const h = num(s.ht), w = num(s.wt);
+  return (h === null || w === null || h <= 0 || w <= 0) ? null : Math.sqrt(h * w / 3600);
+}
+/* 適不適合做 TACE */
+function tcFit(s){
+  const B = tcBurden(s), no = [], rel = [], note = [];
+  if (s.prior === 'ref') no.push('TACE 無效（refractory）：TLCA 建議改全身性治療，免疫治療優先，lenvatinib 或 sorafenib 為替代');
+  if (s.ehs) no.push('有肝外轉移：共識的適應症是沒有肝外轉移的不可切除 HCC，這時以全身性治療為主');
+  if (B && B.cat === 'out') no.push('腫瘤負荷超過 up-to-11（最大徑 ' + tcR(B.mx, 1) + ' cm ＋ ' + B.n + ' 顆 = ' + tcR(B.sum, 1) + '）：TLCA 強烈不建議 TACE，反應差、肝功能惡化風險高，先做全身性治療');
+  if (s.pattern === 'conf' || s.pattern === 'inf') no.push(TC_PAT[s.pattern][0] + '（' + TC_PAT[s.pattern][1] + '）：TACE 後 ORR 只有 ' + TC_PAT[s.pattern][2] + '，TLCA 視為不適合 TACE');
+  if (s.dissem) no.push('肝內多發散布的小結節：cTACE 共識列為不適合，先做全身性治療或其他局部治療');
+  if (s.pv === 'vp4') no.push('Vp4（門脈主幹）：兩份技術共識都列為相對禁忌，改考慮 Y90、HAIC 或全身性治療');
+  if (s.cp === 'c') no.push('Child-Pugh C：兩份技術共識都以 Child-Pugh A 為主，只有 B 可考慮超選擇栓塞');
+  if (s.ecog === 'gt2') no.push('ECOG >2：DEB 共識列為停止治療的條件');
+  if (B && B.cat === 'mid') rel.push('腫瘤負荷介於 up-to-7 與 up-to-11 之間（' + tcR(B.sum, 1) + '）：TLCA 認為相對不適合單做 TACE');
+  if (s.cp === 'b89') rel.push('Child-Pugh B 8–9 分：cTACE 共識只提到 B 7 分可考慮超選擇栓塞');
+  if (s.pv === 'vp3') rel.push('Vp3（門脈一級分支）：兩份技術共識都建議合併放射治療');
+  if (s.cp === 'b7') note.push('Child-Pugh B 7 分：只考慮超選擇栓塞');
+  if (s.pv === 'vp12') note.push('Vp1–2 仍可做 TACE；同時考慮 Y90、HAIC 與全身性治療');
+  if (s.curative) note.push('TACE 的對象是無法手術、移植或消融的病人；早期病灶只在 RFA 不適合時選擇性使用');
+  const lv = no.length ? 'no' : rel.length ? 'rel' : B ? 'ok' : 'need';
+  return {lv, no, rel, note, B};
+}
+/* cTACE 計畫 */
+function tcPlanCt(s, F){
+  const bsa = tcBsa(s), sup = s.sel === 'super', weak = s.cp !== 'a';
+  const rows = [];
+  rows.push(['化療藥', ['Doxorubicin 或 epirubicin 單一藥物，單次 10–50 mg/m²，依腫瘤大小調整' + (bsa ? '；體表面積 ' + tcR(bsa, 2) + ' m²，約 ' + Math.round(10 * bsa) + '–' + Math.round(50 * bsa) + ' mg' : '；填身高體重可以換算'), '合併用藥（如 doxorubicin 50 mg 加 mitomycin C 10 mg）專家沒有共識']]);
+  rows.push(['乳劑', ['Water-in-oil：藥水的體積比 Lipiodol 少，藥與 Lipiodol 約 1:2，依腫瘤的血流與大小調整', '三通接頭來回推至少 20 次，第一推由藥推向 Lipiodol', '用 polycarbonate 或玻璃針筒，三通最好用金屬的', '注射前才配；中途放久了，再用三通推勻一次']]);
+  rows.push(['栓塞物', s.shunt ? ['有動門脈或動靜脈分流：改用較大的顆粒（300–1000 μm）'] : ['Gelfoam 或校準微球（100–300 μm），由術者決定', 'Gelfoam 用切的，顆粒比打碎的均勻；1–2 週會再通，保留下次治療的路', '微球選可吸收的；太小容易經分流跑掉或傷到膽管，太大會堵在近端']]);
+  rows.push(['導管', sup ? ['Microcatheter 進到節段或亞節段動脈，找齊所有 feeder；橫膈下的病灶常由 phrenic artery 供應', '導管旁要留前向血流，避免逆流到非目標血管', 'CBCT 找 feeder；打完再做一次 CBCT 或攝影，確認 Lipiodol 填滿、feeder 阻斷']
+    : ['腫瘤很大、多發或雙葉時才用葉動脈：導管放在左或右肝動脈，涵蓋最多的 feeder，避開供應肝外器官的分支', '導管旁要留前向血流，避免逆流', '打完做 CBCT 或攝影確認 Lipiodol 的分布']]);
+  rows.push(['終點', (sup ? ['Lipiodol：打到栓塞區的門脈分支顯影就停', 'Gelfoam：打到 feeder 完全阻斷', '導管留在亞節段動脈時，可以做到導管尖端完全停流']
+    : ['停在 sub-stasis（SACE II–III），不要做到完全停流', '「Tree-in-winter」：末梢的 feeder 阻斷，葉與節段動脈保留血流', '完全停流（SACE IV）只在膽紅素正常、不太會再從同一條動脈治療時較能接受'])
+    .concat(weak ? ['Child-Pugh B：栓塞後肝衰竭的風險較高，寧可停在 sub-stasis'] : [])]);
+  rows.push(['排程', ['依反應 on-demand，一年最多 3–4 次', '至少做 2 次才判定無效'].concat(s.bilobar ? ['雙葉都要治療時，兩次之間可以加做影像'] : [])]);
+  rows.push(['追蹤', ['治療後 8–10 週：動態 CT 或 MRI 加 AFP（影像不確定時可看 PIVKA-II）', '用 mRECIST；不顯影與 Lipiodol 沉積的區域都算壞死', 'Lipiodol 遮住、看不清殘存腫瘤時改用 MRI', '沒有殘存腫瘤：每 3 個月追蹤']]);
+  rows.push(['術後', ['栓塞後症候群（發燒、腹痛、白血球與肝指數上升）發生率 60%–80%，3–4 天內自行緩解，不算併發症', '止痛、止吐、胃黏膜保護與預防性抗生素依院內常規；抗生素沒有確實的證據，常用 3–7 天、涵蓋革蘭氏陰性腸道菌', '嚴重併發症（肝梗塞、biloma、膽囊炎、腸胃道潰瘍或出血、血管剝離）各 <1%；肝衰竭 2.3%、30 天內死亡 2%–4%']]);
+  return {h:'cTACE 計畫', sub:'台灣共識 2023', big:'', rows};
+}
+/* DEB-TACE 計畫：台灣共識的數字是 DC Bead 的；其他牌子另加提醒 */
+function tcBeadSize(s, B){
+  const br = s.brand, small = B && B.mx < 3, L = [];
+  if (br === 'dc') {
+    if (s.shunt) return ['有明顯的動門脈或動靜脈分流：先用 Gelfoam 栓掉分流，再考慮 DEB', '就算攝影確認分流已阻斷，仍選 100–300 μm 以上，不用更小的顆粒（避免肝與肺的傷害）'];
+    if (small) return ['腫瘤 <3 cm：70–150 μm（DC Bead M1）', '沒有 M1 時用 100–300 μm', 'KLCA 提醒：≤3 cm 的 HCC，100–300 μm 的 DEB 完全反應率不如 cTACE，feeder 太細、顆粒進不去'];
+    return ['100–300 μm 為基準：進得了腫瘤，又能保留正常的肝動脈', '很大的腫瘤：100–300 與 300–500 μm 各一瓶併用（共識沒有訂大小的數字）', '顆粒太大會堵在近端動脈，之後就不好再做'];
+  }
+  if (br === 'hepa') L.push('HepaSphere 標示的是乾燥時的大小，吸水後直徑約脹成四倍', '30–60 μm（乾）吸水載藥後約 145–213 μm，大致相當於載藥後的 DC Bead 100–300 μm', '50–100 μm（乾）約 200–400 μm；150–200 μm（乾）約 600–800 μm');
+  else if (br === 'life') L.push('台灣共識沒有 LifePearl 的大小建議；TLCA 2025 與體外研究提到的是 200 μm 規格', '載藥後直徑約縮 24%（DC Bead 約 20%），實際栓到的血管會比標示的更遠端');
+  else if (br === 'tandem') L.push('Tandem 的規格是 40、75、100 μm，都比 DC Bead 100–300 μm 小', '載藥後只縮約 9%，大小比較固定', '≤150 μm 的顆粒：KLCA 認為療效與安全性還需要更多研究');
+  else L.push('台灣共識的大小建議只適用 DC Bead；其他牌子先確認標示的是乾燥還是含水、載藥前還是載藥後的大小');
+  L.push(s.shunt ? '有明顯分流：先用大顆粒或 Gelfoam 栓掉分流，不要用小顆粒（可能傷到肝與肺）'
+    : small ? '腫瘤 <3 cm：feeder 平均約 200 μm，要夠小的顆粒才進得去；KLCA 提醒 100–300 μm 的 DEB 在 ≤3 cm 的完全反應率不如 cTACE'
+    : '原則相同：依腫瘤大小與 feeder 的粗細選；≥3 cm 的腫瘤 feeder 多半 >300 μm，載藥後 100–300 μm 左右的顆粒最適合');
+  return L;
+}
+function tcPlanDeb(s, F){
+  const B = F.B, sup = s.sel === 'super', rows = [], br = s.brand, dc = br === 'dc', nm = TC_BRAND[br][0];
+  const dose = !B ? 'Milan 以內最多 75 mg（1 瓶），超過 Milan 最多 150 mg（2 瓶）；填腫瘤大小與顆數後會判斷'
+    : B.milan ? 'Milan 以內：最多 75 mg' + (dc ? '，載在 1 瓶 DC Bead' : '') : '超過 Milan：最多 150 mg' + (dc ? '，載在 2 瓶 DC Bead' : '');
+  rows.push(['Doxorubicin', [dose, '劑量依病情個別調整；' + (dc ? '每瓶（2 mL）載 50–75 mg，' : '') + '單次上限 150 mg', '韓國 KLCA 2023 把單次上限訂在 100 mg：劑量和反應沒有關係，併發症卻集中在 100–150 mg']
+    .concat(dc ? [] : ['台灣共識的瓶數與每瓶劑量是照 DC Bead 訂的；' + nm + ' 每瓶能載多少，照它的仿單' + (br === 'tandem' ? '（最大載藥量 50 mg/mL）' : '')])]);
+  rows.push(['顆粒大小', tcBeadSize(s, B)]);
+  rows.push(['載藥', dc ? ['藥局最早可在前一天載藥；載藥需 30 分鐘到 2 小時，顆粒越小越快', '75 mg 載到 98% 的時間：100–300 μm 60 分鐘、300–500 μm 90 分鐘、500–700 μm 120 分鐘']
+    : ['載藥時間與方式照 ' + nm + ' 的仿單；體外研究裡四種微球都能在 1 小時內載到 99% 以上'].concat(br === 'hepa' ? ['HepaSphere 出廠是乾的，文獻描述為兩階段載藥：先吸水膨脹，再載藥'] : [])]);
+  rows.push(['配製與注射', [dc ? '每瓶加 10–20 mL 非離子顯影劑（每 mL bead 配 5–10 mL）' : '稀釋方式照仿單；台灣共識對 DC Bead 的建議是每瓶加 10–20 mL 非離子顯影劑', 'KLCA 2023 建議稀釋到 30–50 mL（顯影劑加生理食鹽水）：打得久一點，但不容易結塊堵在近端', '慢而穩地打，速度依目標血管的血流決定',
+    (br === 'dc' || br === 'hepa') ? '體外研究裡 ' + nm + ' 的懸浮時間約 3 分鐘，沉得快，要常轉動針筒或用三通保持懸浮' : br === 'life' ? '體外研究裡 LifePearl 的懸浮時間約 6 分鐘；仍要不時轉動針筒' : br === 'tandem' ? '體外研究裡 Tandem 的懸浮時間約 8 分鐘；仍要不時轉動針筒' : '不時轉動針筒，或用三通保持 bead 懸浮']
+    .concat(br === 'hepa' ? ['HepaSphere 在生理食鹽水或非離子顯影劑裡會膨脹，稀釋液會影響最後的大小'] : [])]);
+  rows.push(['導管', sup ? ['先做肝動脈與上腸繫膜動脈攝影，確認解剖、feeder 與分流', 'Microcatheter 超選擇到 feeder，找齊所有供應腫瘤的血管；不要卡太緊，以免沿導管逆流', 'DEB 在透視下看不到：每次都先找出 cystic artery、accessory left gastric artery、falciform artery 等非肝臟分支，再決定注射點', 'CBCT 找 feeder；打完再做一次 CBCT，確認腫瘤填滿、feeder 阻斷']
+    : ['腫瘤較大才用葉動脈：導管盡量選擇性地放在左或右肝動脈，越過 cystic artery 等肝外分支的開口', '越不過去時，先用 coil 或 Gelfoam 保護這些分支', 'DEB 在透視下看不到，全程看著顯影劑前向流動；打完做 CBCT 確認分布', '非選擇性的注射和膽道損傷有關（KLCA 2023）']]);
+  rows.push(['終點', ['Stasis（腫瘤染色消失）或 near-stasis（feeder 內的顯影劑 2–5 個心跳不前進）就停', '確認時導管的位置要能看到正常肝的動脈血流仍在；注射速率不高於診斷攝影', '不要做到完全阻斷：肝毒性增加，也可能促進血管新生；到終點後不可再打，避免逆流']
+    .concat(sup ? ['KLCA：小腫瘤、能超選擇到 feeder 時，可以做到完全停流'] : [])]);
+  rows.push(['藥打完還沒到終點', ['三選一：加打未載藥的 bead 到 near-stasis', '改打 Gelfoam 到腫瘤染色消失', '不追加，安排影像後再做一次'].concat(s.lake ? ['看到 vascular lake：打完 DEB 後補 Gelfoam，達到完全栓塞（專家一致同意）', 'KLCA：連續攝影發現 vascular lake 變大，代表破裂風險高，一定要栓掉（大顆粒 Gelfoam 或 cyanoacrylate）'] : ['腫瘤血流極多、單靠 DEB 停不下來：可加未載藥的 bead 與 Gelfoam，只限有經驗的術者，小心過度栓塞傷到膽道與血管'])]);
+  rows.push(['排程', (s.bilobar || s.bulky) ? [(s.bulky && !s.bilobar ? '單葉但腫瘤巨大：比照雙葉，' : '雙葉且腫瘤大：') + '分兩次做，間隔 4 週，肝指數回到基準再做第二次', '雙葉也可以一次做完，劑量依兩邊的腫瘤量分配', '腫瘤已取代大部分的肝：要另外考慮其他治療', '有嚴重併發症時延後下一次']
+    : ['沒有 CR：4–8 週後再做，先確認肝指數回到基準', '至少做 2 次仍沒有 objective response 就停，改用其他治療', '只要病人狀況允許、腫瘤有控制，沒有次數上限']]);
+  rows.push(['追蹤', ['治療後 4–6 週：動態 CT 或 MRI，用 mRECIST', '沒有殘存腫瘤：每 3 個月追蹤', '別處長出新病灶算進展，但不是再做 DEB 的禁忌', '肝功能持續失代償或 ECOG >2 就停止']]);
+  if (!dc) rows.push(['品牌提醒', ['台灣 DEB 共識與主要的隨機試驗都是用 DC Bead 做的；' + nm + (br === 'other' ? '' : ' 的資料') + '多半是單臂或回溯研究', '品牌之間沒有隨機對照試驗，沒有證據顯示哪個牌子的存活或反應比較好', '細節看參考的「微球品牌怎麼選」']]);
+  return {h:'DEB-TACE 計畫', sub: dc ? '台灣共識 2018，DC Bead' : br === 'other' ? '台灣共識 2018（DC Bead），其他牌子照仿單' : '台灣共識 2018（DC Bead）加上 ' + nm + ' 的調整', big:'', rows};
+}
+
+/* 各品牌的微球大小對照表（DC Bead 一欄是台灣共識；其他是依載藥後大小對照） */
+function tcBeadTable(s){
+  return {tbl:true, h:'各品牌的微球大小怎麼選', sub:'標示規格，單位 μm', hi:{dc:1, hepa:2, life:3, tandem:4, other:-1}[s.brand],
+    head:['', 'DC Bead', 'HepaSphere', 'LifePearl', 'Tandem'],
+    body:[
+      ['規格', ['70–150', '100–300', '300–500', '500–700'], ['乾燥時', '30–60', '50–100', '100–150', '150–200'], ['100', '200', '400'], ['40', '75', '100']],
+      ['載藥後', '縮約 20%', ['會脹大', '30–60 變', '145–213', '50–100 變', '200–400'], '縮約 24%', '縮約 9%'],
+      [['腫瘤', '<3 cm'], '70–150；沒有就用 100–300', '30–60', '100', '75 或 100'],
+      [['3 cm', '以上'], '100–300', '30–60', '200；或先 100、沒停再加 200', '100，偏小'],
+      [['很大的', '腫瘤'], ['100–300', '加 300–500'], ['30–60', '加 50–100'], '200 加 400', '沒有大規格'],
+      [['有明顯', '分流'], ['先 Gelfoam', '100–300 以上'], ['先 Gelfoam', '30–60 或', '50–100'], ['先 Gelfoam', '200 以上'], '都是小顆粒，避免'],
+      ['依據', '台灣共識 2018', '依含水後的大小對照', '依大小對照，加一個單臂研究', '依大小對照']
+    ],
+    note:'只有 DC Bead 一欄是共識的建議。其他三欄是依載藥後的實際大小，對照 DC Bead 的建議排出來的，不是指引建議，也沒有比較試驗；實際規格請再對照仿單與院內品項。縮小的幅度來自體外研究。Tandem 40 μm 沒有對應的共識建議，這裡不列。'};
+}
+function tcCalc(s){
+  const F = tcFit(s), B = F.B, A = tcAlbi(s), deb = s.tech === 'deb', sup = s.sel === 'super';
+  const cpT = {a:'Child-Pugh A', b7:'Child-Pugh B 7 分', b89:'Child-Pugh B 8–9 分', c:'Child-Pugh C'}[s.cp];
+  const pvT = {vp0:'沒有門脈腫瘤栓塞', vp12:'Vp1–2', vp3:'Vp3', vp4:'Vp4'}[s.pv];
+  const burT = !B ? '請填最大徑與顆數' : '最大徑 ' + tcR(B.mx, 1) + ' cm ＋ ' + B.n + ' 顆 = ' + tcR(B.sum, 1) + '：' + {in7:'up-to-7 以內（低）', mid:'up-to-7 與 up-to-11 之間（中）', out:'超過 up-to-11（高）'}[B.cat] + '；' + (B.milan ? 'Milan 以內' : '超過 Milan');
+  const why = F.no.concat(F.rel);
+  const main = {title:'適不適合做 TACE', sub:'TLCA 2025 與兩份技術共識', big:TC_FIT[F.lv], rows:[
+    ['腫瘤負荷', burT],
+    ['影像型態', TC_PAT[s.pattern][0] + ' ' + TC_PAT[s.pattern][1] + '：TACE 後 ORR ' + TC_PAT[s.pattern][2]],
+    ['肝功能', cpT + (A ? '；ALBI ' + tcR(A.score, 2) + '（grade ' + A.grade + '）' : '；填膽紅素與白蛋白可算 ALBI')],
+    ['門脈', pvT]
+  ].concat(why.length ? [['不適合的理由', why]] : []).concat(F.note.length ? [['注意', F.note]] : [])};
+
+  const pick = [];
+  if (s.prior === 'ref' && !deb) pick.push('DEB 共識：cTACE 無效後，DEB-TACE 可以當補救的栓塞方式');
+  if (s.cp === 'b7' || s.cp === 'b89') pick.push('Child-Pugh B：DEB 共識引用的研究裡，DEB 的肝毒性較低、反應率較高');
+  if (B && (B.mx > 5 || B.n > 1)) pick.push('>5 cm 或多發的病灶：DEB 共識引用的亞洲病例對照研究裡，DEB 的反應比 cTACE 好');
+  if (s.shunt) pick.push('有分流：小顆粒 DEB 有肺部併發症的風險，先用 Gelfoam 處理分流');
+  const cmp = {h:'cTACE 還是 DEB-TACE', sub:'共識怎麼說', big:'', rows:[
+    ['療效', 'TLCA 2025：兩者療效相當，DEB-TACE 可以減輕 cTACE 的不良反應；6 個 RCT 的統合分析裡，療效與重大併發症都沒有差別'],
+    ['cTACE', 'Lipiodol 不透 X 光，可以即時看到藥的分布；Gelfoam 1–2 週再通，保留之後再做的路'],
+    ['DEB-TACE', '藥物持續釋放、永久栓塞，全身的藥物暴露較低；顆粒越小越要注意肺栓塞、腫瘤破裂與膽道損傷']
+  ].concat(pick.length ? [['這位病人', pick]] : [])};
+  const plan = deb ? tcPlanDeb(s, F) : tcPlanCt(s, F);
+
+  const alerts = [];
+  if (F.lv === 'ok' || F.lv === 'rel') alerts.push('合併全身性治療：TLCA 2025 認為可以改善 PFS，但 2026 年公布的 EMERALD-1 與 LEAP-012 最終分析，OS 都沒有比單做 TACE 好，毒性也較高，目前不算常規。細節看參考的「搭配全身性治療」。');
+  if (B && B.cat === 'mid') alerts.push('超過 up-to-7 的病人，先用 lenvatinib 再做選擇性 TACE 的回溯研究裡，OS 37.9 個月對 21.3 個月；這是單一研究，還需要前瞻性試驗證實。');
+  if (s.pv === 'vp3') alerts.push('Vp3 的 TACE 要合併放射治療，並同時評估 Y90、HAIC 與全身性治療。');
+  if (s.hbv) alerts.push('B 肝帶原：TACE 後可能 HBV 再活化，要追蹤病毒量；nucleoside analogue 可以預防，並減少肝功能惡化。');
+  if (s.prior === 'resp') alerts.push('再做之前先確認上次有 objective response：沒有反應還重複做，存活和不治療沒有差別，反而傷肝功能。');
+  if (deb && s.shunt) alerts.push('分流沒有處理前不要打 DEB。');
+  if (!sup && s.cp !== 'a') alerts.push('Child-Pugh B 只建議超選擇栓塞，不建議用葉動脈。');
+  const short = F.lv === 'need' ? '先填腫瘤' : F.lv === 'ok' ? (deb ? '排 DEB-TACE' : '排 cTACE')
+    : (s.prior === 'ref' || s.ehs || (B && B.cat === 'out') || s.pattern === 'conf' || s.pattern === 'inf' || s.dissem) ? '全身性治療' : (F.lv === 'rel' && F.rel.length === 1 && s.pv === 'vp3') ? '合併放療' : '團隊討論';
+  const long = F.lv === 'need' ? '請先填腫瘤的最大徑與顆數，才能判斷腫瘤負荷。下面的計畫可以先看。'
+    : F.lv === 'ok' ? '條件適合，可以安排' + (deb ? ' DEB-TACE' : ' cTACE') + '，' + (sup ? '用超選擇的方式' : '用葉動脈的方式') + '。細節看下面的計畫。'
+    : (F.lv === 'no' ? '依共識不建議做 TACE：' : '相對不適合單做 TACE：') + why.join('；') + '。' + (short === '全身性治療' ? '先和腫瘤內科討論全身性治療。' : '由多專科團隊決定；真的要做，計畫如下。');
+  const dir = {short, long, alerts, sub:'依 TLCA 2025 的適合度判斷'};
+  const tiles = [['適合度', TC_FIT[F.lv]], ['最大徑＋顆數', B ? {in7:'7 以內', mid:'7–11', out:'超過 11'}[B.cat] : '—'], ['下一步', short]];
+
+  const tum = B ? 'HCC, largest ' + tcR(B.mx, 1) + ' cm, ' + B.n + (B.n === 1 ? ' nodule' : ' nodules') + ' (' + {in7:'within up-to-7', mid:'beyond up-to-7, within up-to-11', out:'beyond up-to-11'}[B.cat] + '), ' : 'HCC, ';
+  const liv = cpT.replace(' 分', '').replace('Child-Pugh B 7', 'Child-Pugh B7').replace('Child-Pugh B 8–9', 'Child-Pugh B8–9');
+  let en;
+  if (F.lv === 'no') en = tum + liv + '. TACE is not recommended by the Taiwan consensus criteria; ' + (short === '全身性治療' ? 'systemic therapy should be discussed.' : 'multidisciplinary discussion is suggested.');
+  else {
+    const bead = s.shunt ? '100–300 µm or larger' : (B && B.mx < 3) ? '70–150 µm' : '100–300 µm';
+    const debEn = s.brand === 'dc' ? bead + ' DC Bead loaded with doxorubicin (up to ' + (B && B.milan ? '75 mg in 1 vial' : '150 mg in 2 vials') + ')' : TC_BRAND[s.brand][1] + ' loaded with doxorubicin (size and loading per instructions for use)';
+    en = tum + liv + '. Plan: ' + (sup ? 'superselective ' : 'lobar ') + (deb
+      ? 'DEB-TACE with ' + debEn + '; endpoint near-stasis; follow-up dynamic CT/MRI in 4–6 weeks.'
+      : 'conventional TACE with anthracycline–Lipiodol emulsion followed by ' + (s.shunt ? 'larger embolic particles' : 'gelatin sponge') + '; endpoint ' + (sup ? 'Lipiodol saturation with feeder occlusion' : 'sub-stasis (SACE II–III)') + '; follow-up dynamic CT/MRI in 8–10 weeks.');
+  }
+
+  const G = [];
+  G.push({id:'tlca', name:'TLCA 台灣肝癌醫學會：中期肝癌共識', year:'2025', head: F.lv === 'no' || F.lv === 'rel' ? '超過 up-to-11 或影像型態不佳的病人不適合 TACE，先做全身性治療' : '中期肝癌差異很大，依腫瘤負荷與肝功能個別決定', basis:'BCLC B 的治療選擇（8 條聲明）',
+    list:['中期（BCLC B）HCC 是異質性很高的一群，治療要依腫瘤負荷與肝臟儲備個別決定（同意 100%）', 'TACE 廣泛用於不可切除的中期 HCC，但不是每個人都適合，尤其是超過 up-to-11 或影像型態不佳者（100%，證據 B）', '不適合 TACE 的中期 HCC，以全身性治療為第一線（95%，證據 C）', '適合 TACE 的病人可以合併全身性治療，改善 PFS（100%，證據 B）', 'TACE 無效（至少 2 次失敗）：建議免疫治療為第一線，lenvatinib 或 sorafenib 為替代（100%，證據 B）', 'Y90 TARE 可以當 TACE 的替代治療（100%，證據 B）', 'DEB-TACE 與 cTACE 療效相當，但可以減輕 cTACE 的不良反應（100%，證據 B）', '以轉為根除性治療為目標：局部治療、全身性治療或合併治療後接根除性治療，追求無癌、停藥的狀態（100%，證據 B）'],
+    notes:['共識發表後，EMERALD-1 與 LEAP-012 的最終 OS 都沒有比單做 TACE 好（2026）；第 4 條的合併治療要保守解讀', '腫瘤負荷用 7–11 criteria 分低、中、高；超過 up-to-11 的人 TACE 後肝功能惡化的風險明顯較高', '影像型態的 ORR：有包膜結節型 58%、結節外生長型 45.8%、融合多結節型 29%、浸潤型 19.5%', '可再搭配 ALBI-TAE 等預後模型（本工具沒有收錄）'], src:TC_SRC.tlca});
+  G.push({id:'ct', name:'cTACE 台灣共識', year:'2023', head: deb ? 'cTACE：W/O 乳劑、超選擇、停在 sub-stasis、8–10 週追蹤' : (sup ? '超選擇時打到門脈分支顯影、feeder 阻斷' : '葉動脈時停在 sub-stasis（SACE II–III）'), basis:'cTACE 的病人選擇與技術（介入放射科專家小組）',
+    list:['不可切除、多發或大的 HCC，沒有血管侵犯或肝外轉移：cTACE 為第一線（證據 1，建議 A，同意 100%）', '治療前用多相位 CT 或 MRI，至少含未顯影、動脈期與門脈期；建議用晚期動脈期', '乳劑以 water-in-oil 為原則，比例依腫瘤大小與血流調整（證據 5，同意 88.4%）', 'Doxorubicin 或 epirubicin，單次 10–50 mg/m²（證據 1，建議 A）', '合併多種化療藥：沒有達成共識', 'Gelfoam 與不可吸收的校準微球都可以用，由術者判斷（同意 94.2%）', '盡量用 microcatheter 做節段或亞節段的超選擇；很大、多結節或雙葉的腫瘤可考慮葉動脈', '有設備時用 CT 或 CBCT 的立體重建找 feeder', '導管在亞節段動脈時做到導管尖端完全停流；Lipiodol 進入栓塞區的遠端門脈分支，Gelfoam 後 feeder 完全阻斷', '打完立刻做攝影或 CBCT 找殘存腫瘤', '選擇性較差時停在 sub-stasis（SACE II–III），保留葉與節段動脈的血流', 'On-demand，一年最多 3–4 次；至少做 2 次才放棄（同意 88.4%）', '治療後 8–10 週追蹤 AFP 與動態 CT 或 MRI；用 mRECIST；沒有殘存腫瘤者每 3 個月追蹤'],
+    notes:['不適合 cTACE：融合多結節型、巨大或浸潤型、分化差、肝內多發散布，以及超過 up-to-7（這一點 TLCA 2025 已改用 7–11）', 'Vp1–2 可做；Vp3 合併放療；Vp4 是較強的相對禁忌', 'Lipiodol 是 cTACE 的關鍵：既是載體，也是栓塞腫瘤微血管的栓塞物'], src:TC_SRC.ct});
+  G.push({id:'deb', name:'DEBDOX-TACE 台灣共識', year:'2018', head: deb ? 'DEB-TACE：' + (B ? (B.milan ? '最多 75 mg、1 瓶' : '最多 150 mg、2 瓶') : '每瓶 50–75 mg') + '，停在 near-stasis，4–6 週追蹤' : 'DEB-TACE：適應症同 cTACE，另可當 cTACE 無效後的補救', basis:'DC Bead 載 doxorubicin 的技術建議（跨專科專家）',
+    list:['病人選擇：同 cTACE，用於無法手術、移植或消融者（1b/A）；另可當 cTACE 無效後的補救', '腫瘤大小沒有上限，重點是栓塞後剩多少有功能的肝；Child-Pugh A 為主，B 可考慮超選擇', '治療前做 3 或 4 相位的 CT 或 MRI（1a/A）', '載藥：每瓶 2 mL 載 50–75 mg，單瓶上限 75 mg，單次上限 150 mg（1a/A）', '劑量：Milan 以內最多 75 mg，超過 Milan 最多 150 mg；雙葉且腫瘤大時分兩次、間隔 4 週（2b/B）', '顆粒：以 100–300 μm 為基準；<3 cm 用 70–150 μm；很大的腫瘤 100–300 與 300–500 μm 併用（2b/B）', '配製：每 mL bead 配 5–10 mL 非離子顯影劑（1a/A）', '導管：節段或亞節段用 microcatheter 超選擇；較大的腫瘤可用葉動脈，避開肝外分支（2b/B）', '注射要慢而穩（1a/A）', '終點：stasis 或 near-stasis（2–5 個心跳）（2b/B）', '治療後 4–6 週做動態 CT 或 MRI，用 mRECIST；沒有 CR 可在 4–8 週後再做（1a/A）', '至少 2 次仍沒有 objective response 就停止（1a/A）'],
+    notes:['藥打完沒到終點時可加未載藥的 bead 或 Gelfoam，這一點和 Lencioni 2012 的國際建議不同', '有 vascular lake 時，專家一致建議打完 DEB 後補 Gelfoam', '這份共識只談 DC Bead，由廠商（BTG）協助召集'], src:TC_SRC.deb});
+  G.push({id:'klca', name:'KLCA 韓國肝癌學會：TACE 實務建議', year:'2023', head:'DEB 的大小依腫瘤大小與 feeder 的粗細決定；單次 doxorubicin 上限 100 mg', basis:'DEB-TACE 的 6 條建議（用來補台灣共識沒有談到的部分）',
+    list:['DEB-TACE 的存活和 cTACE 相近，但栓塞後症候群較輕、住院較短', '≤3 cm 的小 HCC，DEB-TACE 的完全反應率比 cTACE 低', 'DEB 的大小要依腫瘤大小與 feeder 的直徑決定', '單次 DEB-TACE 的 doxorubicin 上限是 100 mg', '盡量做超選擇的 DEB-TACE，療效與安全性都比較好', '一般以 near-stasis 為終點；能超選擇到 feeder 時可以做到完全停流'],
+    notes:['100–300 μm 的結果與併發症率比 300–500、500–700 μm 好；≤150 μm 還需要更多研究', 'HCC ≥3 cm 的 feeder 多半 >300 μm；≤2 cm 的 feeder 平均約 200 μm', '膽道損傷主要和非選擇性注射有關；超選擇時肝毒性與膽道損傷和 cTACE 差不多', '栓塞後症候群較輕、住院較短，對體能差或高齡的病人可能有利', '2023 年當時韓國可用的是 DC Bead 與 HepaSphere'], src:TC_SRC.klca});
+  return {main, cards: deb ? [cmp, plan, tcBeadTable(s)] : [cmp, plan], dir, tiles, gl:G, en, link:null, F};
+}
+
+const tcDeb = s => s.tech === 'deb';
+const APP_TACE = {
+  name: 'TACE 規劃',
+  enNote: '治療計畫用',
+  secA: '病人與肝功能 <span class="hint">Patient</span>',
+  secB: '腫瘤 <span class="hint">Tumor</span>',
+  secC: '做法 <span class="hint">Technique</span>',
+  demoNote: '目前填的是範例（Child-Pugh A、最大 4 cm 共 2 顆、有包膜結節型，計畫做超選擇 DEB-TACE），可直接改，或按下方的「全部清空」。',
+  demo: {cp:'a', bil:'0.9', alb:'3.8', ht:'165', wt:'62', nmax:'4', nnum:'2', pattern:'enc', pv:'vp0', prior:'none', tech:'deb', sel:'super'},
+  fields: [
+    {sec:'a', k:'cp', t:'seg', wrap:true, l:'Child-Pugh', o:[['a','A'],['b7','B','7 分'],['b89','B','8–9 分'],['c','C']]},
+    {sec:'a', k:'ecog', t:'seg', l:'ECOG', o:[['ok','0–2'],['gt2','>2']]},
+    {sec:'a', k:'bil', t:'num', half:true, l:'膽紅素（mg/dL）', ph:'例如 0.9'},
+    {sec:'a', k:'alb', t:'num', half:true, l:'白蛋白（g/dL）', ph:'例如 3.8'},
+    {sec:'a', k:'ht', t:'num', half:true, l:'身高（cm）', ph:'例如 165', step:'1'},
+    {sec:'a', k:'wt', t:'num', half:true, l:'體重（kg）', ph:'例如 62', step:'1'},
+    {sec:'a', id:'cl', t:'chks', l:'其他', items:[['hbv','B 肝帶原'],['curative','還可以手術、移植或消融']]},
+    {sec:'b', k:'nmax', t:'num', half:true, l:'最大腫瘤（cm）', ph:'例如 4'},
+    {sec:'b', k:'nnum', t:'num', half:true, l:'腫瘤顆數', ph:'例如 2', step:'1'},
+    {sec:'b', k:'pattern', t:'sel', l:'影像型態', o:[['enc','有包膜的結節型 encapsulated nodular'],['ext','結節型合併結節外生長 extranodular growth'],['conf','融合多結節型 confluent multinodular'],['inf','浸潤型 infiltrative']]},
+    {sec:'b', k:'pv', t:'seg', wrap:true, l:'門脈腫瘤栓塞', o:[['vp0','沒有'],['vp12','Vp1–2','節段以下'],['vp3','Vp3','一級分支'],['vp4','Vp4','主幹']]},
+    {sec:'b', id:'tm', t:'chks', l:'其他', items:[['ehs','肝外轉移'],['dissem','肝內多發散布的小結節'],['bilobar','雙葉都有病灶'],['bulky','單一腫瘤巨大 <small>佔大部分的一葉</small>'],['shunt','明顯的動門脈或動靜脈分流']]},
+    {sec:'b', k:'prior', t:'seg', wrap:true, l:'之前的 TACE', o:[['none','第一次'],['resp','做過','有反應'],['ref','無效','做 ≥2 次']]},
+    {sec:'c', k:'tech', t:'seg', l:'這次要做', o:[['ct','cTACE','Lipiodol'],['deb','DEB-TACE','DC Bead']]},
+    {sec:'c', k:'brand', t:'sel', l:'微球品牌', o:[['dc','DC Bead（台灣共識的依據）'],['hepa','HepaSphere'],['life','LifePearl'],['tandem','Tandem'],['other','其他，或還沒決定']], show:tcDeb},
+    {sec:'c', k:'sel', t:'seg', l:'導管位置', o:[['super','超選擇','節段或亞節段'],['lobar','葉動脈']]},
+    {sec:'c', id:'ix', t:'chks', l:'術中', items:[['lake','看到 vascular lake <small>顯影劑積在腫瘤裡</small>']], show:tcDeb}
+  ],
+  calc: tcCalc,
+  folds: [
+    ['名詞與分級', '定義', [
+      ['Up-to-7、up-to-11', '最大腫瘤的直徑（cm）加上腫瘤顆數，≤7 是 up-to-7 以內，≤11 是 up-to-11 以內。台灣的 7–11 criteria 把中期肝癌分成低（≤7）、中（7–11）、高（>11）三組。'],
+      ['Milan criteria', '單顆 ≤5 cm，或最多 3 顆、每顆 ≤3 cm。DEB 共識用它來決定 doxorubicin 的劑量。'],
+      ['SACE 量表', 'I：血流與腫瘤染色都正常（栓塞不足）；II：血流減少、染色減少；III：血流減少、染色消失；IV：血流與染色都消失（過度栓塞）。II–III 是 sub-stasis。'],
+      ['門脈顯影分級（Miyayama）', 'Grade 0 沒有門脈顯影；grade 1 腫瘤旁的門脈顯影；grade 2 整個栓塞區或超出栓塞區的門脈明顯顯影。'],
+      ['Vp 分級', 'Vp0 到 Vp4，越大越靠近中央：Vp1 二級分支以遠、Vp2 二級分支、Vp3 一級分支、Vp4 主幹或對側。共識把 Vp1 稱為亞節段、Vp2 稱為節段。'],
+      ['ALBI', '0.66 × log10（膽紅素 µmol/L）− 0.085 ×（白蛋白 g/L）。Grade 1 ≤ −2.60，grade 2 介於 −2.60 與 −1.39，grade 3 > −1.39。'],
+      ['Lipiodol 的命名', 'Lp-TACE：Lipiodol 加化療藥加栓塞物；−Lp-TACE：化療藥加栓塞物；Lp-TAE：Lipiodol 加栓塞物；−Lp-TAE：只有栓塞物。']]],
+    ['TACE 無效怎麼定義', 'Refractoriness', [
+      ['TLCA 2016（cTACE 共識引用）', '病灶已充分治療 2 次以上、在 6 個月內，CT 或 MRI 仍顯示進展，或存活的部分超過腫瘤的 50%。'],
+      ['TLCA 2025', '2 次以上治療後仍有超過 50% 的病灶存活，或 2 次以上的進展（腫瘤數比治療前增加）。出現任一種就該從 TACE 轉到全身性治療。'],
+      ['DEB 共識', '至少 2 次 DEB-TACE 後，治療過的腫瘤仍沒有 objective response，定義為 untreatable progression。'],
+      ['為什麼要早點換', 'TACE 無效後改用 sorafenib 的回溯研究：OS 25.4 個月對 11.5 個月（繼續 TACE）。重複做無效的 TACE 會傷肝功能。'],
+      ['換什麼', '免疫治療優先（IMbrave150 的 BCLC B 次分析：OS HR 0.63），lenvatinib 或 sorafenib 為替代；專門針對 TACE 無效族群的免疫治療證據仍有限。']]],
+    ['搭配全身性治療', '合併或先用', [
+      ['EMERALD-1', 'Durvalumab 加 bevacizumab 加 TACE：PFS 15.0 個月對 8.2 個月（HR 0.77）。2026 年的最終分析 OS 沒有差別：29.9 個月對 33.3 個月（HR 1.10）；只加 durvalumab 是 33.6 個月對 33.3 個月（HR 0.93）。三藥組的第 3–4 級不良事件 47%，單做 TACE 25%。'],
+      ['LEAP-012', 'Lenvatinib 加 pembrolizumab 加 TACE：PFS 14.6 個月對 10.0 個月（HR 0.66），ORR 46.8% 對 33.3%。OS 沒有達標（成熟資料 HR 0.98），試驗已提前結束。'],
+      ['EMERALD-3', 'Tremelimumab 加 durvalumab（STRIDE）加 TACE，加或不加 lenvatinib，760 人。不加 lenvatinib：PFS HR 0.71、OS HR 0.70；加 lenvatinib：PFS HR 0.70、OS HR 0.84。OS 都只是趨勢，還不成熟。加 lenvatinib 的第 3–4 級治療相關不良事件 63%，不加是 49%。'],
+      ['TALENTACE', 'Atezolizumab 加 bevacizumab 加 on-demand TACE：TACE-PFS 11.30 個月對 7.03 個月（HR 0.71）；OS 還不成熟（HR 0.96）。'],
+      ['LAUNCH（晚期 HCC）', '對象是晚期而不是中期：lenvatinib 加 TACE 對 lenvatinib，OS 17.8 個月對 11.5 個月（HR 0.45），PFS 10.6 個月對 6.4 個月。71% 有門脈侵犯、56% 有肝外轉移。'],
+      ['TACTICS', 'Sorafenib 加 TACE：OS 36.2 個月對 30.8 個月，沒有顯著差別；TACE-specific PFS 改善，超過 up-to-7 的病人更明顯。'],
+      ['TACTICS-L', 'Lenvatinib 加 TACE（單臂）：最佳 ORR 88.7%、CR 67.7%、PFS 28.0 個月。'],
+      ['先用 lenvatinib', '超過 up-to-7、Child-Pugh A 的回溯研究：PFS 16.0 個月對 3.0 個月，OS 37.9 個月對 21.3 個月（對照是單做 TACE）。'],
+      ['Atezolizumab 加 bevacizumab', '不適合 TACE 的 BCLC B：PFS 10.2 個月對 6.9 個月（對照 lenvatinib，傾向分數配對後）。'],
+      ['怎麼看', 'TLCA 2025 發表時就提醒，沒有試驗證實合併治療的 OS 優於單做 TACE；之後兩個最大的試驗 OS 都是陰性。合併的價值目前在提高 ORR、增加降期到手術或移植的機會；比較可能受益的是超過 up-to-7 的病人。'],
+      ['轉為根除性治療', 'Lenvatinib 後接 TACE 的 30 人裡有 5 人（17%）達到無癌、停藥；atezolizumab 加 bevacizumab 後接手術、RFA 或根除性 TACE，約 20%–30% 達到無癌、停藥。']]],
+    ['搭配局部治療', '消融、放療', [
+      ['TACE 後接消融：TORCH', '第三期隨機試驗，BCLC B、241 人：TACE 後選擇性做 RFA 對單做 TACE，PFS 17.7 個月對 7.3 個月（HR 0.47），OS 88.6 個月對 35.1 個月（HR 0.50）。第 3–4 級治療相關不良事件 23.2% 對 18.3%。腫瘤負荷低到中等的病人受益最明顯。'],
+      ['TACE 加 RFA 對單做 RFA', '21 個研究、3413 人的統合分析：>3 cm 的 HCC，合併治療的 OS 與無復發存活都比單做 RFA 好；也比單做 TACE 好。'],
+      ['TACE 降期後消融', 'TACE 降到 Milan 以內再做 RFA 或 MWA，存活和原本就在 Milan 以內的病人相當（TLCA 2025 引用的回溯研究）。'],
+      ['TACE 加放療：血管侵犯', '兩份技術共識都建議 Vp3 合併放療。隨機試驗（90 人，肉眼可見的血管侵犯）：TACE 加體外放療對 sorafenib，24 週的影像反應率 33.3% 對 2.2%，time to progression 31.0 週對 11.7 週。'],
+      ['SBRT', 'TACE 後反應不完全的不可切除 HCC，SBRT 是有效的補救。SBRT 對 TACE 的統合分析：OS 相當（HR 0.83），局部控制較好（HR 0.25）。'],
+      ['Y90、HAIC', '有門脈腫瘤栓塞時，兩份技術共識都提醒要把 Y90、HAIC 與全身性治療一起考慮，不是只有 TACE。']]],
+    ['Y90、門脈栓塞與降期', '其他選擇', [
+      ['Y90 對 DEB-TACE', '第二期隨機試驗（72 人，84.7% 是 BCLC B）：TTP 17.1 個月對 9.5 個月，OS 30.2 個月對 15.6 個月，試驗提前結束。17 個研究的統合分析則顯示 OS 沒有差別。'],
+      ['選 TACE 還是 TARE', '看肝功能、要治療的肝體積、腫瘤分期、血管侵犯、肺分流、共病、術者的經驗與有沒有保險給付，和病人共同決定。'],
+      ['有門脈腫瘤栓塞時的 cTACE', '非隨機前瞻研究：中位存活 7.1 個月對 4.1 個月（保守治療）；Vp4 的研究：5.6 個月對 2.2 個月。門脈或肝靜脈侵犯不是 cTACE 的絕對禁忌。'],
+      ['降期到根除性治療', '依 UNOS-DS 標準的前瞻研究：TACE 與 Y90 當作第一步降期治療的成功率相近（89% 對 86%）。降期後接 RFA 或 MWA，存活和原本就在 Milan 以內的病人相當。']]],
+    ['微球品牌怎麼選', 'DEB 的選擇策略', [
+      ['先講結論', '品牌之間沒有隨機對照試驗，沒有證據顯示哪個牌子的存活或反應比較好。選院內用得最熟、供貨穩定的一種，把重點放在顆粒大小、劑量與超選擇。'],
+      ['第 1 步：證據與熟悉度', 'DC Bead 的證據最多，主要的隨機試驗與台灣 DEB 共識都用它。其他牌子多半是單臂或回溯研究，載藥與劑量照各自的仿單。'],
+      ['第 2 步：依腫瘤大小選顆粒', '≤2–3 cm：feeder 平均約 200 μm，100–300 μm 的 DEB 不容易進去，完全反應率不如 cTACE；選更小的顆粒，或改做 cTACE。≥3 cm：feeder 多半 >300 μm，100–300 μm 最適合。很大的腫瘤：需要的量多，可併用 300–500 μm。'],
+      ['第 3 步：有分流就避開小顆粒', '大腫瘤常有動門脈或動靜脈分流，太小的顆粒可能傷到肝與肺；先用大顆粒或 Gelfoam 栓掉分流。Tandem 40–100 μm 與 DC Bead 70–150 μm 屬於小顆粒。'],
+      ['第 4 步：換牌子要重新對大小', '各牌子的規格對照表在判讀結果裡（選 DEB-TACE 時出現）。標示相同不代表實際相同。DC Bead 載藥後縮約 20%、LifePearl 24%、Tandem 9%；載得越多縮得越多。HepaSphere 相反：標示的是乾燥時的大小，吸水後直徑約脹成四倍，30–60 μm（乾）載藥後約 145–213 μm。'],
+      ['第 5 步：劑量不要因為牌子能載就加', '各牌子的載藥上限不同（Tandem 可到 50 mg/mL）。KLCA 指出劑量和反應沒有關係，併發症集中在 100–150 mg；韓國多數術者每瓶只載 50 mg。'],
+      ['釋放特性（體外）', '6 小時釋出的比例：LifePearl 30%、DC Bead 21%、HepaSphere 8%、Tandem 6%。釋出其中 75% 所需的時間：DC Bead 197 分鐘、LifePearl 139、HepaSphere 110、Tandem 77。臨床上有沒有差別沒有被證實。'],
+      ['懸浮時間（體外）', '載藥後能維持懸浮的時間：Tandem 8.4 分鐘、LifePearl 6.0、DC Bead 3.1、HepaSphere 2.9。沉得快的要更常轉動針筒。'],
+      ['大小與併發症', '100–300 μm 的結果與併發症率比 300–500、500–700 μm 好；≤150 μm 還需要更多研究。膽道損傷主要和非選擇性注射有關。Vascular lake 在小顆粒與有假包膜的腫瘤較常見。'],
+      ['LifePearl 的做法', '一個單臂研究用 100 μm 先打，沒到終點再加 200 μm；<2 cm 的病灶約一半只用 100 μm 就停流。'],
+      ['臨床比較', 'CalliSpheres 對 HepaSpheres（127 人，大型 HCC，回溯）：不良事件與 time to progression 都沒有差別。台灣 SERENADE-T（630 人，DC Bead）：用 300–500 μm 的占 54.1%、100–300 μm 占 43%、70–150 μm 占 1.7%，平均 doxorubicin 56 mg。'],
+      ['解讀時注意', '四種微球的體外比較，作者多數來自 LifePearl 的製造商；體外數據不等於臨床結果。台灣各牌子的健保特材給付條件沒有收錄。']]],
+    ['Lipiodol 的角色', 'cTACE 共識的附註', [
+      ['載體還是栓塞物', 'Lipiodol 與藥的乳劑不穩定，注入肝動脈後很快就分離；藥用動脈灌注或做成乳劑，藥物動力學與毒性沒有差別。'],
+      ['共識的看法', '小滴的 Lipiodol 本身就是腫瘤微血管的栓塞物，會栓到遠端肝小動脈並溢到門脈小分支，是 TACE 與 TAE 的關鍵，尤其是 4–5 cm 以下的 HCC。'],
+      ['Gelfoam 的作用', '1–2 mm 的 Gelfoam 栓住節段或亞節段動脈，延緩 Lipiodol 被沖走，讓腫瘤缺血夠久。'],
+      ['化療藥', '沒有證據顯示哪一種化療藥比較好，也沒有證據顯示合併用藥優於單一藥物。']]]
+  ],
+  foot: [
+    'TLCA 中期肝癌共識：Lee IC, et al. Clin Mol Hepatol 2025（doi:10.3350/cmh.2025.0724），依全文的 8 條聲明與說明整理。適合度的判斷以這份為準。',
+    'cTACE 台灣共識：Chang PY, et al. Front Oncol 2023;13:1186674，依全文整理。專家會議在 2018 年，2021 年補上「不適合 cTACE」的部分；它用 up-to-7 界定不適合，本工具改依較新的 TLCA 7–11 criteria。',
+    'DEBDOX-TACE 台灣共識：Chang PY, et al. Liver Cancer 2018;7:312–322，依全文整理。只談 DC Bead，其他廠牌的載藥微球不適用；這份共識有一則勘誤（Liver Cancer 2019;8:68），內容沒有讀到。',
+    '韓國 KLCA 2023：Cho Y, et al. Clin Mol Hepatol 2023;29:521–541，依全文的 DEB-TACE 一節整理，用來補台灣共識沒有談的大小、劑量與品牌以外的細節；它的單次上限（100 mg）和稀釋量（30–50 mL）與台灣共識不同，兩者並列。',
+    '微球品牌的比較：四種微球的體外研究（de Baere T, et al. J Vasc Interv Radiol 2016;27:1425–1431）、DC Bead 載藥後縮小（Lewis AL, et al. J Mater Sci Mater Med 2007;18:1691–1699）、HepaSphere 的膨脹與大小（Hepat Oncol 2015，doi:10.2217/hep.15.2；Cardiovasc Intervent Radiol 2010，doi:10.1007/s00270-010-9794-1）、Tandem（Sci Rep 2021，doi:10.1038/s41598-021-91021-9）、LifePearl 100 加 200 μm（Lucatelli P, et al. J Vasc Interv Radiol 2019）、CalliSpheres 對 HepaSpheres（Drug Deliv 2021，doi:10.1080/10717544.2021.1943057）、SERENADE-T（J Hepatocell Carcinoma 2022，doi:10.2147/JHC.S374555）。各牌子的規格取自廠商網頁與器材目錄。這些只讀到摘要或片段；仿單沒有讀，載藥請以仿單為準。大小對照表裡 DC Bead 以外的三欄是依載藥後大小推出來的，不是任何指引的建議。',
+    '共識沒有訂數字的地方（「很大的腫瘤」、「巨大」、膽紅素多高算高），工具用勾選代替，沒有自己訂切點。ECOG 只收錄 DEB 共識的 >2 停止治療。',
+    'ALBI、體表面積（Mosteller）與 Vp 分級的定義是一般公式與日本肝癌研究會的分級，不是這三份共識的內容。ALBI-TAE 分數沒有收錄。',
+    '2026 年的試驗結果（EMERALD-1 與 LEAP-012 的最終 OS、EMERALD-3、TALENTACE、TORCH）取自會議報導與期刊新聞摘要，不是原始論文，數字以正式發表為準。LAUNCH 與 TACE 加放療的試驗也只讀到摘要。',
+    '沒有收錄：BCLC、EASL、AASLD、JSH、KLCA 2023 的 cTACE 部分、APPLE 2019 共識原文、CIRSE 的 TACE 標準、NCCN，以及健保給付規定。',
+    '條文是轉述，沒有經過第二個人核對。本工具用來輔助規劃，實際做法仍由術者依病人狀況與院內規範決定。'
+  ]
+};
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, {tcBurden, tcAlbi, tcBsa, tcFit, tcBeadTable, tcCalc, APP_TACE, num});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_TACE;
+</script>
+
+<script>
+/* ---------- 判讀工具畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const LINKS = {"lirads": ["../lirads/", ""], "panc": ["../pancreas/", ""], "endo": ["../endometrium/", ""]};
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+/* 表格卡：c = {tbl:true, h, sub, head:[], body:[[]], hi:要標示的欄, note} */
+const TBL_C='padding:7px 4px;border-top:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere;', TBL_HI='background:color-mix(in srgb, currentColor 9%, transparent);';
+const tblCell = x => (Array.isArray(x)?x:[x]).map(y=>esc(y).replace(/\d+–\d+/g, m=>'<span style="white-space:nowrap">'+m+'</span>')).join('<br>');
+const tblHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3></header><div class="tblwrap" style="overflow-x:auto;padding:0 7px 8px"><table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:.75rem;line-height:1.5"><colgroup><col style="width:15%">'+c.head.slice(1).map(()=>'<col>').join('')+'</colgroup><thead><tr>'
+  +c.head.map((x,i)=>'<th scope="col" style="'+TBL_C+'border-top:0;font-size:.625rem;font-weight:700;white-space:nowrap;overflow-wrap:normal;'+(i===c.hi?TBL_HI:'')+'">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'
+  +c.body.map(r=>'<tr>'+r.map((x,i)=> i===0 ? '<th scope="row" style="'+TBL_C+'font-weight:400;color:var(--muted)">'+tblCell(x)+'</th>' : '<td style="'+TBL_C+(i===c.hi?TBL_HI:'')+'">'+tblCell(x)+'</td>').join('')+'</tr>').join('')
+  +'</tbody></table></div>'+(c.note?'<p class="hint" style="margin:0;padding:0 12px 12px;line-height:1.55">'+esc(c.note)+'</p>':'')+'</article>';
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(c=>c.tbl?tblHtml(c):resHtml(c)).join('');
+  h+='<article class="card res"><header><h3>下一步<span>'+esc(r.dir.sub)+'</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，'+esc(P.enNote||'影像報告用')+'</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(r.en)+'</p></article>';
+  if(r.link) h+='<a class="card lk" href="'+LINKS[r.link][0]+'"'+LINKS[r.link][1]+'><b>'+esc(P.link.t)+' ›</b><span>'+esc(P.link.d)+'</span></a>';
+  $('results').innerHTML=h;
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')+'（'+r.main.sub+'）'];
+  r.main.rows.forEach(x=>L.push(x[0]+'：'+(Array.isArray(x[1])?x[1].join('；'):x[1])));
+  L.push('下一步：'+r.dir.long);
+  r.dir.alerts.forEach(a=>L.push('提醒：'+a));
+  L.push('English: '+r.en);
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+  else if(b.id==='copyEnBtn') copy(P.calc(state).en, '已複製英文摘要');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

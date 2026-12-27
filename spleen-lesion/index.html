@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脾臟腫瘤 CT／MRI 判讀</title>
+<meta name="description" content="偶然發現的脾臟病灶：ACR 2013 流程、常見病灶的鑑別與英文報告摘要。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/spleen-180.png">
+<link rel="icon" href="../icons/spleen-192.png">
+<meta name="theme-color" content="#6b2f52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>脾臟腫瘤 CT／MRI 判讀</h1>
+  <p>偶然發現的脾臟病灶：ACR 2013 流程（影像特徵、舊片、癌症病史）、常見病灶的鑑別、英文報告摘要</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:1fr 1fr 1.15fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>判讀結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼說 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 脾臟腫瘤 CT／MRI 判讀：ACR 偶發病灶委員會 II（2013） ---------- */
+const SP_FEAT = {
+  cyst: ['囊腫', 'cyst', 'ben'],
+  hem:  ['血管瘤', 'hemangioma', 'ben'],
+  ben:  ['良性表現', 'benign imaging features', 'ben'],
+  calc: ['厚的周邊鈣化', 'thick peripheral wall calcification', 'ben'],
+  ind:  ['無法確定', 'indeterminate imaging features', 'ind'],
+  susp: ['可疑', 'suspicious imaging features', 'susp']
+};
+const SP_CAT = {ben:'良性', ind:'不確定', susp:'可疑'};
+const SP_ACT = {
+  none: ['不需追蹤', '不需要進一步評估', 'No further evaluation is needed.'],
+  fu:   ['6、12 月 MRI', '6 個月與 12 個月後做 MRI 追蹤', 'Follow-up MRI in 6 and 12 months is recommended.'],
+  eval: ['進一步評估', '進一步評估：PET、MRI 或切片擇一', 'Further evaluation with PET, MRI or biopsy is recommended.'],
+  na:   ['不適用', '不算偶發病灶，依原本的臨床問題處理', ''],
+  need: ['先填大小', '有癌症病史時要依大小決定，請先填最大徑', '']
+};
+function spAcr(s){
+  const sz = num(s.size), cat = SP_FEAT[s.feat][2];
+  const R = (act, why) => ({act, why, cat});
+  if (s.sym) return R('na', ['有症狀（左上腹痛、發燒、體重減輕等），或是在癌症分期時發現的脾臟病灶：不算偶發病灶，依原本的臨床問題評估']);
+  if (cat === 'ben') return R('none', ['影像已可診斷為良性（' + SP_FEAT[s.feat][0] + '）：不需要進一步評估']);
+  if (s.prior === 'stable') return R('none', ['影像不能確診，但和舊片比已穩定 1 年以上：不需要進一步評估']);
+  if (s.prior === 'change') return R('eval', ['影像不能確診，而且和舊片比有變化：用 PET、MRI 或切片進一步評估']);
+  if (s.ca === 'yes') {
+    if (sz === null) return R('need', ['沒有舊片、有癌症病史：<1 cm 追蹤，≥1 cm 進一步評估']);
+    return sz < 1 ? R('fu', ['沒有舊片、有癌症病史、<1 cm：多半是良性，6–12 個月後 MRI 追蹤']) : R('eval', ['沒有舊片、有癌症病史、≥1 cm：要懷疑轉移，用 PET、MRI 或切片進一步評估']);
+  }
+  return cat === 'susp' ? R('eval', ['沒有舊片、沒有癌症病史，但影像有可疑特徵：用 PET、MRI 或切片進一步評估'])
+                        : R('fu', ['沒有舊片、沒有癌症病史，影像無法確定：6 個月後 MRI 追蹤，穩定的話 12 個月再做一次']);
+}
+const APP_SPLEEN = {
+  name: '脾臟腫瘤 CT／MRI 判讀',
+  secA: '病人 <span class="hint">Patient</span>',
+  secB: '影像表現 <span class="hint">Imaging findings</span>',
+  secC: '',
+  demoNote: '目前填的是範例（沒有癌症病史、沒有舊片，2.4 cm、不均勻而邊緣平滑的顯影病灶），可直接改，或按下方的「全部清空」。',
+  demo: {ca:'no', prior:'none', size:'2.4', feat:'ind'},
+  fields: [
+    {sec:'a', k:'ca', t:'seg', l:'癌症病史', sm:'含淋巴瘤', o:[['no','沒有'],['yes','有']]},
+    {sec:'a', k:'prior', t:'seg', wrap:true, l:'舊片比較', o:[['none','沒有舊片'],['stable','穩定 1 年以上'],['change','有變化']]},
+    {sec:'a', k:'size', t:'num', l:'病灶最大徑（cm）', ph:'例如 2.4'},
+    {sec:'a', id:'ex', t:'chks', l:'先確認', items:[['sym','有症狀，或是在癌症分期時發現的 <small>不算偶發病灶</small>'],['multi','多發病灶']]},
+    {sec:'b', k:'feat', t:'sel', l:'影像表現', o:[['cyst','囊腫：壁看不到、近水密度（<10 HU）、不顯影'],['hem','血管瘤：周邊不連續的顯影、向中央填滿'],['ben','其他良性表現：均勻、低密度（<20 HU）、不顯影、邊緣平滑'],['calc','厚而緻密的周邊鈣化（舊血腫或外傷後囊腫）'],['ind','無法確定：不均勻、>20 HU、有顯影、邊緣平滑'],['susp','可疑：邊緣不規則、壞死、侵犯脾實質或血管、明顯增大']], d:'ind'},
+    {sec:'b', id:'sh', t:'hint', l:'流程的順序：先看影像能不能直接診斷良性；不能的話看舊片；沒有舊片再看有沒有癌症病史，最後才看影像特徵。'}
+  ],
+  calc(s){
+    const a = spAcr(s), A = SP_ACT[a.act], F = SP_FEAT[s.feat], sz = num(s.size);
+    const main = {title:'ACR 2013 流程', sub:'CT 或 MRI 偶然發現的脾臟病灶', big:A[0], rows:[['病人', (s.ca === 'yes' ? '有癌症病史' : '沒有癌症病史') + '；' + ({none:'沒有舊片', stable:'舊片穩定 1 年以上', change:'和舊片比有變化'}[s.prior]) + (sz !== null ? '；病灶 ' + sz + ' cm' : '')], ['影像歸類', F[0] + (a.cat === 'ben' ? '（可診斷為良性）' : '')], ['建議', A[1]], ['依據', a.why]]};
+    const alerts = [];
+    if (a.act === 'eval') alerts.push('PET 適合用在原發腫瘤會吸收 FDG 的病人。脾臟切片的診斷率在報告中最高約 91%，出血 0–2%，多發生在血管性病灶；切片前要先會診外科。');
+    if (s.multi && s.ca === 'yes' && a.act !== 'na') alerts.push('有癌症病史又是多發病灶，比較支持轉移；淋巴瘤的多發病灶通常合併脾腫大與淋巴結腫大。');
+    if (s.multi && s.ca === 'no' && a.cat !== 'ben' && a.act !== 'na') alerts.push('沒有癌症病史的多發病灶：淋巴管瘤病 (lymphangiomatosis) 可以很像轉移，用 MRI 最容易辨認。');
+    if (a.act === 'fu') alerts.push('偶然發現的脾臟病灶絕大多數是良性的：一個觀察性研究裡惡性的比例約 1%。');
+    if (a.cat === 'susp' && a.act !== 'na') alerts.push('血管肉瘤 (angiosarcoma) 是最常見的非淋巴性原發惡性腫瘤，病人通常有症狀；懷疑時切片要特別注意出血。');
+    const tiles = [['ACR 2013', a.act === 'fu' ? 'MRI 追蹤' : A[0]], ['影像歸類', SP_CAT[a.cat]], ['下一步', a.act === 'none' ? '不必處理' : a.act === 'fu' ? '6 與 12 個月' : a.act === 'eval' ? '影像或切片' : a.act === 'na' ? '臨床評估' : '—']];
+    const en = a.act === 'na' || a.act === 'need' ? 'Splenic lesion' + (sz !== null ? ', ' + sz + ' cm' : '') + ', with ' + F[1] + '.'
+      : 'Incidental ' + (sz !== null ? sz + ' cm ' : '') + 'splenic lesion' + (s.multi ? 's (multiple)' : '') + (a.cat === 'ben' ? ', consistent with ' + (s.feat === 'ben' ? 'a benign lesion' : s.feat === 'calc' ? 'an old hematoma or post-traumatic cyst (thick peripheral calcification)' : F[1]) : ' with ' + F[1]) + '; ' + (s.ca === 'yes' ? 'history of malignancy' : 'no history of malignancy') + ({none:', no prior imaging', stable:', stable for at least 1 year', change:', changed from prior imaging'}[s.prior]) + '. ' + A[2];
+    const gl = [{id:'acr', name:'ACR 偶發病灶委員會 II', year:'2013', head:A[1], basis:a.why[0],
+      list: ['影像可診斷為良性（囊腫、血管瘤、均勻低密度不顯影且邊緣平滑、厚的周邊鈣化）：不需進一步評估', '無法確診而有舊片：穩定 1 年以上不需評估；有變化就用 PET、MRI 或切片評估', '沒有舊片、有癌症病史：<1 cm 在 6–12 個月後 MRI 追蹤；≥1 cm 用 PET、MRI 或切片評估', '沒有舊片、沒有癌症病史：可疑特徵用 PET、MRI 或切片評估；無法確定的在 6 個月與 12 個月後 MRI 追蹤'],
+      notes: ['可疑特徵：不均勻、有顯影、邊緣不規則、壞死、侵犯脾實質或血管、明顯增大', '無法確定：不均勻、中等密度（>20 HU）、有顯影、邊緣平滑', '有症狀、已知轉移或在癌症分期時發現的脾臟病灶不算偶發病灶', '這份白皮書是共識意見，不是 ACR 的正式指引'],
+      src: 'Heller MT, et al. Managing Incidental Findings on Abdominal and Pelvic CT and MRI, Part 3: White Paper of the ACR Incidental Findings Committee II on Splenic and Nodal Findings. J Am Coll Radiol 2013;10:833–839'}];
+    return {main, cards:[], dir:{short:A[0], long:a.why.join('；') + '。', alerts, sub:'依 ACR 偶發病灶委員會 II 2013 白皮書'}, tiles, gl, en, acr:a, link:null};
+  },
+  folds: [
+    ['常見的脾臟病灶', '白皮書內文', [
+      ['囊腫', '水樣密度、MRI 訊號和腦脊髓液一樣。多數是舊血腫或梗塞後的假性囊腫，其次是先天的表皮樣囊腫。'],
+      ['血管瘤', '最常見的良性實質腫瘤。典型的周邊不連續、向心性顯影在脾臟其實不常見，較常看到的是實質部分延遲顯影。'],
+      ['其他良性腫瘤', '錯構瘤 (hamartoma)、淋巴管瘤 (lymphangioma)。沒有轉移的跡象時，先想到這些。'],
+      ['淋巴瘤', '單獨發生在脾臟的不常見，通常很大；多發的多半合併脾腫大與淋巴結腫大。CT 上常邊緣不清、顯影略低。'],
+      ['轉移', '已知原發腫瘤、約 1 cm 以上的病灶要懷疑；不均勻、邊緣不清或浸潤、多發都支持轉移。很小的病灶（<1 cm）多半是良性。'],
+      ['血管肉瘤', '最常見的非淋巴性原發惡性腫瘤，病人通常有發燒、倦怠、體重減輕，很少是偶然發現。']]],
+    ['PET、MRI、切片怎麼選', '進一步評估', [
+      ['PET', '已知有會吸收 FDG 的惡性腫瘤時，有助於區分良惡性。'],
+      ['MRI', '辨認淋巴管瘤病最好，也可以幫忙挑出需要切片的病人。'],
+      ['切片', '偶發病灶很少需要；懷疑血管肉瘤或有已知惡性腫瘤時是合理的。文獻報告最高約 91% 可得到明確診斷，出血 0–2%，多見於血管性病灶。切片前要先會診外科。']]]
+  ],
+  foot: [
+    '依據只有一份：Heller MT, et al. J Am Coll Radiol 2013;10:833–839（ACR 偶發病灶委員會 II，白皮書第 3 部）。我沒有找到其他學會針對脾臟偶發病灶的指引。',
+    '全文是用擷取工具讀的，流程圖的分支沒有擷取到，分支順序是依內文加上一所大學的整理頁重建的；HU 的不等號在擷取時遺失，<10 HU、<20 HU、>20 HU 是依整理頁補上的。',
+    '惡性比例約 1% 出自 Siewert B, et al. Radiology 2018 的觀察性研究（摘要），不是指引。',
+    '淋巴結的部分（同一份白皮書）沒有收錄；不含超音波。沒有查台灣本地的指引。',
+    '本工具用來輔助判讀，診斷與處置仍以臨床判斷與多專科團隊討論為準。'
+  ]
+};
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, {spAcr, APP_SPLEEN, SP_ACT, SP_FEAT, num});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_SPLEEN;
+</script>
+
+<script>
+/* ---------- 判讀工具畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const LINKS = {"lirads": ["../lirads/", ""], "panc": ["../pancreas/", ""]};
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>'+esc(r.dir.sub)+'</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(r.en)+'</p></article>';
+  if(r.link) h+='<a class="card lk" href="'+LINKS[r.link][0]+'"'+LINKS[r.link][1]+'><b>'+esc(P.link.t)+' ›</b><span>'+esc(P.link.d)+'</span></a>';
+  $('results').innerHTML=h;
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')+'（'+r.main.sub+'）'];
+  r.main.rows.forEach(x=>L.push(x[0]+'：'+(Array.isArray(x[1])?x[1].join('；'):x[1])));
+  L.push('下一步：'+r.dir.long);
+  r.dir.alerts.forEach(a=>L.push('提醒：'+a));
+  L.push('English: '+r.en);
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+  else if(b.id==='copyEnBtn') copy(P.calc(state).en, '已複製英文摘要');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>

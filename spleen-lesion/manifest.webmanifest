@@ -1,0 +1,25 @@
+{
+ "name": "脾臟腫瘤 CT／MRI 判讀",
+ "short_name": "脾臟判讀",
+ "description": "偶然發現的脾臟病灶：ACR 2013 流程，PET、MRI 與切片的選擇",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef1f5",
+ "theme_color": "#6b2f52",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "../icons/spleen-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/spleen-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

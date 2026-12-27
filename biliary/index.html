@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>膽道 CT／MRI 判讀</title>
+<meta name="description" content="膽囊息肉、膽囊壁增厚、膽管擴張與膽道狹窄：ACR 2013、European 2022、ACG 2023、BSG 2023 的建議，附英文報告摘要。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/biliary-180.png">
+<link rel="icon" href="../icons/biliary-192.png">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：手機單欄；FIGO、TNM、可切除性固定在頂端，下面依序是原發與骨盆、腹膜與淋巴結、遠端轉移、病人條件、分期結果、各指引治療、療效、分期表 */
+:root{--bg:#eef1f5;--surface:#fff;--ink:#131a26;--muted:#566074;--line:#d3d9e3;--accent:#2848a8;--accent-soft:#e3e9f8;--low:#18704a;--low-soft:#dff2e8;--high:#b03a14;--high-soft:#fbe6dc;--warn:#8a5a00;--warn-soft:#fbefcf;--font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--surface:#171e29;--ink:#e7ebf2;--muted:#98a3b6;--line:#2a3342;--accent:#8fa9f5;--accent-soft:#1f2b4a;--low:#63cf9b;--low-soft:#123524;--high:#f59468;--high-soft:#43200f;--warn:#e9be5a;--warn-soft:#3b2f0e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.125rem;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--muted);font-size:.875rem;margin:0;font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--low-soft);color:var(--low)}.p-bad{background:var(--high-soft);color:var(--high)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;color:var(--muted);min-width:0}
+.field input,.field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>.field{flex:1 1 120px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check+.check{border-top:1px solid var(--line)}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+#m1bBox,#esgoBox{border-top:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn{padding:9px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}
+.fold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;font-size:.9375rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";color:var(--muted);font-weight:600;flex:none}
+.fold[open] summary::after{content:"－"}
+.fold summary span{font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:auto}
+.fold>.check{border-top:1px solid var(--line)}
+.fold ul{margin:0;padding:0 12px 12px 30px;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:600px;margin:0 auto;padding:22px 16px 10px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top p{margin:4px 0 0;color:var(--muted);font-size:.875rem}
+</style>
+<header class="top">
+  <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
+  <h1>膽道 CT／MRI 判讀</h1>
+  <p>膽囊息肉、壁增厚、膽管擴張與膽道狹窄：ACR 2013 偶發病灶流程、European 2022 膽囊息肉指引、ACG 2023 與 BSG 2023 的取樣與引流建議、英文報告摘要</p>
+</header>
+
+<style>
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sum>div{max-width:600px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.tile small{display:block;font-size:.6875rem;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.diff{border-color:var(--warn);background:var(--warn-soft)}
+.tile.diff b,.tile.diff small{color:var(--warn)}
+</style>
+<style>
+.sum>div{grid-template-columns:1fr 1fr 1.15fr}
+.tile b{font-size:1rem}
+[hidden]{display:none!important}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.alert{margin:0;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.875rem;line-height:1.5}
+.kv dt{font-weight:600;margin-top:10px;font-size:.9375rem}.kv dd{margin:2px 0 0;color:var(--muted);line-height:1.55;font-size:.875rem}
+.fsec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec>*{grid-column:1/-1;min-width:0}
+.fsec>.half{grid-column:auto}
+.nh summary{align-items:flex-start}
+.nh summary .nhn{margin-left:0;color:var(--ink);font-weight:600;font-size:.9375rem;flex:1;min-width:0;line-height:1.4}
+.nh summary .nhn small{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.nh summary .pill{margin:2px 0 0;flex:none;font-weight:600;font-size:.8125rem}
+.nh summary .pill.p-ok{color:var(--low)}.nh summary .pill.p-bad{color:var(--high)}.nh summary .pill.p-warn{color:var(--warn)}
+.nhb{padding:0 12px 12px;font-size:.9375rem;line-height:1.55}
+.nhb p{margin:0 0 8px;font-weight:500}
+.nh .nhb ul{padding:0 0 0 18px;color:var(--muted);font-size:.875rem}
+.lk{display:block;padding:12px;color:inherit;text-decoration:none}.lk b{display:block;color:var(--accent)}.lk span{display:block;color:var(--muted);font-size:.875rem;line-height:1.5}
+.check small{display:block;color:var(--muted);font-size:.8125rem}
+</style>
+<div class="sum" aria-live="polite"><div>
+  <div class="tile"><small id="tl0"></small><b id="tv0">—</b></div>
+  <div class="tile"><small id="tl1"></small><b id="tv1">—</b></div>
+  <div class="tile"><small id="tl2"></small><b id="tv2">—</b></div>
+</div></div>
+
+<main>
+
+<section class="sec" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="hn"></span><span id="secA"></span></h2>
+  <p class="hint" id="demoNote"></p>
+  <div class="fsec" id="boxA"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-b" id="secBwrap">
+  <h2 id="h-b"><span class="hn"></span><span id="secB"></span></h2>
+  <div class="fsec" id="boxB"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-c" id="secCwrap">
+  <h2 id="h-c"><span class="hn"></span><span id="secC"></span></h2>
+  <div class="fsec" id="boxC"></div>
+</section>
+
+<style>
+.res header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px}
+.res h3{font-size:1rem;font-weight:600}
+.res h3 span{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.res .big{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:auto 1fr;font-size:.9375rem;margin:0}
+.rules dt,.rules dd{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
+.rules dt{color:var(--muted);font-size:.8125rem;padding-right:4px;white-space:nowrap}
+.rules ul,.rules ol{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+</style>
+<section class="sec" aria-labelledby="h-res">
+  <h2 id="h-res"><span class="hn"></span>判讀結果 <span class="hint">Assessment</span></h2>
+  <div id="results" class="sec"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="copyBtn">複製摘要</button>
+    <button type="button" class="btn" id="clearBtn">全部清空</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+.gl summary{display:grid;gap:2px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none;position:relative}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"＋";position:absolute;right:12px;top:10px;color:var(--muted);font-weight:600}
+.gl[open] summary::after{content:"－"}
+.gl .gname{font-size:.8125rem;color:var(--muted);font-weight:500}
+.gl .gname small{font-size:.75rem}
+.gl .ghead{font-size:1rem;font-weight:600;line-height:1.4}
+.gl .src{font-size:.8125rem;color:var(--muted)}
+</style>
+<section class="sec" aria-labelledby="h-gl">
+  <h2 id="h-gl"><span class="hn"></span>各指引怎麼說 <span class="hint">Guidelines</span></h2>
+  <div id="glOut" class="sec"></div>
+</section>
+
+<style>
+.tb table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.45}
+.tb th,.tb td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{border-top:0;font-size:.8125rem;color:var(--muted);font-weight:500}
+.tb tbody th{font-weight:600;white-space:nowrap}
+.tb td:last-child{white-space:nowrap;color:var(--muted)}
+.tb tr.on>*{background:var(--accent-soft)}
+</style>
+<section class="sec tb" aria-labelledby="h-tb">
+  <h2 id="h-tb"><span class="hn"></span>參考 <span class="hint">Reference</span></h2>
+  <div id="foldOut" class="sec"></div>
+</section>
+
+<style>
+.foot{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.foot ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+</style>
+<footer class="foot">
+  <strong>依據與限制</strong>
+  <ul id="footOut"></ul>
+</footer>
+
+</main>
+
+<script id="logic">
+/* ---------- 純函式（不碰 DOM） ---------- */
+const num = v => { const n=parseFloat(v); return (v===''||v===null||v===undefined||isNaN(n)||n<0) ? null : n; };
+
+/* ---------- 膽道 CT／MRI 判讀：膽囊偶發病灶、膽管擴張、膽道狹窄（ACR 2013、European 2022、ACG 2023、BSG 2023） ---------- */
+const BL_SRC = {
+  acr: 'Sebastian S, et al. Managing Incidental Findings on Abdominal and Pelvic CT and MRI, Part 4: White Paper of the ACR Incidental Findings Committee II on Gallbladder and Biliary Findings. J Am Coll Radiol 2013;10:953–956',
+  eu:  'Foley KG, et al. Management and follow-up of gallbladder polyps: updated joint guidelines between the ESGAR, EAES, EFISDS and ESGE. Eur Radiol 2022;32:3358–3368',
+  acg: 'Elmunzer BJ, et al. ACG Clinical Guideline: Diagnosis and Management of Biliary Strictures. Am J Gastroenterol 2023;118:405–426',
+  bsg: 'Rushbrook SM, et al. British Society of Gastroenterology guidelines for the diagnosis and management of cholangiocarcinoma. Gut 2023;73:16–46'
+};
+/* 膽囊息肉：European 2022。act：op／fu／none／need */
+function blPolypEu(s){
+  const z = num(s.psize), age = num(s.age);
+  const rf = [];
+  if (age !== null && age > 60) rf.push('年齡 >60 歲');
+  if (s.psc) rf.push('原發性硬化性膽管炎 (PSC)');
+  if (s.asian === 'yes') rf.push('亞裔');
+  if (s.sessile) rf.push('廣基型病灶，或局部膽囊壁增厚 >4 mm');
+  if (z === null) return {act:'need', rf, why:'依息肉大小與危險因子決定'};
+  if (s.grow === 'g10' || z >= 10) return {act:'op', rf, why:'息肉 ≥10 mm' + (s.grow === 'g10' ? '（追蹤中長到 10 mm）' : '') + '：適合且願意手術者建議膽囊切除'};
+  if (s.sym) return {act:'op', rf, why:'有可能來自膽囊的症狀、找不到其他原因：建議膽囊切除，並說明術後症狀可能仍在'};
+  if (s.grow === 'g2') return {act:'mdt', rf, why:'2 年追蹤期內長大 ≥2 mm：依目前大小與危險因子，由多專科討論繼續追蹤或切除'};
+  if (z >= 6) return rf.length ? {act:'op', rf, why:'6–9 mm 且有危險因子：適合且願意手術者建議膽囊切除'} : {act:'fu', rf, why:'6–9 mm、沒有危險因子：6 個月、1 年、2 年各追蹤一次超音波'};
+  return rf.length ? {act:'fu', rf, why:'≤5 mm 但有危險因子：6 個月、1 年、2 年各追蹤一次超音波'} : {act:'none', rf, why:'≤5 mm、沒有危險因子：不需追蹤'};
+}
+/* 膽囊息肉：ACR 2013 */
+function blPolypAcr(s){
+  const z = num(s.psize);
+  if (z === null) return {act:'need', why:'依息肉大小決定'};
+  if (z >= 10) return {act:'op', why:'≥10 mm 或腫塊：會診外科，考慮膽囊切除'};
+  if (z >= 7) return {act:'fu', why:'7–9 mm：每年超音波追蹤，長大就會診外科'};
+  return {act:'none', why:'≤6 mm：不需評估或追蹤'};
+}
+/* 膽管擴張：ACR 2013 */
+function blDil(s){
+  const d = num(s.duct), thr = s.chole === 'yes' ? 10 : 6;
+  if (d === null) return {act:'need', thr, why:'請填總膽管直徑（量短軸）'};
+  if (d <= thr) return {act:'norm', thr, why:'總膽管 ' + d + ' mm，' + (s.chole === 'yes' ? '膽囊已切除' : '膽囊還在') + '時 ≤' + thr + ' mm 在正常範圍'};
+  if (s.sym) return {act:'eval', thr, why:'膽管擴張合併症狀：不算偶發病灶，依臨床懷疑用 MRCP、EUS 或 ERCP 評估'};
+  if (s.labs === 'ok') return {act:'none', thr, why:'總膽管 >' + thr + ' mm，但鹼性磷酸酶 (ALP) 與膽紅素正常：輕度擴張多半不重要，不需要進一步影像'};
+  if (s.labs === 'abn') return {act:'eval', thr, why:'總膽管 >' + thr + ' mm，且 ALP 或膽紅素異常：依情況用 MRCP、EUS、ERCP 或 CT 膽道攝影評估'};
+  return {act:'labs', thr, why:'總膽管 >' + thr + ' mm：先驗 ALP 與膽紅素，正常就不需進一步影像'};
+}
+const BL_ACT = {op:'建議切除', fu:'超音波追蹤', none:'不需追蹤', need:'先填大小', mdt:'團隊討論', norm:'正常範圍', eval:'進一步評估', labs:'先驗肝功能'};
+
+function blCalc(s){
+  const t = s.kind, G = [], alerts = [], age = num(s.age);
+  let main, dir, tiles, en;
+  const who = (age !== null ? age + ' 歲' : '年齡未填') + (s.sym ? '；有相關症狀' : '；沒有相關症狀');
+  if (t === 'polyp') {
+    const E = blPolypEu(s), A = blPolypAcr(s), z = num(s.psize);
+    main = {title:'膽囊息肉', sub:'European 2022 與 ACR 2013', big: BL_ACT[E.act], rows:[['病人', who + (z !== null ? '；息肉 ' + z + ' mm' : '')], ['危險因子', E.rf.length ? E.rf : '沒有勾選'], ['European', E.why], ['ACR', A.why]]};
+    if (E.act !== A.act && E.act !== 'need') alerts.push('兩份指引的門檻不同：European 把 6–9 mm 加危險因子列為切除，≤5 mm 加危險因子也要追蹤；ACR 只看大小（6 mm、10 mm）。');
+    if (E.rf.length === 1 && s.asian === 'yes' && E.act !== 'need') { const E2 = blPolypEu(Object.assign({}, s, {asian:'no'})); if (E2.act !== E.act) alerts.push('危險因子只有「亞裔」一項。不算這一項的話，European 的建議是：' + E2.why + '。指引是把印度裔的資料推廣到所有亞洲族群，台灣要不要照做，請依本地的做法決定。'); }
+    if (s.asian === 'no') alerts.push('European 2022 的條文把所有亞洲族群都列為危險因子；這裡依你的選擇沒有算入。');
+    if (E.act === 'fu') alerts.push('追蹤 2 年沒有長大就可以停；追蹤中消失也可以停。');
+    alerts.push('息肉的分級依據幾乎都是超音波資料；CT 或 MRI 看到的息肉，第一步通常是用超音波確認大小與形態。');
+    dir = {short: BL_ACT[E.act], long:'European 2022：' + E.why + '。ACR 2013：' + A.why + '。', alerts, sub:'依 European 2022，並對照 ACR 2013'};
+    tiles = [['European 2022', BL_ACT[E.act]], ['ACR 2013', BL_ACT[A.act]], ['危險因子', E.rf.length ? E.rf.length + ' 項' : '無']];
+    en = 'Gallbladder polypoid lesion' + (z !== null ? ', ' + z + ' mm' : '') + (s.sessile ? ', sessile' : '') + '. ' + ({op:'Surgical consultation for cholecystectomy is suggested.', fu:'Follow-up ultrasound at 6 months, 1 year and 2 years is suggested.', none:'No follow-up is needed.', mdt:'Interval growth; multidisciplinary discussion is suggested.', need:'Ultrasound is suggested to confirm size and morphology.'}[E.act]);
+    G.push({id:'eu', name:'European（ESGAR、EAES、EFISDS、ESGE）', year:'2022', head:E.why, basis:'膽囊息肉樣病灶 (polypoid lesion)',
+      list:['≥10 mm：適合且願意手術者建議膽囊切除（強建議）', '有可能來自膽囊的症狀、找不到其他原因：建議膽囊切除', '6–9 mm 加上一項以上危險因子：建議膽囊切除', '6–9 mm 沒有危險因子，或 ≤5 mm 有危險因子：6 個月、1 年、2 年追蹤超音波；2 年沒有長大就停止', '≤5 mm 沒有危險因子：不需追蹤', '追蹤中長到 10 mm 建議切除；2 年內長大 ≥2 mm 時，依目前大小與危險因子討論', '追蹤中消失就可以停止'],
+      notes:['危險因子：年齡 >60 歲、PSC、亞裔、廣基型病灶（含局部壁增厚 >4 mm）', '第一線檢查是腹部超音波；不建議例行使用其他影像，困難的病例可在有經驗的中心用顯影超音波或內視鏡超音波'], src:BL_SRC.eu});
+    G.push({id:'acr', name:'ACR 偶發病灶委員會 II', year:'2013', head:A.why, basis:'CT 或 MRI 偶然發現的膽囊息肉',
+      list:['≤6 mm：不需評估或追蹤', '7–9 mm：每年超音波追蹤，長大就會診外科', '≥10 mm 或腫塊：會診外科，考慮膽囊切除'], notes:['委員會認為超音波的資料大致可以套用到 CT 與 MRI'], src:BL_SRC.acr});
+  } else if (t === 'wall') {
+    const foc = s.wall === 'focal';
+    main = {title:'膽囊壁增厚', sub:'ACR 2013', big: foc ? '進一步評估' : '不需追蹤', rows:[['病人', who], ['型態', foc ? '局部增厚（>3 mm）或腫塊' : '瀰漫性增厚（>3 mm），沒有腫塊'], ['建議', foc ? '鑑別息肉、膽囊癌、膽固醇沉積、腺肌症 (adenomyomatosis)、黃色肉芽腫性膽囊炎；可用超音波確認，後續依大小與臨床決定' : '先找次發原因（肝炎、心衰竭、肝病、胰臟炎、低蛋白血症）；均勻的增厚癌症風險極低，不需要特別評估或追蹤']]};
+    if (foc) alerts.push('European 2022 把局部膽囊壁增厚 >4 mm 視為廣基型的息肉樣病灶，是惡性的危險因子；請切到「膽囊息肉」依大小判斷。');
+    if (foc) alerts.push('確定是腺肌症的話，沒有症狀就不需要追蹤。');
+    dir = {short: foc ? '超音波確認' : '找次發原因', long: main.rows[2][1] + '。', alerts, sub:'依 ACR 2013'};
+    tiles = [['型態', foc ? '局部增厚' : '瀰漫增厚'], ['ACR 2013', foc ? '進一步評估' : '不需追蹤'], ['下一步', foc ? '超音波確認' : '找次發原因']];
+    en = foc ? 'Focal gallbladder wall thickening; differential diagnosis includes polyp, adenomyomatosis and carcinoma. Ultrasound correlation is suggested.' : 'Diffuse gallbladder wall thickening without a mass, likely secondary; no specific follow-up is needed.';
+    G.push({id:'acr', name:'ACR 偶發病灶委員會 II', year:'2013', head: foc ? '局部增厚或腫塊：依大小與臨床決定，可用超音波確認是不是腺肌症' : '瀰漫性增厚、沒有腫塊：不需特別評估或追蹤', basis:'CT 或 MRI 偶然發現的膽囊壁增厚（>3 mm）',
+      list:['瀰漫性增厚、沒有腫塊：找次發原因，如肝炎、心衰竭、肝病、胰臟炎、低蛋白血症；均勻增厚的癌症風險可忽略', '局部增厚或腫塊：鑑別診斷有息肉、膽囊癌、膽固醇沉積、腺肌症、黃色肉芽腫性膽囊炎', '腺肌症：多發小息肉或節段性增厚，超音波有 comet-tail 假影；沒有症狀不需追蹤', '評估與追蹤依腫塊大小與臨床因素決定'], notes:[], src:BL_SRC.acr});
+  } else if (t === 'other') {
+    const M = {stone:['膽結石，沒有腫塊', s.sym ? '有症狀：做超音波評估' : '沒有症狀、沒有膽管擴張或腫塊：不需要處理', 'Cholelithiasis without a gallbladder mass.'],
+      calc:['膽囊壁鈣化，沒有腫塊', '一般不建議追蹤；要追蹤的話用顯影 CT，因為腫塊在平掃上可以和周圍等密度', 'Gallbladder wall calcification without a mass.'],
+      dense:['膽囊內容物密度高（20–100 HU）', '可能是膽泥、排出的顯影劑、濃縮膽汁、出血或未鈣化的結石；沒有壁增厚或周圍變化就不需要評估', 'Dense gallbladder contents without wall thickening.'],
+      dist:['膽囊脹大', s.sym ? '有症狀：要考慮阻塞' : '沒有症狀：最常見的原因是空腹，不需要評估', 'Distended gallbladder.']}[s.other];
+    const need = s.sym && (s.other === 'stone' || s.other === 'dist');
+    main = {title:M[0], sub:'ACR 2013', big: need ? '進一步評估' : '不需追蹤', rows:[['病人', who], ['建議', M[1]]]};
+    if (s.other === 'calc') alerts.push('瓷化膽囊 (porcelain gallbladder) 的癌症風險比過去認為的低：手術系列裡 44 例鈣化有 2 例是癌。壁只有部分鈣化時風險較高。');
+    dir = {short: need ? '超音波' : '不必處理', long: M[1] + '。', alerts, sub:'依 ACR 2013'};
+    tiles = [['發現', {stone:'膽結石', calc:'壁鈣化', dense:'濃稠膽汁', dist:'膽囊脹大'}[s.other]], ['ACR 2013', need ? '進一步評估' : '不需追蹤'], ['下一步', need ? '超音波' : '不必處理']];
+    en = M[2] + (need ? ' Ultrasound and clinical correlation are suggested.' : ' No further evaluation is needed.');
+    G.push({id:'acr', name:'ACR 偶發病灶委員會 II', year:'2013', head:M[1], basis:M[0],
+      list:['膽結石、沒有腫塊：有症狀才做超音波', '膽囊壁鈣化、沒有腫塊：一般不建議追蹤', '膽囊內容物密度高（20–100 HU）：沒有壁增厚或周圍變化就不需評估', '膽囊脹大（橫徑 >4 cm、長徑 >9 cm）：沒有症狀不需評估，多半是空腹造成'], notes:[], src:BL_SRC.acr});
+  } else if (t === 'dil') {
+    const D = blDil(s), d = num(s.duct);
+    main = {title:'膽管擴張', sub:'ACR 2013，沒有看到阻塞原因', big: BL_ACT[D.act], rows:[['病人', who + '；' + (s.chole === 'yes' ? '膽囊已切除' : '膽囊還在') + (d !== null ? '；總膽管 ' + d + ' mm' : '')], ['肝功能', {ok:'ALP 與膽紅素正常', abn:'ALP 或膽紅素異常', un:'還沒驗'}[s.labs]], ['建議', D.why]]};
+    if (D.act === 'eval') alerts.push('懷疑結石：ERCP、EUS 或 MRCP。懷疑膽道腫塊：MRCP 或 CT 膽道攝影。總膽管下三分之一的腫塊：優先用 EUS 或 ERCP 取樣。');
+    if (D.act === 'eval') alerts.push('影像上看到狹窄或腫塊時，請切到「膽道狹窄或腫塊」。');
+    dir = {short: {norm:'不必處理', none:'不必處理', eval:'MRCP 或 EUS', labs:'驗肝功能', need:'先填直徑'}[D.act], long: D.why + '。', alerts, sub:'依 ACR 2013'};
+    tiles = [['ACR 2013', BL_ACT[D.act] === '先填大小' ? '先填直徑' : BL_ACT[D.act]], ['正常上限', D.thr + ' mm'], ['下一步', dir.short]];
+    en = D.act === 'need' ? 'Common bile duct caliber to be measured.' : 'Common bile duct measures ' + d + ' mm' + (s.chole === 'yes' ? ' (post-cholecystectomy)' : '') + (D.act === 'norm' ? ', within normal limits.' : ', dilated without an identifiable cause. ' + ({none:'With normal alkaline phosphatase and bilirubin, no further imaging is needed.', eval:'Further evaluation with MRCP or endoscopic ultrasound is suggested.', labs:'Correlation with alkaline phosphatase and bilirubin is suggested.'}[D.act]));
+    G.push({id:'acr', name:'ACR 偶發病灶委員會 II', year:'2013', head:D.why, basis:'偶然發現的膽管擴張',
+      list:['總膽管或總肝管的正常上限：膽囊還在約 6 mm，膽囊已切除約 10 mm；量短軸最準', 'ALP 與膽紅素正常：輕度擴張多半不重要，不需進一步影像', '檢驗異常：依情況用 ERCP、EUS、MRCP 或 CT 膽道攝影', '對結石的臨床懷疑中等或偏高：ERCP、EUS 或 MRCP', '懷疑膽道腫塊：MRCP 或 CT 膽道攝影；總膽管下三分之一的腫塊優先用 EUS 或 ERCP 導引的細針抽吸'], notes:['原文的不等號在擷取時遺失，6 mm 與 10 mm 是依內文與整理表重建的'], src:BL_SRC.acr});
+  } else {
+    const hil = s.loc === 'hilar', ih = s.loc === 'ih', res = s.resect === 'yes';
+    const locT = {distal:'遠端（肝外）膽管', hilar:'肝門部 (perihilar)', ih:'肝內腫塊型'}[s.loc];
+    const img = ih || hil ? '胸腹骨盆多相位 CT，加上顯影 MRI 與 MRCP' : '胸腹骨盆多相位 CT（MRI 不太會再多提供資訊）';
+    const tissue = ih ? '經多專科討論後，用超音波或 CT 導引切片取得病理' : hil ? 'ERCP 時做多種方式取樣（刷檢、切片、FISH 等），不要只做刷檢；避免對原發病灶做 EUS 或經皮切片' : (s.panc ? 'EUS 細針取樣優於 ERCP' : '可切除且沒有黃疸：先單做 EUS；有黃疸：EUS 加 ERCP');
+    const drain = ih ? '多半不需要膽道引流' : hil ? (res ? '術前只引流預定保留的那一葉；黃疸沒改善或殘餘肝段有膽管炎才加做' : '緩解性支架，ERCP 或經皮都可以；引流目標是超過一半沒有萎縮的肝') : (res ? '可切除者不建議例行術前引流；膽管炎、嚴重搔癢、膽紅素很高、要做前導治療或手術會延後時才引流' : '放全覆膜金屬支架，不要用塑膠支架做長期緩解');
+    main = {title:'膽道狹窄或腫塊', sub:locT + '，懷疑惡性', big: res ? '可切除' : '不可切除', rows:[['病人', who + (s.jau ? '；有黃疸' : '')], ['影像', img], ['取得組織', tissue], ['引流', drain]]};
+    if (hil) alerts.push('肝門部膽管癌可能是肝移植的對象時，對原發病灶做 EUS 細針取樣或經皮切片有腹膜種植的風險，會影響移植資格。');
+    if (hil) alerts.push('肝門部的引流要依肝的區段規劃，不是只分單側或雙側；做 ERCP 或經皮引流前一定要先看過斷層影像。');
+    if (!ih && !hil) alerts.push('ERCP 放不了支架時，ACG 與 BSG 都建議 EUS 導引引流優先於經皮經肝膽道引流 (PTBD)；沒有 EUS 引流時才做 PTBD。');
+    alerts.push('在做任何內視鏡檢查前先完成斷層影像；支架放進去以後，膽管壁的評估會受影響。');
+    if (!res && hil) alerts.push('不能切除也不適合移植的肝門部膽管癌：ACG 建議塑膠支架加上膽道內消融（光動力治療或射頻消融）；BSG 則認為這還不是標準治療。');
+    dir = {short: ih ? '切片與分期' : hil ? 'MRCP 與取樣' : 'EUS 取樣', long:'先完成影像分期（' + img + '），再取得組織：' + tissue + '。引流：' + drain + '。', alerts, sub:'依 BSG 2023 與 ACG 2023'};
+    tiles = [['位置', {distal:'遠端膽管', hilar:'肝門部', ih:'肝內'}[s.loc]], ['影像', ih || hil ? 'CT、MRCP' : '多相位 CT'], ['下一步', dir.short]];
+    en = (ih ? 'Intrahepatic mass suspicious for cholangiocarcinoma' : hil ? 'Perihilar biliary stricture suspicious for cholangiocarcinoma' : 'Distal biliary stricture suspicious for malignancy') + (s.jau ? ' with biliary obstruction' : '') + '. ' + (ih || hil ? 'Staging with multiphasic CT of the chest, abdomen and pelvis and contrast-enhanced MRI with MRCP is recommended' : 'Staging with multiphasic CT of the chest, abdomen and pelvis is recommended') + ' before any biliary intervention.';
+    G.push({id:'bsg', name:'BSG 英國腸胃科醫學會', year:'2023', head:'先完成斷層影像，再做內視鏡檢查；' + (ih || hil ? 'CT 加 MRI／MRCP' : 'CT 為主'), basis:'懷疑膽管癌 (cholangiocarcinoma)，' + locT,
+      list:['所有類型都要做胸腹骨盆的多相位顯影 CT，評估原發腫瘤與周圍血管的關係', '肝門部與肝內腫瘤要加做顯影 MRI 與 MRCP，看膽管侵犯的範圍與衛星病灶；遠端膽管的腫瘤，MRI 不太會比 CT 多提供資訊', 'FDG-PET CT 用來找淋巴結與遠端轉移，建議納入分期', '做任何內視鏡檢查前，都要先完成三相位 CT；懷疑近端阻塞時還要有動態 MRI 與 MRCP', '肝內腫瘤或轉移病灶：經多專科討論後，用超音波或 CT 導引切片', '可切除的遠端膽管癌：沒有黃疸先單做 EUS；有黃疸做 EUS 加 ERCP', '遠端惡性阻塞放全覆膜金屬支架；ERCP 放不了支架時，EUS 導引引流優先於經皮穿刺', '肝門部：術前只引流預定保留的那一葉；不能切除的做緩解性支架，ERCP 或經皮都可以，單葉或雙葉由團隊事先決定', '評估可切除性一定要有高解析度的斷層影像；必要時術前要增加殘肝體積 (FLR) 並做膽道引流'],
+      notes:['討論時要想到良性的狹窄原因，例如 IgG4 相關硬化性膽管炎、PSC、Mirizzi 症候群、門脈高壓性膽道病變、缺血性膽道病變', '有慢性肝病、<3 cm、沒有肝外病灶的肝門部膽管癌，部分中心會做肝移植'], src:BL_SRC.bsg});
+    G.push({id:'acg', name:'ACG 美國腸胃科醫學會', year:'2023', head: hil ? '肝門部：ERCP 時做多種方式取樣；ERCP 與經皮引流的優劣證據不足' : '肝外狹窄合併胰臟腫塊：EUS 細針取樣優於 ERCP', basis:'膽道狹窄的診斷與引流',
+      list:['成人的膽道狹窄，除了少數明確的情況，惡性比良性常見', '做 ERCP 前要先有顯影 CT 或 MRI／MRCP，肝門部的病人尤其重要，用來規劃要引流哪些區段', '胰臟腫塊造成的肝外狹窄：EUS 細針取樣優於 ERCP（強建議）', '懷疑惡性的肝門部狹窄：第一次 ERCP 就做多種方式取樣，不要只做刷檢（強建議）', '懷疑肝門部膽管癌時，避免對原發病灶做 EUS 細針取樣或經皮切片，EUS 取樣留給淋巴結', '可切除的胰臟癌或膽管癌：不建議例行術前引流', '不可切除或邊緣可切除的肝外惡性狹窄：金屬支架優於塑膠支架（強建議）', '肝門部狹窄用 ERCP 還是經皮引流 (PTBD)：證據不足，無法建議', 'ERCP 失敗或做不到時：由有經驗的內視鏡醫師做 EUS 導引引流，優於 PTBD（條件式建議）', '良性肝外狹窄：全覆膜金屬支架至少 6 個月，或多支塑膠支架 12 個月'],
+      notes:['Indeterminate stricture 指第一次 ERCP 加管腔內取樣後仍沒有診斷的狹窄', 'CA 19-9 的診斷準確度不如影像與組織，黃疸或膽管炎時會假性升高', '肝門部引流的目標是引流超過 50% 沒有萎縮的肝；要放金屬支架前，先用塑膠支架證明引流有效', '確定是惡性之前不要放無覆膜金屬支架'], src:BL_SRC.acg});
+  }
+  return {main, cards:[], dir, tiles, gl:G, en, link:null};
+}
+
+const blP = s => s.kind === 'polyp', blS = s => s.kind === 'stric';
+const APP_BILI = {
+  name: '膽道 CT／MRI 判讀',
+  secA: '病人 <span class="hint">Patient</span>',
+  secB: '影像表現 <span class="hint">Imaging findings</span>',
+  secC: '',
+  demoNote: '目前填的是範例（58 歲、沒有症狀，CT 偶然發現 8 mm 膽囊息肉；亞裔算入危險因子），可直接改，或按下方的「全部清空」。',
+  demo: {age:'58', kind:'polyp', psize:'8'},
+  fields: [
+    {sec:'a', k:'age', t:'num', l:'年齡', ph:'例如 58', step:'1'},
+    {sec:'a', id:'cl', t:'chks', l:'臨床', items:[['sym','有相關症狀 <small>膽絞痛、發燒、黃疸等</small>']]},
+    {sec:'b', k:'kind', t:'sel', l:'發現的是', o:[['polyp','膽囊息肉 (polypoid lesion)'],['wall','膽囊壁增厚'],['other','膽結石、壁鈣化、濃稠膽汁、膽囊脹大'],['dil','膽管擴張，沒有看到原因'],['stric','膽道狹窄或腫塊，懷疑惡性']]},
+    {sec:'b', k:'psize', t:'num', l:'息肉大小（mm）', ph:'例如 8', step:'1', show:blP},
+    {sec:'b', id:'rf', t:'chks', l:'惡性危險因子', sm:'European 2022；年齡 >60 歲會自動算入', items:[['psc','原發性硬化性膽管炎 (PSC)'],['sessile','廣基型，或局部膽囊壁增厚 >4 mm']], show:blP},
+    {sec:'b', k:'asian', t:'seg', l:'「亞裔」這項危險因子', sm:'European 2022', o:[['yes','算入','照條文'],['no','不算入']], show:blP},
+    {sec:'b', k:'grow', t:'seg', l:'追蹤中的變化', wrap:true, o:[['no','沒有舊片或穩定'],['g2','2 年內長大 ≥2 mm'],['g10','長到 10 mm 以上']], show:blP},
+    {sec:'b', k:'wall', t:'seg', l:'增厚的型態', sm:'>3 mm', o:[['diffuse','瀰漫性','沒有腫塊'],['focal','局部或腫塊']], show:s=>s.kind==='wall'},
+    {sec:'b', k:'other', t:'seg', wrap:true, l:'是哪一種', o:[['stone','膽結石'],['calc','膽囊壁鈣化'],['dense','內容物密度高','20–100 HU'],['dist','膽囊脹大']], show:s=>s.kind==='other'},
+    {sec:'b', k:'duct', t:'num', l:'總膽管直徑（mm，短軸）', ph:'例如 9', step:'1', show:s=>s.kind==='dil'},
+    {sec:'b', k:'chole', t:'seg', l:'膽囊', o:[['no','還在'],['yes','已切除']], show:s=>s.kind==='dil'},
+    {sec:'b', k:'labs', t:'seg', l:'ALP 與膽紅素', o:[['un','還沒驗'],['ok','正常'],['abn','異常']], show:s=>s.kind==='dil'},
+    {sec:'b', k:'loc', t:'seg', wrap:true, l:'位置', o:[['distal','遠端膽管','肝外'],['hilar','肝門部','perihilar'],['ih','肝內腫塊型']], show:blS},
+    {sec:'b', k:'resect', t:'seg', l:'可切除性', o:[['yes','可切除'],['no','不可切除或未定']], show:blS},
+    {sec:'b', id:'st', t:'chks', l:'其他', items:[['jau','有黃疸'],['panc','狹窄來自胰臟腫塊']], show:blS}
+  ],
+  calc: blCalc,
+  folds: [
+    ['膽囊病灶怎麼認', 'CT／MRI', [
+      ['息肉與結石', '息肉會顯影、不隨姿勢移動；結石在 T2 是低訊號的充填缺損，CT 上可以等密度而看不到。'],
+      ['腺肌症 (adenomyomatosis)', '壁增厚裡有 T2 很亮的小囊（Rokitansky-Aschoff sinus），排成一串像珍珠項鍊 (pearl necklace sign)。'],
+      ['膽囊癌', '局部不規則增厚或腫塊、取代膽囊腔、侵犯肝床，常合併結石；顯影持續到延遲期。'],
+      ['黃色肉芽腫性膽囊炎', '瀰漫增厚、壁內低密度結節、黏膜線連續；和膽囊癌常常分不開。'],
+      ['次發性壁增厚', '均勻、分層水腫，合併肝炎、腹水、心衰竭或低白蛋白時先想到這個。']]],
+    ['膽道狹窄：良性還是惡性', 'CT／MRI', [
+      ['偏惡性', '狹窄段長（>1–2 cm）、不對稱、邊緣不規則，管壁增厚且顯影持續到延遲期，上游明顯擴張，合併淋巴結或血管侵犯。'],
+      ['偏良性', '短而平滑、對稱、逐漸變細，管壁薄；有手術、結石、胰臟炎或 PSC 的病史。'],
+      ['IgG4 相關硬化性膽管炎', '長段、平滑的管壁增厚，常合併自體免疫性胰臟炎、腎臟或後腹腔病灶。'],
+      ['肝門部的範圍', '用 Bismuth-Corlette 分型：I 在總肝管、II 到匯合處、IIIa／IIIb 進入單側二級分支、IV 兩側都進去。']]],
+    ['引流方式的選擇', '介入相關', [
+      ['遠端阻塞', 'ERCP 為主；放不進去時 ACG 與 BSG 都把 EUS 導引引流排在 PTBD 前面。'],
+      ['肝門部阻塞', 'ERCP 與 PTBD 哪個好，ACG 認為證據不足。先看斷層影像，挑沒有萎縮、預定保留的區段引流。'],
+      ['術前引流', '可切除的遠端病灶不例行引流；肝門部切除前引流預定保留的那一葉。'],
+      ['支架', '確定惡性前不放無覆膜金屬支架；遠端惡性阻塞的緩解用金屬支架。']]]
+  ],
+  foot: [
+    'ACR：Sebastian S, et al. J Am Coll Radiol 2013;10:953–956。全文是用擷取工具讀的，不等號在擷取時遺失，門檻另用一所大學的整理表核對。',
+    'European 膽囊息肉：Foley KG, et al. Eur Radiol 2022;32:3358–3368，依全文的建議條文整理。這份指引是以超音波為主的；加拿大放射科醫學會 2026 年有更新版的膽囊息肉建議，沒有取得。',
+    'ACG 膽道狹窄：Elmunzer BJ, et al. Am J Gastroenterol 2023;118:405–426。擷取到第 10 條建議為止，第 11 條與重點概念取自摘要表。',
+    'BSG 膽管癌：Rushbrook SM, et al. Gut 2023;73:16–46，依全文的建議條文整理，只收錄影像、取樣與引流相關的條文。',
+    '沒有收錄：SRU 2022 膽囊息肉共識（超音波）、ESMO 與 EASL-ILCA 的膽道癌指引、NCCN、ACR Appropriateness Criteria、東京指引（急性膽囊炎與膽管炎）。沒有查台灣本地的指引。',
+    '「膽囊病灶怎麼認」與「良性還是惡性」是一般影像學常識的整理，不是指引條文。膽管癌的分期與治療不在這個工具的範圍。',
+    '本工具用來輔助判讀，診斷與處置仍以臨床判斷與多專科團隊討論為準。'
+  ]
+};
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, {blPolypEu, blPolypAcr, blDil, blCalc, APP_BILI, num});
+
+/* ---------- 共用畫面工具（欄位由各癌別的 FIELDS 定義產生） ---------- */
+const $ = id => document.getElementById(id);
+const li = arr => arr.length>1 ? '<ul><li>'+arr.join('</li><li>')+'</li></ul>' : arr[0];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fieldHtml(f){
+  const id='f_'+(f.id||f.k);
+  if(f.t==='seg') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="seg'+(f.wrap?' wrap':'')+'" role="radiogroup" aria-label="'+f.l.replace(/<[^>]+>/g,'')+'" data-k="'+f.k+'">'+f.o.map(o=>'<button type="button" role="radio" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>').join('')+'</div></div>';
+  if(f.t==='sel') return '<label class="field" id="'+id+'">'+f.l+'<select data-k="'+f.k+'">'+f.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  if(f.t==='num') return '<label class="field'+(f.half?' half':'')+'" id="'+id+'">'+f.l+'<input data-k="'+f.k+'" type="number" inputmode="decimal" min="0" step="'+(f.step||'0.1')+'" placeholder="'+(f.ph||'')+'"></label>';
+  if(f.t==='chks') return '<div class="field" id="'+id+'">'+f.l+(f.sm?' <small class="hint">'+f.sm+'</small>':'')+'<div class="card">'+f.items.map(a=>'<label class="check"><input type="checkbox" data-k="'+a[0]+'"><span>'+a[1]+'</span></label>').join('')+'</div></div>';
+  if(f.t==='hint') return '<p class="hint" id="'+id+'">'+f.l+'</p>';
+  return '';
+}
+function buildFields(fields, map){
+  Object.keys(map).forEach(sec=>{ $(map[sec]).innerHTML = fields.filter(f=>f.sec===sec).map(fieldHtml).join(''); });
+}
+function showFields(fields, state){
+  fields.forEach(f=>{ const el=$('f_'+(f.id||f.k)); if(el) el.hidden = f.show ? !f.show(state) : false; });
+  document.querySelectorAll('.seg[data-k]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.v===String(state[g.dataset.k])))); });
+}
+function blankOf(fields, extra){
+  const b=Object.assign({}, extra||{});
+  fields.forEach(f=>{ if(f.t==='chks') f.items.forEach(a=>{ b[a[0]]=false; }); else if(f.k && f.t!=='hint') b[f.k] = f.d!==undefined ? f.d : (f.t==='num'?'':f.o[0][0]); });
+  return b;
+}
+function syncInputs(state){
+  document.querySelectorAll('input[data-k],select[data-k]').forEach(el=>{ if(el.type==='checkbox') el.checked=!!state[el.dataset.k]; else el.value=state[el.dataset.k]; });
+}
+function copy(txt, ok){
+  const msg=$('copyMsg');
+  try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent=ok;},()=>{msg.textContent='無法複製，請手動選取文字';}); }
+  catch(err){ msg.textContent='無法複製，請手動選取文字'; }
+}
+const glHtml = (cards, open) => cards.map(g=>
+  '<details class="card gl" data-g="'+g.id+'"'+(open.has(g.id)?' open':'')+'><summary><span class="gname">'+g.name+' <small>'+g.year+'</small></span><span class="ghead">'+esc(g.head)+'</span></summary>'
+  +'<dl class="rules"><dt>歸類</dt><dd>'+esc(g.basis)+'</dd><dt>條文</dt><dd>'+(g.list.length>1?'<ol><li>'+g.list.map(esc).join('</li><li>')+'</li></ol>':esc(g.list[0]))+'</dd>'
+  +(g.notes&&g.notes.length?'<dt>備註</dt><dd>'+li(g.notes.map(esc))+'</dd>':'')+'<dt>出處</dt><dd class="src">'+esc(g.src)+'</dd></dl></details>').join('');
+const kvHtml = rows => rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const foldsHtml = folds => folds.map(f=>'<details class="card fold"><summary>'+esc(f[0])+(f[1]?' <span>'+esc(f[1])+'</span>':'')+'</summary><dl class="kv" style="padding:0 12px 12px;margin:0">'+kvHtml(f[2])+'</dl></details>').join('');
+
+const PILL = {ok:['p-ok','符合'], no:['p-bad','不符合'], chk:['p-warn','需確認'], info:['p-na','說明']};
+const nhiHtml = (items, open) => items.map(n=>
+  '<details class="card fold nh" data-g="nhi:'+n.id+'"'+(open.has('nhi:'+n.id)?' open':'')+'><summary><span class="nhn">'+esc(n.name)+'<small>'+esc(n.sec)+'</small></span><span class="pill '+PILL[n.st][0]+'">'+(n.tag||PILL[n.st][1])+'</span></summary>'
+  +'<div class="nhb"><p>'+esc(n.why)+'</p><ul>'+n.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>').join('');
+const resHtml = c => '<article class="card res"><header><h3>'+esc(c.h)+'<span>'+esc(c.sub||'')+'</span></h3>'+(c.big?'<span class="big">'+esc(c.big)+'</span>':'')+'</header><dl class="rules">'+c.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+(Array.isArray(x[1])?li(x[1].map(esc)):esc(x[1]))+'</dd>').join('')+'</dl></article>';
+const APP = APP_BILI;
+</script>
+
+<script>
+/* ---------- 判讀工具畫面 ---------- */
+const P = APP, FIELDS = P.fields;
+const LINKS = {"lirads": ["../lirads/", ""], "panc": ["../pancreas/", ""], "endo": ["../endometrium/", ""]};
+const BLANK = blankOf(FIELDS, {});
+const DEMO = Object.assign({}, BLANK, P.demo);
+const state = Object.assign({demo:true}, DEMO);
+const open = new Set();
+function build(){
+  $('secA').innerHTML=P.secA; $('secB').innerHTML=P.secB; $('secC').innerHTML=P.secC; $('demoNote').textContent=P.demoNote;
+  buildFields(FIELDS, {a:'boxA', b:'boxB', c:'boxC'});
+  $('foldOut').innerHTML=foldsHtml(P.folds); $('footOut').innerHTML=P.foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+function render(){
+  const r=P.calc(state);
+  showFields(FIELDS, state);
+  $('demoNote').hidden=!state.demo;
+  ['b','c'].forEach(k=>{ $('sec'+k.toUpperCase()+'wrap').hidden = !FIELDS.some(f=>f.sec===k && (!f.show || f.show(state))); });
+  r.tiles.forEach((t,i)=>{ $('tl'+i).textContent=t[0]; $('tv'+i).textContent=t[1]; });
+  let h=resHtml(Object.assign({h:r.main.title}, r.main)) + r.cards.map(resHtml).join('');
+  h+='<article class="card res"><header><h3>下一步<span>'+esc(r.dir.sub)+'</span></h3></header><p style="margin:0;padding:0 12px 12px;font-size:.9375rem;line-height:1.6">'+esc(r.dir.long)+'</p>'
+    +((r.dir.alerts||[]).length?'<div style="display:flex;flex-direction:column;gap:6px;padding:0 12px 12px">'+r.dir.alerts.map(a=>'<p class="alert">'+esc(a)+'</p>').join('')+'</div>':'')+'</article>';
+  h+='<article class="card res"><header><h3>英文報告摘要<span>English summary，影像報告用</span></h3><button type="button" class="btn" id="copyEnBtn">複製</button></header>'
+    +'<p lang="en" style="margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55;user-select:all;-webkit-user-select:all">'+esc(r.en)+'</p></article>';
+  if(r.link) h+='<a class="card lk" href="'+LINKS[r.link][0]+'"'+LINKS[r.link][1]+'><b>'+esc(P.link.t)+' ›</b><span>'+esc(P.link.d)+'</span></a>';
+  $('results').innerHTML=h;
+  $('glOut').innerHTML=glHtml(r.gl, open);
+  [...document.querySelectorAll('main h2')].filter(x=>!x.closest('[hidden]')).forEach((x,i)=>{ x.querySelector('.hn').textContent=(i+1)+'\u3000'; });
+}
+function summaryText(){
+  const r=P.calc(state);
+  const L=[P.name+'：'+r.main.title+' '+(r.main.big||'')+'（'+r.main.sub+'）'];
+  r.main.rows.forEach(x=>L.push(x[0]+'：'+(Array.isArray(x[1])?x[1].join('；'):x[1])));
+  L.push('下一步：'+r.dir.long);
+  r.dir.alerts.forEach(a=>L.push('提醒：'+a));
+  L.push('English: '+r.en);
+  return L.join('\n');
+}
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset&&d.dataset.g){ d.open?open.add(d.dataset.g):open.delete(d.dataset.g); } }, true);
+document.addEventListener('input', e=>{
+  const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+  state[k] = el.type==='checkbox' ? el.checked : el.value; state.demo=false; $('copyMsg').textContent=''; render();
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.closest('.seg[data-k]');
+  if(g){ state[g.dataset.k]=b.dataset.v; state.demo=false; render(); }
+  else if(b.id==='clearBtn'){ Object.assign(state, BLANK, {demo:false}); syncInputs(state); render(); $('copyMsg').textContent='已清空'; }
+  else if(b.id==='copyBtn') copy(summaryText(), '已複製');
+  else if(b.id==='copyEnBtn') copy(P.calc(state).en, '已複製英文摘要');
+});
+function start(d){
+  d=d||{};
+  Object.keys(BLANK).forEach(k=>{ if(typeof d[k]===typeof BLANK[k]) state[k]=d[k]; });
+  if(typeof d.demo==='boolean') state.demo=d.demo;
+  build(); syncInputs(state); render();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('../sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>
