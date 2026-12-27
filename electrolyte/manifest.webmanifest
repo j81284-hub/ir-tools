@@ -1,0 +1,16 @@
+{
+  "name": "電解質與酸鹼小幫手",
+  "short_name": "電解質小幫手",
+  "description": "鈉、鉀、氯、鈣、鎂、磷與酸鹼的計算、判讀與處置步驟",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2f2",
+  "theme_color": "#0c6b74",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,13 +1,14 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const TOOLS = ['coag', 'hcc', 'hcc-stage', 'lirads', 'nhi', 'ovary', 'pancreas', 'hcc-tx', 'cervix', 'endometrium', 'lung', 'breast', 'crc', 'crc-tx', 'pca', 'pca-tx', 'rcc', 'rcc-tx', 'uc', 'uc-tx', 'dm', 'lipid', 'htn', 'ovary-tx', 'cervix-tx', 'endometrium-tx', 'pancreas-tx', 'lung-tx', 'breast-tx'];
+const TOOLS = ['coag', 'hcc', 'hcc-stage', 'lirads', 'nhi', 'ovary', 'pancreas', 'hcc-tx', 'cervix', 'endometrium', 'lung', 'breast', 'crc', 'crc-tx', 'pca', 'pca-tx', 'rcc', 'rcc-tx', 'uc', 'uc-tx', 'dm', 'lipid', 'htn', 'ovary-tx', 'cervix-tx', 'endometrium-tx', 'pancreas-tx', 'lung-tx', 'breast-tx', 'electrolyte'];
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 test('每個工具都有頁面、manifest、圖示，首頁有連結', () => {
   const home = read('index.html');
   for (const t of TOOLS) {
-    const html = read(t + '/index.html');
+    const appJs = path.join(root, t, 'assets/app.js');
+    const html = read(t + '/index.html') + (fs.existsSync(appJs) ? fs.readFileSync(appJs, 'utf8') : '');
     assert.ok(home.includes('href="' + t + '/"'), '首頁缺少 ' + t);
     assert.ok(html.includes('rel="manifest"') && html.includes("register('../sw.js')"), t + ' 缺少 manifest 或 service worker');
     const m = JSON.parse(read(t + '/manifest.webmanifest'));
