@@ -47,7 +47,7 @@ button,input{font:inherit;color:inherit}
 <header class="top">
   <a href="../" style="font-size:.875rem;color:var(--accent);text-decoration:none">‹ 所有工具</a>
   <h1>IR 術前凝血與停藥查詢</h1>
-  <p>依 SIR 2019 共識指引（JVIR 2019;30:1168–1184）</p>
+  <p>依 SIR 2019 共識指引（JVIR 2019;30:1168–1184）；指引沒列的藥另外註明來源</p>
 </header>
 
 <style>
@@ -162,6 +162,8 @@ details.card h3{font-size:.8125rem;padding:8px 12px;background:var(--bg);border-
     <li>處置後恢復用藥的前提是出血風險已解除（血塊穩定約需 6–8 小時）。</li>
     <li>慢性肝病的門檻屬專家意見，證據等級低。</li>
     <li>來源：Patel IJ, et al. SIR Consensus Guidelines for the Periprocedural Management of Thrombotic and Bleeding Risk—Part II: Recommendations. J Vasc Interv Radiol 2019;30:1168–1184. <a href="https://doi.org/10.1016/j.jvir.2019.04.017">doi:10.1016/j.jvir.2019.04.017</a></li>
+    <li>SIR 2019 沒有列的藥（pentoxifylline、dipyridamole 單方、ticlopidine、beraprost、limaprost、sarpogrelate、omega-3、保健品、SSRI、BTK 抑制劑）另外排在最後，每張卡片有「依據」。來源：美國仿單、英國 UKCPA Handbook of Perioperative Medicines、日本 JGES 內視鏡抗血栓藥指引（Fujimoto K, et al. Dig Endosc 2014;26:1–14，<a href="https://doi.org/10.1111/den.12183">doi:10.1111/den.12183</a>）、SPAQI 保健品共識（Cummings KC, et al. Mayo Clin Proc 2021;96:1342–1355，<a href="https://doi.org/10.1016/j.mayocp.2020.08.016">doi:10.1016/j.mayocp.2020.08.016</a>）。</li>
+    <li>這些來源都不是為 IR 處置寫的，套用是類推。JGES 原文沒有讀到，條文取自摘要與引用它的論文；SPAQI 取自 OpenAnesthesia 的整理；BTK 抑制劑的仿單是經其他文件轉述。Pentoxifylline「停 1 天」是依半衰期推估，不是指引條文。</li>
     <li>Betrixaban 台灣未上市，未收錄。</li>
   </ul>
 </footer>
@@ -206,6 +208,11 @@ const PROCS = [
 ];
 
 const NOHOLD = [{s:'不需停藥',t:'不需停藥'}];
+const PTX_NOTES = ['血液流變劑 (hemorheologic agent)，作用是降低血液黏稠度。仿單半衰期：原型藥 0.4–0.8 小時、代謝物 1–1.6 小時',
+ '仿單：近期腦出血或視網膜出血禁用；剛手術或有消化性潰瘍的病人，要追蹤血紅素',
+ '併用 warfarin 要更常追蹤 PT/INR。併用 NSAIDs 出血風險可能增加，ketorolac 在英國仿單不可併用',
+ '併用其他抗凝血藥或抗血小板藥時，依那些藥的建議處理'];
+const JGES_LOW = ['JGES：低出血風險的內視鏡處置不需停藥'];
 const DRUGS = [
  {id:'ufh',cat:'ac',en:'Unfractionated heparin',alt:'肝素 UFH',by:'route',
   high:[{c:'IV 輸注',s:'停 4–6 小時',t:'處置前停 4–6 小時，並檢查 aPTT 或 anti-Xa'},{c:'皮下注射 (BID/TID)',s:'末劑後 6 小時',t:'最後一劑後 6 小時可進行處置'}],
@@ -248,7 +255,42 @@ const DRUGS = [
   restart:'跨科共同決定（通常用於 PCI 期間）'},
  {id:'nsaid',cat:'ns',en:'NSAIDs',alt:'非類固醇消炎止痛藥',neutral:true,
   high:[{s:'指引無建議',t:'指引沒有給建議'}],restart:'指引未列',
-  notes:['非 aspirin 類 NSAID 的抗血小板作用弱，停藥約 5 個半衰期應已足夠','Celecoxib 資料不足']}
+  notes:['非 aspirin 類 NSAID 的抗血小板作用弱，停藥約 5 個半衰期應已足夠','Celecoxib 資料不足']},
+ {id:'ptx',cat:'ex',en:'Pentoxifylline',alt:'Trental',offGl:true,src:'美國仿單；英國 UKCPA 圍術期用藥手冊（2024 年審閱）',
+  low:[{s:'不需停藥',t:'不需停藥'}],lowNotes:PTX_NOTES,
+  high:[{s:'可不停',tone:'warn',t:'UKCPA 建議不停藥；想保守的話，處置前停 1 天就超過 5 個半衰期'}],
+  restart:'有停藥的話，確定止血後隔天恢復（依藥理推估）',notes:PTX_NOTES},
+ {id:'dipy',cat:'ex',en:'Dipyridamole',alt:'單方，Persantin',offGl:true,src:'英國 UKCPA 圍術期用藥手冊；日本 JGES 2014',
+  low:[{s:'不需停藥',t:'不需停藥'}],lowNotes:JGES_LOW,
+  high:[{s:'停 1 天',t:'處置前一天停藥',days:[1,1]}],restart:'處置後照常恢復',
+  notes:['UKCPA：一般手術不必停；出血後果嚴重的手術（脊椎、神經外科、部分眼科）才考慮前一天停','JGES：thienopyridine 以外的抗血小板藥，高出血風險的內視鏡處置停 1 天','和 aspirin 的複方 (Aggrenox) 依 SIR 2019，見前面的卡片']},
+ {id:'ticl',cat:'ex',en:'Ticlopidine',alt:'Ticlid',offGl:true,src:'日本 JGES 2014',
+  low:[{s:'不需停藥',t:'不需停藥'}],lowNotes:JGES_LOW,
+  high:[{s:'停 5–7 天',t:'停 5–7 天',days:[5,7]}],restart:'確定止血後恢復（JGES 的恢復條文這次沒有讀到）',
+  notes:['Thienopyridine 類，和 clopidogrel 一樣是不可逆的 P2Y12 抑制劑；SIR 2019 對 clopidogrel 是停 5 天','JGES：血栓風險高的病人，停藥期間改用 aspirin 或 cilostazol','有些舊資料建議停 10–14 天，這次沒有查到原文']},
+ {id:'jpap',cat:'ex',en:'Beraprost / limaprost / sarpogrelate',alt:'Dorner、Opalmon、Anplag',offGl:true,src:'日本 JGES 2014',
+  low:[{s:'不需停藥',t:'不需停藥'}],lowNotes:JGES_LOW,
+  high:[{s:'停 1 天',t:'處置前停 1 天',days:[1,1]}],restart:'確定止血後恢復',
+  notes:['JGES 把 thienopyridine 以外的抗血小板藥歸成一類，高出血風險的內視鏡處置停 1 天就夠','這是內視鏡的指引，用在 IR 處置是類推']},
+ {id:'epa',cat:'ex',en:'Omega-3 / EPA',alt:'魚油，Omacor、Epadel',offGl:true,src:'SPAQI 保健品共識 2021；日本 JGES 2014',
+  low:[{s:'不需停藥',t:'不需停藥'}],
+  high:[{s:'可不停',tone:'warn',t:'SPAQI 建議手術前後照常服用；JGES 把 EPA 製劑算在其他抗血小板藥，高出血風險處置停 1 天'}],
+  restart:'有停藥的話，確定止血後恢復',
+  notes:['SPAQI 的理由：現有證據看不出魚油會明顯增加出血','兩個來源不一致，高出血風險處置可依院內習慣決定']},
+ {id:'herb',cat:'ex',en:'Ginkgo / garlic / ginseng / ginger',alt:'銀杏、大蒜精、人參、薑，以及 saw palmetto',offGl:true,src:'SPAQI 保健品共識 2021',
+  low:[{s:'沒有依據',tone:'na',t:'SPAQI 只談手術，沒有分處置的出血風險；低風險處置要不要停，沒有依據'}],
+  lowNotes:['這幾種都有抑制血小板或延長出血時間的報告','病人常不會主動說有吃保健品，要直接問'],
+  high:[{s:'停 2 週',t:'SPAQI 建議手術前停 2 週',days:[14,14]}],restart:'確定止血後恢復',
+  notes:['這幾種都有抑制血小板或延長出血時間的報告','較早的文獻（JAMA 2001）天數較短：銀杏 36 小時，大蒜、人參 7 天','病人常不會主動說有吃保健品，要直接問']},
+ {id:'ssri',cat:'ex',en:'SSRIs',alt:'Citalopram、sertraline 等抗憂鬱藥',offGl:true,src:'英國 UKCPA 圍術期用藥手冊（citalopram，2019 年審閱）',
+  high:NOHOLD,restart:'未停藥，不適用',
+  lowNotes:['UKCPA 建議照常服用，停藥有戒斷與症狀復發的風險'],
+  notes:['UKCPA 建議照常服用，停藥有戒斷與症狀復發的風險','SSRI 會阻斷血小板回收 serotonin；觀察性研究裡手術出血略增，但因果不確定','併用 NSAIDs 出血風險可能相加，也要留意同時在吃的抗血小板藥','UKCPA 只讀了 citalopram 一頁，其他 SSRI 是類推']},
+ {id:'btk',cat:'ex',en:'BTK inhibitors',alt:'Ibrutinib、acalabrutinib、zanubrutinib',offGl:true,src:'仿單（由 BC Cancer 藥物手冊與臨床試驗計畫書轉述）',
+  low:[{s:'依出血風險',tone:'warn',t:'仿單沒有分處置大小：依處置種類與出血風險，考慮前後各停 3–7 天；小處置請與血液科討論'}],
+  lowNotes:['BTK 抑制劑會抑制膠原引發的血小板凝集，血小板數正常也可能出血','併用抗凝血藥或抗血小板藥時，出血風險更高'],
+  high:[{s:'停 3–7 天',t:'處置前停 3–7 天',days:[3,7]}],restart:'處置後 3–7 天，依出血風險決定',
+  notes:['BTK 抑制劑會抑制膠原引發的血小板凝集，血小板數正常也可能出血','併用抗凝血藥或抗血小板藥時，出血風險更高','停藥與恢復的時間請和血液科一起決定']}
 ];
 const BY_LABEL = {crcl:'依 CrCl',dose:'依劑量',route:'依給藥途徑',drug:'依藥物'};
 
@@ -259,7 +301,7 @@ function medAdvice(d, risk, crclRaw){
   const crcl = num(crclRaw);
   const useHigh = risk==='high' || d.both;
   if(!useHigh){
-    return {pill:(d.low||NOHOLD)[0].s, variants:d.low||NOHOLD, restart:'未停藥，不適用', notes:d.lowNotes||[], gap:null, held:false};
+    return {pill:(d.low||NOHOLD)[0].s, variants:d.low||NOHOLD, restart:'未停藥，不適用', notes:d.lowNotes||[], gap:null, held:false, src:d.src||null, tone:d.offGl ? ((d.low||NOHOLD)[0].tone||null) : null};
   }
   let variants = d.high, gap = null;
   if(d.by==='crcl' && crcl!==null){
@@ -269,7 +311,7 @@ function medAdvice(d, risk, crclRaw){
   const pill = gap ? '指引未列' : (variants.length===1 ? variants[0].s : BY_LABEL[d.by]);
   const notes = (d.notes||[]).slice();
   if(d.both) notes.unshift('低、高出血風險處置的建議相同');
-  return {pill, variants, restart:d.restart, notes, gap, held: d.high!==NOHOLD, neutral: !!d.neutral};
+  return {pill, variants, restart:d.restart, notes, gap, held: d.high!==NOHOLD, neutral: !!d.neutral, src:d.src||null, tone:d.offGl ? (variants[0].tone||null) : null};
 }
 
 /* 停藥起始日：處置前 N 天都不服藥，起始日 = 處置日 − N */
@@ -369,24 +411,28 @@ function renderLabs(){
     .map(e=>'<li><span class="pill '+ST[e.st][0]+'">'+ST[e.st][1]+'</span><span><b>'+e.k+'</b>　'+e.tx+'</span></li>').join('');
 }
 function renderChips(){
-  const cats = [['ac','抗凝血藥 Anticoagulants'],['ap','抗血小板藥 Antiplatelets'],['ns','其他']];
+  const cats = [['ac','抗凝血藥 Anticoagulants'],['ap','抗血小板藥 Antiplatelets'],['ns','其他'],['ex','SIR 2019 沒有列的藥（其他來源）']];
   $('chips').innerHTML = cats.map(c=>'<h3>'+c[1]+'</h3>'+DRUGS.filter(d=>d.cat===c[0]).map(d=>
     '<button type="button" class="chip" data-med="'+d.id+'" aria-pressed="'+state.meds.includes(d.id)+'">'+(d.id==='gpi'?'GP IIb/IIIa':d.en)+'</button>').join('')).join('');
 }
 function shownDrugs(){ return state.meds.length ? DRUGS.filter(d=>state.meds.includes(d.id)) : DRUGS; }
 function renderMeds(){
+  let exHead = false;
   $('medList').innerHTML = shownDrugs().map(d=>{
+    const lead = d.offGl && !exHead ? '<p class="hint">以下的藥 SIR 2019 沒有列。建議取自其他來源，都不是為 IR 處置寫的，請看每張卡片的「依據」。</p>' : '';
+    if(d.offGl) exHead = true;
     const a = medAdvice(d, state.risk, state.crcl);
-    const cls = a.gap ? 'p-warn' : a.neutral ? 'p-na' : a.held ? 'p-bad' : 'p-ok';
+    const cls = a.tone ? 'p-'+a.tone : a.gap ? 'p-warn' : a.neutral ? 'p-na' : a.held ? 'p-bad' : 'p-ok';
     const multi = a.variants.length>1;
     const hold = a.variants.map(v=>{
       const dt = a.held && state.risk==='high' ? holdStart(state.date, v.days) : null;
       return (multi?'<li>':'')+(v.c?'<span class="when">'+v.c+'：</span>':'')+v.t+(dt?'<span class="date">'+dt+'</span>':'')+(multi?'</li>':'');
     }).join('');
-    return '<article class="card med"><header><h3>'+d.en+(d.alt?'<span>'+d.alt+'</span>':'')+'</h3><span class="pill '+cls+'">'+a.pill+'</span></header>'
+    return lead+'<article class="card med"><header><h3>'+d.en+(d.alt?'<span>'+d.alt+'</span>':'')+'</h3><span class="pill '+cls+'">'+a.pill+'</span></header>'
       +'<dl class="rules"><dt>處置前</dt><dd>'+(a.gap?'<b>'+a.gap+'</b>':'')+(multi?'<ul>'+hold+'</ul>':hold)+'</dd>'
       +'<dt>處置後</dt><dd>'+a.restart+'</dd>'
       +(a.notes.length?'<dt>備註</dt><dd>'+(a.notes.length>1?'<ul><li>'+a.notes.join('</li><li>')+'</li></ul>':a.notes[0])+'</dd>':'')
+      +(a.src?'<dt>依據</dt><dd>'+a.src+'。不是 SIR 2019 的建議</dd>':'')
       +'</dl></article>';
   }).join('');
 }
@@ -401,7 +447,7 @@ function summaryText(){
   if(state.meds.length) shownDrugs().forEach(d=>{
     const a = medAdvice(d,state.risk,state.crcl);
     const hold = a.variants.map(v=>{ const dt=a.held&&state.risk==='high'?holdStart(state.date,v.days):null; return (v.c?v.c+'：':'')+v.t+(dt?'（'+dt+'）':''); }).join('；');
-    L.push(d.en+'：'+(a.gap?a.gap+'；':'')+hold+'｜處置後：'+a.restart);
+    L.push(d.en+'：'+(a.gap?a.gap+'；':'')+hold+'｜處置後：'+a.restart+(a.src?'｜非 SIR 2019，依據：'+a.src:''));
   });
   L.push('依據：SIR 2019 共識指引（JVIR 2019;30:1168–1184）');
   return L.join('\n');
