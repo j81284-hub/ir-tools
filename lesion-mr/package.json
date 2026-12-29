@@ -1,0 +1,25 @@
+{
+  "name": "lesion-mr-teaching",
+  "version": "1.0.0",
+  "description": "Immersive MR lesion teaching prototype (synthetic CT phantom, WebXR)",
+  "scripts": {
+    "test": "node --test --test-force-exit tests/*.test.js",
+    "test:browser": "node tools/shot.mjs artifacts/shots tools/smoke.mjs && node tools/shot.mjs artifacts/shots tools/smoke-room.mjs",
+    "serve": "node tools/server.mjs",
+    "preview": "node tools/preview.mjs artifacts/preview",
+    "room": "node tools/server.mjs --https"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "iwer": "^2.10.0",
+    "playwright-core": "^1.66.1"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.4"
+  }
+}

@@ -1,0 +1,37 @@
+# lesion-mr 的瀏覽器測試：頁面、操作引導、頭盔模擬器、多人連線與空間定位。
+# 只在 lesion-mr/ 有更動時執行，結果不影響 deploy.yml 的部署。
+name: lesion-mr-browser-tests
+on:
+  push:
+    branches: [main]
+    paths: ['lesion-mr/**', '.github/workflows/lesion-mr-browser.yml']
+  pull_request:
+    paths: ['lesion-mr/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lesion-mr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: lesion-mr/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:browser
+        env:
+          CHROME: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lesion-mr-screenshots
+          path: lesion-mr/artifacts/shots
+          if-no-files-found: ignore

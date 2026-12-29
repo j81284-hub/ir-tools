@@ -21,7 +21,8 @@ test('離線快取清單涵蓋所有要上線的檔案', () => {
   const sw = read('sw.js');
   const core = new Set(JSON.parse(sw.match(/const CORE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"')));
   assert.match(sw, /const VERSION = 'ir-tools-\d{4}-\d{2}-\d{2}-\d+'/);
-  const skip = new Set(['.git', '.github', 'tests', 'README.md', '.nojekyll', 'sw.js']);
+  // lesion-mr 是獨立的 3D 教學原型（含約 2 MB 的 three.js），不預先放進離線快取；開過一次後 sw.js 仍會把它存起來
+  const skip = new Set(['.git', '.github', 'tests', 'README.md', '.nojekyll', 'sw.js', 'lesion-mr']);
   const files = [];
   (function walk(dir, rel){
     for (const e of fs.readdirSync(dir, {withFileTypes: true})) {

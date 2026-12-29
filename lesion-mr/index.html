@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesion MR teaching prototype</title>
+<meta name="claude:search" content="A teaching viewer for CT anatomy and lesions built on synthetic phantoms, with no patient data. Pick one of seven cases, six abdominal lesions and a normal heart, turn the 3D model, and scroll CT slices in three planes and four contrast phases. Dark reading-room layout with a 3D stage beside a CT panel, a guided tour of the controls, and rooms where a presenter leads other viewers. Includes a mixed reality mode for Meta Quest 3 headsets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Reading-room dark, single theme by choice. Layout: 3D stage in the middle, case notes left, CT right; one column with tabs on phones. */
+  --bg:#0c1117; --panel:#131a22; --raised:#1b2531; --line:#27323f;
+  --text:#dfe6ee; --muted:#8b99aa; --accent:#f0b54a; --accent-ink:#1b1404; --cool:#7fb2e6;
+  --font:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 var(--font);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex:none;min-height:48px}
+.brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+.brand h1{font-size:15px;font-weight:600;margin:0;white-space:nowrap}
+.tag{font:500 11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 6px}
+.phantom{font-size:12px;color:var(--accent);margin-left:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.btn{border:1px solid var(--line);background:var(--raised);border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.small{padding:4px 10px;font-size:13px}
+
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 372px}
+.col{overflow-y:auto;background:var(--panel);display:flex;flex-direction:column}
+.col-left{border-right:1px solid var(--line)}
+.col-right{border-left:1px solid var(--line)}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.sec h3{font-size:12px;font-weight:600;color:var(--muted);margin:16px 0 6px}
+.tabs{display:none}
+
+.stage{position:relative;min-height:0;min-width:0;background:radial-gradient(ellipse at 50% 42%,#1d2937 0%,#0c1117 72%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.stage-top{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.stage-top>*{pointer-events:auto}
+.case-title{flex:1;min-width:0;text-align:center;line-height:1.25}
+.case-title span{display:block;font:500 11px var(--mono);color:var(--muted)}
+.case-title strong{display:block;font-size:15px;font-weight:600;text-wrap:balance}
+.nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(19,26,34,.82);cursor:pointer;font-size:18px;line-height:1;flex:none}
+.nav:hover{border-color:var(--muted)}
+.stage-bottom{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav svg{display:block;margin:auto}
+.hint{position:absolute;left:0;right:0;bottom:54px;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
+.notice{position:absolute;left:50%;top:64px;transform:translateX(-50%);max-width:min(440px,calc(100% - 32px));background:var(--raised);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:13px;z-index:3}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,17,23,.88);z-index:4}
+.loading p{margin:0 0 10px;color:var(--muted);text-align:center}
+.progress{width:220px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(19,26,34,.82)}
+.seg button{border:0;background:transparent;padding:6px 10px;cursor:pointer;font-size:13px;border-left:1px solid var(--line);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg.fill{display:flex}
+.seg.fill button{flex:1;padding:6px 4px}
+
+.case-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.case-list button{width:100%;text-align:left;display:flex;gap:10px;align-items:baseline;border:1px solid transparent;background:transparent;border-radius:6px;padding:7px 8px;cursor:pointer}
+.case-list button:hover{background:var(--raised)}
+.case-list button[aria-current="true"]{background:var(--raised);border-color:var(--accent)}
+.case-list .no{font:500 12px var(--mono);color:var(--muted);flex:none}
+.case-list .loc{display:block;font-size:12px;color:var(--muted)}
+
+.loc-line{color:var(--muted);margin:0 0 10px;font-size:13px}
+#findings{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.pearl{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+dl.meas{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+dl.meas dt{color:var(--muted)}
+dl.meas dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+#chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+.ct-wrap{background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:none;cursor:ns-resize}
+#ct{display:block;width:100%;height:auto}
+.row{display:flex;align-items:center;gap:8px;margin:10px 0}
+.row input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.ctl{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;margin-top:8px}
+.ctl>span{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--muted)}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none;opacity:.35}
+.chip[aria-pressed="true"]{color:var(--text);background:var(--raised);border-color:var(--muted)}
+.chip[aria-pressed="true"] i{opacity:1}
+.opts{display:flex;flex-direction:column;gap:8px;margin:0}
+.opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.opts input{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.pill{font:500 11px var(--mono);border:1px solid var(--cool);color:var(--cool);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.guide{position:absolute;left:50%;transform:translateX(-50%);bottom:58px;width:min(520px,calc(100% - 20px));background:rgba(27,37,49,.96);border:1px solid var(--cool);border-radius:10px;padding:10px 12px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.guide-head{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);color:var(--cool)}
+.guide p{margin:0}
+.guide.done{border-color:#6fcf97}
+.guide.done .guide-head{color:#6fcf97}
+.guide-actions{display:flex;gap:8px;justify-content:flex-end}
+.guide-dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--line);margin-left:4px}
+.guide-dots i.on{background:var(--cool)}
+.guide-target{outline:2px solid var(--cool);outline-offset:3px;border-radius:6px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:transparent}}
+#roomCode{width:120px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);font:500 16px var(--mono);padding:6px 10px;letter-spacing:.1em}
+.net-status{margin:0 0 4px;font-weight:600}
+.net-off-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:900px){
+  .bar{padding:6px 12px;gap:2px 8px;flex-wrap:wrap}
+  .brand h1{font-size:14px}
+  .tag{display:none}
+  .phantom{order:3;margin:0;font-size:11px}
+  .pill{order:4}
+  .btn.small{padding:4px 8px}
+  .guide{bottom:56px;padding:8px 10px}
+  .seg button{padding:6px 9px}
+  .layout{display:flex;flex-direction:column}
+  .col{display:contents}
+  .stage{order:1;flex:0 0 44%}
+  .tabs{order:2;display:flex;flex:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+  .tabs button{flex:1;border:0;background:transparent;padding:10px 4px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+  .tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+  .sec{order:3;display:none;flex:1;min-height:0;overflow-y:auto;background:var(--panel);border-bottom:0}
+  .sec.active{display:block}
+  .hint{display:none}
+  .ct-wrap{max-width:420px;margin:0 auto}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><h1 data-i="title">Lesion MR Teaching</h1><span class="tag" data-i="proto">Prototype</span></div>
+  <span class="phantom" data-i="phantom">Synthetic phantom, not patient data</span>
+  <span class="pill" id="netPill" hidden></span>
+  <div class="bar-actions">
+    <button class="btn small" id="btnGuide" type="button" data-i="gd_title">Guide</button>
+    <button class="btn small" id="btnLang" type="button">中文</button>
+    <button class="btn small primary" id="btnMR" type="button">Enter MR</button>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="col col-left">
+    <section class="sec" id="secCases" data-tab="cases">
+      <h2 data-i="cases">Cases</h2>
+      <ol class="case-list" id="caseList"></ol>
+    </section>
+    <section class="sec" id="secInfo" data-tab="info">
+      <h2 data-i="findings">Key findings</h2>
+      <p class="loc-line" id="locLine"></p>
+      <ul id="findings"></ul>
+      <h3 data-i="pearl">Teaching point</h3>
+      <p class="pearl" id="pearl"></p>
+      <h3 data-i="measurements">Measurements</h3>
+      <dl class="meas" id="meas"></dl>
+      <h3 data-i="chart">Attenuation by phase (HU)</h3>
+      <svg id="chart" viewBox="0 0 280 150" role="img" aria-label="Attenuation by phase"></svg>
+      <div class="legend" id="legend"></div>
+      <p class="note" data-i="estNote"></p>
+    </section>
+  </div>
+
+  <section class="stage" id="stage" aria-label="3D model">
+    <canvas id="gl"></canvas>
+    <div class="stage-top">
+      <button class="nav" id="prevCase" type="button" aria-label="Previous case">&#8249;</button>
+      <div class="case-title"><span id="caseNo"></span><strong id="caseName"></strong></div>
+      <button class="nav" id="nextCase" type="button" aria-label="Next case">&#8250;</button>
+    </div>
+    <p class="hint" data-i="drag3d"></p>
+    <div class="stage-bottom">
+      <div class="seg" id="modeSeg" role="group" aria-label="3D view"></div>
+      <button class="nav" id="btnReset" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    </div>
+    <div class="guide" id="guide" hidden>
+      <div class="guide-head"><span id="guideNo"></span><span class="guide-dots" id="guideDots"></span></div>
+      <p id="guideText"></p>
+      <div class="guide-actions"><button class="btn small" id="guideSkip" type="button">Skip</button><button class="btn small" id="guideEnd" type="button">End guide</button></div>
+    </div>
+    <div class="notice" id="notice" hidden></div>
+    <div class="loading" id="loading"><div><p id="loadText">Loading</p><div class="progress"><i id="loadBar"></i></div></div></div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+
+  <div class="col col-right">
+    <section class="sec" id="secCT" data-tab="ct">
+      <h2>CT</h2>
+      <div class="ct-wrap" id="ctWrap"><canvas id="ct" width="704" height="512"></canvas></div>
+      <div class="row">
+        <input type="range" id="sliceRange" min="0" max="124" value="60" aria-label="Slice">
+        <button class="btn small" id="btnPlay" type="button">Play</button>
+        <button class="btn small" id="btnGoto" type="button" data-i="goto">Go to lesion</button>
+      </div>
+      <div class="ctl"><span data-i="plane">Plane</span><div class="seg fill" id="planeSeg" role="group"></div></div>
+      <div class="ctl"><span data-i="phase">Phase</span><div class="seg fill" id="phaseSeg" role="group"></div></div>
+      <div class="ctl"><span data-i="window">Window</span><div class="seg fill" id="winSeg" role="group"></div></div>
+    </section>
+    <section class="sec" id="secDisplay" data-tab="display">
+      <h2 data-i="structures">Structures</h2>
+      <div class="chips" id="chips"></div>
+      <h3 data-i="options">Options</h3>
+      <div class="opts" id="opts"></div>
+    </section>
+    <section class="sec" id="secNet" data-tab="net">
+      <h2 data-i="net">Multi-user room</h2>
+      <div id="netOff">
+        <div class="net-off-row">
+          <label class="sr" for="roomCode" data-i="n_code">Room code</label>
+          <input id="roomCode" inputmode="numeric" maxlength="8" value="1000" autocomplete="off">
+          <button class="btn small primary" id="btnJoin" type="button" data-i="n_join">Create or join</button>
+        </div>
+        <p class="note" data-i="n_help"></p>
+      </div>
+      <div id="netOn" hidden>
+        <p class="net-status" id="netStatus"></p>
+        <p class="note" id="netRole" style="margin:0 0 10px"></p>
+        <div class="opts" id="netOpts"></div>
+        <div class="row"><button class="btn small" id="btnTake" type="button" data-i="n_take">Become presenter</button><button class="btn small" id="btnLeave" type="button" data-i="n_leave">Leave room</button></div>
+        <p class="note" id="netKind"></p>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="./src/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

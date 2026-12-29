@@ -40,6 +40,7 @@
 - `biliary/`：膽道 CT／MRI 判讀
 - `endometrium-mr/`：子宮內膜 CT／MRI 判讀
 - `ovary-lesion/`：卵巢腫瘤 CT／MRI 判讀
+- `lesion-mr/`：沉浸式 MR 病灶教學原型（合成假體 CT、三維模型、Quest 3 的 MR 模式、多人連線）。自成一個專案，有自己的 `README.md`、測試與房間伺服器；不列入 `sw.js` 的預先快取，也不在首頁列出
 - `sw.js`：離線快取。**每次更新內容後，請把檔案裡的 `VERSION` 改成新的字串**，使用者才會清掉舊快取
 - `icons/`、`*.webmanifest`：主畫面圖示與安裝設定
 
@@ -56,5 +57,6 @@
 
 - 版本控制：所有更動都進 `main`，一個更動一個 commit。
 - 測試：`node --test`（Node 20 以上，不需安裝套件）。`tests/` 會直接取出各頁面 `<script id="logic">` 裡的純函式來驗證分期與判讀邏輯，並檢查首頁連結、manifest、圖示與 `sw.js` 的離線快取清單有沒有漏。
+- `lesion-mr/tests/` 的單元測試也會被 `node --test` 一起跑到；它的瀏覽器測試另外由 `.github/workflows/lesion-mr-browser.yml` 執行，只在 `lesion-mr/` 有更動時跑，不影響部署。
 - CI/CD：`.github/workflows/deploy.yml`。推到 `main` 後 GitHub Actions 先跑測試，通過才把 `main` 發佈到 `gh-pages`，GitHub Pages 從 `gh-pages` 上線；測試沒過就不會部署。
 - 新增或修改頁面時，記得把檔案加進 `sw.js` 的 `CORE`，並把 `VERSION` 往上加，使用者才會拿到新版；漏加清單時測試會擋下來。
